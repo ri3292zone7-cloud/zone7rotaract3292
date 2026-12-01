@@ -95,9 +95,31 @@ want the numbers.
 with no photo cap, which is how the bucket refilled from 924 MB to ~1.14 GB in a
 month.
 
-**Still blocked, needs the data plane:** in-place recompression (30-45% of
-pre-November media) and migrating media to external storage (Cloudflare R2 free
-tier is 10 GB).
+### Compressing everything (the real fix, once the 402 is gone)
+
+Deleting is only a stopgap. `sync/recompress_storage.py` re-encodes every
+cover and gallery photo in place — same paths, so no URL or database change —
+and the second pass is where the bytes are:
+
+```powershell
+cd sync
+python recompress_storage.py --dry-run --limit 40   # measure 40 images, upload nothing
+python recompress_storage.py                        # full pass: 1024/q0.66 covers, 800/q0.62 gallery
+```
+
+Expect roughly **half** the current media (about 1.08 GB → 0.55 GB), because
+the first pass stored 1280/q0.75 and 960/q0.70 — re-running those numbers gains
+nothing. The checkpoint records the settings, so a later pass with different
+numbers starts over instead of skipping everything.
+
+It cannot run one second earlier: every read goes through the same gateway that
+answers `402 Payment Required` (`Service for this project is restricted ...
+exceed_storage_size_quota`). Nothing on this machine or in CI can read a single
+byte of the bucket until that clears — which is why compression is not an
+alternative to upgrading or freeing space, it is what you do immediately after.
+
+**Still needs an account:** moving media off Supabase entirely (Cloudflare R2
+free tier is 10 GB) — the same 402 blocks the download side.
 
 ## If something breaks
 

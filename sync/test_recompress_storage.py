@@ -1,5 +1,6 @@
 import importlib.util
 import io
+import json
 import os
 import sys
 import tempfile
@@ -15,36 +16,86 @@ recompress_storage = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(recompress_storage)
 
 
-class DryRunTests(unittest.TestCase):
-    def test_dry_run_estimates_savings_without_checkpointing_or_uploading(self):
-        with tempfile.TemporaryDirectory() as working_dir:
-            old_cwd = os.getcwd()
-            os.chdir(working_dir)
-            try:
-                projects = [{
-                    'id': 1,
-                    'cover': recompress_storage.URL_PFX + 'covers/a.jpg',
-                    'gallery': [],
-                }]
-                with (
-                    patch.object(recompress_storage, 'rest_projects',
-                                 return_value=projects),
-                    patch.object(recompress_storage, 'fetch',
-                                 return_value=b'x' * 100_000),
-                    patch.object(recompress_storage, 'shrink_jpeg',
-                                 return_value=b'y' * 50_000),
-                    patch.object(recompress_storage, 'upload') as upload,
-                    patch.object(recompress_storage.time, 'sleep'),
-                    patch.object(recompress_storage.sys, 'argv',
-                                 ['recompress_storage.py', '--dry-run']),
-                ):
-                    with redirect_stdout(io.StringIO()):
-                        recompress_storage.main()
+def project(pid, cover=None, gallery=None):
+    return {'id': pid, 'cover': cover, 'gallery': gallery or []}
 
-                self.assertFalse(os.path.exists(recompress_storage.MAP))
-                upload.assert_not_called()
-            finally:
-                os.chdir(old_cwd)
+
+class DryRunTests(unittest.TestCase):
+    def test_dry_run_measures_without_uploading_or_checkpointing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            map_path = os.path.join(tmp, 'map.json')
+            projects = [project(1, recompress_storage.URL_PFX + 'covers/a.jpg')]
+            with (
+                patch.object(recompress_storage, 'rest_projects',
+                             return_value=projects),
+                patch.object(recompress_storage, 'fetch',
+                             return_value=b'x' * 100_000),
+                patch.object(recompress_storage, 'shrink_jpeg',
+                             return_value=b'y' * 50_000),
+                patch.object(recompress_storage, 'upload') as upload,
+                patch.object(recompress_storage.time, 'sleep'),
+            ):
+                out = io.StringIO()
+                with redirect_stdout(out):
+                    code = recompress_storage.main(['--dry-run', '--map', map_path])
+
+            self.assertEqual(code, 0)
+            self.assertFalse(os.path.exists(map_path))
+            upload.assert_not_called()
+            self.assertIn('saved=', out.getvalue())
+
+
+class ApiTests(unittest.TestCase):
+    def test_a_quota_402_is_reported_not_crashed(self):
+        with (
+            patch.object(recompress_storage, 'rest_projects',
+                         side_effect=recompress_storage.Restricted('over quota')),
+            redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(recompress_storage.main([]), 3)
+
+    def test_only_urls_from_our_bucket_count_and_repeats_are_dropped(self):
+        pfx = recompress_storage.URL_PFX
+        projects = [
+            project(1, pfx + 'covers/a.jpg', [pfx + 'gallery/a-1.jpg',
+                                              'https://example.com/x.jpg']),
+            project(2, pfx + 'covers/a.jpg', [pfx + 'gallery/a-1.jpg']),
+        ]
+        self.assertEqual(
+            recompress_storage.targets(projects),
+            [('cover', 'covers/a.jpg'), ('gallery', 'gallery/a-1.jpg')])
+
+    def test_only_flag_filters_one_folder(self):
+        pfx = recompress_storage.URL_PFX
+        projects = [project(1, pfx + 'covers/a.jpg', [pfx + 'gallery/a-1.jpg'])]
+        self.assertEqual(recompress_storage.targets(projects, only='gallery'),
+                         [('gallery', 'gallery/a-1.jpg')])
+
+
+class CheckpointTests(unittest.TestCase):
+    def test_settings_change_starts_a_fresh_pass(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'map.json')
+            with open(path, 'w', encoding='utf-8') as fh:
+                json.dump({'settings': {'cover_width': 1280}, 'items': {'a': '1'}}, fh)
+            with redirect_stdout(io.StringIO()):
+                items = recompress_storage.load_map(path, {'cover_width': 1024})
+            self.assertEqual(items, {})
+
+    def test_same_settings_resume(self):
+        settings = {'cover_width': 1024}
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'map.json')
+            recompress_storage.save_map(path, settings, {'a': '1->2'})
+            self.assertEqual(recompress_storage.load_map(path, settings), {'a': '1->2'})
+
+    def test_an_old_flat_checkpoint_is_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = os.path.join(tmp, 'map.json')
+            with open(path, 'w', encoding='utf-8') as fh:
+                json.dump({'cover:covers/a.jpg': '1->2'}, fh)
+            with redirect_stdout(io.StringIO()):
+                self.assertEqual(recompress_storage.load_map(path, {}), {})
 
 
 if __name__ == '__main__':

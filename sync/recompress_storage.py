@@ -1,18 +1,33 @@
-"""One-off: recompress existing project media in place (shrinks storage).
+"""Recompress existing project media in place (this is what shrinks the bucket).
 
-Run AFTER the 402 storage restriction lifts. Reads every project's cover +
-gallery URLs from REST, downloads each image, re-encodes smaller (cover
-1280/q0.75, gallery 960/q0.70) and upserts to the SAME path — so URLs and
-DB rows stay valid. Skips images that would not get >=15% smaller, and is
-resumable via recompress-map.json.
+Reads every project's cover + gallery URLs from REST, downloads each image,
+re-encodes it smaller at the SAME path, and upserts it back — so URLs and DB
+rows stay valid and nothing on the site has to change.
+
+The second pass is where the bytes are. The first pass (Nov 2026) stored
+covers at <=1280px q0.75 and gallery at <=960px q0.70, so re-running with the
+same numbers gains nothing; the defaults here are tuned for a *second* pass
+(1024 q0.66 / 800 q0.62), which is roughly half the bytes at a size that still
+looks right in the site's lightbox.
+
+The checkpoint records the target settings. Change them and the pass starts
+over instead of silently skipping every file (the old flat checkpoint did not,
+which is why a second run with new numbers would have done nothing).
+
+Requires the storage API to answer: while the project is over its Free-plan
+quota every read returns 402 and this exits with that explanation.
 
 Usage:
-    python recompress_storage.py            # do it
-    python recompress_storage.py --dry-run  # report only, no uploads
+    python recompress_storage.py --dry-run --limit 40   # measure 40 images
+    python recompress_storage.py                        # full pass
+    python recompress_storage.py --cover-width 900 --gallery-width 720
 """
+import argparse
 import json
+import os
 import sys
 import time
+import urllib.error
 import urllib.request
 
 from images_pipeline import shrink_jpeg
@@ -20,11 +35,51 @@ from images_pipeline import shrink_jpeg
 SUPABASE_URL = 'https://pdlolyghlgztjrpxwytl.supabase.co'
 SUPABASE_KEY = 'sb_publishable_MNRC6w2H8lZ9OANmmntZaQ__OBFwqCj'
 BUCKET = 'project-images'
-MAP = 'recompress-map.json'
-MIN_SKIP = 60 * 1024          # don't bother below 60 KB
-MIN_GAIN = 0.85               # keep only if new <= 85% of old
-DELAY_S = 0.4
 URL_PFX = f'{SUPABASE_URL}/storage/v1/object/public/{BUCKET}/'
+MAP = 'recompress-map.json'
+
+DEFAULTS = {
+    'cover_width': 1024,
+    'cover_quality': 0.66,
+    'gallery_width': 800,
+    'gallery_quality': 0.62,
+    'min_gain': 0.85,        # keep only if the new file is <=85% of the old
+    'min_bytes': 60 * 1024,  # not worth re-encoding below this
+    'delay': 0.4,
+}
+
+
+class Restricted(RuntimeError):
+    """The project's data plane answers 402 (over quota)."""
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument('--dry-run', action='store_true',
+                   help='download and measure, upload nothing, write no checkpoint')
+    p.add_argument('--limit', type=int, default=0,
+                   help='stop after N images (sample mode)')
+    p.add_argument('--only', choices=['cover', 'gallery'],
+                   help='process just one folder')
+    p.add_argument('--cover-width', type=int, default=DEFAULTS['cover_width'])
+    p.add_argument('--cover-quality', type=float, default=DEFAULTS['cover_quality'])
+    p.add_argument('--gallery-width', type=int, default=DEFAULTS['gallery_width'])
+    p.add_argument('--gallery-quality', type=float, default=DEFAULTS['gallery_quality'])
+    p.add_argument('--min-gain', type=float, default=DEFAULTS['min_gain'],
+                   help='skip unless the new file is this fraction of the old')
+    p.add_argument('--delay', type=float, default=DEFAULTS['delay'])
+    p.add_argument('--map', default=MAP)
+    return p.parse_args(argv)
+
+
+def settings_of(args):
+    return {
+        'cover_width': args.cover_width,
+        'cover_quality': args.cover_quality,
+        'gallery_width': args.gallery_width,
+        'gallery_quality': args.gallery_quality,
+        'min_gain': args.min_gain,
+    }
 
 
 def rest_projects():
@@ -32,9 +87,20 @@ def rest_projects():
     while True:
         url = (f'{SUPABASE_URL}/rest/v1/projects'
                f'?select=id,cover,gallery&limit={limit}&offset={offset}')
-        req = urllib.request.Request(url, headers={'apikey': SUPABASE_KEY})
-        with urllib.request.urlopen(req, timeout=60) as r:
-            batch = json.load(r)
+        req = urllib.request.Request(
+            url, headers={'apikey': SUPABASE_KEY,
+                          'Authorization': 'Bearer ' + SUPABASE_KEY})
+        try:
+            with urllib.request.urlopen(req, timeout=60) as r:
+                batch = json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code == 402:
+                raise Restricted(
+                    'storage is restricted (402 Payment Required): the project is '
+                    'over the Free-plan quota, so no image can be read or written. '
+                    'Either free space (database/storage-slim-20261201.sql) or '
+                    'upgrade for one month, then run this again.') from None
+            raise
         rows.extend(batch)
         if len(batch) < limit:
             return rows
@@ -59,56 +125,108 @@ def upload(path, jpeg_bytes):
         r.read()
 
 
-def main():
-    dry = '--dry-run' in sys.argv
-    try:
-        done = json.load(open(MAP, encoding='utf-8'))
-    except FileNotFoundError:
-        done = {}
-    projects = rest_projects()
-    print(f'projects={len(projects)} already_done={len(done)}', flush=True)
-    saved = 0
+def targets(projects, only=None):
+    """(kind, path) pairs, de-duplicated: one photo can appear twice."""
+    seen, out = set(), []
     for p in projects:
-        targets = []
-        if isinstance(p.get('cover'), str) and p['cover'].startswith(URL_PFX):
-            targets.append(('cover', p['cover'][len(URL_PFX):]))
-        for u in (p.get('gallery') or []):
-            if isinstance(u, str) and u.startswith(URL_PFX):
-                targets.append(('gallery', u[len(URL_PFX):]))
-        for kind, path in targets:
-            key = f'{kind}:{path}'
-            if key in done:
+        pairs = [('cover', p.get('cover'))] if isinstance(p.get('cover'), str) else []
+        pairs += [('gallery', u) for u in (p.get('gallery') or [])
+                  if isinstance(u, str)]
+        for kind, url in pairs:
+            if not url.startswith(URL_PFX):
                 continue
-            try:
-                old = fetch(URL_PFX + path)
-                if len(old) < MIN_SKIP:
-                    done[key] = 'skip-small'
-                else:
-                    if kind == 'cover':
-                        new = shrink_jpeg(old, max_width=1280, quality=0.75)
-                    else:
-                        new = shrink_jpeg(old, max_width=960, quality=0.70)
-                    if len(new) > MIN_GAIN * len(old):
-                        done[key] = 'no-gain'
-                    else:
-                        if not dry:
-                            upload(path, new)
-                        saved += len(old) - len(new)
-                        done[key] = f'{len(old)}->{len(new)}'
-                        print(f'{path}: {len(old) // 1024}KB -> '
-                              f'{len(new) // 1024}KB', flush=True)
-            except Exception as e:  # noqa: BLE001 — record, keep going
-                print(f'{path}: FAIL {type(e).__name__} {str(e)[:100]}',
-                      flush=True)
-                done[key] = f'error:{type(e).__name__}'
-            if not dry:
-                with open(MAP, 'w', encoding='utf-8') as map_file:
-                    json.dump(done, map_file, indent=1)
-            time.sleep(DELAY_S)
-    if not dry:
-        with open(MAP, 'w', encoding='utf-8') as map_file:
-            json.dump(done, map_file, indent=1)
-    print(f'DONE saved={saved // 1024}KB dry={dry}')
+            if only and kind != only:
+                continue
+            path = url[len(URL_PFX):]
+            if path in seen:
+                continue
+            seen.add(path)
+            out.append((kind, path))
+    return out
+
+
+def load_map(path, settings):
+    try:
+        with open(path, encoding='utf-8') as fh:
+            raw = json.load(fh)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+    if isinstance(raw, dict) and 'items' in raw and 'settings' in raw:
+        if raw['settings'] != settings:
+            print('checkpoint was made with other settings - starting a fresh pass',
+                  flush=True)
+            return {}
+        return raw['items']
+    print('old-format checkpoint ignored - starting a fresh pass', flush=True)
+    return {}
+
+
+def save_map(path, settings, items):
+    tmp = path + '.tmp'
+    with open(tmp, 'w', encoding='utf-8') as fh:
+        json.dump({'settings': settings, 'items': items}, fh, indent=1)
+    os.replace(tmp, path)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    settings = settings_of(args)
+    items = load_map(args.map, settings)
+
+    try:
+        projects = rest_projects()
+    except Restricted as e:
+        print(f'CANNOT RUN: {e}', file=sys.stderr)
+        return 3
+
+    todo = targets(projects, only=args.only)
+    print(f'projects={len(projects)} images={len(todo)} '
+          f'already_done={len(items)} dry={args.dry_run}', flush=True)
+
+    old_total = new_total = done_n = skipped_n = failed_n = 0
+    for kind, path in todo:
+        if args.limit and done_n >= args.limit:
+            break
+        if path in items:
+            continue
+        try:
+            old = fetch(URL_PFX + path)
+            if len(old) < args.min_bytes:
+                items[path] = 'skip-small'
+                skipped_n += 1
+                continue
+            width, quality = ((args.cover_width, args.cover_quality) if kind == 'cover'
+                              else (args.gallery_width, args.gallery_quality))
+            new = shrink_jpeg(old, max_width=width, quality=quality)
+            if len(new) > args.min_gain * len(old):
+                items[path] = 'no-gain'
+                skipped_n += 1
+            else:
+                if not args.dry_run:
+                    upload(path, new)
+                    items[path] = f'{len(old)}->{len(new)}'
+                old_total += len(old)
+                new_total += len(new)
+                done_n += 1
+                print(f'{path}: {len(old) // 1024}KB -> {len(new) // 1024}KB '
+                      f'({len(new) * 100 // max(len(old), 1)}%)', flush=True)
+        except Exception as e:  # noqa: BLE001 - record it, keep going
+            failed_n += 1
+            items[path] = f'error:{type(e).__name__}'
+            print(f'{path}: FAIL {type(e).__name__} {str(e)[:100]}', flush=True)
+        if not args.dry_run:
+            save_map(args.map, settings, items)
+        time.sleep(args.delay)
+
+    if not args.dry_run:
+        save_map(args.map, settings, items)
+
+    saved = old_total - new_total
+    pct = (saved * 100 // old_total) if old_total else 0
+    print(f'DONE recompressed={done_n} skipped={skipped_n} failed={failed_n} '
+          f'before={old_total // 1024 // 1024}MB after={new_total // 1024 // 1024}MB '
+          f'saved={saved // 1024 // 1024}MB ({pct}%) dry={args.dry_run}')
+    return 0
 
 
 if __name__ == '__main__':
