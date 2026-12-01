@@ -17,10 +17,15 @@ which is why a second run with new numbers would have done nothing).
 Requires the storage API to answer: while the project is over its Free-plan
 quota every read returns 402 and this exits with that explanation.
 
+Covers are protected by default: the landing page's photo wall (index.html)
+renders every project cover, so those stay untouched. Everything else - the
+project and club page galleries - is compressed. Pass --protect "" to include
+covers, or --only gallery (same effect, clearer).
+
 Usage:
     python recompress_storage.py --dry-run --limit 40   # measure 40 images
-    python recompress_storage.py                        # full pass
-    python recompress_storage.py --cover-width 900 --gallery-width 720
+    python recompress_storage.py                        # galleries only
+    python recompress_storage.py --protect ""           # covers too
 """
 import argparse
 import json
@@ -68,6 +73,9 @@ def parse_args(argv=None):
     p.add_argument('--min-gain', type=float, default=DEFAULTS['min_gain'],
                    help='skip unless the new file is this fraction of the old')
     p.add_argument('--delay', type=float, default=DEFAULTS['delay'])
+    p.add_argument('--protect', default='covers',
+                   help='comma-separated folder prefixes to leave alone '
+                        '(default: covers - the landing page photo wall)')
     p.add_argument('--map', default=MAP)
     return p.parse_args(argv)
 
@@ -168,6 +176,11 @@ def save_map(path, settings, items):
     os.replace(tmp, path)
 
 
+def is_protected(path, prefixes):
+    """True when the path sits under one of the protected folders."""
+    return any(path.startswith(p) for p in prefixes if p)
+
+
 def main(argv=None):
     args = parse_args(argv)
     settings = settings_of(args)
@@ -179,8 +192,11 @@ def main(argv=None):
         print(f'CANNOT RUN: {e}', file=sys.stderr)
         return 3
 
-    todo = targets(projects, only=args.only)
+    protect = tuple(p.strip() for p in args.protect.split(',') if p.strip())
+    pairs = targets(projects, only=args.only)
+    todo = [(k, p) for k, p in pairs if not is_protected(p, protect)]
     print(f'projects={len(projects)} images={len(todo)} '
+          f'protected={len(pairs) - len(todo)} '
           f'already_done={len(items)} dry={args.dry_run}', flush=True)
 
     old_total = new_total = done_n = skipped_n = failed_n = 0

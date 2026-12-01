@@ -95,22 +95,30 @@ want the numbers.
 with no photo cap, which is how the bucket refilled from 924 MB to ~1.14 GB in a
 month.
 
-### Compressing everything (the real fix, once the 402 is gone)
+### Compressing the galleries (the real fix, once the 402 is gone)
 
-Deleting is only a stopgap. `sync/recompress_storage.py` re-encodes every
-cover and gallery photo in place — same paths, so no URL or database change —
-and the second pass is where the bytes are:
+Deleting is only a stopgap. `sync/recompress_storage.py` re-encodes photos in
+place — same paths, so no URL or database change — and the second pass is where
+the bytes are.
+
+**Covers are protected by default.** The landing page's photo wall (`index.html`)
+renders every project cover, so those stay at full quality; the project and club
+page galleries get compressed.
 
 ```powershell
 cd sync
 python recompress_storage.py --dry-run --limit 40   # measure 40 images, upload nothing
-python recompress_storage.py                        # full pass: 1024/q0.66 covers, 800/q0.62 gallery
+python recompress_storage.py                        # galleries: 800px q0.62
 ```
 
-Expect roughly **half** the current media (about 1.08 GB → 0.55 GB), because
-the first pass stored 1280/q0.75 and 960/q0.70 — re-running those numbers gains
-nothing. The checkpoint records the settings, so a later pass with different
-numbers starts over instead of skipping everything.
+Galleries are roughly 650 MB of the ~1.08 GB bucket, so expect about **half of
+that back** (~320 MB) and a bucket just under 800 MB — under the 1 GB line, with
+covers untouched. `--protect ""` adds covers (1024 q0.66), `--only cover` does
+only those.
+
+The first pass stored 1280/q0.75 and 960/q0.70, so re-running *those* numbers
+gains nothing; the checkpoint records the settings and starts over when they
+change.
 
 It cannot run one second earlier: every read goes through the same gateway that
 answers `402 Payment Required` (`Service for this project is restricted ...
