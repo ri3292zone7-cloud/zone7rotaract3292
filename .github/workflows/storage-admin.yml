@@ -37,12 +37,6 @@ on:
       confirm:
         description: "Type DELETE to allow mode=apply"
         default: ""
-  push:
-    # any push that touches the storage tooling reports the bucket's real size
-    paths:
-      - "database/storage-*.sql"
-      - "sync/storage_admin.py"
-      - ".github/workflows/storage-admin.yml"
 
 permissions:
   contents: read

@@ -55,28 +55,38 @@ patch. The one-time operating checklist lives below; everything else is ~5 min/m
 
 The Free plan holds 1 GB, and the quota is enforced on the **billing-month GB-Hr
 average** — not the instantaneous size. Once the project is over it, Storage and
-REST answer `402 Payment Required`, so `recompress_storage.py` cannot even read
-the files. The Management API still works, which is what the storage workflow
-uses.
+REST answer `402 Payment Required`, so nothing can read the files, including
+`recompress_storage.py`. Deleting `storage.objects` rows is what the quota is
+measured from, and the SQL Editor still works.
 
-1. **Audit (read-only)** — Actions → **Storage admin** → `mode = audit`.
-   One grid: bucket totals, per-folder breakdown, largest files, orphans,
-   duplicate copies by etag, gallery bytes by project year, and how much a
-   2/3/4/5-photo cap would free.
-2. **Simulate** — same workflow, `mode = simulate`, `target_mb = 750`.
-   Runs the trim script with `do_delete = false`: nothing is removed.
-3. **Apply** — `mode = apply` plus `confirm = DELETE`. Deletes only
-   unreferenced orphans and *district-imported* gallery tails (never covers,
-   board/leadership photos, `misc/` uploads, the first gallery photo, or
-   projects dated `protect_year`+), and rewrites `projects.gallery` in the same
-   run so no broken image ever renders.
-4. **Recompress** — only after the 402 lifts (next cycle reset, or a one-month
-   Pro upgrade): `python recompress_storage.py --dry-run` first.
+### The path that needs no credentials
 
-The same scripts run by hand in the SQL Editor:
-`database/storage-audit-20261201.sql` and `database/storage-slim-20261201.sql`.
-Locally: `python sync/storage_admin.py --mode audit` (needs
-`SUPABASE_ACCESS_TOKEN`).
+Paste **`database/storage-slim-20261201.sql`** into Supabase → SQL Editor → Run.
+
+`do_delete` is `false` at the top, so it deletes nothing. The single result grid
+is the diagnosis *and* the plan: folder split, unreferenced files, duplicate
+copies by etag, gallery bytes by project year, what a 2/3/4/5-photo cap would
+free (all years vs pre-2024 only), the 10 largest files, and exactly what the
+run would remove.
+
+If it looks right, change that one `false` to `true` and run the same file again.
+
+Safety rails: only unreferenced orphans and *district-imported* gallery tails
+(never the first gallery photo), never covers, board/leadership/zrrs photos or
+`misc/` uploads, never projects dated `protect_year`+. `projects.gallery` is
+rewritten in the same run, so the site never requests a deleted URL.
+
+### Optional: the GitHub Action
+
+`.github/workflows/storage-admin.yml` runs the same scripts through the
+Management API (Actions → **Storage admin** → `audit` / `simulate` / `apply`).
+It needs a repo secret `SUPABASE_ACCESS_TOKEN` (Supabase → Account → Access
+Tokens). It is a convenience, not a requirement — the SQL paste above does the
+same thing. Locally: `python sync/storage_admin.py --mode audit` with that
+environment variable set.
+
+`database/storage-audit-20261201.sql` is the read-only subset, for when you only
+want the numbers.
 
 **Inflow is capped in code** (`sync/sync_district.py`): the media ladder allows
 ~90 MB/35 days before it degrades image quality, ~140 MB before covers-only,
