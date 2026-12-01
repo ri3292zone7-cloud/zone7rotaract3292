@@ -2438,7 +2438,7 @@ document.getElementById("coverInput").addEventListener("change", async (e) => {
   const cp = document.getElementById("coverPreview");
   cp.src = URL.createObjectURL(file); cp.style.display = "block"; // instant local preview while it uploads
   try{
-    const url = await zone7UploadImage(file, "covers", 1600, 0.82);
+    const url = await zone7UploadImage(file, "covers", 1280, 0.75);
     cp.src = url; cp.dataset.value = url;
   } catch(err){
     console.error(err);
@@ -2452,7 +2452,7 @@ document.getElementById("galleryInput").addEventListener("change", async (e) => 
   const files = Array.from(e.target.files);
   for(const file of files){
     try{
-      const url = await zone7UploadImage(file, "gallery", 1200, 0.78);
+      const url = await zone7UploadImage(file, "gallery", 960, 0.70);
       galleryImages.push(url);
     } catch(err){
       console.error(err);

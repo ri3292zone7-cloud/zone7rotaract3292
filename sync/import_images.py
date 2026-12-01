@@ -60,8 +60,10 @@ def main():
         cover_path, gallery_paths = storage_paths(d['id'], len(urls))
         try:
             cover = upload(cover_path,
-                           shrink_jpeg(download(opener, urls[0])))
-            gallery = [upload(p, shrink_jpeg(download(opener, u), max_width=1200))
+                           shrink_jpeg(download(opener, urls[0]),
+                                       max_width=1280, quality=0.75))
+            gallery = [upload(p, shrink_jpeg(download(opener, u),
+                                             max_width=960, quality=0.70))
                        for p, u in zip(gallery_paths, urls[1:])]
             done[rid] = {'cover': cover, 'gallery': gallery}
             print(f'{rid}: cover + {len(gallery)} gallery', flush=True)

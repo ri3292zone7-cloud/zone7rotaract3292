@@ -687,7 +687,7 @@ export default function AdminPage() {
     if (!file) return;
     setCover(prev => ({ ...prev, src: URL.createObjectURL(file) }));
     try {
-      const url = await zone7UploadImage(file, 'covers', 1600, 0.82);
+      const url = await zone7UploadImage(file, 'covers', 1280, 0.75);
       setCover(prev => ({ ...prev, src: url, value: url }));
     } catch (err) {
       console.error(err);
@@ -701,7 +701,7 @@ export default function AdminPage() {
     e.target.value = '';
     for (const file of files) {
       try {
-        const url = await zone7UploadImage(file, 'gallery', 1200, 0.78);
+        const url = await zone7UploadImage(file, 'gallery', 960, 0.70);
         setGalleryImages(prev => [...prev, url]);
       } catch (err) {
         console.error(err);

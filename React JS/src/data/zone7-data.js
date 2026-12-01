@@ -300,8 +300,10 @@ function zone7Photo(u){
 /* Resize + compress an uploaded image, then upload it to Supabase Storage
    and return its public URL. Replaces zone7ReadImage (base64-in-DB) for
    anything going into a projects.cover / projects.gallery column, so rows
-   stay small and getProjects() stops risking response-size 500s. */
-async function zone7UploadImage(file, folder = "misc", maxWidth = 1600, quality = 0.82){
+   stay small and getProjects() stops risking response-size 500s.
+   2026-11-02: defaults tightened (960px q0.72) after the Free-plan 1 GB
+   storage outage — callers can still pass explicit sizes. */
+async function zone7UploadImage(file, folder = "misc", maxWidth = 960, quality = 0.72){
   const blob = await new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = (e) => {
@@ -772,6 +774,12 @@ const ZONE7_DB = {
   },
 
   async uploadGuideFile(file){
+    /* Storage guard — the free plan caps the bucket at 1 GB; keep raw
+       uploads from blowing through it (8 MB max per guide file). */
+    if(file.size > 8 * 1024 * 1024){
+      throw new Error("Guide file is too large (" + Math.round(file.size/1048576*10)/10 +
+        " MB). Please compress the PDF first — limit is 8 MB per file.");
+    }
     const blob = await new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = e => resolve(e.target.result);

@@ -15,7 +15,11 @@ What it does (read-only on the district side, writes only to Zone 7 Supabase):
 2. Lists Zone VII reports newest-first, takes ids above `district-sync-state.json → last_seen_id`.
 3. Keeps rows from the 9 Zone 7 clubs of ANY Rotary Year (`keep_row_any_ry`); everything else is logged and skipped. Older years land in the Archive automatically (RY is derived from the project date).
 4. Fetches each detail page, parses fields + report images (`district_parse.py`).
-5. Downloads images, shrinks (cover ≤1600px, gallery ≤1200px), uploads to Supabase storage `project-images/{covers,gallery}/d3292-{id}-{n}.jpg`.
+5. Downloads images, shrinks (cover ≤1280px q0.75, gallery ≤960px q0.70, at most
+   4 gallery images per report — `Z7_MAX_GALLERY` overrides), uploads to Supabase
+   storage `project-images/{covers,gallery}/d3292-{id}-{n}.jpg`. The ladder in
+   `sync_district.py` degrades quality and finally stops media as the rolling
+   35-day upload budget fills.
 6. Upserts the project row (`on_conflict=id`, so re-runs never duplicate) with the next per-club `project_code`.
 7. Advances the watermark. Out-of-scope rows still advance it (logged to stdout).
 

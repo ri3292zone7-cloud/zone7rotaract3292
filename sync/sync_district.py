@@ -1,8 +1,8 @@
 """Ongoing Zone 7 <-> district sync. New district reports -> Supabase projects.
 
-State: district-sync-state.json {last_seen_id, last_run, total_synced}.
-Polls reportsByZone (zone=7, sort desc by id) and processes only ids newer
-than last_seen_id, then reuses the one-shot pipeline modules:
+State: district-sync-state.json {last_seen_id, last_run, total_synced,
+media_log}. Polls reportsByZone (zone=7, sort desc by id) and processes only
+ids newer than last_seen_id, then reuses the one-shot pipeline modules:
   zone7_filter -> fetch_details -> district_parse -> images_pipeline/
   import_images -> map_district_to_zone7 -> import_projects.
 
@@ -10,11 +10,18 @@ Limitations (documented, not hidden):
 - New reports only. Edits to old reports don't resurface in the desc-by-id
   list, so they are NOT picked up. Fix manually via admin panel.
 - District has no webhooks; run on a schedule (see SYNC-README.md).
+
+Storage budget (added 2026-11-02 after the Free-plan 1 GB quota outage):
+media_log is a rolling 35-day ledger of uploaded bytes; image quality
+degrades by mode (full -> degraded -> cover-only -> none) as the day/month
+budgets fill. A 402 from Supabase aborts the run WITHOUT advancing the
+watermark, so affected reports retry on the next run.
 """
 import json
+import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import extract_zone7
 import fetch_details
@@ -25,6 +32,66 @@ from images_pipeline import storage_paths, shrink_jpeg
 from zone7_filter import keep_row_any_ry
 
 STATE = 'district-sync-state.json'
+
+# --- storage budget ---------------------------------------------------------
+# Free plan holds ~1 GB and the quota is enforced on the billing-month GB-Hr
+# average, so monthly inflow must stay far below it. media_log tracks uploaded
+# bytes as [{date, bytes}, ...]. Ladder (cover width, quality / gallery w, q):
+# 2026-12-01: tightened after the second 1 GB outage. The previous ladder let
+# 620 MB/month through, which alone could refill the bucket; these caps aim at
+# ~60-90 MB/month of new media instead of ~200 MB.
+DAILY_SOFT = 6 * 1024 * 1024     # -> degraded
+DAILY_HARD = 10 * 1024 * 1024    # -> cover only
+MONTH_SOFT = 90 * 1024 * 1024    # -> degraded   (rolling 35-day window)
+MONTH_CAP = 140 * 1024 * 1024    # -> cover only
+HARD_STOP = 180 * 1024 * 1024    # -> no images at all (site renders text card)
+WINDOW_DAYS = 35
+MODE_FULL = ((1280, 0.75), (960, 0.70))
+MODE_DEGRADED = ((960, 0.62), (720, 0.55))
+
+# A district report can carry a dozen photos; the site never shows more than a
+# handful, so only the first N gallery images are rehosted. Override with
+# Z7_MAX_GALLERY when a report really needs the full set.
+MAX_GALLERY = int(os.environ.get('Z7_MAX_GALLERY', '4'))
+
+
+def gallery_urls(urls, cap=MAX_GALLERY):
+    """Gallery URLs to rehost: everything after the cover, capped at `cap`."""
+    return list(urls[1:])[:max(int(cap), 0)]
+
+
+
+def media_log_prune(state):
+    today = datetime.now(timezone.utc).date()
+    cut = (today - timedelta(days=WINDOW_DAYS)).isoformat()
+    state['media_log'] = [e for e in state.get('media_log', [])
+                          if isinstance(e, dict) and e.get('date', '') >= cut]
+
+
+def budget_mode(state):
+    """full | degraded | cover | none — recomputed before each report."""
+    media_log_prune(state)
+    log = state['media_log']
+    today = datetime.now(timezone.utc).date().isoformat()
+    day = sum(e['bytes'] for e in log if e['date'] == today)
+    month = sum(e['bytes'] for e in log)
+    if month >= HARD_STOP:
+        return 'none'
+    if month >= MONTH_CAP or day >= DAILY_HARD:
+        return 'cover'
+    if month >= MONTH_SOFT or day >= DAILY_SOFT:
+        return 'degraded'
+    return 'full'
+
+
+def charge_bytes(state, n):
+    today = datetime.now(timezone.utc).date().isoformat()
+    for e in state['media_log']:
+        if e['date'] == today:
+            e['bytes'] += n
+            break
+    else:
+        state['media_log'].append({'date': today, 'bytes': n})
 
 
 def new_since_state(rows, last_seen_id):
@@ -103,14 +170,31 @@ def main():
                            'start_date', 'end_date', 'current_rota_year_id')}
             urls = d.get('images') or []
             cover, gallery = '', []
-            if urls:
-                cp, gp = storage_paths(rid, len(urls))
-                cover = import_images.upload(
-                    cp, shrink_jpeg(import_images.download(img_opener, urls[0])))
-                gallery = [import_images.upload(
-                    p, shrink_jpeg(import_images.download(img_opener, u),
-                                   max_width=1200))
-                    for p, u in zip(gp, urls[1:])]
+            mode = budget_mode(state)
+            uploaded = 0
+            if urls and mode == 'none':
+                print(f'{rid}: storage budget exhausted — text-only row',
+                      flush=True)
+            elif urls:
+                g_urls = gallery_urls(urls)
+                cp, gp = storage_paths(rid, 1 + len(g_urls))
+                (cw, cq), (gw, gq) = (MODE_FULL if mode == 'full'
+                                      else MODE_DEGRADED)
+                cdata = shrink_jpeg(import_images.download(img_opener, urls[0]),
+                                    max_width=cw, quality=cq)
+                cover = import_images.upload(cp, cdata)
+                uploaded += len(cdata)
+                if mode != 'cover':
+                    for pth, u in zip(gp, g_urls):
+                        gdata = shrink_jpeg(
+                            import_images.download(img_opener, u),
+                            max_width=gw, quality=gq)
+                        gallery.append(import_images.upload(pth, gdata))
+                        uploaded += len(gdata)
+                charge_bytes(state, uploaded)
+                if mode != 'full':
+                    print(f"{rid}: media mode={mode} (day/month budgets) "
+                          f"cover + {len(gallery)} gallery", flush=True)
             p = to_project(d, strict_ry=False)
             p['cover'] = cover
             p['gallery'] = gallery
@@ -124,6 +208,13 @@ def main():
         except ValueError as e:
             print(f'{rid}: quarantined ({e})', flush=True)
         except Exception as e:  # noqa: BLE001 — keep going
+            if '402' in str(e) or 'restricted' in str(e).lower():
+                print(f'{rid}: SYNC ABORTED — Supabase restricted (402). '
+                      'Watermark NOT advanced; report retries next run.',
+                      flush=True)
+                state['last_run'] = datetime.now(timezone.utc).isoformat()
+                json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
+                return 2
             print(f'{rid}: FAIL {type(e).__name__} {str(e)[:120]}', flush=True)
         time.sleep(1.5)
     state['last_seen_id'] = max(r['id'] for r in fresh)

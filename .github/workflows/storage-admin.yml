@@ -1,0 +1,68 @@
+# Zone 7 storage admin — audit and trim the Supabase Storage bucket from CI.
+#
+# Why a workflow instead of a local script: while the project is over its
+# Free-plan storage quota, the data plane (REST + Storage) answers 402, but the
+# Management API still works. This calls
+#   POST https://api.supabase.com/v1/projects/{ref}/database/query
+# so it can read the bucket's real size and trim it without a dashboard paste.
+#
+# Required repo secret (Settings -> Secrets and variables -> Actions):
+#   SUPABASE_ACCESS_TOKEN   Supabase dashboard -> Account -> Access Tokens
+#
+# Modes
+#   audit     read-only: bucket totals, folders, orphans, duplicates, year split,
+#             and how much a 2/3/4/5-photo cap would free
+#   simulate  runs the trim script with do_delete = false (nothing is deleted)
+#   apply     runs the trim script for real. Needs confirm = DELETE.
+#
+# The trimmed media is unreferenced orphans + old district gallery tails. Covers,
+# board photos, leadership photos, misc/ uploads and 2024+ galleries are never
+# touched, and projects.gallery is rewritten in the same run.
+name: Storage admin
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "audit (read-only) / simulate (report only) / apply (delete)"
+        type: choice
+        options: [audit, simulate, apply]
+        default: audit
+      target_mb:
+        description: "Stop once the bucket is this small (MB)"
+        default: "750"
+      protect_year:
+        description: "Projects dated this year or later keep all their photos"
+        default: "2024"
+      confirm:
+        description: "Type DELETE to allow mode=apply"
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  storage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Guard the destructive mode
+        if: ${{ inputs.mode == 'apply' && inputs.confirm != 'DELETE' }}
+        run: |
+          echo "::error::mode=apply needs confirm=DELETE"
+          exit 1
+
+      - name: Run storage ${{ inputs.mode }}
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: pdlolyghlgztjrpxwytl
+        run: |
+          python sync/storage_admin.py \
+            --mode "${{ inputs.mode }}" \
+            --target-mb "${{ inputs.target_mb }}" \
+            --protect-year "${{ inputs.protect_year }}"
