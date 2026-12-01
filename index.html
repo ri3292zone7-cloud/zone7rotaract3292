@@ -3019,7 +3019,8 @@ document.addEventListener("keydown", (e) => { if(e.key === "Escape") zrrOverlay.
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const mod = (v, m) => ((v % m) + m) % m;
 
-  const profiles = await Promise.all(slugs.map(s => ZONE7_DB.getClubProfile(s).catch(() => null)));
+  const profilesBySlug = await ZONE7_DB.getClubProfiles(slugs);
+  const profiles = slugs.map(s => profilesBySlug[s] || null);
   /* faces only: members with a filed photo. Round-robin across clubs so the
      wall reads as the zone, not one club - new photos join on their own. */
   const queues = [];

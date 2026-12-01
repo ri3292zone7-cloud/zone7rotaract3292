@@ -686,6 +686,25 @@ const ZONE7_DB = {
     }
   },
 
+  /* Every club's profile in one request. The homepage needs all nine for the
+     faces wall; asking one at a time meant nine round trips before a single
+     photo could paint. Returns {club_slug: row}. */
+  async getClubProfiles(clubSlugs){
+    try{
+      const list = (clubSlugs || []).filter(Boolean);
+      if(!list.length) return {};
+      const res = await fetch(`${CLUB_PROFILES_URL}?select=*&club_slug=in.(${list.map(s => encodeURIComponent(s)).join(",")})`, { headers: REST_HEADERS });
+      if(!res.ok) throw new Error("Fetch failed: " + res.status);
+      const rows = await res.json();
+      const by = {};
+      rows.forEach(r => { if(r && r.club_slug) by[r.club_slug] = r; });
+      return by;
+    } catch(e){
+      console.error("ZONE7_DB.getClubProfiles error", e);
+      return {};
+    }
+  },
+
   async saveClubProfile(clubSlug, data){
     const row = { club_slug: clubSlug, board: data.board || [], about: data.about || "", vision: data.vision || "", goals: data.goals || [], updated: Date.now() };
     const res = await fetch(`${CLUB_PROFILES_URL}?on_conflict=club_slug`, {
