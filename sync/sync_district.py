@@ -17,8 +17,10 @@ degrades by mode (full -> degraded -> cover-only -> none) as the day/month
 budgets fill. A 402 from Supabase aborts the run WITHOUT advancing the
 watermark, so affected reports retry on the next run.
 """
+import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timedelta, timezone
@@ -106,37 +108,93 @@ def load_state():
         return {'last_seen_id': 0, 'last_run': None, 'total_synced': 0}
 
 
-def main():
-    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
-    state = load_state()
-    last_seen = state['last_seen_id']
-    print(f'state: last_seen_id={last_seen}', flush=True)
+def save_state(state):
+    json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
+
+
+def parse_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    p.add_argument('--ids', default='',
+                   help='comma-separated district report ids to (re)import '
+                        'regardless of the watermark; watermark is left alone')
+    return p.parse_args(argv)
+
+
+def wanted_ids(spec):
+    return {int(x) for x in re.split(r'[,\s]+', spec or '') if x.isdigit()}
+
+
+def fetch_fresh(last_seen, ids):
+    """Rows to process: the wanted ids (repair) or everything past the watermark."""
     fresh = []
     page = 1
-    while True:
+    while page <= (60 if ids else 50):
         try:
             d = extract_zone7.call_page(page)
         except RuntimeError as e:
             # Auth failure (dead session, no/expired credentials) — say so
             # plainly for the scheduled-run logs instead of a bare traceback.
             print(f'SYNC ABORTED: {e}', flush=True)
-            return 2
+            raise
         rows = d.get('data', [])
         if not rows:
             break
-        batch = new_since_state(rows, last_seen)
-        fresh.extend(batch)
-        if len(batch) < len(rows):
-            break  # reached previously-seen ids
+        if ids:
+            fresh.extend(r for r in rows if r.get('id') in ids)
+            if ids <= {r.get('id') for r in fresh}:
+                break
+        else:
+            batch = new_since_state(rows, last_seen)
+            fresh.extend(batch)
+            if len(batch) < len(rows):
+                break  # reached previously-seen ids
         page += 1
-        if page > 50:
-            print('safety cap 50 pages', flush=True)
+        if page > (60 if ids else 50):
+            print(f"safety cap {60 if ids else 50} pages", flush=True)
             break
         time.sleep(extract_zone7.DELAY_S)
-    print(f'new rows since {last_seen}: {len(fresh)}', flush=True)
+    return fresh
+
+
+def next_watermark(last_seen, fresh_ids, failed_ids):
+    """Highest district id safe to skip.
+
+    A transient failure must never be stepped over: hold the watermark just
+    below the LOWEST failed id so the next run retries it. Never move
+    backwards past the existing watermark.
+    """
+    if failed_ids:
+        return max(last_seen, min(failed_ids) - 1)
+    return max(fresh_ids) if fresh_ids else last_seen
+
+
+def project_exists(rid):
+    """True when a projects row for this district report already exists."""
+    rows = import_projects.rest(
+        'GET', f'/rest/v1/projects?select=id&id=like.*-d3292-{rid}&limit=1')
+    return bool(rows)
+
+
+def main(argv=None):
+    args = parse_args(argv)
+    ids = wanted_ids(args.ids)
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    state = load_state()
+    last_seen = state['last_seen_id']
+    print(f'state: last_seen_id={last_seen}'
+          + (f' repair ids={sorted(ids)}' if ids else ''), flush=True)
+    try:
+        fresh = fetch_fresh(last_seen, ids)
+    except RuntimeError:
+        return 2
+    if ids:
+        not_found = ids - {r.get('id') for r in fresh}
+        if not_found:
+            print(f'ids not found on the portal: {sorted(not_found)}', flush=True)
+    print(f'new rows to process: {len(fresh)}', flush=True)
     if not fresh:
         state['last_run'] = datetime.now(timezone.utc).isoformat()
-        json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
+        save_state(state)
         print('nothing new', flush=True)
         return
     kept = []
@@ -146,18 +204,25 @@ def main():
         if ok:
             kept.append({**r, '_slug': slug})
     if not kept:
-        state['last_seen_id'] = max(r['id'] for r in fresh)
+        if not ids:
+            state['last_seen_id'] = max(r['id'] for r in fresh)
+            print('new rows but none in scope; watermark advanced', flush=True)
+        else:
+            print('repair ids are not in scope; nothing imported', flush=True)
         state['last_run'] = datetime.now(timezone.utc).isoformat()
-        json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
-        print('new rows but none in scope; watermark advanced', flush=True)
+        save_state(state)
         return
     opener = fetch_details.make_opener()
     img_opener = import_images.district_opener()
     counters = {}
     synced = 0
+    failed_ids = []
     for r in kept:
         rid = r['id']
         try:
+            if not ids and project_exists(rid):
+                print(f'{rid}: already in Supabase, skip', flush=True)
+                continue
             html = fetch_details.fetch(opener, rid)
             if 'Report Profile' not in html:
                 print(f'{rid}: not a report page, skipped', flush=True)
@@ -213,14 +278,22 @@ def main():
                       'Watermark NOT advanced; report retries next run.',
                       flush=True)
                 state['last_run'] = datetime.now(timezone.utc).isoformat()
-                json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
+                save_state(state)
                 return 2
+            failed_ids.append(rid)
             print(f'{rid}: FAIL {type(e).__name__} {str(e)[:120]}', flush=True)
         time.sleep(1.5)
-    state['last_seen_id'] = max(r['id'] for r in fresh)
     state['last_run'] = datetime.now(timezone.utc).isoformat()
     state['total_synced'] = state.get('total_synced', 0) + synced
-    json.dump(state, open(STATE, 'w', encoding='utf-8'), indent=1)
+    if ids:
+        print(f'repair mode: watermark unchanged ({last_seen})', flush=True)
+    else:
+        state['last_seen_id'] = next_watermark(
+            last_seen, [r['id'] for r in fresh], failed_ids)
+        if failed_ids:
+            print(f'watermark held at {state["last_seen_id"]} — '
+                  f'{len(failed_ids)} report(s) will retry', flush=True)
+    save_state(state)
     print(f'DONE synced={synced} watermark={state["last_seen_id"]}', flush=True)
 
 

@@ -20,6 +20,11 @@ on:
   schedule:
     - cron: "15 15 * * *" # daily 21:00 NPT
   workflow_dispatch:
+    inputs:
+      ids:
+        description: "Optional district report ids to (re)import, comma-separated"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -44,7 +49,13 @@ jobs:
         env:
           DISTRICT_EMAIL: ${{ secrets.DISTRICT_EMAIL }}
           DISTRICT_PASSWORD: ${{ secrets.DISTRICT_PASSWORD }}
-        run: python3 sync_district.py
+          SYNC_IDS: ${{ inputs.ids }}
+        run: |
+          if [ -n "$SYNC_IDS" ]; then
+            python3 sync_district.py --ids "$SYNC_IDS"
+          else
+            python3 sync_district.py
+          fi
 
       - name: Commit watermark back
         run: |

@@ -32,6 +32,20 @@ class GalleryCapTests(unittest.TestCase):
         self.assertEqual(sd.gallery_urls(['cover'], 4), [])
 
 
+class WatermarkTests(unittest.TestCase):
+    def test_clean_run_advances_to_newest(self):
+        self.assertEqual(sd.next_watermark(100, [103, 102, 101], []), 103)
+
+    def test_transient_failure_holds_below_the_lowest_failed_id(self):
+        self.assertEqual(sd.next_watermark(100, [103, 102, 101], [102]), 101)
+
+    def test_failure_never_moves_the_watermark_backwards(self):
+        self.assertEqual(sd.next_watermark(105, [106], [102]), 105)
+
+    def test_no_rows_keeps_the_watermark(self):
+        self.assertEqual(sd.next_watermark(100, [], []), 100)
+
+
 class BudgetLadderTests(unittest.TestCase):
     def test_quiet_month_stays_full(self):
         self.assertEqual(sd.budget_mode(state_with(10 * 1024 * 1024)), 'full')
