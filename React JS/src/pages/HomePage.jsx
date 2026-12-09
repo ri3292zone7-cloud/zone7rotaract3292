@@ -567,7 +567,7 @@ function LeaderSection() {
                 <span className="zone-modal-year">RY 20{String(open.person.years).replace('-', '–20')}</span>
                 <h3>Rtr. {open.person.name}</h3>
                 <p className="zone-modal-role">
-                  {open.person.current ? 'Current Zone Rotaract Representative' : 'Zone Rotaract Representative'}
+                  {open.person.current ? 'Current Zonal Rotaract Representative' : 'Zonal Rotaract Representative'}
                 </p>
                 {open.person.club ? <p className="zone-modal-club">{open.person.club}</p> : null}
                 <p className="zone-modal-body">

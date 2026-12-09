@@ -1,0 +1,43 @@
+# One-off / on-demand read-only audit of the district portal.
+#
+# Answers "what have the clubs uploaded so far?" and compares the district's
+# Zone VII list with the Zone 7 Supabase projects table. It never writes to the
+# district and never modifies Supabase. Run it from the Actions tab.
+#
+# Required repo secrets (same as the nightly sync):
+#   DISTRICT_EMAIL, DISTRICT_PASSWORD
+name: District audit
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Audit district portal
+        env:
+          DISTRICT_EMAIL: ${{ secrets.DISTRICT_EMAIL }}
+          DISTRICT_PASSWORD: ${{ secrets.DISTRICT_PASSWORD }}
+        run: python3 portal_audit.py
+
+      - name: Upload audit JSON
+        uses: actions/upload-artifact@v4
+        with:
+          name: portal-audit
+          path: sync/portal-audit.json

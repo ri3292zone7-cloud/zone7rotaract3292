@@ -16,8 +16,10 @@ __pycache__/
 ../zone7-backup-old-site/
 
 # District sync: credentials + bulky run artifacts stay local.
-# (sync/district-sync-state.json IS tracked — it's the incremental watermark.)
+# (sync/district-sync-state.json IS tracked - it's the incremental watermark.)
 sync/district-credentials.json
+sync/recompress-map.json
+sync/portal-audit.json
 sync/district-*.jsonl
 sync/district-extract*.csv
 sync/image-map.json

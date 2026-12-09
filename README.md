@@ -89,7 +89,7 @@ Every July, somebody new takes the wheel. Here's everyone who has held it so far
 
 | Rotary Year | ZRR | Home Club |
 |---|---|---|
-| **26–27** | <img src="media/team/Rajay.png" width="36" /> ⭐ **Rtr. Rajay Bajracharya** *(current)* | Rotaract Club of Sukedhara |
+| **26–27** | <img src="media/team/Rajay.jpg" width="36" /> ⭐ **Rtr. Rajay Bajracharya** *(current)* | Rotaract Club of Sukedhara |
 | 25–26 | <img src="media/team/Nitesh.png" width="36" /> **Rtr. Nitesh Thakur** | Rotaract Club of Balkumari |
 | 24–25 | <img src="media/team/Subina.jpg" width="36" /> **Rtr. Subina Kuickel** | Rotaract Club of Sankhu |
 | 23–24 | <img src="media/team/Gopal-Shah.jpg" width="36" /> **Rtr. Gopal Shah** | Rotaract Club of Baneshwor |

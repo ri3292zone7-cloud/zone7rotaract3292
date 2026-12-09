@@ -58,6 +58,10 @@ class Restricted(RuntimeError):
     """The project's data plane answers 402 (over quota)."""
 
 
+class UploadDenied(RuntimeError):
+    """Storage RLS refuses UPDATE (the bucket policy is read/insert only)."""
+
+
 def parse_args(argv=None):
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     p.add_argument('--dry-run', action='store_true',
@@ -72,6 +76,8 @@ def parse_args(argv=None):
     p.add_argument('--gallery-quality', type=float, default=DEFAULTS['gallery_quality'])
     p.add_argument('--min-gain', type=float, default=DEFAULTS['min_gain'],
                    help='skip unless the new file is this fraction of the old')
+    p.add_argument('--min-bytes', type=int, default=DEFAULTS['min_bytes'],
+                   help='skip images smaller than this many bytes')
     p.add_argument('--delay', type=float, default=DEFAULTS['delay'])
     p.add_argument('--protect', default='covers',
                    help='comma-separated folder prefixes to leave alone '
@@ -129,8 +135,18 @@ def upload(path, jpeg_bytes):
                  'Authorization': 'Bearer ' + SUPABASE_KEY,
                  'Content-Type': 'image/jpeg',
                  'x-upsert': 'true'})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        r.read()
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            r.read()
+    except urllib.error.HTTPError as e:
+        body = e.read().decode('utf-8', 'replace')
+        if e.code in (400, 403) and (
+                'row-level security' in body.lower()
+                or 'access denied' in body.lower()):
+            raise UploadDenied(
+                'storage RLS denies UPDATE on the bucket; run '
+                'database/storage-policies-20261209.sql once') from None
+        raise
 
 
 def targets(projects, only=None):
@@ -226,9 +242,12 @@ def main(argv=None):
                 done_n += 1
                 print(f'{path}: {len(old) // 1024}KB -> {len(new) // 1024}KB '
                       f'({len(new) * 100 // max(len(old), 1)}%)', flush=True)
+        except UploadDenied as e:
+            print(f'CANNOT RUN: {e}', file=sys.stderr)
+            return 4
         except Exception as e:  # noqa: BLE001 - record it, keep going
             failed_n += 1
-            items[path] = f'error:{type(e).__name__}'
+            # Do NOT checkpoint failures: a transient error should retry next run.
             print(f'{path}: FAIL {type(e).__name__} {str(e)[:100]}', flush=True)
         if not args.dry_run:
             save_map(args.map, settings, items)

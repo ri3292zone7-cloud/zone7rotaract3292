@@ -889,7 +889,7 @@ const ZONE7_DB = {
     { id:"zrr-2324", name:"Gopal Shah", years:"23-24", sort_order:3, is_current:false, club:"Rotaract Club of Baneshwor", photo:"team/Gopal-Shah.jpg" },
     { id:"zrr-2425", name:"Subina Kuickel", years:"24-25", sort_order:4, is_current:false, club:"Rotaract Club of Sankhu", photo:"team/Subina.jpg" },
     { id:"zrr-2526", name:"Nitesh Thakur", years:"25-26", sort_order:5, is_current:false, club:"Rotaract Club of Balkumari", photo:"media/team/Nitesh.jpg" },
-    { id:"zrr-2627", name:"Rajay Bajracharya", years:"26-27", sort_order:6, is_current:true, club:"Rotaract Club of Sukedhara" }
+    { id:"zrr-2627", name:"Rajay Bajracharya", years:"26-27", sort_order:6, is_current:true, club:"Rotaract Club of Sukedhara", photo:"media/team/Rajay.jpg", bio:"Rajay Bajracharya serves as the Zonal Rotaract Representative of Zone 7 for RY 2026–27, representing the nine Zone 7 clubs on the District 3292 team. He is a member of the Rotaract Club of Sukedhara." }
   ],
 
   async getZRRs(){
