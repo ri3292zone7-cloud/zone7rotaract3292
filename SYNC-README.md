@@ -4,7 +4,7 @@ The district software (my.rotaract3292.org) has no webhooks, so new Zone 7
 reports are pulled on a schedule. One command does everything:
 
 ```powershell
-cd 'D:\6) Obsidian\Rotaract Zone 7\Website\wt-district-reports-import\sync'
+cd 'D:\6) Obsidian\Rotaract Zone 7\Website\zone7rotaract3292-main\zone7rotaract3292-main\sync'
 python3 sync_district.py
 ```
 
@@ -21,7 +21,31 @@ What it does (read-only on the district side, writes only to Zone 7 Supabase):
    `sync_district.py` degrades quality and finally stops media as the rolling
    35-day upload budget fills.
 6. Upserts the project row (`on_conflict=id`, so re-runs never duplicate) with the next per-club `project_code`.
-7. Advances the watermark. Out-of-scope rows still advance it (logged to stdout).
+7. Advances the watermark — but never past a report that failed for a transient
+   reason (network, DNS, upload). The watermark is held just below the lowest
+   failed id, and rows already in Supabase are skipped, so the retry is cheap.
+   Out-of-scope rows still advance the watermark (logged to stdout).
+
+## Repair: import specific reports (gap from a failed run)
+
+```powershell
+# local
+python3 sync_district.py --ids 62283,62282,62281
+```
+
+Or Actions tab → **District sync** → Run workflow → put ids in the `ids` box.
+Repair mode ignores the watermark and leaves it untouched; it re-fetches each
+report by id, rehosts its media within the same budget ladder, and upserts.
+An audit run (`district-audit.yml`) prints the ids missing from Supabase.
+
+## Audit: compare the portal with Supabase (read-only)
+
+`.github/workflows/district-audit.yml` walks every Zone VII page and reports,
+per Rotary Year and per club, what the district has versus what Supabase has,
+plus the newest rows and the exact missing ids. It writes nothing anywhere.
+Run it from the Actions tab (Workflow → District audit → Run workflow) and read
+the job summary, or locally with `python3 portal_audit.py` when a district
+session / credentials file exists.
 
 ## Full-history backfill (every Rotary Year → Archive)
 
