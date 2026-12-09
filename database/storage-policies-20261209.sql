@@ -6,22 +6,31 @@
 --   2. sync/recompress_storage.py, which rewrites gallery JPEGs in place
 --      to shrink the bucket (no URL or DB changes needed).
 --
--- Paste this whole file into Supabase -> SQL Editor -> Run. It is safe to
+-- Scope: the policies below are limited to the two media folders
+-- (covers/ and gallery/). Everything else in the bucket keeps its current
+-- rules. The bucket is already anon-INSERT-able - this only extends that
+-- to overwriting and removing files the site itself owns, which is what
+-- the recompress and admin flows need.
+--
+-- Paste this whole file into Supabase -> SQL Editor -> Run. Safe to
 -- re-run: existing policies with these names are dropped first.
 
 drop policy if exists "z7 project images update" on storage.objects;
 create policy "z7 project images update" on storage.objects
   for update to anon
-  using (bucket_id = 'project-images')
-  with check (bucket_id = 'project-images');
+  using (bucket_id = 'project-images'
+         and (name like 'covers/%' or name like 'gallery/%'))
+  with check (bucket_id = 'project-images'
+              and (name like 'covers/%' or name like 'gallery/%'));
 
 drop policy if exists "z7 project images delete" on storage.objects;
 create policy "z7 project images delete" on storage.objects
   for delete to anon
-  using (bucket_id = 'project-images');
+  using (bucket_id = 'project-images'
+         and (name like 'covers/%' or name like 'gallery/%'));
 
--- Result grid: the four commands that should be present on the bucket.
-select policyname, cmd
+-- Result grid: every policy that grants access to this bucket.
+select policyname, cmd, roles, qual, with_check
 from pg_policies
 where schemaname = 'storage' and tablename = 'objects'
   and (policyname like 'z7 project images%'
