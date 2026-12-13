@@ -292,7 +292,7 @@
   .ry-menu{
     position:absolute; top:calc(100% + 8px); right:0; z-index:60; min-width:190px;
     max-height:min(320px, 60vh); overflow:auto; overscroll-behavior:contain; padding:6px;
-    background:var(--paper); border:1px solid var(--line); border-radius:14px;
+    background-color:var(--paper); border:1px solid var(--line); border-radius:14px;
     box-shadow:0 20px 40px rgba(27,24,54,0.22);
     scrollbar-width:thin; scrollbar-color:rgba(168,15,82,.35) transparent;
     /* animated open/close (JS toggles .open; [hidden] only applies past the fade) */
@@ -325,7 +325,7 @@
   .ry-opt[aria-selected="true"] .dot{background:var(--magenta); opacity:1;}
   .ry-opt .n{margin-left:auto; font-weight:600; opacity:0.5; font-size:0.72rem;}
   .ry-sep{height:1px; background:var(--line); margin:5px 8px;}
-  html.dark .ry-menu{background:#1C1A33; border-color:rgba(233,231,247,.14); box-shadow:0 20px 40px rgba(0,0,0,.5);}
+  html.dark .ry-menu{background-color:#1C1A33; border-color:rgba(233,231,247,.14); box-shadow:0 20px 40px rgba(0,0,0,.5);}
   html.dark .ry-opt{color:#E9E7F7;}
   html.dark .ry-opt:hover{background:rgba(224,96,147,.14);}
   html.dark .ry-opt[aria-selected="true"]{background:rgba(224,96,147,.18);}
@@ -576,6 +576,14 @@
     .mosaic-tabs{gap:3px;}
     .mosaic-tabs .mt,.mosaic-tabs .ms{font-size:.6rem; letter-spacing:0; padding:6px 6px; min-height:32px;}
     #mosaicYearBtn{max-width:108px;}
+  }
+  @media (max-width:600px){
+    .ry-menu{
+      position:fixed; top:0; right:12px; left:auto; width:min(240px,calc(100vw - 24px));
+      max-height:min(320px,calc(100dvh - 150px)); z-index:1000;
+      background-color:#FFFDF9; box-shadow:0 16px 36px rgba(27,24,54,.3);
+    }
+    html.dark .ry-menu{background-color:#1C1A33;}
   }
 
   /* ---------- SKYLINE QUICK VIEW (Dekibyu-style project card) ----------
@@ -1911,12 +1919,28 @@
     if (open){
       clearTimeout(yearMenu._ht);
       yearMenu.hidden = false;
+      skyPositionMenu();
       requestAnimationFrame(() => requestAnimationFrame(() => yearMenu.classList.add("open")));
     } else {
       yearMenu.classList.remove("open");
       clearTimeout(yearMenu._ht);
       yearMenu._ht = setTimeout(() => { if (!yearMenu.classList.contains("open")) yearMenu.hidden = true; }, 170);
     }
+  }
+  function skyPositionMenu(){
+    if (!yearMenu || !yearBtn || window.innerWidth > 600) return;
+    const button = yearBtn.getBoundingClientRect();
+    const menuHeight = Math.min(yearMenu.getBoundingClientRect().height || 320, window.innerHeight - 150);
+    const spaceBelow = window.innerHeight - button.bottom - 72;
+    if (button.bottom < 0 || button.top > window.innerHeight){
+      skyMenuOpen(false);
+      return;
+    }
+    const top = spaceBelow >= menuHeight + 8
+      ? button.bottom + 8
+      : Math.max(12, button.top - menuHeight - 8);
+    yearMenu.style.top = `${top}px`;
+    yearMenu.style.right = `${Math.max(12, window.innerWidth - button.right)}px`;
   }
   function skyBuildYears(){
     if (!yearMenu || !yearBtn) return;
@@ -1993,11 +2017,14 @@
   document.addEventListener("click", e => {
     if (yearMenu && !yearMenu.hidden && !e.target.closest("#mosaicTabs")) skyMenuOpen(false);
   });
-  /* The menu is absolutely positioned: if the page scrolls under it the
-     dropdown detaches from its button and looks broken — tuck it away. */
+  /* On phones the menu follows the button during touch scrolling rather than
+     fading away; desktop retains close-on-scroll behavior. */
   window.addEventListener("scroll", () => {
-    if (yearMenu && !yearMenu.hidden && yearMenu.classList.contains("open")) skyMenuOpen(false);
+    if (!yearMenu || yearMenu.hidden || !yearMenu.classList.contains("open")) return;
+    if (window.innerWidth <= 600) skyPositionMenu();
+    else skyMenuOpen(false);
   }, { passive: true });
+  window.addEventListener("resize", skyPositionMenu, { passive: true });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && yearMenu && !yearMenu.hidden) skyMenuOpen(false);
   });

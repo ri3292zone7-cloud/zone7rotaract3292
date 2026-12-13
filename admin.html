@@ -119,6 +119,7 @@
   .a-table th, .a-table td{text-align:left; padding:9px 10px; border-bottom:1px solid var(--line);}
   .a-table th{color:rgba(27,24,54,0.5); font-size:0.72rem; text-transform:uppercase; letter-spacing:0.04em;}
   .a-table tr.me{background:rgba(225,26,110,0.06);}
+  .a-table-scroll{max-width:100%; overflow-x:auto; overscroll-behavior-x:contain; -webkit-overflow-scrolling:touch;}
   .a-subhead{font-size:0.8rem; text-transform:uppercase; letter-spacing:0.05em; color:rgba(27,24,54,0.5); margin:26px 0 12px; font-family:'Inter'; font-weight:700;}
   .a-scroll{max-height:340px; overflow-y:auto; padding-right:4px; scrollbar-width:thin; scrollbar-color:var(--line) transparent;}
   .a-scroll::-webkit-scrollbar{width:6px;}
@@ -435,10 +436,10 @@
   .view.active{display:block;}
   @media (max-width:900px){
     .admin-sidebar{display:none;}
-    body.has-sidebar #dashboard > .wrap{margin-left:0; padding-right:0; padding-bottom:86px;}
+    body.has-sidebar #dashboard > .wrap{margin-left:0; padding-left:16px; padding-right:0; padding-bottom:86px;}
     .view.active{animation:mobViewIn .20s ease-out; animation-fill-mode:both;}
     /* slim app-style header: one compact row, icon-only actions */
-    .dash-header{padding:12px 0; gap:10px; align-items:center;}
+    .dash-header{padding:12px 0; gap:10px; align-items:center; flex-wrap:nowrap;}
     .dash-header > div:first-child{flex:1 1 auto; min-width:0; gap:10px !important;}
     .dash-header > div:first-child > div{flex:1 1 auto; min-width:0;}
     .dash-header h2{font-size:1.02rem; margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -459,6 +460,12 @@
   @keyframes z7sk{to{background-position:-200% 0;}}
   @media (prefers-reduced-motion:reduce){.z7skel{animation:none;}}
   @media (max-width:600px){
+    .panel{padding:20px; border-radius:18px;}
+    .row2,.row3,.row4{grid-template-columns:minmax(0,1fr); gap:0;}
+    body.has-sidebar #dashboard > .wrap > .dash-body{width:100%; min-width:0;}
+    .dash-body input,.dash-body select,.dash-body textarea{max-width:100%; min-width:0;}
+    .form-actions{flex-wrap:wrap;}
+    .a-table{min-width:600px;}
     .mob-tabbar{padding:5px 6px calc(5px + env(safe-area-inset-bottom)); gap:2px;}
     .mob-tab{width:auto; flex:1 1 0; max-width:none;}
   }
@@ -911,10 +918,12 @@
         <button class="btn btn-ghost" id="txCsvBtn" type="button">Export CSV</button>
         <button class="btn btn-ghost" id="txPdfBtn" type="button">Export PDF</button>
       </div>
-      <table class="a-table" style="margin-top:20px;">
-        <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
-        <tbody id="txTbody"></tbody>
-      </table>
+      <div class="a-table-scroll" style="margin-top:20px;">
+        <table class="a-table">
+          <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
+          <tbody id="txTbody"></tbody>
+        </table>
+      </div>
     </div>
     </div>
 
