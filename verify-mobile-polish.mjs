@@ -26,6 +26,32 @@ async function checkAdmin(browser) {
     { timeout: 30000 }
   );
 
+  await page.waitForSelector("#learnSearchInput", { timeout: 15000 });
+  const closedSearch = await page.evaluate(() => {
+    const spot = document.querySelector("#lbSpot");
+    const overlay = document.querySelector("#lspotlight");
+    const style = getComputedStyle(spot);
+    return {
+      hidden: spot.classList.contains("hide"),
+      position: style.position,
+      opacity: Number(style.opacity),
+      overlayOpacity: Number(getComputedStyle(overlay).opacity)
+    };
+  });
+  assert.ok(closedSearch.hidden && closedSearch.position === "fixed" &&
+    closedSearch.opacity <= 0.01 && closedSearch.overlayOpacity <= 0.01,
+    `Closed site-search UI should stay hidden and out of page flow in mobile Club Admin: ${JSON.stringify(closedSearch)}`);
+
+  await page.evaluate(() => window.LearnSpot.open());
+  await page.waitForFunction(() => document.querySelector("#lspotlight")?.classList.contains("on"));
+  const openSearch = await page.$eval("#learnSearchInput", el => {
+    const r = el.getBoundingClientRect();
+    return { focused: document.activeElement === el, width: r.width, top: r.top, bottom: r.bottom, height: innerHeight };
+  });
+  assert.ok(openSearch.width > 0 && openSearch.top >= 0 && openSearch.bottom <= openSearch.height,
+    `Site search should remain usable when opened on mobile: ${JSON.stringify(openSearch)}`);
+  await page.evaluate(() => window.LearnSpot.collapse());
+
   const header = await page.evaluate(() => {
     const title = document.querySelector(".dash-header h2");
     const actions = document.querySelector(".dash-header > div:last-child");
