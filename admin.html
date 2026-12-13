@@ -436,7 +436,7 @@
   .view.active{display:block;}
   @media (max-width:900px){
     .admin-sidebar{display:none;}
-    body.has-sidebar #dashboard > .wrap{margin-left:0; padding-left:16px; padding-right:0; padding-bottom:86px;}
+    body.has-sidebar #dashboard > .wrap{margin:0 auto; width:100%; max-width:720px; padding:0 16px 86px;}
     .view.active{animation:mobViewIn .20s ease-out; animation-fill-mode:both;}
     /* slim app-style header: one compact row, icon-only actions */
     .dash-header{padding:12px 0; gap:10px; align-items:center; flex-wrap:nowrap;}
@@ -460,8 +460,8 @@
   @keyframes z7sk{to{background-position:-200% 0;}}
   @media (prefers-reduced-motion:reduce){.z7skel{animation:none;}}
   @media (max-width:600px){
-    .panel{padding:20px; border-radius:18px;}
-    .row2,.row3,.row4{grid-template-columns:minmax(0,1fr); gap:0;}
+    .panel{padding:18px; border-radius:18px;}
+    .row2,.row3,.row4{grid-template-columns:minmax(0,1fr); gap:4px;}
     body.has-sidebar #dashboard > .wrap > .dash-body{width:100%; min-width:0;}
     .dash-body input,.dash-body select,.dash-body textarea{max-width:100%; min-width:0;}
     .form-actions{flex-wrap:wrap;}

@@ -63,6 +63,17 @@ async function checkAdmin(browser) {
     const overflow = await page.evaluate(() => ({
       viewport: innerWidth,
       document: document.documentElement.scrollWidth,
+      gutters: (() => {
+        const wrap = document.querySelector("#dashboard > .wrap");
+        const r = wrap.getBoundingClientRect();
+        const style = getComputedStyle(wrap);
+        return {
+          left: r.left + parseFloat(style.paddingLeft),
+          right: innerWidth - (r.right - parseFloat(style.paddingRight)),
+          paddingLeft: parseFloat(style.paddingLeft),
+          paddingRight: parseFloat(style.paddingRight)
+        };
+      })(),
       controls: [...document.querySelectorAll(".view.active input, .view.active select, .view.active textarea, .view.active button")]
         .filter(el => {
           const r = el.getBoundingClientRect();
@@ -76,6 +87,8 @@ async function checkAdmin(browser) {
           return { tag: el.tagName, id: el.id, left: r.left, right: r.right };
         })
     }));
+    assert.ok(overflow.gutters.paddingLeft >= 16 && overflow.gutters.paddingRight >= 16,
+      `Club Admin "${view}" needs balanced phone gutters (at least 16px): ${JSON.stringify(overflow.gutters)}`);
     assert.ok(overflow.document <= overflow.viewport + 1 && overflow.controls.length === 0,
       `Club Admin "${view}" overflows at 390px: ${JSON.stringify(overflow)}`);
   }
