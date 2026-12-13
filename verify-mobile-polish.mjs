@@ -131,6 +131,40 @@ async function checkAdmin(browser) {
   await page.close();
 }
 
+async function checkLogin(browser) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 390, height: 844, isMobile: true, deviceScaleFactor: 2 });
+  await page.goto(`${BASE}/admin.html`, { waitUntil: "networkidle2", timeout: 60000 });
+
+  assert.equal(await page.$$(".demo-note").then(nodes => nodes.length), 0,
+    "The demo-only note should not appear on the Club Admin login page.");
+  const mobileCard = await page.$eval("#loginView .login-card", card => {
+    const r = card.getBoundingClientRect();
+    return { left: r.left, right: r.right, width: r.width, viewport: innerWidth };
+  });
+  assert.ok(mobileCard.left >= 16 && mobileCard.right <= mobileCard.viewport - 16,
+    `Club login card should have balanced mobile margins: ${JSON.stringify(mobileCard)}`);
+
+  await page.$eval("#switchToZonal", el => el.click());
+  const zonalCard = await page.$eval("#zonalLoginCard", card => {
+    const r = card.getBoundingClientRect();
+    return { visible: getComputedStyle(card).display !== "none", left: r.left, right: r.right, viewport: innerWidth };
+  });
+  assert.ok(zonalCard.visible && zonalCard.left >= 16 && zonalCard.right <= zonalCard.viewport - 16,
+    `Zone Team login card should fit the mobile viewport: ${JSON.stringify(zonalCard)}`);
+
+  await page.setViewport({ width: 1440, height: 1000, deviceScaleFactor: 1 });
+  await page.$eval("#switchToClub", el => el.click());
+  const desktopCard = await page.$eval("#loginView .login-card", card => {
+    const r = card.getBoundingClientRect();
+    return { left: r.left, right: r.right, width: r.width, viewport: innerWidth };
+  });
+  assert.ok(desktopCard.width <= 460 &&
+    Math.abs(desktopCard.left + desktopCard.right - desktopCard.viewport) <= 2,
+    `Club login card should remain centered and restrained on desktop: ${JSON.stringify(desktopCard)}`);
+  await page.close();
+}
+
 async function checkYearMenu(browser) {
   const page = await browser.newPage();
   await page.setViewport({
@@ -207,6 +241,7 @@ async function checkLearnOverview(browser) {
   const failures = [];
   try {
     for (const [name, check] of [
+      ["login", checkLogin],
       ["admin", checkAdmin],
       ["photo wall", checkYearMenu],
       ["learn hub", checkLearnOverview]
