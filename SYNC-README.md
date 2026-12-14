@@ -120,6 +120,39 @@ Run on demand between Sundays:
 .\run-sync.ps1
 ```
 
+## Media: project galleries served from the repo
+
+Project galleries no longer live only in Supabase Storage. They are copied
+into `media/projects/` and served from the same Vercel deployment, because
+`vercel.json` already serves `/media/**` with a cache header (one year,
+`immutable`, for this folder).
+
+Files are named after their content hash (`<sha256[:16]>.jpg`). That makes the
+import idempotent, deduplicates repeats, and means a URL can never point at
+different bytes. Nothing is deleted from Supabase by these commands except in
+the last step, which refuses to run unless every object it would remove is
+already on disk.
+
+```powershell
+cd sync
+python import_media_to_repo.py --report      # how many gallery objects, per scope
+python import_media_to_repo.py --download    # fetch into media/projects/
+python import_media_to_repo.py --verify      # every DB image resolves to a local file
+python import_media_to_repo.py --verify --online   # ...and returns 200 from the live site
+python import_media_to_repo.py --apply       # rewrite projects.gallery to /media/projects/...
+python import_media_to_repo.py --delete      # last: drop the migrated objects from the bucket
+```
+
+- `sync/media-map.json` is the rollback record: original storage path → repo
+  path. Keep it. Restoring a URL only needs a reverse `--apply`.
+- The scope flag selects what moves: `--scope gallery` (default) or
+  `--scope covers`. Covers stay in Supabase unless you deliberately move them.
+- Admin uploads still go to Supabase, so new photos work unchanged; the
+  bucket grows again over time unless the import is re-run.
+- To move the bytes to a CDN later, rewrite `/media/projects/(.*)` to
+  jsDelivr in `vercel.json`. No database change is needed, because stored
+  URLs are relative.
+
 ## Known limitations
 
 - New reports only. Edits to already-synced reports don't resurface in the newest-first list and are NOT re-pulled — fix those in the Zone 7 admin panel.
