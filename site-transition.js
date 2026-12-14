@@ -22,7 +22,12 @@
   if (window.__zone7PageTransition) return;
   window.addEventListener("unhandledrejection", function (e) {
     var r = e.reason;
-    if (r && r.name === "AbortError" && /Transition was skipped/i.test(String(r.message || ""))) e.preventDefault();
+    if (!r) return;
+    var msg = String(r.message || "");
+    // Aborted view transitions during rapid back/forward or double-clicks:
+    // cosmetic only — the destination page always lands correctly.
+    if (r.name === "AbortError" && /Transition was skipped/i.test(msg)) e.preventDefault();
+    else if (r.name === "InvalidStateError" && /startViewTransition|opt-in/i.test(msg)) e.preventDefault();
   });
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   window.__zone7PageTransition = true;
