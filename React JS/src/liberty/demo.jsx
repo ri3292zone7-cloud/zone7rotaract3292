@@ -16,7 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import { CLUB, BOARD, PEOPLE, PROJECTS, STATS, GOALS, FACTS } from './data';
-import useLiveProfile from '../lib/useLiveProfile';
+import useLiveProfile, { useLiveProjects } from '../lib/useLiveProfile';
 import './demo.css';
 
 const NOISE_SVG =
@@ -92,9 +92,81 @@ function ButtonChassis({ href, children, className = '' }) {
   );
 }
 
+/* --------------------------------------------------------------- data ------ */
+
+/* Portal designations arrive verbatim ("N/A" for members without a chair).
+   The board reads as a crew list, so those become "Club Member" and every
+   card sorts by office instead of alphabetically. */
+const ROLE_ORDER = [
+  'president',
+  'immediate past president',
+  'vice president',
+  'secretary',
+  'joint secretary',
+  'treasurer',
+  'joint treasurer',
+  'club advisor',
+  'sergeant-at-arms',
+  'learning facilitator',
+  'young leaders contact',
+  'membership chair',
+  'service chair',
+  'service project chair',
+  'international service chair',
+  'professional development chair',
+  'public image chair',
+  'the rotary foundation chair',
+  'club administrative'
+];
+
+function roleLabel(role) {
+  const value = String(role || '').trim();
+  return !value || value.toLowerCase() === 'n/a' ? 'Club Member' : value;
+}
+
+function roleRank(role) {
+  const index = ROLE_ORDER.indexOf(roleLabel(role).toLowerCase());
+  return index === -1 ? ROLE_ORDER.length : index;
+}
+
+function sortBoard(entries) {
+  return [...entries].sort(
+    (a, b) =>
+      roleRank(a.role) - roleRank(b.role) || String(a.name || '').localeCompare(String(b.name || ''))
+  );
+}
+
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+
+function fmtDate(iso) {
+  const [year, month, day] = String(iso || '').slice(0, 10).split('-');
+  const label = MONTHS[Number(month) - 1];
+  return label ? `${day} ${label} ${year}` : String(iso || '');
+}
+
+/* This Rotary year's covers are committed to the repo (the same bytes the
+   portal serves); anything newer still resolves through its live cover URL. */
+const LOCAL_COVERS = {
+  'd3292-62399': '/media/liberty/ry2627/62399.jpg',
+  'd3292-62396': '/media/liberty/ry2627/62396.jpg',
+  'd3292-62405': '/media/liberty/ry2627/62405.jpg',
+  'd3292-62404': '/media/liberty/ry2627/62404.jpg',
+  'd3292-62391': '/media/liberty/ry2627/62391.jpg',
+  'd3292-62402': '/media/liberty/ry2627/62402.jpg',
+  'd3292-62406': '/media/liberty/ry2627/62406.jpg',
+  'd3292-62403': '/media/liberty/ry2627/62403.jpg'
+};
+
+function coverFor(project) {
+  const match = /d3292-(\d+)/.exec(project.id || '');
+  const local = match && LOCAL_COVERS[`d3292-${match[1]}`];
+  return local || project.cover || project.img;
+}
+
 /* -------------------------------------------------------------- device ----- */
 
-function Device() {
+function Device({ active }) {
+  const roster = active || CLUB.active;
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-none">
       {/* side buttons / hardware */}
@@ -154,7 +226,7 @@ function Device() {
           <div className="mt-5 space-y-2.5">
             {[
               { k: 'MISSION STATUS', v: 'OPERATIONAL', ok: true },
-              { k: 'MEMBERS ONLINE', v: '21 / 21', ok: true },
+              { k: 'MEMBERS ON RECORD', v: `${roster} / ${roster}`, ok: true },
               { k: 'MEETING', v: 'TUE · 12:00', ok: true }
             ].map((r) => (
               <div key={r.k} className="flex items-center justify-between rounded-lg bg-[#0e1014] px-3 py-2">
@@ -190,7 +262,7 @@ function Device() {
 
 /* ---------------------------------------------------------------- hero ----- */
 
-function Hero() {
+function Hero({ active }) {
   return (
     <header className="relative w-full overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-20">
       <div className="mx-auto grid max-w-[72rem] items-center gap-12 px-6 md:px-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-10">
@@ -242,7 +314,7 @@ function Hero() {
           </div>
         </div>
 
-        <Device />
+        <Device active={active} />
       </div>
     </header>
   );
@@ -250,7 +322,7 @@ function Hero() {
 
 /* ------------------------------------------------------------- stats ------ */
 
-function StatsStrip() {
+function StatsStrip({ active }) {
   return (
     <section className="w-full pb-4">
       <div className="mx-auto max-w-[72rem] px-6 md:px-12">
@@ -261,7 +333,9 @@ function StatsStrip() {
               <div key={s.label} className="text-center">
                 <p className="flex items-center justify-center gap-2">
                   <Led color="bg-[#22c55e]" glow="shadow-[0_0_8px_rgba(34,197,94,1)]" />
-                  <span className="ind-display text-4xl font-extrabold text-white sm:text-5xl">{s.value}</span>
+                  <span className="ind-display text-4xl font-extrabold text-white sm:text-5xl">
+                    {s.label === 'Active members' && active ? active : s.value}
+                  </span>
                 </p>
                 <p className="ind-label mt-2 text-[#a8b2d1]">{s.label}</p>
               </div>
@@ -300,18 +374,24 @@ function Portrait({ name, photo }) {
 }
 
 function BoardSection({ board }) {
-  const list = board && board.length ? board : BOARD.length ? BOARD : PEOPLE;
-  const usingPeople = !(board && board.length) && !BOARD.length;
+  const live = !!(board && board.length);
+  const list = live ? board : BOARD.length ? BOARD : PEOPLE;
+  const roster = sortBoard(list);
+  const usingPeople = !live && !BOARD.length;
   return (
     <section id="board" className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[72rem] px-6 md:px-12">
         <SectionHead
           code="SR-01 · PERSONNEL MANIFEST"
           title="The people are the machine."
-          sub={`Eight chairs, one crew — the faces that plan, fund and deliver every mission. Real portraits and names land here from the official record; the slots below stand ready.`}
+          sub={
+            live
+              ? `${roster.length} names, one crew — the faces that plan, fund and deliver every mission, straight from the club's official district record for RY 2026–27.`
+              : 'Eight chairs, one crew — the faces that plan, fund and deliver every mission. The roster is loading from the club’s official record; the slots below stand ready.'
+          }
         />
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {list.map((p, i) => (
+          {roster.map((p, i) => (
             <article
               key={`${p.role}-${i}`}
               className="ind-lift group relative overflow-hidden rounded-[16px] bg-[var(--color-ind-bg)] shadow-[var(--shadow-card)] md:rounded-[20px]"
@@ -320,14 +400,14 @@ function BoardSection({ board }) {
                 <Portrait name={p.name} photo={p.photo} />
                 <span className="ind-label absolute top-3 left-3 flex items-center gap-1.5 rounded-md bg-[#23262e]/85 px-2.5 py-1 text-white backdrop-blur-sm">
                   <Led color="bg-[#22c55e]" glow="shadow-[0_0_6px_rgba(34,197,94,1)]" />
-                  #{String(i + 1).padStart(2, '0')} · {p.role.toUpperCase()}
+                  #{String(i + 1).padStart(2, '0')} · {roleLabel(p.role).toUpperCase()}
                 </span>
               </div>
               <div className="screw relative p-5">
                 <h3 className="ind-display text-lg font-extrabold text-[var(--color-ind-ink)]">
                   {p.name || 'On the official record'}
                 </h3>
-                <p className="ind-label mt-1.5 text-[var(--color-ind-accent)]">{p.role}</p>
+                <p className="ind-label mt-1.5 text-[var(--color-ind-accent)]">{roleLabel(p.role)}</p>
               </div>
             </article>
           ))}
@@ -349,24 +429,25 @@ function BoardSection({ board }) {
 
 /* ------------------------------------------------------------ projects ----- */
 
-function Projects() {
+function Projects({ projects }) {
+  const list = projects && projects.length ? projects : PROJECTS;
   return (
     <section id="projects" className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[72rem] px-6 md:px-12">
         <SectionHead
-          code="SR-02 · MISSION LOG"
-          title="Eight signals, one decade."
-          sub="Every logged operation from the last year on record — health, education, partnership and roadways."
+          code="SR-02 · MISSION LOG · RY 2026–27"
+          title={`${list.length} signals this year.`}
+          sub="Every mission the club has logged so far this Rotary year — real dates, real venues, and the actual cover from each report."
         />
         <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-8">
-          {PROJECTS.map((p, i) => (
+          {list.map((p, i) => (
             <article
-              key={p.title}
+              key={p.id || p.title}
               className="screw group relative rounded-[16px] bg-[var(--color-ind-bg)] p-4 shadow-[var(--shadow-card)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[var(--shadow-floating)] md:rounded-[20px]"
             >
               <div className="relative overflow-hidden rounded-xl">
                 <img
-                  src={p.img}
+                  src={coverFor(p)}
                   alt={p.title}
                   loading="lazy"
                   className="h-52 w-full object-cover transition-all duration-500 grayscale group-hover:scale-[1.03] group-hover:grayscale-0 sm:h-64"
@@ -381,10 +462,10 @@ function Projects() {
               <div className="px-2 pt-5 pb-2">
                 <p className="ind-label flex flex-wrap items-center gap-2 text-[var(--color-ind-mut-text)]">
                   <CalendarDays className="size-3.5 text-[#ff4757]" strokeWidth={2} />
-                  {p.date}
+                  {fmtDate(p.date)}
                   <span className="text-[var(--color-ind-deep)]">·</span>
                   <MapPin className="size-3.5 text-[#ff4757]" strokeWidth={2} />
-                  {p.place}
+                  {p.location || p.place}
                 </p>
                 <h3 className="ind-display mt-3 text-xl leading-tight font-extrabold text-[var(--color-ind-ink)] md:text-2xl">
                   {p.title}
@@ -544,16 +625,18 @@ function Footer() {
 
 function App() {
   const profile = useLiveProfile('liberty');
+  const projects = useLiveProjects('liberty');
   const vision = profile?.vision || CLUB.vision;
   const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : null;
   const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
+  const active = board ? board.length : null;
   return (
     <div className="min-h-screen bg-ind-bg font-sans text-ind-ink antialiased">
       <Noise />
-      <Hero />
-      <StatsStrip />
+      <Hero active={active} />
+      <StatsStrip active={active} />
       <BoardSection board={board} />
-      <Projects />
+      <Projects projects={projects} />
       <About vision={vision} goals={goals} />
       <Cta />
       <Footer />

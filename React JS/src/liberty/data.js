@@ -1,8 +1,10 @@
 /*
- * Real Liberty College data — pulled from the Zone 7 live database
- * (projects) and the club.html site record on 18 Sep 2026.
- * Liberty has no board roster on record in the DB, so `BOARD` starts empty:
- * fill { name, role } entries here and the roster dock renders them.
+ * Real Liberty College data - pulled from the Zone 7 live database
+ * (projects + club_profiles). The page upgrades itself at runtime with the
+ * current roster and this Rotary year's missions; everything here is the
+ * offline fallback. BOARD stays empty on purpose: when the live profile is
+ * unavailable the page shows the eight-chair PEOPLE placeholder instead of
+ * stale names.
  */
 export const CLUB = {
   name: 'Rotaract Club of Liberty College',
@@ -48,62 +50,67 @@ export const PEOPLE = [
   { name: '', role: 'International Chair', photo: '' }
 ];
 
+/* Static fallback for the current Rotary year (2026-27), mirroring the
+   district record. The live page reads club_profiles + projects from
+   ZONE7_DB and only falls back to this snapshot when the network is down.
+   Covers are local copies in media/liberty/ry2627/ so the section never
+   depends on storage hotlinks. */
 export const PROJECTS = [
   {
-    title: 'Understanding Leftism & Feminism in Gen Z',
-    category: 'Women Empowerment',
-    date: '16 MAY 2026',
-    place: 'Liberty College',
-    img: 'https://picsum.photos/seed/leftism-feminism-gen-z-2026/900/560'
+    title: "Through the Lens - A Beginner's Photography Workshop",
+    category: 'Virtual Activity',
+    date: '2026-12-11',
+    location: 'Google Meet',
+    cover: '/media/liberty/ry2627/62403.jpg'
   },
   {
-    title: 'High-Level Dialogue: Nepal–Japan Strategic Partnership',
+    title: 'Twinship Renewal with RAC Central Lumbini',
+    category: 'Twin Club Formation',
+    date: '2026-11-28',
+    location: 'Pokhara, Kaski',
+    cover: '/media/liberty/ry2627/62406.jpg'
+  },
+  {
+    title: '1st PS Meet, Pokhara',
+    category: 'District Event',
+    date: '2026-11-28',
+    location: 'Pokhara, Kaski',
+    cover: '/media/liberty/ry2627/62402.jpg'
+  },
+  {
+    title: 'Zonal Express',
+    category: 'Fund Raising',
+    date: '2026-11-26',
+    location: 'Kathmandu',
+    cover: '/media/liberty/ry2627/62391.jpg'
+  },
+  {
+    title: 'Letterhead Exchange with Rotaract Club of Kantipur Dental College',
+    category: 'Letterhead Exchange',
+    date: '2026-11-19',
+    location: 'Kantipur Dental College, Samakhusi',
+    cover: '/media/liberty/ry2627/62404.jpg'
+  },
+  {
+    title: 'R-Tihar',
     category: 'Fellowship',
-    date: '25 APR 2026',
-    place: 'Hotel Radisson, Kathmandu',
-    img: 'https://picsum.photos/seed/nepal-japan-strategic-partnership-2026/900/560'
+    date: '2026-11-06',
+    location: 'Cultural House of Kathmandu, Newroad',
+    cover: '/media/liberty/ry2627/62405.jpg'
   },
   {
-    title: 'Bonds Beyond Service',
-    category: 'Felicitation',
-    date: '04 APR 2026',
-    place: 'Greenhouse Restaurant',
-    img: 'https://picsum.photos/seed/bonds-beyond-service-2026/900/560'
+    title: 'Dhading Flood Relief',
+    category: 'Special Area Projects',
+    date: '2026-09-03',
+    location: 'Galchhi, Dhading',
+    cover: '/media/liberty/ry2627/62396.jpg'
   },
   {
-    title: '\u201CKnow Your Teeth\u201D Dental Health Session',
-    category: 'Dental Camp',
-    date: '15 MAR 2026',
-    place: 'Google Meet',
-    img: 'https://picsum.photos/seed/know-your-teeth-dental-health-2026/900/560'
-  },
-  {
-    title: 'Digital Empowerment for Young Minds',
-    category: 'RNLM · Teach',
-    date: '11 MAR 2026',
-    place: 'Shree Manohora School, Duwakot, Bhaktapur',
-    img: 'https://picsum.photos/seed/digital-empowerment-young-minds-2026/900/560'
-  },
-  {
-    title: 'Equipment Handover: Kathmandu Valley Traffic Office',
-    category: 'Partnership',
-    date: '30 JAN 2026',
-    place: 'Everest Hotel, Kathmandu',
-    img: 'https://picsum.photos/seed/equipment-handover-traffic-office-2026/900/560'
-  },
-  {
-    title: 'Rotary Regional Road Safety Symposium',
-    category: 'Road Safety',
-    date: '08 NOV 2025',
-    place: 'Nepal House, Hattisar, Kathmandu',
-    img: 'https://picsum.photos/seed/rotary-road-safety-symposium-2025/900/560'
-  },
-  {
-    title: 'Community Clean-Up Drive',
-    category: 'Cleaning Camp',
-    date: '25 SEP 2025',
-    place: 'Global Park, Kaushaltar & Ghordaura',
-    img: 'https://picsum.photos/seed/local-cleanliness-initiative-2025/900/560'
+    title: '15th Club Installation',
+    category: 'Installation',
+    date: '2026-08-15',
+    location: 'Liberty College, Anamnagar',
+    cover: '/media/liberty/ry2627/62399.jpg'
   }
 ];
 
