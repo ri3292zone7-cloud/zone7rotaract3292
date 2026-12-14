@@ -1,0 +1,549 @@
+"""Sync district club profiles (vision/goals/BOD) -> Zone 7 club_profiles.
+
+Fill-missing-only policy (agreed 2026-12-14): anything a club already has on
+the website — about, vision, goals, board names/roles/photos — is NEVER
+overwritten. The district portal (my.rotaract3292.org) only fills blanks:
+
+  * no club_profiles row        -> create from portal data
+  * empty vision / goals        -> fill from the portal club profile page
+  * empty board                 -> fill from portal members (designation != plain member)
+  * board entry without photo   -> fill photo when the portal has one for
+                                   the same (normalized) person
+
+Portal data sources (verified live 2026-12-14):
+  * GET /software/api/clubsList          roster: id, name ("RAC …"), zone ("Zone VII")
+  * GET /software/clubs/{id}             profile HTML: "Club Vision: …" + goals timeline
+  * GET /software/api/membersList?query[ZoneID]=7   members w/ designation + profile_image
+
+Runs nightly after sync_district.py in the district-sync workflow and by
+hand:  python3 sync_clubs.py [--dry-run]
+Auth reuses district_auth.py (session files locally, env creds in CI).
+"""
+import html as html_lib
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import district_auth as da  # noqa: E402
+
+SUPABASE_URL = "https://pdlolyghlgztjrpxwytl.supabase.co"
+# Public publishable key — the same one shipped in the site JS.
+ANON_KEY = "sb_publishable_MNRC6w2H8lZ9OANmmntZaQ__OBFwqCj"
+PROFILES_URL = SUPABASE_URL + "/rest/v1/club_profiles"
+DIRECTORY_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "zone7-data.js")
+
+CLUBS_LIST = "/software/api/clubsList"
+MEMBERS_LIST = "/software/api/membersList"
+PROFILE_PATH = "/software/clubs/{id}"
+STORAGE_BUCKET = "project-images"
+PORTAL_HOST = "my.rotaract3292.org"
+
+GOAL_STATUSES = {"inprogress", "completed", "canceled"}
+PLAIN_MEMBER = {"club member", "member", "general member", ""}
+
+
+# --------------------------------------------------------------------------
+# Directory / naming
+# --------------------------------------------------------------------------
+
+def load_directory(path=DIRECTORY_JS):
+    """slug -> display name, parsed from zone7-data.js CLUB_DIRECTORY."""
+    text = open(path, encoding="utf-8").read()
+    block = re.search(r"const CLUB_DIRECTORY = \{(.*?)\n\};", text, re.S)
+    if not block:
+        raise RuntimeError("CLUB_DIRECTORY not found in zone7-data.js")
+    out = {}
+    for slug, name in re.findall(r'(\w+):\s*\{[^}]*?name:\s*"([^"]+)"', block.group(1)):
+        out[slug] = name
+    if not out:
+        raise RuntimeError("no clubs parsed from CLUB_DIRECTORY")
+    return out
+
+
+def norm_key(s):
+    """Lenient club-name key: 'RAC New Road City Kathmandu' -> 'newroadcitykathmandu'."""
+    s = (s or "").lower().strip()
+    s = re.sub(r"^rotaract club of\s+", "", s)
+    s = re.sub(r"^rac\s+", "", s)
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+_HONORIFICS = {"rtr", "rotaractor", "rotarian", "mr", "mrs", "ms", "dr", "miss"}
+
+
+def norm_person(s):
+    """Lenient person-name key for BOD photo matching (honorifics dropped)."""
+    tokens = [t for t in re.split(r"[^a-z0-9]+", (s or "").lower()) if t and t not in _HONORIFICS]
+    return "".join(tokens)
+
+
+def slug_for_portal_name(portal_name, directory):
+    """Best slug for a portal club name, or None (exact key, then contains)."""
+    key = norm_key(portal_name)
+    if not key:
+        return None
+    by_key = {norm_key(name): slug for slug, name in directory.items()}
+    if key in by_key:
+        return by_key[key]
+    for k, slug in by_key.items():
+        if key in k or k in key:
+            return slug
+    return None
+
+
+def is_zone7(zone_value):
+    """True for exactly 'Zone VII'/'Zone 7' (NOT VIII); None if no evidence."""
+    if zone_value in (None, ""):
+        return None
+    tokens = str(zone_value).lower().replace("-", " ").split()
+    if tokens == ["zone", "vii"] or tokens == ["zone", "7"] or zone_value == 7:
+        return True
+    if tokens and tokens[0] == "zone":
+        return False
+    return None
+
+
+# --------------------------------------------------------------------------
+# Portal payload shaping
+# --------------------------------------------------------------------------
+
+def rows_from(payload):
+    """Extract the list inside a portal list response of unknown shape."""
+    if isinstance(payload, list):
+        return payload
+    if isinstance(payload, dict):
+        for k in ("data", "clubs", "results", "items", "rows"):
+            v = payload.get(k)
+            if isinstance(v, list):
+                return v
+            if isinstance(v, dict) and isinstance(v.get("data"), list):
+                return v["data"]
+    return []
+
+
+def _strip_tags(fragment):
+    text = re.sub(r"<script.*?</script>", " ", fragment, flags=re.S)
+    text = re.sub(r"<style.*?</style>", " ", text, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return re.sub(r"\s+", " ", html_lib.unescape(text)).strip()
+
+
+def parse_profile_html(page_html):
+    """Vision + goals from a portal club profile page.
+
+    Vision: text between 'Club Vision:' and 'Total Goals'.
+    Goals: timeline items, title + badge status ('IN PROGRESS 0%' etc).
+    """
+    text = _strip_tags(page_html)
+    vision = ""
+    m = re.search(r"Club Vision:\s*(.*?)\s*Total Goals", text)
+    if m:
+        vision = m.group(1).strip()
+    goals = []
+    for title_html, badge in re.findall(
+            r'kt-list-timeline__text[^"]*">(.*?)<span class="kt-badge[^"]*">(.*?)</span>',
+            page_html, re.S):
+        title = _strip_tags(title_html)
+        status_raw = _strip_tags(badge).lower()
+        if "cancel" in status_raw:
+            status = "canceled"
+        elif "complete" in status_raw:
+            status = "completed"
+        else:
+            status = "inprogress"
+        if title:
+            goals.append({"t": title, "s": status})
+    return {"vision": vision, "goals": goals}
+
+
+def normalize_bod(member_rows):
+    """Portal member rows -> website board entries (designated members only)."""
+    out = []
+    for m in member_rows or []:
+        if not isinstance(m, dict):
+            continue
+        designation = str(m.get("designation") or "").strip()
+        if designation.lower() in PLAIN_MEMBER:
+            continue
+        status = str(m.get("status") or m.get("status_text") or "").strip().lower()
+        if status and status != "enabled":
+            continue
+        name = str(m.get("name") or "").strip()
+        if not name:
+            continue
+        out.append({"name": name, "role": designation,
+                    "photo": str(m.get("profile_image") or "").strip()})
+    return out
+
+
+def portal_club(row, profile=None, bod=None):
+    return {
+        "portal_id": row.get("id"),
+        "name": row.get("name"),
+        "zone": row.get("zone"),
+        "vision": (profile or {}).get("vision", ""),
+        "goals": (profile or {}).get("goals", []),
+        "bod": bod or [],
+    }
+
+
+# --------------------------------------------------------------------------
+# Merge (the policy, as a pure function — unit-tested)
+# --------------------------------------------------------------------------
+
+def _blank(v):
+    return v is None or (isinstance(v, str) and not v.strip()) or (isinstance(v, list) and not v)
+
+
+def merge_profile(existing, portal, slug):
+    """Return (row_or_None, changes[]). None row = nothing to write.
+
+    existing: current club_profiles row dict, or None if the club has none.
+    portal:   output of portal_club().
+    """
+    changes = []
+    if existing is None:
+        row = {
+            "club_slug": slug,
+            "board": portal["bod"],
+            "about": "",
+            "vision": (portal["vision"] or "").strip(),
+            "goals": portal["goals"],
+        }
+        if portal["bod"]:
+            changes.append(f"board: +{len(portal['bod'])} entries from portal")
+        if row["vision"]:
+            changes.append("vision: filled from portal")
+        if row["goals"]:
+            changes.append(f"goals: +{len(row['goals'])} from portal")
+        return (row if changes else None), changes
+
+    row = {
+        "club_slug": slug,
+        "board": existing.get("board") or [],
+        "about": existing.get("about") or "",
+        "vision": existing.get("vision") or "",
+        "goals": existing.get("goals") or [],
+    }
+    if _blank(row["vision"]) and (portal["vision"] or "").strip():
+        row["vision"] = portal["vision"].strip()
+        changes.append("vision: filled from portal")
+    if _blank(row["goals"]) and portal["goals"]:
+        row["goals"] = portal["goals"]
+        changes.append(f"goals: +{len(portal['goals'])} from portal")
+    if _blank(row["board"]):
+        if portal["bod"]:
+            row["board"] = portal["bod"]
+            changes.append(f"board: +{len(portal['bod'])} entries from portal")
+    else:
+        # Never touch names/roles/photos that exist; only fill missing photos.
+        by_person = {norm_person(m.get("name")): m for m in portal["bod"]}
+        new_board = []
+        for entry in row["board"]:
+            entry = dict(entry)
+            if not (entry.get("photo") or "").strip():
+                p = by_person.get(norm_person(entry.get("name")))
+                if p and (p.get("photo") or "").strip():
+                    entry["photo"] = p["photo"]
+                    changes.append(f"board photo: filled for {entry.get('name')}")
+            new_board.append(entry)
+        row["board"] = new_board
+    return (row if changes else None), changes
+
+
+# --------------------------------------------------------------------------
+# Supabase
+# --------------------------------------------------------------------------
+
+def _sb_headers(extra=None):
+    h = {"apikey": ANON_KEY, "Authorization": f"Bearer {ANON_KEY}"}
+    if extra:
+        h.update(extra)
+    return h
+
+
+def fetch_profiles():
+    req = urllib.request.Request(PROFILES_URL + "?select=*", headers=_sb_headers())
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return {row["club_slug"]: row for row in json.load(r)}
+
+
+def upsert_profile(row):
+    payload = dict(row)
+    payload["updated"] = int(time.time() * 1000)
+    req = urllib.request.Request(
+        PROFILES_URL + "?on_conflict=club_slug",
+        data=json.dumps(payload).encode(),
+        headers=_sb_headers({"Content-Type": "application/json",
+                             "Prefer": "resolution=merge-duplicates,return=representation"}),
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        r.read()
+
+
+# --------------------------------------------------------------------------
+# Photo rehosting (portal serves images with Cross-Origin-Resource-Policy:
+# same-site, so browsers block them on our domain — mirror them into storage)
+# --------------------------------------------------------------------------
+
+def is_portal_photo(url):
+    try:
+        return urllib.parse.urlparse(url or "").netloc == PORTAL_HOST
+    except Exception:
+        return False
+
+
+def _photo_ext(url, content_type=""):
+    path = urllib.parse.urlparse(url or "").path.lower()
+    for ext in (".jpg", ".jpeg", ".png", ".webp"):
+        if path.endswith(ext):
+            return ext
+    ct = (content_type or "").lower()
+    if "png" in ct:
+        return ".png"
+    if "webp" in ct:
+        return ".webp"
+    return ".jpg"
+
+
+def board_photo_path(slug, person_name, ext):
+    key = norm_person(person_name) or "member"
+    return f"board/{slug}-{key}{ext}"
+
+
+def public_storage_url(path):
+    return f"{SUPABASE_URL}/storage/v1/object/public/{STORAGE_BUCKET}/{path}"
+
+
+def _upload_storage(path, data, content_type):
+    req = urllib.request.Request(
+        f"{SUPABASE_URL}/storage/v1/object/{STORAGE_BUCKET}/{path}",
+        data=data,
+        headers=_sb_headers({"Content-Type": content_type or "image/jpeg", "x-upsert": "true"}),
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=60) as r:
+        r.read()
+
+
+def rehost_board_photos(row, opener, _fetch=None, _upload=None):
+    """Replace portal-hosted board photos with rehosted storage URLs.
+
+    Returns (new_row, rehosted_count). Failures keep the portal URL.
+    """
+    fetch_bytes = _fetch or (lambda u: _download(opener, u))
+    upload = _upload or _upload_storage
+    slug = row["club_slug"]
+    new_board, count = [], 0
+    for entry in row.get("board") or []:
+        entry = dict(entry)
+        photo = entry.get("photo") or ""
+        if is_portal_photo(photo):
+            try:
+                data, ctype = fetch_bytes(photo)
+                path = board_photo_path(slug, entry.get("name") or "", _photo_ext(photo, ctype))
+                upload(path, data, ctype)
+                entry["photo"] = public_storage_url(path)
+                count += 1
+            except Exception as e:
+                print(f"  rehost failed for {slug}/{entry.get('name')}: {e}", flush=True)
+        new_board.append(entry)
+    new_row = dict(row)
+    new_row["board"] = new_board
+    return new_row, count
+
+
+def _download(opener, url):
+    req = urllib.request.Request(url, headers=da.UA)
+    with opener.open(req, timeout=60) as r:
+        return r.read(), r.headers.get_content_type()
+
+
+# --------------------------------------------------------------------------
+# Portal fetch
+# --------------------------------------------------------------------------
+
+def fetch_portal_clubs():
+    """All district clubs (single bare-list response), deduped by id."""
+    payload = da.api_get(CLUBS_LIST, {"pagination[page]": 1, "pagination[perpage]": 50})
+    seen, out = set(), []
+    for row in rows_from(payload):
+        if isinstance(row, dict) and row.get("id") not in seen:
+            seen.add(row.get("id"))
+            out.append(row)
+    return out
+
+
+def fetch_zone_members():
+    """Every Zone VII member row (membersList ignores perpage; pages of ~10)."""
+    out, seen_ids, page = [], set(), 1
+    while page <= 300:
+        payload = da.api_get(MEMBERS_LIST, {
+            "pagination[page]": page,
+            "pagination[perpage]": 10,
+            "query[ZoneID]": 7,
+        })
+        batch = [r for r in rows_from(payload) if isinstance(r, dict)]
+        fresh = [r for r in batch if r.get("id") not in seen_ids]
+        if not fresh:
+            break
+        for r in fresh:
+            seen_ids.add(r.get("id"))
+        out.extend(fresh)
+        if len(batch) < 10:
+            break
+        page += 1
+    return out
+
+
+def fetch_profile(portal_id, opener):
+    path = PROFILE_PATH.format(id=portal_id)
+    req = urllib.request.Request(da.BASE + path, headers=da.UA)
+    page_html = opener.open(req, timeout=30).read().decode("utf-8", "ignore")
+    return parse_profile_html(page_html)
+
+
+# --------------------------------------------------------------------------
+# Main
+# --------------------------------------------------------------------------
+
+def build_updates(portal_rows, existing, directory, profile_fetcher, members_by_slug):
+    """Return (updates, report_lines).
+
+    Exact name matches claim their slug in pass 1; fuzzy contains-matches
+    only claim still-unclaimed slugs in pass 2 (so e.g. a '(OLD)' duplicate
+    club can never shadow the real one).
+    """
+    updates, report = [], []
+    by_key = {norm_key(name): slug for slug, name in directory.items()}
+    candidates = []  # (is_exact, row)
+    for raw in portal_rows:
+        if not isinstance(raw, dict):
+            continue
+        if is_zone7(raw.get("zone")) is False:
+            continue
+        key = norm_key(raw.get("name"))
+        exact = key in by_key
+        candidates.append((0 if exact else 1, raw))
+    candidates.sort(key=lambda c: c[0])
+
+    seen_slugs = set()
+    for _, raw in candidates:
+        name = raw.get("name")
+        slug = slug_for_portal_name(name, directory)
+        if not slug:
+            report.append(f"UNMATCHED portal club: {name!r} (id={raw.get('id')})")
+            continue
+        if slug in seen_slugs:
+            report.append(f"{slug}: duplicate portal row skipped ({name!r}, id={raw.get('id')})")
+            continue
+        seen_slugs.add(slug)
+        try:
+            profile = profile_fetcher(raw.get("id")) or {}
+        except Exception as e:
+            profile = {}
+            report.append(f"{slug}: profile fetch failed ({e}) — vision/goals skipped")
+        club = portal_club(raw, profile, normalize_bod(members_by_slug.get(slug, [])))
+        row, changes = merge_profile(existing.get(slug), club, slug)
+        if row:
+            updates.append(row)
+            report.append(f"{slug}: " + "; ".join(changes))
+        else:
+            report.append(f"{slug}: up to date")
+    for slug in sorted(set(directory) - seen_slugs):
+        report.append(f"{slug}: not a Zone VII portal club (left untouched)")
+    return updates, report
+
+
+def main(argv=None):
+    argv = list(sys.argv[1:] if argv is None else argv)
+    dry = "--dry-run" in argv
+    directory = load_directory()
+    if "--rehost-only" in argv:
+        # No portal login needed: profile images are public GETs server-side.
+        existing = fetch_profiles()
+        opener = da.make_opener(cookies=[])
+        changed = 0
+        for slug, row in sorted(existing.items()):
+            n_portal = sum(1 for b in row.get("board") or [] if is_portal_photo(b.get("photo")))
+            if not n_portal:
+                continue
+            if dry:
+                print(f"{slug}: {n_portal} portal photo(s) would be rehosted", flush=True)
+                changed += 1
+                continue
+            base = {"club_slug": slug, "board": row.get("board") or [],
+                    "about": row.get("about") or "", "vision": row.get("vision") or "",
+                    "goals": row.get("goals") or []}
+            new_row, n = rehost_board_photos(base, opener)
+            print(f"{slug}: rehosted {n} board photo(s) to storage", flush=True)
+            if n:
+                upsert_profile(new_row)
+                changed += 1
+        print(f"done: {changed} row(s) {'would be ' if dry else ''}updated", flush=True)
+        return 0
+    portal_rows = fetch_portal_clubs()
+    print(f"portal clubs fetched: {len(portal_rows)}", flush=True)
+    members = fetch_zone_members()
+    print(f"Zone VII members fetched: {len(members)}", flush=True)
+    members_by_slug = {}
+    for m in members:
+        slug = slug_for_portal_name(m.get("club"), directory)
+        if slug:
+            members_by_slug.setdefault(slug, []).append(m)
+    existing = fetch_profiles()
+    opener = da.make_opener()
+    updates, report = build_updates(
+        portal_rows, existing, directory,
+        profile_fetcher=lambda pid: fetch_profile(pid, opener),
+        members_by_slug=members_by_slug,
+    )
+    # Final row set: existing profiles overlaid with merge updates, then any
+    # portal-hosted board photos rehosted into storage (also fixes rows the
+    # merge itself considered up-to-date).
+    final = {slug: {**r, "club_slug": slug, "board": [dict(b) for b in (r.get("board") or [])],
+                    "about": r.get("about") or "", "vision": r.get("vision") or "",
+                    "goals": r.get("goals") or []}
+             for slug, r in existing.items()}
+    for u in updates:
+        final[u["club_slug"]] = u
+    to_upsert = []
+    for slug, row in sorted(final.items()):
+        if dry:
+            n_portal = sum(1 for b in row.get("board") or [] if is_portal_photo(b.get("photo")))
+            changed = slug not in existing or _row_sig(row) != _row_sig(existing[slug])
+            if changed:
+                to_upsert.append(row)
+            if n_portal:
+                report.append(f"{slug}: {n_portal} portal photo(s) would be rehosted")
+        else:
+            new_row, n = rehost_board_photos(row, opener)
+            if n:
+                report.append(f"{slug}: rehosted {n} board photo(s) to storage")
+            if slug not in existing or _row_sig(new_row) != _row_sig(existing[slug]):
+                to_upsert.append(new_row)
+    for line in report:
+        print(line, flush=True)
+    if dry:
+        print(f"dry-run: {len(to_upsert)} row(s) would be upserted", flush=True)
+        return 0
+    for row in to_upsert:
+        upsert_profile(row)
+        print(f"upserted {row['club_slug']}", flush=True)
+    print(f"done: {len(to_upsert)} row(s) updated", flush=True)
+    return 0
+
+
+def _row_sig(row):
+    return json.dumps({k: row.get(k) for k in ("board", "about", "vision", "goals")},
+                      sort_keys=True, default=str)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -169,16 +169,16 @@ async function checkAdmin(browser) {
 
   await page.evaluate(() => switchView("minutes"));
   await page.waitForFunction(() => document.querySelector("#view-minutes")?.classList.contains("active"));
-  const minutesGrid = await page.$eval("#view-minutes .row4", el => getComputedStyle(el).gridTemplateColumns);
-  assert.equal(minutesGrid.trim().split(/\s+/).length, 1,
-    `Minutes attendance grid should be one column on mobile, got ${minutesGrid}`);
+  const minutesGrid = await page.$eval("#view-minutes .mm-att", el => getComputedStyle(el).gridTemplateColumns);
+  assert.ok(/repeat\(2/.test(minutesGrid) || minutesGrid.trim().split(/\s+/).length === 2,
+    `Minutes attendance steppers should be two columns on mobile, got ${minutesGrid}`);
   await page.evaluate(() => switchView("finance"));
-  const financeTable = await page.$eval("#view-finance .a-table-scroll", el => {
+  const financeTable = await page.$eval("#txList", el => {
     const r = el.getBoundingClientRect();
-    return { left: r.left, right: r.right, clientWidth: el.clientWidth, scrollWidth: el.scrollWidth, viewport: innerWidth };
+    return { left: r.left, right: r.right, viewport: innerWidth };
   });
   assert.ok(financeTable.left >= 0 && financeTable.right <= financeTable.viewport + 1,
-    `Treasury table scroll area escapes the mobile viewport: ${JSON.stringify(financeTable)}`);
+    `Treasury card ledger escapes the mobile viewport: ${JSON.stringify(financeTable)}`);
 
   const amountField = await page.$eval("#txAmount", el => {
     const style = getComputedStyle(el);
@@ -193,6 +193,88 @@ async function checkAdmin(browser) {
   });
   assert.ok(amountField.height >= 32 && parseFloat(amountField.padding) >= 8 && parseFloat(amountField.radius) > 0,
     `Treasury Amount (NRs) should use the shared admin input styling: ${JSON.stringify(amountField)}`);
+
+  // Analytics: club-first year view
+  await page.evaluate(() => switchView("analytics"));
+  await page.waitForFunction(() => document.querySelectorAll("#anYears .an-year").length > 0, { timeout: 20000 });
+  const an1 = await page.evaluate(() => ({
+    pills: document.querySelectorAll("#anYears .an-year").length,
+    activePills: document.querySelectorAll("#anYears .an-year.active").length,
+    stats: document.querySelectorAll("#analyticsStats .a-stat").length,
+    shareShown: !document.getElementById("anShare").hidden && document.getElementById("anShare").textContent.trim().length > 10,
+    lifeRows: document.querySelectorAll("#anLife .an-life-row").length,
+    lifeTotal: document.getElementById("anLifeTotal").textContent.trim().length > 10,
+    overflowX: document.documentElement.scrollWidth - innerWidth
+  }));
+  assert.ok(an1.pills >= 1 && an1.activePills === 1 && an1.stats === 4 && an1.shareShown && an1.lifeTotal && an1.overflowX <= 1,
+    `Analytics should render a club year view (pills, 4 stats, share strip, lifetime): ${JSON.stringify(an1)}`);
+  if (an1.pills > 1) {
+    await page.click("#anYears .an-year:last-child");
+    await new Promise(r => setTimeout(r, 500));
+    const an2 = await page.evaluate(() => ({
+      pillYear: document.querySelector("#anYears .an-year.active")?.dataset.ry,
+      lifeYear: document.querySelector("#anLife .an-life-row.active")?.dataset.ry,
+      overflowX: document.documentElement.scrollWidth - innerWidth
+    }));
+    assert.ok(an2.pillYear && an2.pillYear === an2.lifeYear && an2.overflowX <= 1,
+      `Switching the analytics year should sync pills, stats and lifetime highlight: ${JSON.stringify(an2)}`);
+    await page.click("#anLife .an-life-row:first-child");
+    await new Promise(r => setTimeout(r, 500));
+    const an3 = await page.evaluate(() => ({
+      pillYear: document.querySelector("#anYears .an-year.active")?.dataset.ry,
+      lifeYear: document.querySelector("#anLife .an-life-row.active")?.dataset.ry
+    }));
+    assert.ok(an3.pillYear && an3.pillYear === an3.lifeYear,
+      `Clicking a lifetime row should jump the year selector to it: ${JSON.stringify(an3)}`);
+  }
+
+  // Treasury: chips + card ledger
+  await page.evaluate(() => switchView("finance"));
+  await page.waitForFunction(() => document.querySelectorAll(".tx-chip").length === 2, { timeout: 15000 });
+  await page.click('.tx-chip[data-type="expense"]');
+  await page.click('.tx-cat[data-cat="Dues"]');
+  const tx1 = await page.evaluate(() => ({
+    type: document.getElementById("txType").value,
+    cat: document.getElementById("txCategory").value,
+    catVisible: getComputedStyle(document.getElementById("txCategory")).display !== "none",
+    date: document.getElementById("txDate").value,
+    rows: document.querySelectorAll("#txList .tx-row").length,
+    tableGone: !document.getElementById("txTbody")
+  }));
+  assert.ok(tx1.type === "expense" && tx1.cat === "Dues" && !tx1.catVisible && tx1.date && tx1.tableGone,
+    `Treasury chips should set type/category and the ledger should be cards: ${JSON.stringify(tx1)}`);
+  await page.click('.tx-cat[data-cat="Other"]');
+  const tx2 = await page.evaluate(() => getComputedStyle(document.getElementById("txCategory")).display !== "none");
+  assert.ok(tx2, "Treasury Other chip should reveal the free-text category input");
+
+  // Minutes: collapsible sections, steppers, sticky actions
+  await page.evaluate(() => switchView("minutes"));
+  await page.waitForFunction(() => document.querySelector("[data-mmsec] .mm-sec-head")?.dataset.bound === "1", { timeout: 20000 });
+  const mm1 = await page.evaluate(() => ({
+    sections: document.querySelectorAll("[data-mmsec]").length,
+    openSections: document.querySelectorAll("[data-mmsec].open").length,
+    stickyDisplay: getComputedStyle(document.querySelector(".mm-sticky")).display,
+    overflowX: document.documentElement.scrollWidth - innerWidth
+  }));
+  assert.ok(mm1.sections >= 8 && mm1.openSections >= 1 && mm1.stickyDisplay === "flex" && mm1.overflowX <= 1,
+    `Minutes should render collapsible sections with a mobile sticky bar: ${JSON.stringify(mm1)}`);
+  await page.evaluate(() => document.querySelectorAll("[data-mmsec]")[2].querySelector(".mm-sec-head").click());
+  await new Promise(r => setTimeout(r, 300));
+  const mm2 = await page.evaluate(() => document.querySelectorAll("[data-mmsec]")[2].classList.contains("open"));
+  assert.ok(mm2, "Minutes section head should toggle the section open");
+  await page.evaluate(() => {
+    const sec = document.querySelectorAll("[data-mmsec]")[8];
+    if (!sec.classList.contains("open")) sec.querySelector(".mm-sec-head").click();
+    sec.scrollIntoView({ block: "center" });
+  });
+  await new Promise(r => setTimeout(r, 350));
+  await page.click('.mm-step-btn[data-step="mmAGen"][data-d="1"]');
+  await page.click('.mm-step-btn[data-step="mmAGen"][data-d="1"]');
+  const mm3 = await page.evaluate(() => ({
+    hidden: document.getElementById("mmAGen").value,
+    shown: document.getElementById("mmAGenVal").textContent
+  }));
+  assert.ok(mm3.hidden === "2" && mm3.shown === "2", `Attendance steppers should update hidden input + display: ${JSON.stringify(mm3)}`);
 
   for (const view of ["projects", "projects-list", "clubpage", "barometer", "dues", "events", "analytics", "minutes", "finance", "district", "distevents"]) {
     await page.evaluate(name => switchView(name), view);

@@ -57,6 +57,13 @@ jobs:
             python3 sync_district.py
           fi
 
+      - name: Sync club profiles (fill-missing only)
+        continue-on-error: true
+        env:
+          DISTRICT_EMAIL: ${{ secrets.DISTRICT_EMAIL }}
+          DISTRICT_PASSWORD: ${{ secrets.DISTRICT_PASSWORD }}
+        run: python3 sync_clubs.py
+
       - name: Commit watermark back
         run: |
           git config user.name "zone7-sync"

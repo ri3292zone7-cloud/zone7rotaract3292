@@ -174,6 +174,77 @@
   .a-chart-card{background:#fff; border:1px solid var(--line); border-radius:16px; padding:20px 22px;}
   .a-chart-card .a-subhead{margin:0 0 14px;}
   .a-chart-wrap{position:relative; width:100%;}
+  /* Club analytics (year-first) */
+  #view-analytics .analytics-stats{grid-template-columns:repeat(4,1fr);}
+  .an-years{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .an-year{padding:7px 13px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:rgba(27,24,54,.62); font-family:'Inter'; font-size:.8rem; font-weight:700; cursor:pointer; transition:background .18s, color .18s, border-color .18s;}
+  .an-year:hover{border-color:var(--magenta);}
+  .an-year.active{background:var(--magenta-deep); border-color:transparent; color:#fff;}
+  .an-year .an-cur{font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; opacity:.75; margin-left:5px;}
+  .an-note{font-size:.78rem; color:rgba(27,24,54,.55); margin:-4px 0 12px; line-height:1.5;}
+  .an-share{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:.85rem; margin-bottom:18px; line-height:1.55;}
+  .an-share b{color:var(--magenta-deep);}
+  .an-card{margin-bottom:18px;}
+  .an-chart-wrap{height:260px;}
+  .an-grid2{display:grid; grid-template-columns:1fr 1.25fr; gap:18px; align-items:start;}
+  .an-grid2 .an-card{margin-bottom:0;}
+  .an-empty{padding:14px 4px; text-align:center; color:rgba(27,24,54,.5); font-size:.85rem; margin:0;}
+  .form-title{font-family:'Poppins'; font-weight:800; font-size:1.15rem; margin:2px 0 16px;}
+  .an-cat{display:grid; grid-template-columns:118px 1fr 34px; align-items:center; gap:10px; margin:9px 0; font-size:.84rem;}
+  .an-cat .an-catname{font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .an-catbar{height:10px; background:var(--cream); border-radius:100px; overflow:hidden;}
+  .an-catfill{height:100%; background:linear-gradient(90deg,var(--magenta),var(--magenta-deep)); border-radius:100px;}
+  .an-cat .an-catnum{text-align:right; font-weight:700; color:var(--magenta-deep);}
+  .an-life-head,.an-life-row{display:grid; grid-template-columns:1.15fr .75fr 1fr 1fr .85fr; gap:8px; align-items:center;}
+  .an-life-head{font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:rgba(27,24,54,.45); padding:0 10px 7px;}
+  .an-life-row{width:100%; text-align:left; background:none; border:1px solid transparent; border-radius:10px; padding:9px 10px; font-family:'Inter'; font-size:.85rem; color:var(--ink); cursor:pointer; transition:background .15s;}
+  .an-life-row:hover{background:rgba(225,26,110,.06);}
+  .an-life-row.active{background:rgba(225,26,110,.09); border-color:rgba(225,26,110,.25); font-weight:700;}
+  .an-life-row .an-best{display:block; font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--magenta-deep); margin-top:1px;}
+  .an-life-row>span:first-child{white-space:nowrap;}
+  .an-life-total{margin-top:12px; padding-top:11px; border-top:1px solid var(--line); font-size:.82rem; color:rgba(27,24,54,.62); line-height:1.55;}
+  @media (max-width:1020px){ #view-analytics .analytics-stats{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:860px){ .an-grid2{grid-template-columns:1fr;} .an-grid2 .an-card{margin-bottom:18px;} .an-grid2 .an-card:last-child{margin-bottom:0;} }
+  /* Treasury: chips + card ledger */
+  .tx-type{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:14px;}
+  .tx-chip{padding:14px 10px; border-radius:14px; border:1.5px solid var(--line); background:var(--paper); color:rgba(27,24,54,.6); font-family:'Inter'; font-weight:800; font-size:.95rem; cursor:pointer; transition:background .18s, color .18s, border-color .18s;}
+  .tx-chip.active[data-type="income"]{background:#1c8a4d; border-color:transparent; color:#fff;}
+  .tx-chip.active[data-type="expense"]{background:var(--magenta-deep); border-color:transparent; color:#fff;}
+  .tx-cats{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
+  .tx-cat{padding:9px 15px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:rgba(27,24,54,.68); font-family:'Inter'; font-weight:700; font-size:.83rem; cursor:pointer; transition:background .18s, color .18s;}
+  .tx-cat.active{background:var(--ink); border-color:transparent; color:#fff;}
+  .tx-list-head{display:flex; justify-content:space-between; align-items:baseline; margin:22px 2px 10px; font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.05em; color:rgba(27,24,54,.5);}
+  .tx-list{display:flex; flex-direction:column; gap:8px;}
+  .tx-row{display:flex; align-items:center; gap:10px; background:var(--paper); border:1px solid var(--line); border-radius:14px; padding:11px 13px;}
+  .tx-main{flex:1; min-width:0;}
+  .tx-desc{font-weight:700; font-size:.9rem; overflow-wrap:anywhere;}
+  .tx-meta{font-size:.75rem; color:rgba(27,24,54,.55); margin-top:2px;}
+  .tx-amt{font-weight:800; font-size:.92rem; white-space:nowrap;}
+  .tx-amt.in{color:#1c8a4d;}
+  .tx-amt.out{color:var(--magenta-deep);}
+  .tx-del{flex-shrink:0; width:34px; height:34px; border-radius:10px; border:1px solid var(--line); background:none; color:var(--magenta-deep); font-weight:800; cursor:pointer;}
+  /* Meeting minutes: collapsible sections + steppers */
+  .mm-sec{border:1px solid var(--line); border-radius:16px; margin-bottom:12px; background:var(--paper); overflow:hidden;}
+  .mm-sec-head{width:100%; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:14px 16px; background:none; border:0; font-family:'Poppins'; font-weight:700; font-size:.92rem; color:var(--ink); cursor:pointer; text-align:left;}
+  .mm-sec-head .mm-sub{font-family:'Inter'; font-weight:500; font-size:.72rem; color:rgba(27,24,54,.5); margin-left:8px;}
+  .mm-chev{flex-shrink:0; transition:transform .2s; font-size:1rem; color:var(--magenta-deep);}
+  .mm-sec.open .mm-chev{transform:rotate(180deg);}
+  .mm-sec-body{display:none; padding:2px 16px 16px;}
+  .mm-sec.open .mm-sec-body{display:block;}
+  .mm-grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start;}
+  .mm-att{display:grid; grid-template-columns:repeat(3,1fr); gap:12px 16px;}
+  .mm-step{display:flex; align-items:center; gap:6px;}
+  .mm-step-btn{flex:0 0 auto; width:38px; height:38px; border-radius:12px; border:1.5px solid var(--line); background:#fff; color:var(--magenta-deep); font-size:1.15rem; font-weight:800; cursor:pointer; line-height:1;}
+  .mm-step-btn:active{transform:scale(.93);}
+  .mm-step-val{flex:1; text-align:center; font-weight:800; font-size:1.05rem; min-width:34px;}
+  .mm-sticky{display:none;}
+  @media (max-width:1020px){ .mm-grid2{grid-template-columns:1fr;} }
+  @media (max-width:900px){
+    body.mm-on .mm-sticky{display:flex; gap:8px; position:fixed; left:12px; right:12px; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:55;}
+    .mm-sticky button{flex:1; padding:13px 10px; border-radius:14px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-weight:800; font-size:.88rem; cursor:pointer; box-shadow:0 10px 26px rgba(27,24,54,.18);}
+    .mm-sticky button.primary{background:var(--magenta-deep); border-color:transparent; color:#fff;}
+    #view-minutes .panel{padding-bottom:86px;}
+  }
   @media (max-width:860px){ .a-chart-grid{grid-template-columns:1fr;} }
 
   .dues-input-wrap{position:relative; display:flex; align-items:center;}
@@ -275,12 +346,13 @@
   .baro-tag.proj-tag{color:var(--magenta-deep); background:rgba(225,26,110,0.08);}
   .baro-tag.auto-tag{color:#1c6e3a; background:rgba(28,138,77,0.1);}
   .baro-proj-select{
-    display:block; margin-top:5px; width:100%; max-width:360px; padding:5px 8px; border-radius:7px;
-    border:1.5px solid var(--line); background:#fff; font-family:'Inter'; font-size:0.78rem; color:var(--ink);
+    /* Secondary proof picker: quiet until focused/linked, criteria text stays primary */
+    display:block; margin-top:6px; width:100%; max-width:300px; padding:4px 8px; border-radius:7px;
+    border:1px dashed var(--line); background:#fff; font-family:'Inter'; font-size:0.74rem; color:var(--ink); opacity:.75;
     cursor:pointer; outline:none;
   }
-  .baro-proj-select:focus{border-color:var(--magenta);}
-  .baro-proj-select.linked{border-color:rgba(225,26,110,0.4); color:var(--magenta-deep); font-weight:600;}
+  .baro-proj-select:focus{border-color:var(--magenta); opacity:1;}
+  .baro-proj-select.linked{border:1px solid rgba(225,26,110,0.35); color:var(--magenta-deep); font-weight:500; opacity:1;}
   .baro-meta-col{
     display:flex; flex-direction:column; align-items:flex-end; justify-content:center;
     padding:10px 14px 10px 8px; flex-shrink:0; min-width:100px; border-left:1px solid var(--line);
@@ -294,11 +366,11 @@
   .baro-multi-item input{width:auto;margin:0;}
   .baro-multi-count{font-size:.68rem;font-weight:700;color:rgba(27,24,54,0.45);margin-top:4px;}
   .baro-acc-toggle{
-    display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:360px;
-    margin-top:6px; padding:8px 12px; border-radius:9px; border:1.5px solid var(--line); background:#fff;
-    font-family:'Inter'; font-size:.78rem; font-weight:700; color:var(--magenta-deep); cursor:pointer;
+    display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; max-width:300px;
+    margin-top:6px; padding:6px 10px; border-radius:9px; border:1px dashed var(--line); background:#fff;
+    font-family:'Inter'; font-size:.74rem; font-weight:600; color:var(--ink); opacity:.8; cursor:pointer;
   }
-  .baro-acc-toggle:hover{border-color:var(--magenta-deep);}
+  .baro-acc-toggle:hover{border-color:var(--magenta-deep); color:var(--magenta-deep); opacity:1;}
   .baro-acc-chevron{transition:transform .2s; font-size:.7rem;}
   .baro-acc-toggle.open .baro-acc-chevron{transform:rotate(180deg);}
   .baro-acc-html{margin-top:8px; max-width:360px; background:var(--cream); border:1px solid var(--line); border-radius:10px; padding:10px 12px;}
@@ -503,6 +575,7 @@
 
     /* Cards and headings */
     .panel{padding:14px; border-radius:16px;}
+    .form-title{font-size:.98rem; margin-bottom:12px;}
     .panel h3{font-size:.92rem; margin-bottom:12px;}
     .panel h3 > span{display:none;}
     #guestViewScope{display:inline; font-size:.68rem !important; font-weight:500;}
@@ -543,6 +616,20 @@
 
     /* Analytics + barometer: scannable, not billboard-size */
     .analytics-stats{gap:8px; margin-bottom:14px;}
+    #view-analytics .analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px;}
+    .an-year{padding:6px 11px; font-size:.76rem;}
+    .an-share{font-size:.8rem; margin-bottom:12px;}
+    .an-cat{grid-template-columns:96px 1fr 30px; font-size:.8rem; margin:8px 0;}
+    .an-life-head,.an-life-row{grid-template-columns:1.05fr .6fr .85fr .8fr .75fr; gap:5px; font-size:.78rem;}
+    .an-life-head{padding:0 6px 6px;}
+    .an-life-row{padding:8px 6px;}
+    .an-life-total{font-size:.78rem;}
+    .mm-att{grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 12px;}
+    .mm-sec-head .mm-sub{display:block; margin:2px 0 0;}
+    .mm-chev{font-size:1.25rem; line-height:1;}
+    .mm-step-btn{width:36px; height:36px;}
+    .tx-chip{padding:12px 8px; font-size:.9rem;}
+    .tx-desc{font-size:.86rem;}
     #view-dues .analytics-stats, #view-finance .analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px;}
     #view-finance .analytics-stats .a-stat:nth-child(3){grid-column:1/-1;}
     #view-dues .a-stat b{font-size:1rem; overflow-wrap:anywhere;}
@@ -553,17 +640,34 @@
     .a-chart-card{padding:12px; border-radius:12px;}
     .a-chart-grid{gap:12px;}
     .a-chart-wrap{height:240px !important;}
-    .baro-summary{gap:8px; margin-bottom:12px;}
-    .baro-score-card{padding:10px 14px; border-radius:12px;}
-    .baro-score-card b{font-size:1.25rem;}
-    .baro-badge-card{padding:10px 12px; border-radius:12px;}
-    .baro-badge-card b{font-size:.9rem;}
-    .baro-progress-card{padding:10px 12px; border-radius:12px; min-width:0;}
-    .baro-toolbar{padding:10px 12px; gap:8px; margin-bottom:12px;}
-    .baro-toolbar .note{font-size:.76rem;}
-    .baro-actions .btn{padding:8px 12px; font-size:.78rem;}
-    .baro-group{margin-bottom:14px;}
-    .baro-group-title{font-size:.74rem;}
+    /* Barometer: compact header so the checklist starts sooner (text unchanged) */
+    #barometerPanel h3{margin-bottom:8px;}
+    #view-barometer .baro-mode-tabs{padding:3px; margin:10px 0 6px;}
+    #view-barometer .bmt{padding:7px 12px; font-size:.74rem;}
+    #view-barometer .baro-mode-note{font-size:.74rem; line-height:1.45; margin-bottom:10px;}
+    #view-barometer .baro-summary{flex-direction:row; flex-wrap:wrap; gap:8px; margin-bottom:10px;}
+    #view-barometer .baro-score-card{flex:1 1 0; min-width:0; padding:8px 12px; border-radius:12px;}
+    #view-barometer .baro-score-card b{font-size:1.08rem;}
+    #view-barometer .baro-score-card span,#view-barometer .baro-badge-card span{display:block;}
+    #view-barometer .baro-badge-card{flex:1 1 0; min-width:0; padding:8px 10px; border-radius:12px;}
+    #view-barometer .baro-badge-card b{font-size:.85rem;}
+    #view-barometer .baro-progress-card{flex:1 1 100%; min-width:0; padding:8px 12px; gap:10px; border-radius:12px;}
+    #view-barometer .baro-progress-track{height:8px;}
+    #view-barometer .baro-thresholds{gap:3px; margin-top:6px; margin-bottom:10px !important; font-size:.58rem; flex-wrap:nowrap; overflow-x:auto; padding-bottom:2px; scrollbar-width:none;}
+    #view-barometer .baro-thresholds span{padding:2px 6px; flex-shrink:0; white-space:nowrap;}
+    #view-barometer .baro-thresholds::-webkit-scrollbar{display:none;}
+    #view-barometer .baro-toolbar{flex-direction:row; align-items:center; padding:8px 10px; gap:10px; margin-bottom:12px;}
+    #view-barometer .baro-toolbar .note{flex:1 1 0; min-width:0; font-size:.72rem; line-height:1.45;}
+    #view-barometer .baro-actions{flex-shrink:0;}
+    #view-barometer .baro-actions .btn{padding:7px 11px; font-size:.76rem;}
+    #view-barometer .baro-group{margin-bottom:12px;}
+    #view-barometer .baro-group-head{margin-bottom:6px;}
+    #view-barometer .baro-group-title{font-size:.74rem;}
+    #view-barometer .baro-check-col{padding:8px 0 8px 8px;}
+    #view-barometer .baro-text-col{padding:7px 10px 7px 6px;}
+    #view-barometer .baro-text{font-size:.8rem; line-height:1.45;}
+    #view-barometer .baro-proj-select{padding:5px 8px; font-size:.72rem;}
+    #view-barometer .baro-acc-toggle{max-width:280px;}
     .sec-title{margin:16px 0 4px; font-size:.76rem; padding-bottom:5px;}
     .row2,.row3,.row4{grid-template-columns:minmax(0,1fr); gap:4px;}
     .dash-body input,.dash-body select,.dash-body textarea{max-width:100%; min-width:0;}
@@ -739,6 +843,7 @@
           <button type="button" id="editingBannerClear">Clear / New Project</button>
         </div>
         <form id="projectForm">
+          <h3 id="formTitle" class="form-title">New Project</h3>
           <input type="hidden" id="projectId">
 
           <label>Cover Image</label>
@@ -823,24 +928,30 @@
     </div>
 
     <div class="view" id="view-analytics">
-    <div class="panel">
-      <h3>Zone 7 Analytics <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(zone-wide, live from Supabase)</span></h3>
+    <div class="panel analytics-panel">
+      <h3 id="anTitle">Club Analytics <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(your club, by Rotary year)</span></h3>
+      <div class="an-years" id="anYears" role="tablist" aria-label="Rotary year"></div>
+      <p class="an-note" id="anNote" hidden></p>
       <div class="analytics-stats" id="analyticsStats"><div aria-hidden="true"><div class="z7skel"></div><div class="z7skel"></div><div class="z7skel"></div></div></div>
+      <div class="an-share" id="anShare" hidden></div>
 
-      <div class="a-chart-grid">
-        <div class="a-chart-card wide">
-          <h4 class="a-subhead">Projects by Club</h4>
-          <div class="a-chart-wrap" style="height:340px;"><canvas id="clubChart"></canvas></div>
-        </div>
-        <div class="a-chart-card">
-          <h4 class="a-subhead">Projects by Category</h4>
-          <div class="a-chart-wrap" style="height:340px;"><canvas id="categoryChart"></canvas></div>
-        </div>
+      <div class="a-chart-card an-card">
+        <h4 class="a-subhead" id="anTrendTitle">Monthly rhythm</h4>
+        <div class="a-chart-wrap an-chart-wrap" id="anTrendWrap"><canvas id="trendChart"></canvas></div>
+        <p class="an-empty" id="anTrendEmpty" hidden>No projects recorded in this year yet.</p>
       </div>
 
-      <div class="a-chart-card" style="margin-top:18px;">
-        <h4 class="a-subhead">Monthly Trend <span style="font-weight:500; font-size:0.72rem; color:rgba(27,24,54,0.45); text-transform:none; letter-spacing:0;">(projects added this Rotary year, Jul&ndash;Jun)</span></h4>
-        <div class="a-chart-wrap" style="height:280px;"><canvas id="trendChart"></canvas></div>
+      <div class="an-grid2">
+        <div class="a-chart-card an-card">
+          <h4 class="a-subhead" id="anCatTitle">Where the work went</h4>
+          <div id="anCats"><p class="an-empty">Loading…</p></div>
+        </div>
+        <div class="a-chart-card an-card">
+          <h4 class="a-subhead">Lifetime history</h4>
+          <div class="an-life-head" aria-hidden="true"><span>Year</span><span>Projects</span><span>Attendees</span><span>Hours</span><span>Share</span></div>
+          <div id="anLife"><p class="an-empty">Loading…</p></div>
+          <p class="an-life-total" id="anLifeTotal"></p>
+        </div>
       </div>
     </div>
     </div>
@@ -921,9 +1032,12 @@
 
     <div class="view" id="view-minutes">
     <div class="panel">
-      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(builds the full official Rotaract minutes format, section by section)</span></h3>
+      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(official format, section by section)</span></h3>
 
-      <div class="sec-title">Club Letterhead <span style="font-weight:500; color:rgba(27,24,54,0.5); text-transform:none; letter-spacing:0;">(saved once, reused every time)</span></div>
+      <div class="mm-grid2">
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Club Letterhead<span class="mm-sub">saved once, reused every time</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div class="row3">
         <div><label>Sponsoring Rotary Club</label><input type="text" id="mmSponsor" placeholder="Rotary Club of ..."></div>
         <div><label>Chartered On</label><input type="text" id="mmChartered" placeholder="e.g. 5th November 1997"></div>
@@ -933,8 +1047,12 @@
         <div><label>Club Motto</label><input type="text" id="mmMotto" placeholder='e.g. "Unleashing possibilities"'></div>
         <div><label>Rotary Year</label><input type="text" id="mmRY" value="2026-27"></div>
       </div>
+        </div>
+      </div>
 
-      <div class="sec-title">Meeting Details</div>
+      <div class="mm-sec open" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="true"><span>Meeting Details</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div class="row3">
         <div><label>Minutes Title</label><input type="text" id="mmTitle" placeholder="Regular Meeting #674"></div>
         <div><label>Date</label><input type="date" id="mmDate"></div>
@@ -949,59 +1067,90 @@
         <div><label>Chaired By (President)</label><input type="text" id="mmChair" placeholder="President Rtr. ..."></div>
         <div><label>Recorded By (Secretary)</label><input type="text" id="mmSecretary"></div>
       </div>
+        </div>
+      </div>
+      </div>
 
-      <div class="sec-title">Opening <span style="font-weight:500; color:rgba(27,24,54,0.5); text-transform:none; letter-spacing:0;">(lettered a, b, c...; SAA, quorum, silence, guests acknowledged)</span></div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Opening<span class="mm-sub">SAA, quorum, silence, guests</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmOpenList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="open">+ Add Opening Note</button>
+        </div>
+      </div>
 
-      <div class="sec-title">Happy Moments Sharing</div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Happy Moments Sharing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmHappyList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="happy">+ Add Happy Moment</button>
+        </div>
+      </div>
 
-      <div class="sec-title">Agenda of the Meeting</div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Agenda of the Meeting</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmAgendaList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="agenda">+ Add Agenda Item</button>
-
       <div class="row2" style="margin-top:16px;">
         <div><label>Apologies</label><textarea id="mmApologies" rows="2" placeholder="Apologies received from ... due to ..."></textarea></div>
         <div><label>Previous Minutes Approval</label><textarea id="mmPrevApproval" rows="2" placeholder="Minutes of meeting no. X were circulated and passed by members present."></textarea></div>
       </div>
+        </div>
+      </div>
 
-      <div class="sec-title">Meeting Discussions &amp; Decisions <span style="font-weight:500; color:rgba(27,24,54,0.5); text-transform:none; letter-spacing:0;">(numbered, one per topic)</span></div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Discussions &amp; Decisions<span class="mm-sub">numbered, one per topic</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmDiscList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="disc">+ Add Discussion Item</button>
+        </div>
+      </div>
 
-      <div class="sec-title">Remarks <span style="font-weight:500; color:rgba(27,24,54,0.5); text-transform:none; letter-spacing:0;">(guests / officials; ZRR, DRR, mentor)</span></div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Remarks<span class="mm-sub">guests / officials</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmRemarkList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="remark">+ Add Remark</button>
+        </div>
+      </div>
 
-      <div class="sec-title">Information Sharing</div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Information Sharing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div id="mmInfoList"></div>
       <button class="btn btn-ghost small" type="button" data-mmadd="info">+ Add Info Item</button>
-
-      <div class="row2" style="margin-top:16px;">
-        <div><label>Vote of Thanks</label><textarea id="mmThanks" rows="2" placeholder="Joint Secretary / SAA acknowledged the presence of..."></textarea></div>
-        <div><label>Sergeant-at-Arms Announcement</label><textarea id="mmSaa" rows="2" placeholder="Presented by Acting SAA Rtr. ..."></textarea></div>
+        </div>
       </div>
 
-      <div class="sec-title">Attendance</div>
-      <div class="row4">
-        <div><label>General Members</label><input type="number" id="mmAGen" value="0"></div>
-        <div><label>Board Members</label><input type="number" id="mmABoard" value="0"></div>
-        <div><label>Guests</label><input type="number" id="mmAGuest" value="0"></div>
-        <div><label>Visiting Rotaractors</label><input type="number" id="mmAVisRac" value="0"></div>
-      </div>
-      <div class="row4">
-        <div><label>Visiting Rotarians</label><input type="number" id="mmAVisRot" value="0"></div>
-        <div><label>District Officials</label><input type="number" id="mmADist" value="0"></div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Attendance</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
+      <div class="mm-att">
+        <div><label>General Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="-1" aria-label="Fewer general members">−</button><span class="mm-step-val" id="mmAGenVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="1" aria-label="More general members">+</button><input type="hidden" id="mmAGen" value="0"></div></div>
+        <div><label>Board Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="-1" aria-label="Fewer board members">−</button><span class="mm-step-val" id="mmABoardVal">0</span><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="1" aria-label="More board members">+</button><input type="hidden" id="mmABoard" value="0"></div></div>
+        <div><label>Guests</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="-1" aria-label="Fewer guests">−</button><span class="mm-step-val" id="mmAGuestVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="1" aria-label="More guests">+</button><input type="hidden" id="mmAGuest" value="0"></div></div>
+        <div><label>Visiting Rotaractors</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="-1" aria-label="Fewer visiting Rotaractors">−</button><span class="mm-step-val" id="mmAVisRacVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="1" aria-label="More visiting Rotaractors">+</button><input type="hidden" id="mmAVisRac" value="0"></div></div>
+        <div><label>Visiting Rotarians</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="-1" aria-label="Fewer visiting Rotarians">−</button><span class="mm-step-val" id="mmAVisRotVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="1" aria-label="More visiting Rotarians">+</button><input type="hidden" id="mmAVisRot" value="0"></div></div>
+        <div><label>District Officials</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmADist" data-d="-1" aria-label="Fewer district officials">−</button><span class="mm-step-val" id="mmADistVal">0</span><button type="button" class="mm-step-btn" data-step="mmADist" data-d="1" aria-label="More district officials">+</button><input type="hidden" id="mmADist" value="0"></div></div>
         <div><label>Special Sunshine</label><input type="text" id="mmSpecial" placeholder="Rs. 3000/- (name)"></div>
         <div><label>Total Sunshine Collected</label><input type="text" id="mmTotalSunshine" placeholder="Rs. 3300/-"></div>
       </div>
+        </div>
+      </div>
 
-      <div class="sec-title">Closing</div>
+      <div class="mm-sec" data-mmsec>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Closing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
       <div class="row2">
+        <div><label>Vote of Thanks</label><textarea id="mmThanks" rows="2" placeholder="Joint Secretary / SAA acknowledged the presence of..."></textarea></div>
+        <div><label>Sergeant-at-Arms Announcement</label><textarea id="mmSaa" rows="2" placeholder="Presented by Acting SAA Rtr. ..."></textarea></div>
+      </div>
+      <div class="row2" style="margin-top:16px;">
         <div><label>Next Meeting No. &amp; Date</label><input type="text" id="mmNext" placeholder="Meeting no. 675 will be held on ..."></div>
         <div><label>Adjourned At</label><input type="time" id="mmAdjourn"></div>
+      </div>
+        </div>
       </div>
 
       <div class="form-actions">
@@ -1009,8 +1158,17 @@
         <button class="btn btn-ghost" id="mmSaveBtn" type="button">Save Draft</button>
         <button class="btn btn-ghost" id="mmClearBtn" type="button">Clear Form</button>
       </div>
-      <h3 style="margin-top:30px;">Saved Minutes</h3>
-      <div class="proj-list" id="mmSavedList"></div>
+
+      <div class="mm-sec" data-mmsec style="margin-top:18px;">
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Saved Minutes</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <div class="mm-sec-body">
+          <div class="proj-list" id="mmSavedList"></div>
+        </div>
+      </div>
+    </div>
+    <div class="mm-sticky" aria-label="Minutes actions">
+      <button type="button" data-mmsticky="save">Save Draft</button>
+      <button type="button" class="primary" data-mmsticky="pdf">Download PDF</button>
     </div>
     </div>
 
@@ -1022,16 +1180,24 @@
         <div class="a-stat"><b id="txExpense">NRs 0</b><span>Total Expense</span></div>
         <div class="a-stat"><b id="txBalance">NRs 0</b><span>Balance</span></div>
       </div>
+      <div class="tx-type" role="tablist" aria-label="Entry type">
+        <button type="button" class="tx-chip active" data-type="income">＋ Income</button>
+        <button type="button" class="tx-chip expense" data-type="expense">－ Expense</button>
+      </div>
+      <input type="hidden" id="txType" value="income">
       <div class="field-row">
         <div><label for="txDate">Date</label><input type="date" id="txDate"></div>
-        <div><label for="txType">Type</label>
-          <select id="txType"><option value="income">Income</option><option value="expense">Expense</option></select>
-        </div>
+        <div><label for="txAmount">Amount (NRs)</label><input type="number" id="txAmount" inputmode="numeric" placeholder="0"></div>
       </div>
-      <div class="field-row">
-        <div><label for="txCategory">Category</label><input type="text" id="txCategory" placeholder="e.g. Project, Dues, Fundraiser, Admin"></div>
-        <div><label for="txAmount">Amount (NRs)</label><input type="number" id="txAmount" placeholder="0"></div>
+      <label>Category</label>
+      <div class="tx-cats" id="txCats">
+        <button type="button" class="tx-cat" data-cat="Dues">Dues</button>
+        <button type="button" class="tx-cat" data-cat="Project">Project</button>
+        <button type="button" class="tx-cat" data-cat="Fundraiser">Fundraiser</button>
+        <button type="button" class="tx-cat" data-cat="Admin">Admin</button>
+        <button type="button" class="tx-cat" data-cat="Other">Other…</button>
       </div>
+      <input type="text" id="txCategory" placeholder="Type your category…" style="display:none;">
       <label for="txDesc">Description</label>
       <input type="text" id="txDesc" placeholder="e.g. Blood donation banner printing">
       <div class="form-actions">
@@ -1039,12 +1205,8 @@
         <button class="btn btn-ghost" id="txCsvBtn" type="button">Export CSV</button>
         <button class="btn btn-ghost" id="txPdfBtn" type="button">Export PDF</button>
       </div>
-      <div class="a-table-scroll" style="margin-top:20px;">
-        <table class="a-table">
-          <thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th>Amount</th><th></th></tr></thead>
-          <tbody id="txTbody"></tbody>
-        </table>
-      </div>
+      <div class="tx-list-head"><span>Ledger</span><span id="txCount"></span></div>
+      <div class="tx-list" id="txList"><p class="no-projects">Loading…</p></div>
     </div>
     </div>
 
@@ -1580,6 +1742,7 @@ function switchView(name){
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
   document.querySelectorAll(".sb-item[data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === name));
   mobSyncActive(name);
+  document.body.classList.toggle("mm-on", name === "minutes");
   if(name === "district") districtAskHeight();
   if(window.innerWidth <= 900){ window.scrollTo(0, 0); }
 }
@@ -1891,6 +2054,15 @@ let baroDocuments = {};            // serious mode: { itemId: { name, data } }
 let baroQuickChecked = [];         // quick mode: ticked item ids
 let baroCriteria = [];
 let baroClubProjects = [];
+let baroOptionProjects = [];       // current-year (RY 2026-27) subset offered by the proof pickers
+// Portal (my.rotaract3292.org) report number carried inside district-synced project ids
+// ("<slug>-d3292-<portalId>"); "" for admin-entered projects. This replaces our locally
+// minted sequential project_code (SUKE-/BALK-...) in everything the Barometer displays.
+function baroPortalRef(idOrObj){
+  const id = (idOrObj && typeof idOrObj === "object") ? (idOrObj.id || "") : String(idOrObj || "");
+  const m = String(id).match(/-d3292-(\d+)$/);
+  return m ? "#" + m[1] : "";
+}
 let baroAutoIds = new Set();
 
 // Items that require pointing to at least one uploaded project as proof (serious mode only).
@@ -1916,6 +2088,9 @@ async function loadBarometer(){
       ZONE7_DB.getProjects(currentClub, { limit: 500, full: true })
     ]);
     baroClubProjects = projects;
+    // Proof pickers offer only this Rotaract year's projects (RY 2026-27 begins 1 Jul 2026);
+    // auto-checks further down still run over the full list.
+    baroOptionProjects = (projects || []).filter(p => String(p.date || "") >= "2026-07-01");
 
     const raw = row.checked_items || [];
     baroCheckedItems = [];
@@ -2071,12 +2246,17 @@ function renderBaroItem(item){
       : `<span class="baro-tag proj-tag">📎 Project required</span>`);
     if(needsDoc) badges.push(`<span class="baro-tag min-tag">📝 ${zone7Esc(BARO_DOC_LABEL[item.id] || "Document")} required</span>`);
 
+    // Current-year options, plus any already-linked older project so it stays visible and selectable.
+    const optSource = baroOptionProjects.slice();
+    linked.forEach(l => { if(!optSource.some(p => p.id === l.id)) optSource.push(l); });
+
     if(isMulti){
-      const optionsHtml = baroClubProjects.map(p => {
+      const optionsHtml = optSource.map(p => {
         const checked = linked.some(l => l.id === p.id);
+        const ref = baroPortalRef(p);
         return `<label class="baro-multi-item">
-          <input type="checkbox" class="baro-multi-check" data-id="${item.id}" data-pid="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code||'')}" ${checked?'checked':''}>
-${zone7Esc(p.project_code || '–')} · ${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}
+          <input type="checkbox" class="baro-multi-check" data-id="${item.id}" data-pid="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code || p.code || '')}" ${checked?'checked':''}>
+${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}
         </label>`;
       }).join("");
       bodyExtra += `
@@ -2088,9 +2268,10 @@ ${zone7Esc(p.project_code || '–')} · ${zone7Esc(p.title)}${p.date ? ' ('+p.da
           <div class="baro-multi-list">${optionsHtml || '<span class="a-empty">No projects uploaded yet.</span>'}</div>
         </div>`;
     } else {
-      const opts = baroClubProjects.map(p =>
-        `<option value="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code||'')}">${zone7Esc(p.project_code || '–')} · ${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}</option>`
-      ).join("");
+      const opts = optSource.map(p => {
+        const ref = baroPortalRef(p);
+        return `<option value="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code || p.code || '')}">${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}</option>`;
+      }).join("");
       bodyExtra += `
         <select class="baro-proj-select${linked.length?' linked':''}" data-id="${item.id}">
           <option value="">– select the project that fulfils this –</option>
@@ -2122,7 +2303,7 @@ ${zone7Esc(p.project_code || '–')} · ${zone7Esc(p.title)}${p.date ? ' ('+p.da
       </div>
       <div class="baro-meta-col">
         <span class="baro-pts">${item.points} pt${item.points>1?'s':''}</span>
-        ${linked.length ? `<span class="baro-codes">${linked.map(l=>zone7Esc(l.code||'–')).join(', ')}</span>` : `<span class="baro-verifier">${zone7Esc(item.verifier)}</span>`}
+        ${linked.some(l => baroPortalRef(l)) ? `<span class="baro-codes">${linked.map(l=>baroPortalRef(l)).filter(Boolean).map(zone7Esc).join(', ')}</span>` : `<span class="baro-verifier">${zone7Esc(item.verifier)}</span>`}
       </div>
     </div>
   `;
@@ -2280,7 +2461,7 @@ document.getElementById("baroPdfBtn").addEventListener("click", () => {
       const doc = baroMode === 'quick' ? null : baroDocuments[item.id];
       const done = allChecked.has(item.id);
       const proof = [
-        linked.length ? `📎 ${linked.map(l=>zone7Esc(l.code||l.title)).join(', ')}` : '',
+        linked.length ? `📎 ${linked.map(l=>zone7Esc(baroPortalRef(l) || l.title)).join(', ')}` : '',
         doc ? `📝 ${zone7Esc(doc.name)}` : ''
       ].filter(Boolean).join('<br>');
       return `
@@ -2339,106 +2520,175 @@ document.getElementById("baroPdfBtn").addEventListener("click", () => {
 let _clubChart = null, _categoryChart = null, _trendChart = null;
 const CHART_PALETTE = ["#E11A6E","#A80F52","#F2A900","#1B1836","#8a6300","#1c8a4d","#3a3170","#c2185b","#5b4fd1","#d9822b"];
 
+let _anCache = null;
+function anRYStart(dateStr){
+  if(!dateStr) return null;
+  const d = new Date(dateStr);
+  if(isNaN(d)) return null;
+  return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+}
+function anRYLabel(start){ return `${start}-${String(start + 1).slice(2)}`; }
+function anNum(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
+function anFmt(n){ return Math.round(n).toLocaleString("en-US"); }
+function anCurrentRY(){ const n = new Date(); return n.getMonth() >= 6 ? n.getFullYear() : n.getFullYear() - 1; }
+function anSum(rows, field){ return rows.reduce((s, p) => s + anNum(p[field]), 0); }
+
 async function loadAnalytics(){
-  const statsEl = document.getElementById("analyticsStats");
-  const { rows: all, total } = await ZONE7_DB.getAllProjects({ withCount: true });
-
-  // --- per-club counts ---
-  const counts = {};
-  Object.keys(CLUB_DIRECTORY).forEach(s => { counts[s] = 0; });
-  all.forEach(p => { if(counts[p.club_slug] !== undefined) counts[p.club_slug]++; });
-  const events = await ZONE7_DB.getEvents();
-
-  statsEl.innerHTML = `
-    <div class="a-stat"><b>${total ?? all.length}</b><span>Total Projects, Zone-wide</span></div>
-    <div class="a-stat"><b>${counts[currentClub] || 0}</b><span>Your Club's Projects</span></div>
-    <div class="a-stat"><b>${events.length}</b><span>Zone Events Posted</span></div>
-  `;
-
-  if(typeof Chart === "undefined"){
-    document.querySelectorAll(".a-chart-card").forEach(c => c.style.display = "none");
-    return;
-  }
-  try {
-
-  // --- Projects by Club: horizontal bar chart ---
-  const clubRows = Object.keys(CLUB_DIRECTORY)
-    .map(slug => ({ slug, name: CLUB_DIRECTORY[slug].name.replace('Rotaract Club of ',''), count: counts[slug] || 0 }))
-    .sort((a,b) => a.count - b.count); // ascending so highest bar lands at top visually
-  const clubColors = clubRows.map(r => r.slug === currentClub ? "#E11A6E" : "#A80F52");
-
-  if(_clubChart) _clubChart.destroy();
-  _clubChart = new Chart(document.getElementById("clubChart"), {
-    type: "bar",
-    data: {
-      labels: clubRows.map(r => r.name),
-      datasets: [{ data: clubRows.map(r => r.count), backgroundColor: clubColors, borderRadius: 6, barThickness: 18 }]
-    },
-    options: {
-      indexAxis: "y",
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display:false }, tooltip: { callbacks: { label: c => ` ${c.raw} project${c.raw===1?'':'s'}` } } },
-      scales: { x: { beginAtZero:true, ticks:{ precision:0 } } }
-    }
+  if(_anCache && _anCache.club === currentClub){ anRenderYear(); return; }
+  const { rows: all } = await ZONE7_DB.getAllProjects({ withCount: true });
+  const clubMode = !!CLUB_DIRECTORY[currentClub];
+  const mine = clubMode ? all.filter(p => p.club_slug === currentClub) : all;
+  const byYear = {};
+  let undated = 0;
+  mine.forEach(p => {
+    const ry = anRYStart(p.date);
+    if(ry === null){ undated++; return; }
+    (byYear[ry] = byYear[ry] || []).push(p);
   });
-
-  // --- Projects by Category: doughnut ---
-  const catCounts = {};
-  all.forEach(p => {
-    const c = (p.category || "").trim() || "Uncategorized";
-    catCounts[c] = (catCounts[c] || 0) + 1;
-  });
-  const catEntries = Object.entries(catCounts).sort((a,b) => b[1]-a[1]);
-
-  if(_categoryChart) _categoryChart.destroy();
-  if(catEntries.length){
-    _categoryChart = new Chart(document.getElementById("categoryChart"), {
-      type: "doughnut",
-      data: {
-        labels: catEntries.map(e => e[0]),
-        datasets: [{ data: catEntries.map(e => e[1]), backgroundColor: CHART_PALETTE, borderWidth: 2, borderColor: "#fff" }]
-      },
-      options: {
-        responsive: true, maintainAspectRatio: false,
-        plugins: { legend: { position: "bottom", labels: { boxWidth: 10, font: { size: 10 } } } }
-      }
-    });
-  }
-
-  // --- Monthly Trend: line chart, Rotary year Jul–Jun ---
-  const now = new Date();
-  const ryStartYear = now.getMonth() >= 6 ? now.getFullYear() : now.getFullYear() - 1;
-  const monthLabels = ["Jul","Aug","Sep","Oct","Nov","Dec","Jan","Feb","Mar","Apr","May","Jun"];
-  const monthCounts = new Array(12).fill(0);
-  all.forEach(p => {
-    if(!p.date) return;
-    const d = new Date(p.date);
-    if(isNaN(d)) return;
-    const y = d.getFullYear(), m = d.getMonth();
-    const idx = m >= 6 ? m - 6 : m + 6;
-    const yearForIdx = m >= 6 ? y : y - 1;
-    if(yearForIdx === ryStartYear) monthCounts[idx]++;
-  });
-
-  if(_trendChart) _trendChart.destroy();
-  _trendChart = new Chart(document.getElementById("trendChart"), {
-    type: "line",
-    data: {
-      labels: monthLabels.map((l,i) => `${l} ${i<6 ? ryStartYear : ryStartYear+1}`),
-      datasets: [{
-        data: monthCounts, borderColor: "#E11A6E", backgroundColor: "rgba(225,26,110,0.12)",
-        fill: true, tension: 0.35, pointRadius: 4, pointBackgroundColor: "#A80F52"
-      }]
-    },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: { legend: { display:false } },
-      scales: { y: { beginAtZero:true, ticks:{ precision:0 } } }
-    }
-  });
-  } catch(err){ console.warn("chart render failed:", err); }
+  const cur = anCurrentRY();
+  const years = Array.from(new Set([...Object.keys(byYear).map(Number), cur])).sort((a, b) => b - a);
+  _anCache = { club: currentClub, clubMode, all, mine, byYear, years, undated, sel: cur };
+  const title = document.getElementById("anTitle");
+  if(title && title.firstChild) title.firstChild.textContent = clubMode ? "Club Analytics " : "Zone 7 Analytics ";
+  anRenderPills();
+  anRenderYear();
 }
 
+function anRenderPills(){
+  const c = _anCache;
+  const cur = anCurrentRY();
+  const wrap = document.getElementById("anYears");
+  wrap.innerHTML = c.years.map(y =>
+    `<button type="button" class="an-year${y === c.sel ? " active" : ""}" data-ry="${y}" role="tab" aria-selected="${y === c.sel}">${anRYLabel(y)}${y === cur ? '<span class="an-cur">current</span>' : ""}</button>`
+  ).join("");
+  wrap.querySelectorAll(".an-year").forEach(b => b.addEventListener("click", () => {
+    _anCache.sel = Number(b.dataset.ry);
+    anRenderPills();
+    anRenderYear();
+  }));
+  const note = document.getElementById("anNote");
+  if(c.undated){
+    note.hidden = false;
+    note.textContent = `${c.undated} ${c.clubMode ? "of your club's" : "zone"} project${c.undated === 1 ? "" : "s"} ${c.undated === 1 ? "has" : "have"} no date — included in lifetime totals, but not in any single year.`;
+  } else {
+    note.hidden = true;
+  }
+}
+
+function anRenderYear(){
+  const c = _anCache;
+  if(!c) return;
+  const sel = c.sel, label = anRYLabel(sel);
+  const rows = c.byYear[sel] || [];
+  const zoneRows = c.all.filter(p => anRYStart(p.date) === sel);
+
+  document.getElementById("analyticsStats").innerHTML = `
+    <div class="a-stat"><b>${rows.length}</b><span>Projects in ${label}</span></div>
+    <div class="a-stat"><b>${anFmt(anSum(rows, "attendees"))}</b><span>Attendees reached</span></div>
+    <div class="a-stat"><b>${anFmt(anSum(rows, "volunteer_hours"))}</b><span>Volunteer hours</span></div>
+    <div class="a-stat"><b>${new Set(rows.map(p => { const d = new Date(p.date); return d.getMonth() >= 6 ? d.getMonth() - 6 : d.getMonth() + 6; })).size} / 12</b><span>Active months</span></div>`;
+
+  const share = document.getElementById("anShare");
+  share.hidden = false;
+  if(!c.clubMode){
+    share.innerHTML = `<b>${zoneRows.length}</b> project${zoneRows.length === 1 ? "" : "s"} across Zone 7 in ${label}, reaching <b>${anFmt(anSum(zoneRows, "attendees"))}</b> attendees.`;
+  } else if(!zoneRows.length){
+    share.innerHTML = `No zone projects are recorded for ${label} yet — every club starts this year at zero.`;
+  } else {
+    const perClub = {};
+    zoneRows.forEach(p => { perClub[p.club_slug] = (perClub[p.club_slug] || 0) + 1; });
+    const ranked = Object.entries(perClub).sort((a, b) => b[1] - a[1]);
+    const rank = ranked.findIndex(r => r[0] === currentClub) + 1;
+    const pct = Math.round(1000 * rows.length / zoneRows.length) / 10;
+    const standing = rank ? `rank <b>#${rank}</b> of ${ranked.length} active clubs` : "your club hasn't posted this year yet";
+    share.innerHTML = `In ${label}, your club ran <b>${rows.length} of ${zoneRows.length}</b> zone projects — <b>${pct}%</b> of everything on the zone calendar, ${standing}.`;
+  }
+
+  document.getElementById("anTrendTitle").textContent = `Monthly rhythm · ${label}`;
+  const wrap = document.getElementById("anTrendWrap"), empty = document.getElementById("anTrendEmpty");
+  if(_trendChart){ _trendChart.destroy(); _trendChart = null; }
+  if(typeof Chart === "undefined" || !rows.length){
+    wrap.style.display = "none";
+    empty.hidden = false;
+    empty.textContent = rows.length ? "Charts couldn't load right now — the numbers above and below are unaffected." : `No projects recorded in ${label} yet.`;
+  } else {
+    wrap.style.display = "";
+    empty.hidden = true;
+    const monthLabels = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
+    const monthCounts = new Array(12).fill(0);
+    rows.forEach(p => {
+      const d = new Date(p.date);
+      monthCounts[d.getMonth() >= 6 ? d.getMonth() - 6 : d.getMonth() + 6]++;
+    });
+    const dk = document.documentElement.classList.contains("dark");
+    try {
+      _trendChart = new Chart(document.getElementById("trendChart"), {
+        type: "bar",
+        data: {
+          labels: monthLabels.map((l, i) => `${l} ${i < 6 ? sel : sel + 1}`),
+          datasets: [{
+            data: monthCounts, backgroundColor: "#E11A6E", hoverBackgroundColor: "#A80F52",
+            borderRadius: 6, maxBarThickness: 44
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: x => ` ${x.raw} project${x.raw === 1 ? "" : "s"}` } }
+          },
+          scales: {
+            y: { beginAtZero: true, ticks: { precision: 0, color: dk ? "#CBC9DE" : "rgba(27,24,54,.55)" }, grid: { color: dk ? "rgba(233,231,247,.08)" : "rgba(27,24,54,.07)" } },
+            x: { ticks: { color: dk ? "#CBC9DE" : "rgba(27,24,54,.55)" }, grid: { display: false } }
+          }
+        }
+      });
+    } catch(err){ console.warn("chart render failed:", err); }
+  }
+
+  document.getElementById("anCatTitle").textContent = `Where the work went · ${label}`;
+  const catsEl = document.getElementById("anCats");
+  const cc = {};
+  rows.forEach(p => { const t = (p.category || "").trim() || "Uncategorized"; cc[t] = (cc[t] || 0) + 1; });
+  const ents = Object.entries(cc).sort((a, b) => b[1] - a[1]);
+  if(!ents.length){
+    catsEl.innerHTML = `<p class="an-empty">Nothing recorded in ${label} yet.</p>`;
+  } else {
+    const top = ents.slice(0, 6);
+    const rest = ents.slice(6);
+    if(rest.length) top.push(["Other", rest.reduce((s, e) => s + e[1], 0)]);
+    const max = top[0][1];
+    catsEl.innerHTML = top.map(([name, n]) => `
+      <div class="an-cat"><span class="an-catname" title="${zone7Esc(name)}">${zone7Esc(name)}</span>
+      <div class="an-catbar"><div class="an-catfill" style="width:${Math.max(4, Math.round(100 * n / max))}%"></div></div>
+      <span class="an-catnum">${n}</span></div>`).join("");
+  }
+
+  const lifeEl = document.getElementById("anLife");
+  const datedYears = Object.keys(c.byYear).map(Number).sort((a, b) => b - a);
+  if(!datedYears.length){
+    lifeEl.innerHTML = `<p class="an-empty">No dated projects yet — your club's history will appear here.</p>`;
+  } else {
+    let bestY = datedYears[0];
+    datedYears.forEach(y => { if(c.byYear[y].length > c.byYear[bestY].length) bestY = y; });
+    lifeEl.innerHTML = datedYears.map(y => {
+      const r = c.byYear[y];
+      const z = c.all.filter(p => anRYStart(p.date) === y).length;
+      const pct = z ? Math.round(1000 * r.length / z) / 10 : 0;
+      return `<button type="button" class="an-life-row${y === sel ? " active" : ""}" data-ry="${y}" aria-label="Show ${anRYLabel(y)}">
+        <span>${anRYLabel(y)}${y === bestY && datedYears.length > 1 ? '<span class="an-best">most active</span>' : ""}</span>
+        <span>${r.length}</span><span>${anFmt(anSum(r, "attendees"))}</span><span>${anFmt(anSum(r, "volunteer_hours"))}</span><span>${pct}%</span></button>`;
+    }).join("");
+    lifeEl.querySelectorAll(".an-life-row").forEach(b => b.addEventListener("click", () => {
+      _anCache.sel = Number(b.dataset.ry);
+      anRenderPills();
+      anRenderYear();
+    }));
+  }
+  document.getElementById("anLifeTotal").textContent = datedYears.length
+    ? `Since ${datedYears[datedYears.length - 1]} — ${c.mine.length} project${c.mine.length === 1 ? "" : "s"} · ${anFmt(anSum(c.mine, "attendees"))} attendees · ${anFmt(anSum(c.mine, "volunteer_hours"))} volunteer hours${c.undated ? ` · ${c.undated} undated included in these totals` : ""}.`
+    : "";
+}
 if(currentClub && CLUB_DIRECTORY[currentClub]){
   enterDashboard(currentClub); // fire and forget — function is async internally
 }
@@ -2584,7 +2834,7 @@ async function loadProjectIntoForm(id){
   document.getElementById("editingBannerText").textContent = `Editing: ${p.title}`;
   banner.style.display = "flex";
 
-  const formPanel = document.getElementById("formTitle").closest(".panel");
+  const formPanel = document.getElementById("formTitle").closest(".panel") || document.getElementById("view-projects");
   switchView("projects");
   window.scrollTo({top: formPanel.offsetTop - 90, behavior:'smooth'});
 }
@@ -3173,6 +3423,7 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   currentClub = null;
   document.getElementById("dashboard").style.display = "none";
   document.body.classList.remove("has-sidebar");
+  document.body.classList.remove("mm-on");
   document.getElementById("loginView").style.display = "flex";
   document.getElementById("password").value = "";
   document.getElementById("zonalPassword").value = "";
@@ -3326,9 +3577,57 @@ document.querySelectorAll("[data-mmadd]").forEach(btn => btn.addEventListener("c
   else { mmStrLists[k].push(""); renderMMStrList(k); }
 }));
 
+function mmSyncSteppers(){
+  ["mmAGen","mmABoard","mmAGuest","mmAVisRac","mmAVisRot","mmADist"].forEach(id => {
+    const inp = document.getElementById(id), val = document.getElementById(id + "Val");
+    if(inp && val) val.textContent = inp.value || "0";
+  });
+}
+document.querySelectorAll(".mm-step-btn[data-step]").forEach(btn => btn.addEventListener("click", () => {
+  const inp = document.getElementById(btn.dataset.step);
+  const val = document.getElementById(btn.dataset.step + "Val");
+  if(!inp) return;
+  const next = Math.max(0, (parseInt(inp.value, 10) || 0) + Number(btn.dataset.d));
+  inp.value = next;
+  if(val) val.textContent = next;
+}));
+function mmInitSections(){
+  document.querySelectorAll("[data-mmsec]").forEach(sec => {
+    const head = sec.querySelector(".mm-sec-head");
+    if(!head || head.dataset.bound) return;
+    head.dataset.bound = "1";
+    head.addEventListener("click", () => {
+      const open = sec.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  });
+  // Letterhead is saved once — keep it tucked away when it already has content.
+  const sponsor = document.getElementById("mmSponsor");
+  const letterheadSec = document.querySelectorAll("[data-mmsec]")[0];
+  if(sponsor && sponsor.value.trim() && letterheadSec){
+    letterheadSec.classList.remove("open");
+    const head = letterheadSec.querySelector(".mm-sec-head");
+    if(head) head.setAttribute("aria-expanded", "false");
+  }
+  document.querySelectorAll("[data-mmsticky]").forEach(btn => {
+    if(btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.mmsticky === "pdf" ? "mmPdfBtn" : "mmSaveBtn");
+      if(target) target.click();
+    });
+  });
+  // .view keeps an entrance-animation transform, which would trap position:fixed —
+  // park the sticky bar on <body> like the tab bar, shown only via body.mm-on.
+  const sticky = document.querySelector(".mm-sticky");
+  if(sticky && sticky.parentElement !== document.body) document.body.appendChild(sticky);
+  mmSyncSteppers();
+}
+
 async function loadMinutesPanel(){
   await renderMMSaved();
   await prefillMMLetterhead();
+  mmInitSections();
 }
 
 async function prefillMMLetterhead(){
@@ -3413,6 +3712,7 @@ function fillMM(id, m){
   mmThanks.value=m.thanks||""; mmSaa.value=m.saa||"";
   mmAGen.value=m.aGen||0; mmABoard.value=m.aBoard||0; mmAGuest.value=m.aGuest||0; mmAVisRac.value=m.aVisRac||0; mmAVisRot.value=m.aVisRot||0; mmADist.value=m.aDist||0;
   mmSpecial.value=m.sSpecial||""; mmTotalSunshine.value=m.sTotal||""; mmNext.value=m.next||""; mmAdjourn.value=m.adjourn||"";
+  mmSyncSteppers();
 }
 document.getElementById("mmClearBtn").addEventListener("click", () => { fillMM(null, {}); prefillMMLetterhead(); });
 document.getElementById("mmSaveBtn").addEventListener("click", async () => {
@@ -3542,13 +3842,20 @@ document.getElementById("mmPdfBtn").addEventListener("click", () => {
 /* ---- Treasury ---- */
 async function renderLedger(){
   const tx = await ZONE7_DB.getTransactions(currentClub);
-  document.getElementById("txTbody").innerHTML = tx.length ? tx.map(t => `
-    <tr>
-      <td>${zone7Esc(t.date)}</td><td>${zone7Esc(t.type)}</td><td>${zone7Esc(t.category)}</td><td>${zone7Esc(t.description)}</td>
-      <td>${t.type==='income'?'+':'-'}NRs ${Number(t.amount||0).toLocaleString()}</td>
-      <td><button class="btn btn-danger" data-del="${zone7Esc(t.id)}" style="padding:5px 9px; font-size:.72rem;">✕</button></td>
-    </tr>`).join("") : `<tr><td colspan="6" class="no-projects">No entries yet.</td></tr>`;
-  document.querySelectorAll("#txTbody [data-del]").forEach(btn => btn.addEventListener("click", async () => {
+  const dateEl = document.getElementById("txDate");
+  if(dateEl && !dateEl.value) dateEl.value = new Date().toISOString().slice(0, 10);
+  const listEl = document.getElementById("txList");
+  document.getElementById("txCount").textContent = tx.length ? `${tx.length} entr${tx.length === 1 ? "y" : "ies"}` : "";
+  listEl.innerHTML = tx.length ? tx.map(t => `
+    <div class="tx-row">
+      <div class="tx-main">
+        <div class="tx-desc">${zone7Esc(t.description || "—")}</div>
+        <div class="tx-meta">${zone7Esc(t.date || "—")} · ${zone7Esc(t.category || "Uncategorized")}</div>
+      </div>
+      <div class="tx-amt ${t.type === "income" ? "in" : "out"}">${t.type === "income" ? "+" : "−"}NRs ${Number(t.amount || 0).toLocaleString()}</div>
+      <button type="button" class="tx-del" data-del="${zone7Esc(t.id)}" aria-label="Delete entry">✕</button>
+    </div>`).join("") : `<p class="no-projects">No entries yet. Add your first income or expense above.</p>`;
+  listEl.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", async () => {
     await ZONE7_DB.deleteTransaction(btn.dataset.del);
     showToast("Entry deleted");
     renderLedger();
@@ -3560,6 +3867,23 @@ async function renderLedger(){
   document.getElementById("txBalance").textContent = "NRs "+(income-expense).toLocaleString();
   return tx;
 }
+document.querySelectorAll(".tx-chip").forEach(chip => chip.addEventListener("click", () => {
+  document.querySelectorAll(".tx-chip").forEach(c => c.classList.toggle("active", c === chip));
+  document.getElementById("txType").value = chip.dataset.type;
+}));
+function txResetCats(){
+  document.querySelectorAll(".tx-cat").forEach(c => c.classList.remove("active"));
+  const cat = document.getElementById("txCategory");
+  cat.value = "";
+  cat.style.display = "none";
+}
+document.querySelectorAll(".tx-cat").forEach(chip => chip.addEventListener("click", () => {
+  const isOther = chip.dataset.cat === "Other";
+  document.querySelectorAll(".tx-cat").forEach(c => c.classList.toggle("active", c === chip));
+  const cat = document.getElementById("txCategory");
+  if(isOther){ cat.style.display = ""; cat.value = ""; cat.focus(); }
+  else { cat.style.display = "none"; cat.value = chip.dataset.cat; }
+}));
 document.getElementById("txAddBtn").addEventListener("click", async () => {
   const amount = Number(document.getElementById("txAmount").value);
   if(!amount) return showToast("Enter an amount.");
@@ -3569,6 +3893,8 @@ document.getElementById("txAddBtn").addEventListener("click", async () => {
       category:document.getElementById("txCategory").value, desc:document.getElementById("txDesc").value, amount
     });
     ["txDate","txAmount","txCategory","txDesc"].forEach(id => document.getElementById(id).value = "");
+    txResetCats();
+    document.getElementById("txDate").value = new Date().toISOString().slice(0, 10);
     showToast("Entry added ✓");
     renderLedger();
   } catch(err){
@@ -3630,6 +3956,24 @@ html.dark .de-file .ic{color:rgba(233,231,247,.85)}
 html.dark .jr-count{background:rgba(255,255,255,.2); color:#fff}
 html.dark .baro-doc-upload,html.dark .baro-minutes-upload{color:rgba(233,231,247,.6)}
 html.dark .baro-doc-upload:hover,html.dark .baro-minutes-upload:hover{color:#F179A9; border-color:var(--magenta)}
+html.dark .admin-sidebar .sb-label{color:rgba(233,231,247,.5)}
+html.dark .tx-chip{background:#1A1730; color:rgba(233,231,247,.65)}
+html.dark .tx-chip.active[data-type="income"]{background:#1c8a4d; color:#fff}
+html.dark .tx-chip.active[data-type="expense"]{background:var(--magenta-deep); color:#fff}
+html.dark .tx-cat{background:#1A1730; color:rgba(233,231,247,.7)}
+html.dark .tx-cat.active{background:var(--magenta-deep); color:#fff; border-color:transparent}
+html.dark .tx-amt.in{color:#7ED9A2}
+html.dark .tx-list-head,html.dark .tx-meta{color:rgba(233,231,247,.55)}
+html.dark .mm-step-btn{background:#1A1730}
+html.dark .mm-sec-head .mm-sub{color:rgba(233,231,247,.5)}
+html.dark .mm-sticky button{background:#1F1C38; border-color:var(--line); color:var(--ink)}
+html.dark .mm-sticky button.primary{background:var(--magenta-deep); color:#fff}
+html.dark .an-year{background:#1A1730; color:rgba(233,231,247,.65)}
+html.dark .an-year.active{background:var(--magenta-deep); color:#fff}
+html.dark .an-note,html.dark .an-empty{color:rgba(233,231,247,.55)}
+html.dark .an-life-head{color:rgba(233,231,247,.5)}
+html.dark .an-life-total{color:rgba(233,231,247,.65)}
+html.dark .an-life-row.active{background:rgba(225,26,110,.18); border-color:rgba(225,26,110,.4)}
 html.dark .impact-grid{background:#1A1730;border-color:var(--line)}
 html.dark .unit-wrap input[type="number"]::placeholder{color:rgba(233,231,247,.45)}
 html.dark .unit-wrap input[type="number"]{color:var(--ink)}

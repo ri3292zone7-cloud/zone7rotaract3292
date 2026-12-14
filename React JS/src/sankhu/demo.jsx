@@ -14,6 +14,7 @@ import {
   Users
 } from 'lucide-react';
 import { CLUB, BOARD, PROJECTS, STATS, GOALS, FACTS } from './data';
+import useLiveProfile, { GOAL_LABEL } from '../lib/useLiveProfile';
 import './demo.css';
 
 const ORB_GRADS = [
@@ -86,14 +87,14 @@ function Avatar({ name, photo, grad, className = '', text = '' }) {
 
 /* ---------------------------------------------------------------- hero --- */
 
-function Hero() {
+function Hero({ vision }) {
   return (
     <header className="relative w-full overflow-hidden pt-10 pb-20 sm:pt-14 sm:pb-24">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-8 lg:grid-cols-[1.1fr_0.9fr] lg:gap-10">
         <div className="relative z-10">
           <span className="clay-card inline-flex items-center gap-2 rounded-[20px] bg-clay-card/70 px-4 py-2 text-[0.72rem] font-bold tracking-[0.18em] uppercase backdrop-blur-xl">
             <BookOpen className="size-3.5 text-clay-pink" strokeWidth={2.5} />
-            {CLUB.identity} · Vision “{CLUB.vision}”
+            {CLUB.identity} · Vision “{vision}”
           </span>
           <h1 className="clay-display mt-7 text-5xl leading-[1.05] font-black tracking-tight text-clay-ink sm:text-6xl md:text-7xl lg:text-8xl">
             Sankhu
@@ -205,15 +206,16 @@ function StatsBand() {
 
 /* -------------------------------------------------------------- board ---- */
 
-function Board() {
-  const president = BOARD[0];
-  const officers = BOARD.slice(1);
+function Board({ board }) {
+  const list = board && board.length ? board : BOARD;
+  const president = list[0];
+  const officers = list.slice(1);
   return (
     <section id="board" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
         <SectionHead
           kicker="The people"
-          title="Nineteen faces, one board."
+          title={`${list.length} faces, one board.`}
           sub={`From the president’s seat to every chair — the ${CLUB.short} team that plans, funds and delivers the year.`}
         />
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -228,10 +230,10 @@ function Board() {
                 text="3.5rem"
               />
               <div className="mt-auto">
-                <p className="text-xs font-bold tracking-[0.18em] uppercase text-clay-pink">President · RY 2026–27</p>
+                <p className="text-xs font-bold tracking-[0.18em] uppercase text-clay-pink">{president.role || 'President'} · RY 2026–27</p>
                 <h3 className="clay-display mt-2 text-2xl font-extrabold text-clay-ink sm:text-3xl">{president.name}</h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-clay-mut sm:text-base">
-                  Leading {CLUB.short} through its vision of a {CLUB.vision.toLowerCase()} — one Wednesday evening at a time.
+                  Leading {CLUB.short} — one Wednesday evening at a time.
                 </p>
               </div>
             </div>
@@ -261,7 +263,7 @@ function Board() {
 
 /* ------------------------------------------------------------- projects --- */
 
-function Projects() {
+function Projects({ vision }) {
   return (
     <section id="projects" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-8">
@@ -306,7 +308,7 @@ function Projects() {
             <div>
               <p className="text-[0.72rem] font-bold tracking-[0.2em] uppercase text-white/70">The vision</p>
               <h3 className="clay-display mt-3 text-3xl leading-tight font-black sm:text-4xl">
-                “{CLUB.vision}”
+                “{vision}”
               </h3>
               <p className="mt-4 max-w-md text-base leading-relaxed text-white/85">
                 Every project leads back to learning — through health, infrastructure and new skills for the
@@ -328,7 +330,8 @@ function Projects() {
 
 /* ------------------------------------------------------------- about ----- */
 
-function About() {
+function About({ goals }) {
+  const goalList = goals && goals.length ? goals : GOALS;
   return (
     <section id="about" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-2 lg:gap-16">
@@ -360,7 +363,7 @@ function About() {
           <div className="clay-card rounded-[40px] bg-clay-card/70 p-7 backdrop-blur-xl sm:p-8">
             <p className="text-[0.72rem] font-bold tracking-[0.2em] uppercase text-clay-acc">Goals on record</p>
             <ul className="mt-4 space-y-3">
-              {GOALS.map((g) => (
+              {goalList.map((g) => (
                 <li key={g.t} className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-3 text-base font-semibold text-clay-ink">
                     <span className={`clay-orb grid size-6 shrink-0 place-items-center rounded-full bg-linear-to-br ${ORB_GRADS[2]}`}>
@@ -368,7 +371,7 @@ function About() {
                     </span>
                     {g.t}
                   </span>
-                  <span className="rounded-[14px] bg-clay-acc/10 px-3 py-1 text-xs font-bold text-clay-acc">{g.s}</span>
+                  <span className="rounded-[14px] bg-clay-acc/10 px-3 py-1 text-xs font-bold text-clay-acc">{GOAL_LABEL[g.s] || g.s}</span>
                 </li>
               ))}
             </ul>
@@ -471,14 +474,18 @@ function Footer() {
 /* ---------------------------------------------------------------- app ----- */
 
 function App() {
+  const profile = useLiveProfile('sankhu');
+  const vision = profile?.vision || CLUB.vision;
+  const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : BOARD;
+  const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
   return (
     <div className="min-h-screen bg-clay-canvas font-sans text-clay-ink antialiased">
       <Blobs />
-      <Hero />
+      <Hero vision={vision} />
       <StatsBand />
-      <Board />
-      <Projects />
-      <About />
+      <Board board={board} />
+      <Projects vision={vision} />
+      <About goals={goals} />
       <Meetup />
       <Footer />
     </div>

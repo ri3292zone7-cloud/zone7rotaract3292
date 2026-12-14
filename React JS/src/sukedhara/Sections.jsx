@@ -3,6 +3,7 @@ import { ArrowRight, AtSign, CalendarDays, Compass, Globe2, HandHeart, Mail, Map
 import Reveal from './Reveal';
 import { QUICK_FACTS } from './photos';
 import { CLUB, STATS } from './data';
+import { GOAL_LABEL } from '../lib/useLiveProfile';
 
 const GOAL_ICONS = [Users, Globe2, ShieldCheck, Compass];
 const TINTS = ['bg-plum', 'bg-rose', 'bg-gold', 'bg-mint'];
@@ -74,13 +75,13 @@ const FEATURE_SHOT = {
   caption: 'Saturday fellowship · Baneshwar'
 };
 
-export function AboutSection() {
+export function AboutSection({ vision }) {
   return (
     <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_1fr]">
       <Reveal>
         <blockquote className="suk-shadow-pink rounded-tl-2xl rounded-tr-2xl rounded-br-2xl rounded-bl-none border-2 border-ink bg-white p-6 text-xl leading-relaxed font-semibold text-ink md:p-8 md:text-2xl">
           <span className="text-plum">“</span>
-          {CLUB.vision}
+          {vision}
           <span className="text-plum">”</span>
         </blockquote>
         <p className="mt-6 leading-relaxed text-mut">{CLUB.about}</p>
@@ -131,10 +132,13 @@ export function QuickFacts() {
   );
 }
 
-export function GoalsSection() {
+export function GoalsSection({ goals }) {
+  const goalList = goals && goals.length
+    ? goals.map((g) => ({ title: g.t, body: g.body || '', s: g.s }))
+    : CLUB.goals;
   return (
     <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-      {CLUB.goals.map((g, i) => {
+      {goalList.map((g, i) => {
         const Icon = GOAL_ICONS[i % GOAL_ICONS.length];
         const tint = TINTS[i % 4];
         const num = NUM_TINTS[i % 4];
@@ -149,16 +153,16 @@ export function GoalsSection() {
                 0{i + 1}
               </span>
               <h3 className="mt-2 font-display text-xl font-bold text-ink">{g.title}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-mut">{g.body}</p>
+              {g.body && <p className="mt-2 flex-1 text-sm leading-relaxed text-mut">{g.body}</p>}
               <div className="mt-4 h-3 rounded-full border-2 border-ink bg-mut/15" aria-hidden="true">
-                <div className={`suk-shimmer h-full w-2/5 rounded-full ${tint}`} />
+                <div className={`suk-shimmer h-full rounded-full ${tint}`} style={{ width: g.s === 'completed' || g.s === 'canceled' ? '100%' : '40%' }} />
               </div>
               <span className="mt-3 inline-flex items-center gap-2 text-xs font-bold text-mint uppercase">
                 <span className="relative flex size-3">
                   <span className={`absolute inline-flex size-full animate-ping rounded-full ${tint} opacity-60`} />
                   <span className={`relative inline-flex size-3 rounded-full border-2 border-ink ${tint}`} />
                 </span>
-                In progress
+                {GOAL_LABEL[g.s] || 'In progress'}
               </span>
             </article>
           </Reveal>

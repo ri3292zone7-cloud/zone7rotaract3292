@@ -8,6 +8,7 @@ import { Lightbox, ProjectsTimeline, SaturdaySection, VoicesStrip, useLightbox }
 import { BoardSection, PresidentsRail } from './Leadership';
 import { AboutSection, GoalsSection, MeetupSection, QuickFacts } from './Sections';
 import { CLUB, STATS } from './data';
+import useLiveProfile from '../lib/useLiveProfile';
 import { LOGOS } from './photos';
 import './demo.css';
 
@@ -314,6 +315,12 @@ function Footer() {
 
 function App() {
   const calm = usePrefersReducedMotion();
+  const profile = useLiveProfile('sukedhara');
+  const vision = profile?.vision || CLUB.vision;
+  const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : null;
+  const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : null;
+  const goalCount = goals ? goals.length : (CLUB.goals ? CLUB.goals.length : 0);
+  const boardCount = board ? board.length : 13;
   const gearRef = useRef(null);
   const gearBoxRef = useRef(null);
   const { box, openGallery, close, step } = useLightbox();
@@ -358,7 +365,7 @@ function App() {
         title="Welcome to Sukedhara."
         sub={`${CLUB.identity} since ${CLUB.foundedDisplay} — registered, sponsored, and still logging every single event.`}
       >
-        <AboutSection />
+        <AboutSection vision={vision} />
         <div className="mt-12">
           <QuickFacts />
         </div>
@@ -367,11 +374,11 @@ function App() {
       <Band
         id="promises"
         kicker="Promises"
-        title="Four promises, in progress."
-        sub="Member engagement · partnerships · governance · leadership."
+        title={`${goalCount} promise${goalCount === 1 ? '' : 's'}, in progress.`}
+        sub={`${goalCount} goals on record for RY 2026–27.`}
         className="bg-mut/60"
       >
-        <GoalsSection />
+        <GoalsSection goals={goals} />
       </Band>
 
       <section id="board" className="suk-slide relative w-full scroll-mt-24 py-16 md:py-24">
@@ -380,13 +387,13 @@ function App() {
             <span className="text-rose">✦</span> The people
           </p>
           <h2 className="mt-5 max-w-3xl font-display text-3xl font-extrabold text-ink md:text-6xl">
-            Thirteen faces, one club.
+            {boardCount} faces, one club.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-mut md:text-lg">
             Officers who plan, fund, film and fetch — the president at the head, everyone else hot on her heels.
           </p>
           <div className="mt-10">
-            <BoardSection />
+            <BoardSection board={board} />
           </div>
         </div>
       </section>

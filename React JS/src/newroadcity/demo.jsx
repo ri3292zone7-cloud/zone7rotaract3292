@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AtSign, ArrowDown, ArrowRight, ChevronDown, Circle, Mail, Quote, Square, Triangle } from 'lucide-react';
 import { CLUB, BOARD, PROJECTS, STATS, FACTS } from './data';
+import useLiveProfile from '../lib/useLiveProfile';
 import './demo.css';
 
 /* ------------------------------------------------------------------ deco -- */
@@ -152,9 +153,11 @@ const ROLE_TINTS = {
   'IPP · Club Service Chair': 'bg-paper text-ink'
 };
 
-function BoardSection() {
-  const president = BOARD[0];
-  const officers = BOARD.slice(1);
+function BoardSection({ board }) {
+  const source = board && board.length ? board : BOARD;
+  const list = source.map((m) => ({ name: m.name, role: m.role, img: m.img || m.photo || '' }));
+  const president = list[0];
+  const officers = list.slice(1);
   return (
     <section id="board" className="w-full scroll-mt-24 border-b-4 border-ink py-16 md:py-24">
       <div className="mx-auto max-w-7xl px-4 md:px-8">
@@ -162,7 +165,7 @@ function BoardSection() {
           <span className="size-2 rotate-45 bg-red" /> The board
         </span>
         <h2 className="bau-headline mt-6 text-ink">
-          Eight officers.
+          {list.length} officers.
           <br />
           One club<span className="text-blue">.</span>
         </h2>
@@ -405,12 +408,14 @@ function Footer() {
 /* ---------------------------------------------------------------- app ----- */
 
 function App() {
+  const profile = useLiveProfile('newroadcity');
+  const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : BOARD;
   return (
     <div id="top" className="min-h-screen bg-canvas font-sans text-ink antialiased">
       <Hero />
       <Ticker />
       <NumbersBand />
-      <BoardSection />
+      <BoardSection board={board} />
       <ProjectsSection />
       <AboutSection />
       <JoinSection />

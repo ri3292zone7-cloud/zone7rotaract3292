@@ -38,6 +38,31 @@ Repair mode ignores the watermark and leaves it untouched; it re-fetches each
 report by id, rehosts its media within the same budget ladder, and upserts.
 An audit run (`district-audit.yml`) prints the ids missing from Supabase.
 
+## Club profiles: mission / vision / goals / BOD (`sync_clubs.py`)
+
+```powershell
+python3 sync_clubs.py --dry-run   # report only, writes nothing
+python3 sync_clubs.py             # apply
+```
+
+Runs nightly right after the project sync (own workflow step,
+`continue-on-error`, so it can never block project imports). Sources
+(verified live 2026-12-14): roster `GET /software/api/clubsList`, each
+club's profile page `/software/clubs/{id}` (vision + goals timeline),
+and `GET /software/api/membersList?query[ZoneID]=7` (designations +
+portraits). Merge is **fill-missing-only**: anything a club already has
+on the website (about, vision, goals, board names/roles/photos) is
+never overwritten; the portal fills blanks, creates rows for clubs
+with none, and fills a missing board photo by normalized-name match.
+Portal-hosted photos are rehosted into Supabase storage
+(`project-images/board/…`) because the portal serves them with a
+same-site CORP header that browsers block cross-site — use
+`python3 sync_clubs.py --rehost-only` to repair photo URLs without a
+portal login (images are public GETs server-side). Merge rules are
+unit-tested in `test_sync_clubs.py`. Note: local api-anything sessions
+expire within hours; GitHub Actions re-logs-in with env credentials
+every run, so the schedule is unaffected.
+
 ## Audit: compare the portal with Supabase (read-only)
 
 `.github/workflows/district-audit.yml` walks every Zone VII page and reports,

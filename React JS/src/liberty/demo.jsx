@@ -16,6 +16,7 @@ import {
   Users
 } from 'lucide-react';
 import { CLUB, BOARD, PEOPLE, PROJECTS, STATS, GOALS, FACTS } from './data';
+import useLiveProfile from '../lib/useLiveProfile';
 import './demo.css';
 
 const NOISE_SVG =
@@ -298,7 +299,9 @@ function Portrait({ name, photo }) {
   );
 }
 
-function BoardSection() {
+function BoardSection({ board }) {
+  const list = board && board.length ? board : BOARD.length ? BOARD : PEOPLE;
+  const usingPeople = !(board && board.length) && !BOARD.length;
   return (
     <section id="board" className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto max-w-[72rem] px-6 md:px-12">
@@ -308,7 +311,7 @@ function BoardSection() {
           sub={`Eight chairs, one crew — the faces that plan, fund and deliver every mission. Real portraits and names land here from the official record; the slots below stand ready.`}
         />
         <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {(BOARD.length ? BOARD : PEOPLE).map((p, i) => (
+          {list.map((p, i) => (
             <article
               key={`${p.role}-${i}`}
               className="ind-lift group relative overflow-hidden rounded-[16px] bg-[var(--color-ind-bg)] shadow-[var(--shadow-card)] md:rounded-[20px]"
@@ -329,7 +332,7 @@ function BoardSection() {
             </article>
           ))}
         </div>
-        {!BOARD.length && (
+        {usingPeople && (
           <p className="ind-label mt-8 rounded-lg bg-[var(--color-ind-bg)] px-4 py-3 text-[var(--color-ind-mut-text)] shadow-[var(--shadow-card)]">
             ▶ Names &amp; portraits are published at the{' '}
             <a href="/liberty/official" className="text-[#ff4757] underline underline-offset-4">
@@ -397,7 +400,8 @@ function Projects() {
 
 /* --------------------------------------------------------------- about ----- */
 
-function About() {
+function About({ vision, goals }) {
+  const goalList = goals && goals.length ? goals : GOALS;
   return (
     <section id="about" className="w-full scroll-mt-24 py-16 md:py-24">
       <div className="mx-auto grid max-w-[72rem] grid-cols-1 gap-8 px-6 md:px-12 lg:grid-cols-2 lg:gap-10">
@@ -419,7 +423,7 @@ function About() {
                 <Target className="size-4" strokeWidth={2} /> CORE VISION
               </p>
               <p className="ind-scanline relative mt-3 rounded-lg bg-[#0e1014] p-4 font-mono text-sm leading-relaxed text-[#cfd6e4]">
-                {CLUB.vision}
+                {vision}
               </p>
             </Card>
           </div>
@@ -445,10 +449,10 @@ function About() {
 
           <Card>
             <p className="ind-label flex items-center gap-2 text-[var(--color-ind-accent)]">
-              <Target className="size-4" strokeWidth={2} /> 7 ACTIVE GOALS
+              <Target className="size-4" strokeWidth={2} /> {goalList.length} ACTIVE GOALS
             </p>
             <div className="mt-4 grid grid-cols-1 gap-3">
-              {GOALS.map((g, i) => (
+              {goalList.map((g, i) => (
                 <div key={g.t} className="flex items-start gap-3 rounded-lg bg-[var(--color-ind-panel)] px-4 py-3 shadow-[var(--shadow-recessed)]">
                   <Led color="bg-[#22c55e]" glow="shadow-[0_0_6px_rgba(34,197,94,1)]" />
                   <p className="text-sm leading-relaxed font-medium text-[var(--color-ind-ink)]">
@@ -539,14 +543,18 @@ function Footer() {
 /* ---------------------------------------------------------------- app ------ */
 
 function App() {
+  const profile = useLiveProfile('liberty');
+  const vision = profile?.vision || CLUB.vision;
+  const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : null;
+  const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
   return (
     <div className="min-h-screen bg-ind-bg font-sans text-ind-ink antialiased">
       <Noise />
       <Hero />
       <StatsStrip />
-      <BoardSection />
+      <BoardSection board={board} />
       <Projects />
-      <About />
+      <About vision={vision} goals={goals} />
       <Cta />
       <Footer />
     </div>

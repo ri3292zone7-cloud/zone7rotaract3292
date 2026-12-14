@@ -7,8 +7,10 @@ const CHIP_TINTS = ['bg-plum text-white', 'bg-mint text-ink', 'bg-gold text-ink'
 
 /* The board, photo-first: president anchors the grid at 2×2, everyone else
  * gets a large sticker portrait. Only the president is bigger. */
-export function BoardSection() {
-  const [president, ...rest] = BOARD_FULL;
+export function BoardSection({ board }) {
+  const source = board && board.length ? board : BOARD_FULL;
+  const list = source.map((m) => ({ name: m.name, role: m.role, img: m.img || m.photo || '' }));
+  const [president, ...rest] = list;
   return (
     <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
       <Reveal className="col-span-2 row-span-2">

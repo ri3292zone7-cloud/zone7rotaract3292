@@ -1,0 +1,195 @@
+"""Unit tests for sync_clubs' fill-missing-only merge policy."""
+import unittest
+
+import sync_clubs as sc
+
+
+def portal(**kw):
+    base = {"portal_id": 1, "name": "Rotaract Club of Sankhu", "zone": "Zone VII",
+            "vision": "", "goals": [], "bod": []}
+    base.update(kw)
+    return base
+
+
+class DirectoryTests(unittest.TestCase):
+    def test_parses_nine_clubs(self):
+        d = sc.load_directory()
+        self.assertEqual(len(d), 9)
+        self.assertEqual(d["sankhu"], "Rotaract Club of Sankhu")
+
+    def test_slug_matching(self):
+        d = sc.load_directory()
+        self.assertEqual(sc.slug_for_portal_name("RAC New Road City Kathmandu", d), "newroadcity")
+        self.assertEqual(sc.slug_for_portal_name("Rotaract Club of Kathmandu Height", d), "kathmanduheight")
+        self.assertEqual(sc.slug_for_portal_name("RAC Sukedhara", d), "sukedhara")
+        self.assertIsNone(sc.slug_for_portal_name("Rotaract Club of Nowhere", d))
+
+
+class MergeTests(unittest.TestCase):
+    def test_new_row_created_from_portal(self):
+        p = portal(vision="To serve",
+                   goals=[{"t": "G1", "s": "inprogress"}],
+                   bod=[{"name": "Asha", "role": "President", "photo": "http://x/a.jpg"}])
+        row, changes = sc.merge_profile(None, p, "sankhu")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["vision"], "To serve")
+        self.assertEqual(len(row["board"]), 1)
+        self.assertTrue(any("board" in c for c in changes))
+
+    def test_never_overwrites_existing_fields(self):
+        existing = {"board": [{"name": "Asha", "role": "President", "photo": "team/asha.jpg"}],
+                    "about": "Website about", "vision": "Website vision",
+                    "goals": [{"t": "Mine", "s": "completed"}]}
+        p = portal(vision="Portal vision",
+                   goals=[{"t": "Theirs", "s": "inprogress"}],
+                   bod=[{"name": "Asha", "role": "Secretary", "photo": "http://portal/new.jpg"}])
+        row, changes = sc.merge_profile(existing, p, "sankhu")
+        self.assertIsNone(row)
+        self.assertEqual(changes, [])
+
+    def test_fills_blanks_only(self):
+        existing = {"board": [], "about": "", "vision": "", "goals": []}
+        p = portal(vision="V", goals=[{"t": "G", "s": "inprogress"}],
+                   bod=[{"name": "B", "role": "Secretary", "photo": ""}])
+        row, changes = sc.merge_profile(existing, p, "sankhu")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["vision"], "V")
+        self.assertEqual(len(row["board"]), 1)
+
+    def test_photo_fill_by_normalized_name(self):
+        existing = {"board": [{"name": "rtr. Asha  Sharma", "role": "President", "photo": ""}],
+                    "about": "x", "vision": "y", "goals": [{"t": "g", "s": "inprogress"}]}
+        p = portal(bod=[{"name": "Asha Sharma", "role": "President", "photo": "http://p/a.jpg"}])
+        row, changes = sc.merge_profile(existing, p, "sankhu")
+        self.assertIsNotNone(row)
+        self.assertEqual(row["board"][0]["photo"], "http://p/a.jpg")
+        self.assertEqual(row["board"][0]["role"], "President")  # untouched
+
+    def test_photo_never_overwritten(self):
+        existing = {"board": [{"name": "Asha", "role": "President", "photo": "team/a.jpg"}],
+                    "about": "x", "vision": "y", "goals": [{"t": "g", "s": "inprogress"}]}
+        p = portal(bod=[{"name": "Asha", "role": "President", "photo": "http://p/other.jpg"}])
+        row, _ = sc.merge_profile(existing, p, "sankhu")
+        self.assertIsNone(row)
+
+
+PROFILE_FIXTURE = """
+<html><body>
+<div>Club Vision: Literate Sankhu Total Goals 3 In Progress 2 Completed 0 Canceled 1</div>
+<div class="kt-list-timeline__items">
+  <div class="kt-list-timeline__item">
+    <span class="kt-list-timeline__badge"></span>
+    <span class="kt-list-timeline__text font-weight-light">Support Literacy mission
+      <span class="kt-badge kt-badge--info kt-badge--inline">IN PROGRESS 0%</span></span>
+  </div>
+  <div class="kt-list-timeline__item">
+    <span class="kt-list-timeline__badge"></span>
+    <span class="kt-list-timeline__text font-weight-light">Old goal
+      <span class="kt-badge kt-badge--danger kt-badge--inline">CANCELED</span></span>
+  </div>
+  <div class="kt-list-timeline__item">
+    <span class="kt-list-timeline__badge"></span>
+    <span class="kt-list-timeline__text font-weight-light">Done thing
+      <span class="kt-badge kt-badge--success kt-badge--inline">COMPLETED 100%</span></span>
+  </div>
+</div>
+</body></html>
+"""
+
+
+class ParseTests(unittest.TestCase):
+    def test_parse_profile_html(self):
+        got = sc.parse_profile_html(PROFILE_FIXTURE)
+        self.assertEqual(got["vision"], "Literate Sankhu")
+        self.assertEqual(got["goals"], [
+            {"t": "Support Literacy mission", "s": "inprogress"},
+            {"t": "Old goal", "s": "canceled"},
+            {"t": "Done thing", "s": "completed"},
+        ])
+
+    def test_normalize_bod_filters_plain_members_and_disabled(self):
+        rows = [
+            {"name": "Rtr. Asha", "designation": "President", "profile_image": "http://x/a.jpg", "status": "Enabled"},
+            {"name": "Rtr. Ben", "designation": "Club Member", "profile_image": "", "status": "Enabled"},
+            {"name": "Rtr. Cid", "designation": "Secretary", "profile_image": "", "status": "Disabled"},
+            {"name": "Rtr. Dee", "designation": "", "profile_image": "", "status": "Enabled"},
+        ]
+        got = sc.normalize_bod(rows)
+        self.assertEqual(got, [{"name": "Rtr. Asha", "role": "President", "photo": "http://x/a.jpg"}])
+
+    def test_zone_exactness(self):
+        self.assertTrue(sc.is_zone7("Zone VII"))
+        self.assertTrue(sc.is_zone7("Zone 7"))
+        self.assertTrue(sc.is_zone7(7))
+        self.assertFalse(sc.is_zone7("Zone VIII"))
+        self.assertFalse(sc.is_zone7("Zone XIII"))
+        self.assertIsNone(sc.is_zone7(""))
+        self.assertIsNone(sc.is_zone7(None))
+
+
+class BuildUpdatesTests(unittest.TestCase):
+    def test_skips_other_zones_and_reports_unmatched(self):
+        directory = sc.load_directory()
+        rows = [
+            {"id": 1, "name": "RAC Sankhu", "zone": "Zone VII"},
+            {"id": 2, "name": "Rotaract Club of Elsewhere", "zone": "Zone I"},
+            {"id": 3, "name": "Rotaract Club of Nowhere", "zone": "Zone VII"},
+        ]
+        updates, report = sc.build_updates(
+            rows, {}, directory,
+            profile_fetcher=lambda _id: {"vision": "V7", "goals": []},
+            members_by_slug={},
+        )
+        self.assertEqual([u["club_slug"] for u in updates], ["sankhu"])
+        self.assertTrue(any("UNMATCHED" in r for r in report))
+
+    def test_old_duplicate_cannot_shadow_real_club(self):
+        directory = sc.load_directory()
+        rows = [
+            {"id": 42, "name": "RAC Baneshwor (OLD)", "zone": "Zone VII"},
+            {"id": 170, "name": "RAC Baneshwor", "zone": "Zone VII"},
+        ]
+        seen = []
+
+        def fake_profile(pid):
+            seen.append(pid)
+            return {"vision": f"Vision-{pid}", "goals": []}
+
+        updates, report = sc.build_updates(rows, {}, directory, fake_profile, {})
+        self.assertEqual([u["club_slug"] for u in updates], ["baneshwor"])
+        self.assertEqual(updates[0]["vision"], "Vision-170")  # exact match won
+        self.assertTrue(any("duplicate" in r for r in report))
+
+
+class RehostTests(unittest.TestCase):
+    def test_rehost_replaces_portal_urls_only(self):
+        uploaded = {}
+
+        def fake_fetch(url):
+            return b"imgbytes", "image/jpeg"
+
+        def fake_upload(path, data, ctype):
+            uploaded[path] = data
+
+        row = {"club_slug": "sankhu", "board": [
+            {"name": "Rtr. Asha Sharma", "role": "President",
+             "photo": "https://my.rotaract3292.org/storage/profile_images/x.jpg"},
+            {"name": "Ben", "role": "Secretary", "photo": "team/ben.jpg"},
+            {"name": "Cid", "role": "Treasurer", "photo": ""},
+        ]}
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch, _upload=fake_upload)
+        self.assertEqual(n, 1)
+        self.assertTrue(new_row["board"][0]["photo"].startswith(
+            "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/sankhu-ashasharma.jpg"))
+        self.assertEqual(new_row["board"][1]["photo"], "team/ben.jpg")
+        self.assertEqual(new_row["board"][2]["photo"], "")
+        self.assertEqual(list(uploaded), ["board/sankhu-ashasharma.jpg"])
+
+    def test_portal_host_detection(self):
+        self.assertTrue(sc.is_portal_photo("https://my.rotaract3292.org/storage/x.jpg"))
+        self.assertFalse(sc.is_portal_photo("https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/x.jpg"))
+        self.assertFalse(sc.is_portal_photo("team/x.jpg"))
+
+
+if __name__ == "__main__":
+    unittest.main()

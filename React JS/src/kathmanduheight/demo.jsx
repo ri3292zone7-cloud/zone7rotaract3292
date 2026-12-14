@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   AtSign,
@@ -23,6 +23,34 @@ function initialsOf(name) {
     .join('')
     .toUpperCase();
 }
+
+/* Live club profile (vision/goals/board) from Supabase via zone7-data.js.
+   Falls back to the static snapshot in data.js when unavailable. */
+function useLiveProfile() {
+  const [profile, setProfile] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      try {
+        // zone7-data.js declares ZONE7_DB as a lexical (const) global, so
+        // window.ZONE7_DB is undefined — reference the bare global guarded.
+        const db = typeof ZONE7_DB !== 'undefined' ? ZONE7_DB : window.ZONE7_DB;
+        if (db?.getClubProfile) {
+          const p = await db.getClubProfile('kathmanduheight');
+          if (alive && p) setProfile(p);
+        }
+      } catch {
+        /* static fallback stays */
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, []);
+  return profile;
+}
+
+const GOAL_LABEL = { inprogress: 'In progress', completed: 'Completed', canceled: 'Canceled' };
 
 /* -------------------------------------------------------------- shared ---- */
 
@@ -64,7 +92,7 @@ function Avatar({ name, photo, className = '', text = '' }) {
 
 /* ---------------------------------------------------------------- hero --- */
 
-function Hero() {
+function Hero({ vision }) {
   return (
     <header className="relative w-full overflow-hidden pt-10 pb-16 sm:pt-14 sm:pb-24">
       {/* ambient raised/inset blobs */}
@@ -76,7 +104,7 @@ function Hero() {
         <div className="relative z-10">
           <span className="neu-raised-sm inline-flex items-center gap-2 rounded-2xl bg-neu-surface px-4 py-2 text-[0.72rem] font-bold tracking-[0.18em] uppercase">
             <Mountain className="size-3.5 text-neu-teal" strokeWidth={2.5} />
-            {CLUB.identity} · Vision “{CLUB.vision}”
+            {CLUB.identity} · Vision “{vision}”
           </span>
           <h1 className="neu-display mt-7 text-5xl leading-[1.05] font-extrabold tracking-tight text-neu-ink sm:text-6xl md:text-7xl lg:text-8xl">
             Kathmandu
@@ -187,8 +215,9 @@ function StatsBand() {
 
 /* ------------------------------------------------------------- board ----- */
 
-function Board() {
-  if (!BOARD || BOARD.length === 0) {
+function Board({ board }) {
+  const list = board && board.length ? board : BOARD;
+  if (!list || list.length === 0) {
     return (
       <section id="board" className="w-full scroll-mt-24 py-16 sm:py-24">
         <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -214,8 +243,8 @@ function Board() {
     );
   }
 
-  const president = BOARD[0];
-  const officers = BOARD.slice(1);
+  const president = list[0];
+  const officers = list.slice(1);
   return (
     <section id="board" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -234,11 +263,10 @@ function Board() {
                 text="3rem"
               />
               <div className="mt-auto">
-                <p className="text-xs font-bold tracking-[0.18em] uppercase text-neu-teal">President · RY 2026–27</p>
+                <p className="text-xs font-bold tracking-[0.18em] uppercase text-neu-teal">{president.role || 'President'} · RY 2026–27</p>
                 <h3 className="neu-display mt-2 text-2xl font-extrabold text-neu-ink sm:text-3xl">{president.name}</h3>
                 <p className="mt-2 max-w-md text-sm leading-relaxed text-neu-mut sm:text-base">
-                  Leading {CLUB.short} through its vision of growing competent leaders — one Saturday morning at a
-                  time.
+                  Leading {CLUB.short} through its vision — one Saturday morning at a time.
                 </p>
               </div>
             </div>
@@ -262,7 +290,7 @@ function Board() {
 
 /* ------------------------------------------------------------- projects --- */
 
-function Projects() {
+function Projects({ vision }) {
   return (
     <section id="projects" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto max-w-7xl px-6 sm:px-8">
@@ -307,7 +335,7 @@ function Projects() {
             <div>
               <p className="text-[0.72rem] font-bold tracking-[0.2em] uppercase text-neu-mut">The vision</p>
               <h3 className="neu-display mt-3 text-3xl leading-tight font-extrabold text-neu-ink sm:text-4xl">
-                “{CLUB.vision}”
+                “{vision}”
               </h3>
               <p className="mt-4 max-w-md text-base leading-relaxed text-neu-mut">
                 Every project builds leaders — through service, partnership and learning across Kathmandu and beyond.
@@ -326,7 +354,8 @@ function Projects() {
 
 /* ------------------------------------------------------------- about ----- */
 
-function About() {
+function About({ goals }) {
+  const goalList = goals && goals.length ? goals : GOALS;
   return (
     <section id="about" className="w-full scroll-mt-24 py-16 sm:py-24">
       <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-6 sm:px-8 lg:grid-cols-2 lg:gap-16">
@@ -358,7 +387,7 @@ function About() {
           <div className="neu-raised rounded-[2rem] bg-neu-surface p-7 sm:p-8">
             <p className="text-[0.72rem] font-bold tracking-[0.2em] uppercase text-neu-acc">Goals on record</p>
             <ul className="mt-4 space-y-3">
-              {GOALS.map((g) => (
+              {goalList.map((g) => (
                 <li key={g.t} className="flex items-center justify-between gap-4">
                   <span className="flex items-center gap-3 text-base font-semibold text-neu-ink">
                     <span className="neu-pressed-sm grid size-6 shrink-0 place-items-center rounded-full bg-neu-surface">
@@ -366,7 +395,7 @@ function About() {
                     </span>
                     {g.t}
                   </span>
-                  <span className="rounded-2xl bg-neu-acc/10 px-3 py-1 text-xs font-bold text-neu-acc">{g.s}</span>
+                  <span className="rounded-2xl bg-neu-acc/10 px-3 py-1 text-xs font-bold text-neu-acc">{GOAL_LABEL[g.s] || g.s}</span>
                 </li>
               ))}
             </ul>
@@ -472,13 +501,17 @@ function Footer() {
 /* ---------------------------------------------------------------- app ----- */
 
 function App() {
+  const profile = useLiveProfile();
+  const vision = profile?.vision || CLUB.vision;
+  const board = profile && Array.isArray(profile.board) && profile.board.length ? profile.board : BOARD;
+  const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
   return (
     <div className="min-h-screen bg-neu-bg font-sans text-neu-ink antialiased">
-      <Hero />
+      <Hero vision={vision} />
       <StatsBand />
-      <Projects />
-      <About />
-      <Board />
+      <Projects vision={vision} />
+      <About goals={goals} />
+      <Board board={board} />
       <Meetup />
       <Footer />
     </div>

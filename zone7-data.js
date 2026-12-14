@@ -412,7 +412,7 @@ const ZONE7_DB = {
         const cached = zone7CacheGet("all_" + limit, 180000);
         if(cached){ this._allCache = cached; return cached; }
       }
-      const res = await fetch(`${REST_URL}?select=id,club_slug,title,category,date,cover,updated&order=updated.desc&limit=${limit}&offset=${offset}`, {
+      const res = await fetch(`${REST_URL}?select=id,club_slug,title,category,date,cover,attendees,volunteer_hours,updated&order=updated.desc&limit=${limit}&offset=${offset}`, {
         headers: withCount ? { ...REST_HEADERS, "Prefer": "count=exact" } : REST_HEADERS
       });
       if(!res.ok) throw new Error("Fetch failed: " + res.status);
