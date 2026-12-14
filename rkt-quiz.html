@@ -69,8 +69,11 @@
     text-align:left; transition:transform .2s, box-shadow .2s, border-color .2s; position:relative; overflow:hidden;
   }
   .mode-card::before{content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--magenta), var(--gold)); opacity:0; transition:opacity .2s;}
+  .mode-card::after{content:"\2197"; position:absolute; top:16px; right:18px; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800; color:rgba(27,24,54,.42); background:rgba(27,24,54,.05); transition:background .2s, color .2s, transform .2s;}
   .mode-card:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(27,24,54,.1); border-color:rgba(225,26,110,.25);}
   .mode-card:hover::before{opacity:1;}
+  .mode-card:hover::after,.mode-card:focus-visible::after{background:var(--magenta); color:#fff; transform:translateY(-2px);}
+  .mode-card:focus-visible{outline:3px solid var(--magenta); outline-offset:3px;}
   .mode-ico{width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background:rgba(225,26,110,.08); margin-bottom:16px;}
   .mode-card h3{font-size:1.12rem; margin-bottom:6px;}
   .mode-card p{font-size:0.86rem; color:rgba(27,24,54,0.62); line-height:1.55; margin-bottom:12px;}
@@ -78,12 +81,43 @@
   .meta-chip{font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; padding:5px 12px; border-radius:100px; background:rgba(27,24,54,0.06); color:rgba(27,24,54,0.65);}
   .meta-chip.hot{background:rgba(242,169,0,0.16); color:#8a6200;}
 
-  .panel{display:none; margin-bottom:70px;}
-  .panel.active{display:block;}
-
-  .p-head{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
-  .p-back{background:transparent; border:1.5px solid var(--line); color:var(--ink); border-radius:100px; padding:9px 18px; font-weight:700; font-size:0.82rem; cursor:pointer; transition:all .15s;}
-  .p-back:hover{border-color:var(--magenta); color:var(--magenta-deep);}
+  /* Focus overlay — a mode opens as a floating sheet over the blurred page,
+     so its content owns the screen until you press Back. */
+  .panel{
+    position:fixed; inset:0; z-index:300; display:none;
+    padding:clamp(10px, 3vh, 30px) clamp(10px, 3vw, 30px);
+    background:rgba(21,18,42,.52);
+    -webkit-backdrop-filter:blur(16px) saturate(1.15);
+    backdrop-filter:blur(16px) saturate(1.15);
+  }
+  .panel.active{display:flex; align-items:center; justify-content:center; animation:panelFade .2s ease both;}
+  .panel::before,.panel::after{content:""; position:fixed; border-radius:50%; pointer-events:none;}
+  .panel::before{top:-160px; right:-120px; width:420px; height:420px; background:radial-gradient(circle, rgba(225,26,110,.32), transparent 70%);}
+  .panel::after{bottom:-180px; left:-140px; width:440px; height:440px; background:radial-gradient(circle, rgba(242,169,0,.26), transparent 70%);}
+  .p-shell{
+    position:relative; width:min(820px,100%); max-height:min(88vh,880px); max-height:min(88dvh,880px);
+    display:flex; flex-direction:column; overflow:hidden;
+    background:var(--paper); border:1px solid rgba(255,255,255,.55); border-radius:26px;
+    box-shadow:0 40px 110px rgba(8,6,24,.5), 0 1px 0 rgba(255,255,255,.7) inset;
+    animation:shellIn .26s cubic-bezier(.2,.8,.25,1) both; outline:none;
+  }
+  .p-shell::before{content:""; flex:none; height:5px; background:linear-gradient(90deg, var(--magenta), var(--gold));}
+  .p-head{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0));}
+  .p-title{display:flex; align-items:center; gap:12px; min-width:0;}
+  .p-ico{width:42px; height:42px; flex:none; border-radius:14px; display:grid; place-items:center; font-size:1.28rem; background:rgba(225,26,110,.09);}
+  .p-name{font-family:'Poppins'; font-weight:800; font-size:1.05rem; letter-spacing:-.01em; line-height:1.2; display:block;}
+  .p-hint{display:block; margin-top:3px; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(27,24,54,.42);}
+  .p-back{background:#fff; border:1.5px solid var(--line); color:var(--ink); border-radius:100px; padding:9px 18px; font-weight:800; font-size:0.82rem; cursor:pointer; transition:all .15s; flex:none;}
+  .p-back:hover{border-color:var(--magenta); color:var(--magenta-deep); transform:translateX(-2px);}
+  .p-back:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
+  .p-body{padding:18px 22px 22px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(27,24,54,.25) transparent;}
+  .p-body::-webkit-scrollbar{width:10px;}
+  .p-body::-webkit-scrollbar-thumb{background:rgba(27,24,54,.18); border-radius:100px; border:3px solid var(--paper);}
+  .p-body > .chip-row{margin-bottom:14px;}
+  html.quiz-lock{overflow:hidden;}
+  @keyframes panelFade{from{opacity:0} to{opacity:1}}
+  @keyframes shellIn{from{opacity:0; transform:translateY(16px) scale(.978)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){ .panel.active, .p-shell{animation:none;} }
 
   .chip-row{display:flex; gap:8px; flex-wrap:wrap;}
   .chip{
@@ -93,16 +127,16 @@
   .chip:hover{border-color:var(--magenta); color:var(--magenta-deep);}
   .chip.active{background:var(--ink); border-color:var(--ink); color:#fff;}
 
-  .stage{background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:30px; box-shadow:0 18px 50px rgba(27,24,54,.08);}
+  .stage{padding:0;}
 
   /* study deck */
-  .deck-tools{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
+  .deck-tools{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:12px;}
   .deck-count{font-size:0.82rem; font-weight:700; color:rgba(27,24,54,.55);}
-  .deck-progress{height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-bottom:22px;}
+  .deck-progress{height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-bottom:16px;}
   .deck-progress span{display:block; height:100%; background:linear-gradient(90deg, var(--magenta), var(--gold)); transition:width .25s;}
   .flash-card{
-    background:#fff; border:1.5px solid var(--line); border-radius:20px; min-height:230px; cursor:pointer;
-    display:flex; align-items:center; justify-content:center; text-align:center; padding:34px 30px;
+    background:#fff; border:1.5px solid var(--line); border-radius:20px; min-height:220px; cursor:pointer;
+    display:flex; align-items:center; justify-content:center; text-align:center; padding:30px 26px;
     transition:border-color .2s, transform .2s; position:relative;
   }
   .flash-card:hover{border-color:var(--magenta); transform:translateY(-2px);}
@@ -111,7 +145,7 @@
   .flash-card .f-q{font-family:'Poppins'; font-weight:700; font-size:clamp(1.05rem,2.2vw,1.35rem); line-height:1.45; max-width:640px;}
   .flash-card .f-a{font-size:1.05rem; font-weight:700; color:#1c8a4d; max-width:640px; line-height:1.5;}
   .flash-card .f-why{margin-top:10px; font-size:0.86rem; color:rgba(27,24,54,.62); max-width:640px; line-height:1.6;}
-  .deck-nav{display:flex; justify-content:center; gap:12px; margin-top:20px;}
+  .deck-nav{display:flex; justify-content:center; gap:12px; margin-top:16px;}
   .deck-nav button{background:var(--ink); color:#fff; border:none; border-radius:100px; padding:11px 22px; font-weight:800; font-size:0.85rem; cursor:pointer; transition:background .2s, transform .15s;}
   .deck-nav button:hover{background:var(--magenta-deep); transform:translateY(-1px);}
   .deck-nav button.ghost{background:transparent; color:var(--ink); border:1.5px solid var(--line);}
@@ -119,20 +153,20 @@
   .deck-nav button:disabled{opacity:.35; cursor:default; transform:none;}
 
   /* quiz */
-  .hud{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:18px;}
+  .hud{display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:14px;}
   .hud .hud-item{display:flex; align-items:center; gap:8px; font-weight:800; font-size:0.9rem;}
   .hud .hearts{font-size:1.05rem; letter-spacing:2px;}
   .hud .hearts .lost{opacity:.18; filter:grayscale(1);}
   .hud .streak{color:#8a6200; background:rgba(242,169,0,.14); padding:6px 14px; border-radius:100px; font-size:0.8rem;}
   .hud .points{color:var(--magenta-deep); font-size:0.95rem;}
   .q-progress{font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(27,24,54,.4); margin-bottom:8px;}
-  .q-bar{height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-bottom:24px;}
+  .q-bar{height:6px; border-radius:6px; background:var(--line); overflow:hidden; margin-bottom:18px;}
   .q-bar span{display:block; height:100%; background:linear-gradient(90deg, var(--magenta), var(--gold)); transition:width .3s;}
-  #qzQ h3{font-size:clamp(1.15rem,2.4vw,1.45rem); margin-bottom:22px; line-height:1.45;}
-  .q-opts{display:grid; gap:12px;}
+  #qzQ h3{font-size:clamp(1.15rem,2.4vw,1.45rem); margin-bottom:18px; line-height:1.45;}
+  .q-opts{display:grid; gap:10px;}
   .q-opt{
     text-align:left; font-size:0.92rem; font-weight:600; color:var(--ink);
-    background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:15px 18px; cursor:pointer;
+    background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:13px 16px; cursor:pointer;
     transition:border-color .15s, background .15s, transform .15s; display:flex; align-items:center; gap:14px;
   }
   .q-opt .letter{width:30px; height:30px; border-radius:50%; background:rgba(27,24,54,.06); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.8rem; flex-shrink:0; transition:background .15s;}
@@ -160,7 +194,7 @@
   .q-next:hover{background:var(--magenta-deep); transform:translateY(-1px);}
 
   /* result */
-  .result{display:none; text-align:center; padding:20px 0 8px;}
+  .result{display:none; text-align:center; padding:8px 0 4px;}
   .result.show{display:block; animation:rise .3s;}
   .ring{position:relative; width:150px; height:150px; margin:0 auto 18px;}
   .ring svg{transform:rotate(-90deg);}
@@ -193,7 +227,7 @@
   .sprint-score{font-size:1rem; font-weight:900; color:var(--magenta-deep);}
 
   /* confetti */
-  .confetti-wrap{position:fixed; inset:0; pointer-events:none; z-index:99; overflow:hidden;}
+  .confetti-wrap{position:fixed; inset:0; pointer-events:none; z-index:320; overflow:hidden;}
   .confetti{position:absolute; top:-12px; width:9px; height:14px; border-radius:2px; animation:fall linear forwards;}
   @keyframes fall{to{transform:translateY(110vh) rotate(720deg);}}
 
@@ -204,6 +238,21 @@
     .fig-card{margin-bottom:18px;}
     .modes{gap:10px; margin:18px 0 40px;}
     .mode-card{padding:18px;}
+    .mode-card::after{top:12px; right:14px; width:30px; height:30px; font-size:.85rem;}
+    .panel{padding:8px;}
+    .p-shell{max-height:calc(100dvh - 16px); border-radius:20px;}
+    .p-head{padding:10px 12px; gap:8px;}
+    .p-ico{width:38px; height:38px; border-radius:12px; font-size:1.15rem;}
+    .p-name{font-size:.98rem;}
+    .p-hint{display:none;}
+    .p-back{padding:9px 14px; font-size:.78rem;}
+    .p-body{padding:14px 14px 18px;}
+    .flash-card{min-height:190px; padding:28px 18px 30px;}
+    .flash-card .f-cat{top:14px; left:14px;}
+    .flash-card .f-flip{bottom:10px; right:14px;}
+    .deck-nav{gap:8px;}
+    .deck-nav button{padding:10px 16px;}
+    .kbd-hint{display:none;}
   }
 </style>
 </head>
@@ -234,19 +283,19 @@
     </div>
   </section>
   <div class="modes">
-    <button class="mode-card" id="modeStudy">
+    <button class="mode-card" id="modeStudy" aria-haspopup="dialog">
       <div class="mode-ico">📚</div>
       <h3>Study Deck</h3>
       <p>Flip through every fact like flashcards. Filter by topic, shuffle the order, and let the answer sink in before you are ever tested on it.</p>
       <div class="mode-meta"><span class="meta-chip" id="metaStudyCount"></span><span class="meta-chip">Tap to flip</span></div>
     </button>
-    <button class="mode-card" id="modeQuiz">
+    <button class="mode-card" id="modeQuiz" aria-haspopup="dialog">
       <div class="mode-ico">🎯</div>
       <h3>Quiz Challenge</h3>
       <p>Ten questions, three hearts, streak bonuses. Miss an answer and you will learn why, right there, before moving on.</p>
       <div class="mode-meta"><span class="meta-chip hot">❤️ 3 lives</span><span class="meta-chip">🔥 Streaks</span></div>
     </button>
-    <button class="mode-card" id="modeSprint">
+    <button class="mode-card" id="modeSprint" aria-haspopup="dialog">
       <div class="mode-ico">⚡</div>
       <h3>Acronym Sprint</h3>
       <p>Rotary loves initials. Decode them fast, one after another, before the timer runs out. Pure speed round.</p>
@@ -254,40 +303,59 @@
     </button>
   </div>
 
-  <div class="panel" id="panelStudy">
-    <div class="p-head">
-      <button class="p-back" data-back="study">← Back to modes</button>
-      <div class="chip-row" id="studyChips"></div>
-    </div>
-    <div class="stage">
-      <div class="deck-tools">
-        <span class="deck-count" id="deckCount"></span>
-        <div class="chip-row">
-          <button class="chip" id="shuffleBtn">🔀 Shuffle</button>
+  <div class="panel" id="panelStudy" role="dialog" aria-modal="true" aria-labelledby="pStudyTitle" aria-hidden="true">
+    <div class="p-shell" tabindex="-1">
+      <div class="p-head">
+        <div class="p-title">
+          <span class="p-ico" aria-hidden="true">📚</span>
+          <div>
+            <span class="p-name" id="pStudyTitle">Study Deck</span>
+            <span class="p-hint">Flashcards · filter · shuffle</span>
+          </div>
+        </div>
+        <button class="p-back" data-back="study" type="button" aria-label="Back to modes">← Back</button>
+      </div>
+      <div class="p-body">
+        <div class="chip-row" id="studyChips"></div>
+        <div class="stage">
+          <div class="deck-tools">
+            <span class="deck-count" id="deckCount"></span>
+            <div class="chip-row">
+              <button class="chip" id="shuffleBtn">🔀 Shuffle</button>
+            </div>
+          </div>
+          <div class="deck-progress"><span id="deckBar"></span></div>
+          <div class="flash-card" id="flashCard">
+            <span class="f-cat" id="fCat"></span>
+            <span class="f-flip">tap to flip · space</span>
+            <div id="fFront" class="f-q"></div>
+            <div id="fBack" style="display:none"></div>
+          </div>
+          <div class="deck-nav">
+            <button class="ghost" id="cardPrev">← Previous</button>
+            <button id="cardNext">Next →</button>
+          </div>
+          <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> flip</div>
         </div>
       </div>
-      <div class="deck-progress"><span id="deckBar"></span></div>
-      <div class="flash-card" id="flashCard">
-        <span class="f-cat" id="fCat"></span>
-        <span class="f-flip">tap to flip · space</span>
-        <div id="fFront" class="f-q"></div>
-        <div id="fBack" style="display:none"></div>
-      </div>
-      <div class="deck-nav">
-        <button class="ghost" id="cardPrev">← Previous</button>
-        <button id="cardNext">Next →</button>
-      </div>
-      <div class="kbd-hint"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>space</kbd> flip</div>
     </div>
   </div>
 
-  <div class="panel" id="panelQuiz">
-    <div class="p-head">
-      <button class="p-back" data-back="quiz">← Back to modes</button>
-      <div class="chip-row" id="quizChips"></div>
-    </div>
-    <div class="stage">
-      <div id="qzSetup">
+  <div class="panel" id="panelQuiz" role="dialog" aria-modal="true" aria-labelledby="pQuizTitle" aria-hidden="true">
+    <div class="p-shell" tabindex="-1">
+      <div class="p-head">
+        <div class="p-title">
+          <span class="p-ico" aria-hidden="true">🎯</span>
+          <div>
+            <span class="p-name" id="pQuizTitle">Quiz Challenge</span>
+            <span class="p-hint">10 questions · 3 hearts · streaks</span>
+          </div>
+        </div>
+        <button class="p-back" data-back="quiz" type="button" aria-label="Back to modes">← Back</button>
+      </div>
+      <div class="p-body">
+        <div class="stage">
+          <div id="qzSetup">
         <h3 style="font-size:1.25rem; margin-bottom:8px;">Pick your battlefield.</h3>
         <p style="font-size:0.9rem; color:rgba(27,24,54,.6); margin-bottom:22px; line-height:1.6;">Choose one topic for a focused run, or take the full mix. Ten questions either way, drawn fresh from the bank.</p>
         <div class="chip-row" style="margin-bottom:24px;" id="qzTopicRow"></div>
@@ -333,15 +401,26 @@
           <a class="btn ghost" href="/join">Join a club</a>
         </div>
       </div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div class="panel" id="panelSprint">
-    <div class="p-head">
-      <button class="p-back" data-back="sprint">← Back to modes</button>
-    </div>
-    <div class="stage">
-      <div id="spSetup">
+  <div class="panel" id="panelSprint" role="dialog" aria-modal="true" aria-labelledby="pSprintTitle" aria-hidden="true">
+    <div class="p-shell" tabindex="-1">
+      <div class="p-head">
+        <div class="p-title">
+          <span class="p-ico" aria-hidden="true">⚡</span>
+          <div>
+            <span class="p-name" id="pSprintTitle">Acronym Sprint</span>
+            <span class="p-hint">15 acronyms · 6 seconds each</span>
+          </div>
+        </div>
+        <button class="p-back" data-back="sprint" type="button" aria-label="Back to modes">← Back</button>
+      </div>
+      <div class="p-body">
+        <div class="stage">
+          <div id="spSetup">
         <h3 style="font-size:1.25rem; margin-bottom:8px;">Acronym sprint.</h3>
         <p style="font-size:0.9rem; color:rgba(27,24,54,.6); margin-bottom:22px; line-height:1.6;">Fifteen initials, six seconds each. Answer fast, keep the streak alive, and finish with a score your club will hear about.</p>
         <button class="btn gold" id="spStart">Start the Sprint →</button>
@@ -375,6 +454,8 @@
           <button class="btn" id="spRetry">Run it back →</button>
           <button class="btn ghost" id="spToStudy">Study the deck</button>
         </div>
+      </div>
+    </div>
       </div>
     </div>
   </div>
@@ -576,21 +657,73 @@
 
   /* ---------------- navigation ---------------- */
 
-  var currentPanel = null;
-  function showPanel(name){
-    ["panelStudy","panelQuiz","panelSprint"].forEach(function(id){
-      var p = $(id);
-      p.classList.toggle("active", id === name);
-    });
-    currentPanel = name;
-    window.scrollTo({ top: 0, behavior: "smooth" });
+  var currentPanel = null, lastTrigger = null;
+
+  function lockScroll(on){
+    var root = document.documentElement;
+    if (on){
+      var gap = window.innerWidth - root.clientWidth;
+      document.body.style.paddingRight = gap > 0 ? gap + "px" : "";
+      root.classList.add("quiz-lock");
+    } else {
+      root.classList.remove("quiz-lock");
+      document.body.style.paddingRight = "";
+    }
   }
 
-  $("modeStudy").addEventListener("click", function(){ showPanel("panelStudy"); });
-  $("modeQuiz").addEventListener("click", function(){ showPanel("panelQuiz"); });
-  $("modeSprint").addEventListener("click", function(){ showPanel("panelSprint"); });
+  function showPanel(name, trigger){
+    ["panelStudy","panelQuiz","panelSprint"].forEach(function(id){
+      var p = $(id);
+      var on = id === name;
+      p.classList.toggle("active", on);
+      p.setAttribute("aria-hidden", on ? "false" : "true");
+    });
+    var wasOpen = !!currentPanel;
+    currentPanel = name || null;
+    lockScroll(!!currentPanel);
+    if (currentPanel && trigger) lastTrigger = trigger;
+    if (currentPanel){
+      var shell = $(currentPanel).querySelector(".p-shell");
+      if (shell) window.setTimeout(function(){ try{ shell.focus({ preventScroll: true }); }catch(e){} }, 40);
+    } else if (wasOpen && lastTrigger && lastTrigger.focus){
+      try{ lastTrigger.focus({ preventScroll: true }); }catch(e){}
+    }
+    /* The showcase video pauses while a mode owns the screen. */
+    var v = $("figVideo");
+    if (v){
+      if (currentPanel && !v.paused){ v.dataset.quizResume = "1"; v.pause(); }
+      else if (!currentPanel && v.dataset.quizResume){
+        delete v.dataset.quizResume;
+        var pr = v.play();
+        if (pr && pr.catch) pr.catch(function(){});
+      }
+    }
+  }
+
+  $("modeStudy").addEventListener("click", function(){ showPanel("panelStudy", this); });
+  $("modeQuiz").addEventListener("click", function(){ showPanel("panelQuiz", this); });
+  $("modeSprint").addEventListener("click", function(){ showPanel("panelSprint", this); });
   document.querySelectorAll("[data-back]").forEach(function(b){
     b.addEventListener("click", function(){ showPanel(null); });
+  });
+  ["panelStudy","panelQuiz","panelSprint"].forEach(function(id){
+    $(id).addEventListener("click", function(e){ if (e.target === this) showPanel(null); });
+  });
+
+  /* Escape goes behind; Tab stays inside the sheet. */
+  document.addEventListener("keydown", function(e){
+    if (!currentPanel) return;
+    if (e.key === "Escape"){ e.preventDefault(); showPanel(null); return; }
+    if (e.key !== "Tab") return;
+    var pool = Array.prototype.filter.call(
+      $(currentPanel).querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'),
+      function(el){ return el.offsetParent !== null; }
+    );
+    if (!pool.length) return;
+    var first = pool[0], last = pool[pool.length - 1];
+    var inside = $(currentPanel).contains(document.activeElement);
+    if (!e.shiftKey && (!inside || document.activeElement === last)){ e.preventDefault(); first.focus(); }
+    else if (e.shiftKey && (!inside || document.activeElement === first)){ e.preventDefault(); last.focus(); }
   });
 
   /* ---------------- study deck ---------------- */
@@ -655,23 +788,14 @@
   var quizQ = [], quizIdx = 0, quizScore = 0, quizPts = 0, quizHearts = 3, quizStreak = 0, quizCat = "all", quizMissed = [], quizTotal = 10;
 
   var quizTopicRow = $("qzTopicRow");
-  var quizChipsAll = ["all"].concat(Object.keys(CATS));
-  quizTopicRow.innerHTML = quizChipsAll.map(function(c){
+  var quizTopics = ["all"].concat(Object.keys(CATS));
+  quizTopicRow.innerHTML = quizTopics.map(function(c){
     return '<button class="chip' + (c === "all" ? " active" : "") + '" data-c="' + c + '">' + esc(c === "all" ? "Full mix" : CATS[c].name) + '</button>';
   }).join("");
   document.querySelectorAll("#qzTopicRow .chip").forEach(function(ch){
     ch.addEventListener("click", function(){
       quizCat = ch.dataset.c;
       document.querySelectorAll("#qzTopicRow .chip").forEach(function(x){ x.classList.toggle("active", x === ch); });
-    });
-  });
-  $("quizChips").innerHTML = quizChipsAll.map(function(c){
-    return '<button class="chip' + (c === "all" ? " active" : "") + '" data-c="' + c + '">' + esc(c === "all" ? "Full mix" : CATS[c].name) + '</button>';
-  }).join("");
-  document.querySelectorAll("#quizChips .chip").forEach(function(ch){
-    ch.addEventListener("click", function(){
-      quizCat = ch.dataset.c;
-      document.querySelectorAll("#quizChips .chip").forEach(function(x){ x.classList.toggle("active", x === ch); });
     });
   });
 
