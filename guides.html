@@ -204,7 +204,6 @@ footer a{color:var(--brand-deep);font-weight:700}
     <div class="pb-spacer"></div>
     <div class="tool-actions">
       <span class="doc-count" id="statDocs">13 documents</span>
-      <button class="tool-btn" type="button" data-theme title="Toggle dark mode" aria-pressed="false">☾</button>
     </div>
   </div>
 
@@ -458,17 +457,6 @@ function render(){
 }
 
 document.getElementById("searchBox").addEventListener("input", render);
-
-const themeBtn = document.querySelector("[data-theme]");
-if(themeBtn){
-  if(document.documentElement.classList.contains("dark")){ themeBtn.textContent = "☀"; themeBtn.setAttribute("aria-pressed", "true"); }
-  themeBtn.addEventListener("click", () => {
-    const dark = document.documentElement.classList.toggle("dark");
-    try{ window.Z7Theme&&Z7Theme.persist(dark); }catch(e){}
-    themeBtn.textContent = dark ? "☀" : "☾";
-    themeBtn.setAttribute("aria-pressed", dark);
-  });
-}
 
 function observeReveals(){
   const els = document.querySelectorAll("[data-reveal]:not(.in)");

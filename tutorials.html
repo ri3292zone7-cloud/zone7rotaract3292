@@ -77,9 +77,8 @@ a{color:var(--brand-deep);text-decoration:none}a:hover{text-decoration:underline
 .toc-link.active{color:var(--brand-deep);border-color:var(--brand)}
 .sb-search{position:relative;margin-bottom:14px}
 .sb-search .icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:14px;height:14px;color:var(--ink-faint);pointer-events:none}
-.sb-search input{width:100%;height:34px;padding:0 34px 0 30px;border:1px solid var(--ink-line);border-radius:8px;font-size:14px;color:var(--ink);background:var(--paper);font-family:'Inter';transition:border-color .15s}
+.sb-search input{width:100%;height:34px;padding:0 12px 0 30px;border:1px solid var(--ink-line);border-radius:8px;font-size:14px;color:var(--ink);background:var(--paper);font-family:'Inter';transition:border-color .15s}
 .sb-search input:focus{outline:none;border-color:var(--brand)}
-.sb-search .kbd{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:10px;color:var(--ink-faint);font-family:var(--mono);pointer-events:none}
 .sb-group{margin-bottom:4px}
 .sb-group-head{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;margin:0 -12px;font-size:15px;font-weight:700;color:var(--ink);user-select:none;font-family:'Poppins'}
 .sb-group-head .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
@@ -378,7 +377,6 @@ a{color:var(--brand-deep);text-decoration:none}a:hover{text-decoration:underline
       <div class="sb-search">
         <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
         <input type="text" id="sbSearch" placeholder="Filter guides…" aria-label="Filter sidebar">
-        <span class="kbd">⌘K</span>
       </div>
       <div id="sbNav"></div>
       <div class="sb-footer">
@@ -1437,8 +1435,7 @@ function renderContent(){
 }
 
 function toolbarHTML(crumb,isGuide){
-  const darkNow=document.documentElement.classList.contains("dark");
-  return `<div class="page-toolbar" id="pageToolbar"><div class="pb-crumb">${crumb}</div><div class="pb-spacer"></div><div class="tool-actions">${isGuide?`<button class="tool-btn" type="button" data-copylink title="Copy link to this chapter">🔗</button>`:""}<button class="tool-btn" type="button" data-spot>Search <kbd>⌘K</kbd></button><button class="tool-btn" type="button" data-theme title="Toggle dark mode" aria-pressed="${darkNow}">${darkNow?"☀":"☾"}</button></div></div>`;
+  return `<div class="page-toolbar" id="pageToolbar"><div class="pb-crumb">${crumb}</div><div class="pb-spacer"></div><div class="tool-actions">${isGuide?`<button class="tool-btn" type="button" data-copylink title="Copy link to this chapter">🔗</button>`:""}</div></div>`;
 }
 
 function renderOverview(){
@@ -1458,8 +1455,6 @@ function renderOverview(){
 function renderAll(){renderSidebar();renderContent();renderRightRail();wireToolbar();setupScrollSpy(currentGuide?GUIDES.find(x=>x.id===currentGuide):null);}
 
 function wireToolbar(){const tb=document.querySelector("#contentArea .page-toolbar");if(!tb)return;
-  const th=tb.querySelector("[data-theme]");if(th)th.addEventListener("click",()=>{const dark=document.documentElement.classList.toggle("dark");try{window.Z7Theme&&Z7Theme.persist(dark)}catch(e){}th.textContent=dark?"☀":"☾";th.setAttribute("aria-pressed",dark)});
-  const pl=tb.querySelector("[data-spot]");if(pl)pl.addEventListener("click",openSpot);
   const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{try{navigator.clipboard.writeText("https://zone7rotaract3292.vercel.app/tutorials#"+currentGuide).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗",1400)},()=>{cl.textContent="copy failed";setTimeout(()=>cl.textContent="🔗",1400)})}catch(err){cl.textContent="copy failed";setTimeout(()=>cl.textContent="🔗",1400)}});
 }
 

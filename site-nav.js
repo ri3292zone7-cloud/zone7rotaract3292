@@ -352,22 +352,16 @@
     "#siteNav .navlinks>a.current{color:var(--nav-brand)}",
     "#siteNav .learn-subnav{display:none;border-top:1px solid var(--nav-border-soft);background:var(--nav-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}",
     "#siteNav .learn-subnav.show{display:block}",
-    "#siteNav .learn-subnav-inner{padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:8px;align-items:center;overflow-x:auto;scrollbar-width:none}",
+    "#siteNav .learn-subnav-inner{padding:0 28px;display:flex;align-items:center;gap:14px;overflow-x:auto;scrollbar-width:none}",
     "#siteNav .learn-subnav-inner::-webkit-scrollbar{display:none}",
-    "#siteNav .learn-tabs{display:flex;gap:4px;align-items:center;min-width:0;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}",
+    "#siteNav .learn-tabs{display:flex;gap:4px;align-items:center;min-width:0;flex:1 1 auto;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 24px),transparent)}",
     "#siteNav .learn-tabs::-webkit-scrollbar{display:none}",
     "#siteNav .learn-subnav a{flex-shrink:0;font-size:.82rem;font-weight:500;color:var(--nav-ink-soft);padding:11px 13px;margin:3px 0;white-space:nowrap;border-radius:100px;transition:color .15s,background .15s}",
     "#siteNav .learn-subnav a:hover{color:var(--nav-ink);background:rgba(127,127,127,.1)}",
     "#siteNav .learn-subnav a.current{color:var(--nav-brand);font-weight:700}",
-    "#siteNav .learn-chapters{display:none;align-items:center;justify-content:center;background:none;border:none;color:var(--nav-ink-soft);cursor:pointer;font-size:1.05rem;padding:6px 9px;border-radius:8px;margin:6px 0;flex-shrink:0;justify-self:end;transition:color .15s,background .15s}",
-    "html.learn-hub #siteNav .learn-chapters,html.learn-quiz #siteNav .learn-chapters{display:inline-flex}",
-    "#siteNav .learn-chapters:hover{color:var(--nav-ink);background:rgba(127,127,127,.1)}",
-    "#siteNav .lb-search{justify-self:center;min-width:0}",
-    "#siteNav .lb-search .lb-open{display:flex;align-items:center;gap:9px;background:var(--nav-surface);border:1px solid var(--nav-border);color:var(--nav-ink-soft);cursor:pointer;font-family:'Inter',sans-serif;font-size:.83rem;font-weight:600;padding:0 10px 0 16px;height:38px;border-radius:100px;width:min(380px,44vw);white-space:nowrap;transition:background .15s,border-color .15s}",
-    "#siteNav .lb-search .lb-open:hover{background:rgba(127,127,127,.06)}",
-    "#siteNav .lb-search .lb-ico{display:inline-flex;color:var(--nav-ink-dim);font-size:.95rem}",
-    "#siteNav .lb-search .lb-ph{flex:1;text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}",
-    "#siteNav .lb-search .lb-kbd{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;border:1px solid var(--nav-border);border-bottom-width:2px;border-radius:6px;color:var(--nav-ink-dim);font-size:.68rem;font-weight:700}",
+    "#siteNav .learn-chapters{display:none;align-items:center;justify-content:center;background:var(--nav-surface);border:1px solid var(--nav-border);color:var(--nav-ink-soft);cursor:pointer;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;padding:0 14px;height:34px;border-radius:100px;margin:3px 0;flex-shrink:0;white-space:nowrap;transition:color .15s,background .15s,border-color .15s}",
+    "#siteNav .learn-chapters:hover{color:var(--nav-ink);border-color:var(--nav-border);background:rgba(127,127,127,.1)}",
+    "@media (max-width:920px){#siteNav .learn-chapters{display:inline-flex}}",
     "body.lspot{overflow:hidden}",
     "#lspotlight{position:fixed;inset:0;z-index:900;background:rgba(24,22,44,.34);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);opacity:0;pointer-events:none;transition:opacity .18s ease}",
     "#lspotlight.on{opacity:1;pointer-events:auto}",
@@ -390,7 +384,6 @@
     "#lbSpot .lb-result p{font-size:.74rem;color:var(--nav-ink-soft);margin:0;line-height:1.35}",
     "#lbSpot .lb-tag{font-size:.62rem;font-weight:800;color:var(--nav-ink-soft);background:var(--nav-tint2);padding:2px 8px;border-radius:100px;margin-left:8px;flex-shrink:0}",
     "#lbSpot .lb-empty{padding:20px 14px;font-size:.86rem;color:var(--nav-ink-dim);text-align:center}",
-    "@media (max-width:600px){#siteNav .lb-search .lb-open{width:40px;padding:0;justify-content:center}#siteNav .lb-search .lb-ph,#siteNav .lb-search .lb-kbd{display:none}}",
     "@media (prefers-reduced-motion:reduce){#lspotlight,#lbSpot,#lbSpot.hide{transition:none}}",
     "#siteNav .nav-drop{position:relative}",
     "#siteNav .nav-drop-trigger{display:flex;align-items:center;gap:5px;background:none;border:none;cursor:pointer;font-family:'Inter',sans-serif;font-weight:600;font-size:.92rem;color:var(--nav-ink);opacity:.75;padding:4px 0;transition:opacity .2s}",
@@ -433,11 +426,6 @@
     "#backTop{position:fixed;left:22px;bottom:26px;z-index:94;width:46px;height:46px;border-radius:50%;border:none;cursor:pointer;background:#1B1836;color:#fff;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transform:translateY(12px);transition:opacity .25s,transform .25s,background .2s;box-shadow:0 12px 28px rgba(27,24,54,.3)}",
     "#backTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}",
     "#backTop:hover{background:#A80F52}",
-    "#siteNav .learn-strip{display:none;align-items:center;gap:10px;border-top:1px solid var(--nav-border-soft);background:var(--nav-bg);padding:6px 14px}",
-    "@media (max-width:920px){html.learn-hub #siteNav .learn-strip,html.learn-quiz #siteNav .learn-strip{display:flex}}",
-    "#siteNav .learn-strip-btn{display:inline-flex;align-items:center;gap:7px;height:32px;padding:0 14px;border-radius:9px;border:1px solid var(--nav-border);background:var(--nav-surface);color:var(--nav-ink);font-family:'Inter',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}",
-    "#siteNav .learn-strip-btn:hover{background:rgba(127,127,127,.08)}",
-    "#siteNav .learn-strip-label{font-size:.74rem;font-weight:600;color:var(--nav-ink-soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
     "#zone7BottomBar{position:fixed;bottom:0;left:0;right:0;z-index:102;background:var(--nav-surface);border-top:1px solid var(--nav-border);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:none;gap:8px;align-items:center;box-shadow:0 -8px 24px rgba(27,24,54,.08)}",
     "#zone7BottomBar a{transition:transform .2s,background .2s,box-shadow .2s}",
     "#zone7BottomBar a:active{transform:scale(0.96)}",
@@ -480,7 +468,7 @@
     "#z7TabBar .z7tab.join-tab .join-orb{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#E11A6E,#A80F52);display:flex;align-items:center;justify-content:center;margin-top:-26px;border:3px solid var(--nav-surface);box-shadow:0 10px 24px rgba(225,26,110,.42);flex-shrink:0;transition:transform .15s}",
     "#z7TabBar .z7tab.join-tab:active .join-orb{transform:scale(.94)}",
     "#z7TabBar .z7tab.join-tab.active::after{display:none}",
-    "@media (max-width:920px){#siteNav .learn-subnav-inner{grid-template-columns:minmax(0,1fr);padding:8px 14px 10px}#siteNav .learn-tabs{grid-column:1;grid-row:1;min-width:0;-webkit-mask-image:none;mask-image:none}#siteNav .learn-chapters{display:none!important}#siteNav .lb-search{display:none}#siteNav .learn-subnav a{font-size:.8rem;padding:9px 12px;flex-shrink:0}#siteNav .learn-tabs{scroll-snap-type:x proximity}#siteNav .learn-subnav a{scroll-snap-align:start}}",
+    "@media (max-width:920px){#siteNav .learn-subnav-inner{padding:8px 14px 10px;gap:10px}#siteNav .learn-tabs{min-width:0;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}#siteNav .learn-subnav a{font-size:.8rem;padding:9px 12px;flex-shrink:0;scroll-snap-align:start}}",
     "@media (max-width:380px){#siteNav .learn-subnav-inner{padding:8px 10px}#siteNav .learn-subnav a{font-size:.75rem;padding:8px 10px}}",
     "@media (max-width:920px){#siteNav .nav-search-pill{height:40px;padding:0 15px 0 16px;gap:8px;font-size:.86rem}#siteNav .nav-search-pill .ns-label{display:inline}#siteNav .nav-search-pill kbd{display:none}}",
     "@media (max-width:920px){#siteNav .bt-r{display:none}}",
@@ -516,9 +504,6 @@
   var subnavHtml = "";
   if (isLearn) {
     document.documentElement.classList.add("has-subnav");
-    if (current === "tutorials") document.documentElement.classList.add("learn-hub");
-    if (current === "quiz") document.documentElement.classList.add("learn-quiz");
-    var chaptersLabel = current === "quiz" ? "Open RotaQuiz menu" : "Open Learn hub chapters";
     subnavHtml =
       '<div class="learn-subnav show"><div class="learn-subnav-inner">' +
       '<div class="learn-tabs">' +
@@ -526,11 +511,9 @@
       item("/rkt-quiz", "RotaQuiz", "quiz") +
       item("/tutorials", "Learn hub", "tutorials") +
       "</div>" +
-      '<div class="lb-search" id="learnSearch">' +
-      '<button type="button" class="lb-open" aria-expanded="false" aria-haspopup="dialog" aria-label="Search the Learn section">' +
-      '<span class="lb-ico">🔍</span><span class="lb-ph">Search the Learn section</span><span class="lb-kbd">/</span>' +
-      "</button></div>" +
-      '<button type="button" class="learn-chapters" id="learnChaptersBtn" aria-label="' + chaptersLabel + '">☰</button>' +
+      (current === "tutorials"
+        ? '<button type="button" class="learn-chapters" id="learnChaptersBtn" aria-label="Open Learn hub chapters">Chapters</button>'
+        : "") +
       "</div></div>";
   }
 
@@ -808,14 +791,6 @@
     z7Veil.addEventListener("click", function () { z7SheetOpen(false); });
     var z7CloseBtn = document.getElementById("z7SheetClose");
     if (z7CloseBtn) z7CloseBtn.addEventListener("click", function () { z7SheetOpen(false); });
-if (document.documentElement.classList.contains("learn-hub") || document.documentElement.classList.contains("learn-quiz")) {
-    var stripLabel = current === "quiz" ? "RotaQuiz · Study menu" : "Learn hub · 22 chapters";
-    var strip = document.createElement("div");
-    strip.className = "learn-strip";
-    strip.innerHTML = '<button type="button" id="learnStripBtn" class="learn-strip-btn" aria-label="' + chaptersLabel + '">&#9776; ' + (current === "quiz" ? "Menu" : "Chapters") + '</button><span class="learn-strip-label">' + stripLabel + "</span>";
-    strip.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#learnStripBtn")) { var open = window.openSidebar; if (open) open(); } });
-    nav.appendChild(strip);
-  }
 
   document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") z7SheetOpen(false);
