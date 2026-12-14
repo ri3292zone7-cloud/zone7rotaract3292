@@ -67,6 +67,106 @@ async function checkAdmin(browser) {
   assert.ok(Math.abs(header.title.top - header.actions.top) <= 8,
     `Dashboard actions wrap away from the title on mobile: ${JSON.stringify(header)}`);
 
+  // Mobile bottom bar: Barometer · Dues · New Project (centre) · Requests · More
+  const tabLayout = await page.evaluate(() => {
+    const bar = document.querySelector("#mobTabbar");
+    const barRect = bar.getBoundingClientRect();
+    const slots = [...bar.querySelectorAll(".mob-tab")].map(tab => {
+      const r = tab.getBoundingClientRect();
+      return {
+        view: tab.getAttribute("data-view") || "more",
+        label: (tab.querySelector(".tl")?.textContent || "").trim(),
+        centre: Math.round(r.left + r.width / 2)
+      };
+    });
+    const fab = bar.querySelector('.mob-tab[data-view="projects"] .ic');
+    const fabRect = fab.getBoundingClientRect();
+    return {
+      display: getComputedStyle(bar).display,
+      slots,
+      fab: {
+        width: Math.round(fabRect.width),
+        height: Math.round(fabRect.height),
+        top: Math.round(fabRect.top),
+        barTop: Math.round(barRect.top)
+      },
+      viewport: innerWidth
+    };
+  });
+  assert.equal(tabLayout.display, "grid",
+    `Mobile bar should be a fixed five-slot grid: ${JSON.stringify(tabLayout)}`);
+  assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["barometer", "dues", "projects", "guests", "more"],
+    `Mobile bar should read Barometer · Dues · New Project · Requests · More: ${JSON.stringify(tabLayout.slots)}`);
+  assert.ok(Math.abs(tabLayout.slots[2].centre - tabLayout.viewport / 2) <= 6,
+    `New Project should occupy the centre slot: ${JSON.stringify(tabLayout.slots)}`);
+  assert.ok(tabLayout.fab.width >= 40 && tabLayout.fab.height >= 40 && tabLayout.fab.top < tabLayout.fab.barTop,
+    `New Project should be a raised centre button: ${JSON.stringify(tabLayout.fab)}`);
+
+  for (const view of ["dues", "barometer", "guests", "projects"]) {
+    await page.$eval(`#mobTabbar .mob-tab[data-view="${view}"]`, el => el.click());
+    const active = await page.evaluate(() => ({
+      view: document.querySelector(".view.active")?.id,
+      tab: document.querySelector("#mobTabbar .mob-tab.active")?.getAttribute("data-view")
+    }));
+    assert.equal(active.view, `view-${view}`,
+      `Tapping the ${view} tab should open that section, got ${JSON.stringify(active)}`);
+    assert.equal(active.tab, view,
+      `The ${view} tab should show as active, got ${JSON.stringify(active)}`);
+  }
+
+  await page.$eval("#mobMore", el => el.click());
+  await page.waitForFunction(() => document.querySelector("#mobSheet")?.classList.contains("open"), { timeout: 8000 });
+  const sheet = await page.evaluate(() => ({
+    labels: [...document.querySelectorAll("#mobSheetBody .sh-item")].map(item => item.textContent.replace(/\s+/g, " ").trim()),
+    insideViewport: (() => {
+      const r = document.querySelector("#mobSheet").getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight + 1;
+    })()
+  }));
+  for (const label of ["Your Projects", "Club Page (BOD & About)", "Zone Events", "Analytics", "Meeting Minutes", "Treasury"]) {
+    assert.ok(sheet.labels.some(item => item.includes(label)),
+      `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
+  }
+  for (const label of ["New Project", "Barometer", "Dues", "Requests"]) {
+    assert.ok(!sheet.labels.some(item => item === label),
+      `"${label}" already has a bar slot and should not repeat in More: ${JSON.stringify(sheet.labels)}`);
+  }
+  assert.ok(sheet.insideViewport,
+    `More sheet spills outside the phone viewport: ${JSON.stringify(sheet)}`);
+  await page.$eval("#mobSheetClose", el => el.click());
+
+  // Compactness: smaller type and tighter rhythm so more of each form fits.
+  await page.evaluate(() => switchView("projects"));
+  const density = await page.evaluate(() => {
+    const px = (el, prop) => parseFloat(getComputedStyle(el)[prop]);
+    const clubName = document.querySelector("#dashClubName");
+    const bar = document.querySelector("#mobTabbar").getBoundingClientRect();
+    const summary = document.getElementById("pSummary").getBoundingClientRect();
+    return {
+      navHeight: Math.round(document.querySelector("nav .wrap").getBoundingClientRect().height),
+      headerHeight: Math.round(document.querySelector(".dash-header").getBoundingClientRect().height),
+      clubNameFont: px(clubName, "fontSize"),
+      clubNameHeight: Math.round(clubName.getBoundingClientRect().height),
+      panelPadding: px(document.querySelector("#view-clubpage .panel"), "paddingTop"),
+      labelSpacing: px(document.querySelector("#view-projects label"), "marginBottom"),
+      inputHeight: Math.round(document.getElementById("pTitle").getBoundingClientRect().height),
+      summaryTop: Math.round(summary.top),
+      barTop: Math.round(bar.top)
+    };
+  });
+  assert.ok(density.navHeight <= 60,
+    `Site header eats too much of the phone: ${JSON.stringify(density)}`);
+  assert.ok(density.headerHeight <= 54,
+    `Club Admin header is taller than 54px on phones: ${JSON.stringify(density)}`);
+  assert.ok(density.clubNameFont <= 15 && density.clubNameHeight <= density.clubNameFont * 1.8,
+    `Club name should be small and single-line on phones: ${JSON.stringify(density)}`);
+  assert.ok(density.panelPadding <= 14,
+    `Panels are still padded for desktop: ${JSON.stringify(density)}`);
+  assert.ok(density.labelSpacing <= 6 && density.inputHeight <= 44,
+    `Form controls are still oversized for phones: ${JSON.stringify(density)}`);
+  assert.ok(density.summaryTop < density.barTop,
+    `The Short Summary field should reach the first phone screen: ${JSON.stringify(density)}`);
+
   await page.evaluate(() => switchView("minutes"));
   await page.waitForFunction(() => document.querySelector("#view-minutes")?.classList.contains("active"));
   const minutesGrid = await page.$eval("#view-minutes .row4", el => getComputedStyle(el).gridTemplateColumns);
@@ -79,6 +179,20 @@ async function checkAdmin(browser) {
   });
   assert.ok(financeTable.left >= 0 && financeTable.right <= financeTable.viewport + 1,
     `Treasury table scroll area escapes the mobile viewport: ${JSON.stringify(financeTable)}`);
+
+  const amountField = await page.$eval("#txAmount", el => {
+    const style = getComputedStyle(el);
+    const rect = el.getBoundingClientRect();
+    return {
+      height: Math.round(rect.height),
+      padding: style.paddingTop,
+      radius: style.borderRadius,
+      font: style.fontSize,
+      border: style.borderTopWidth
+    };
+  });
+  assert.ok(amountField.height >= 32 && parseFloat(amountField.padding) >= 8 && parseFloat(amountField.radius) > 0,
+    `Treasury Amount (NRs) should use the shared admin input styling: ${JSON.stringify(amountField)}`);
 
   for (const view of ["projects", "projects-list", "clubpage", "barometer", "dues", "events", "analytics", "minutes", "finance", "district", "distevents"]) {
     await page.evaluate(name => switchView(name), view);
