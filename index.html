@@ -1919,7 +1919,13 @@
     if (open){
       clearTimeout(yearMenu._ht);
       yearMenu.hidden = false;
-      skyPositionMenu();
+      /* Position first: if the button is off-screen the menu must not open
+         at the CSS fallback spot (top:0) with aria-expanded out of sync. */
+      if (!skyPositionMenu()){
+        yearMenu.hidden = true;
+        yearBtn.setAttribute("aria-expanded", "false");
+        return;
+      }
       requestAnimationFrame(() => requestAnimationFrame(() => yearMenu.classList.add("open")));
     } else {
       yearMenu.classList.remove("open");
@@ -1928,19 +1934,20 @@
     }
   }
   function skyPositionMenu(){
-    if (!yearMenu || !yearBtn || window.innerWidth > 600) return;
+    if (!yearMenu || !yearBtn || window.innerWidth > 600) return true;
     const button = yearBtn.getBoundingClientRect();
     const menuHeight = Math.min(yearMenu.getBoundingClientRect().height || 320, window.innerHeight - 150);
     const spaceBelow = window.innerHeight - button.bottom - 72;
-    if (button.bottom < 0 || button.top > window.innerHeight){
-      skyMenuOpen(false);
-      return;
-    }
+    /* false = button off-screen; callers decide (abort open / close). Never
+       close from in here: skyMenuOpen(true) would re-add .open via rAF after
+       the close, leaving a detached menu at top:0 with aria out of sync. */
+    if (button.bottom < 0 || button.top > window.innerHeight) return false;
     const top = spaceBelow >= menuHeight + 8
       ? button.bottom + 8
       : Math.max(12, button.top - menuHeight - 8);
     yearMenu.style.top = `${top}px`;
     yearMenu.style.right = `${Math.max(12, window.innerWidth - button.right)}px`;
+    return true;
   }
   function skyBuildYears(){
     if (!yearMenu || !yearBtn) return;
@@ -2021,10 +2028,10 @@
      fading away; desktop retains close-on-scroll behavior. */
   window.addEventListener("scroll", () => {
     if (!yearMenu || yearMenu.hidden || !yearMenu.classList.contains("open")) return;
-    if (window.innerWidth <= 600) skyPositionMenu();
+    if (window.innerWidth <= 600){ if (!skyPositionMenu()) skyMenuOpen(false); }
     else skyMenuOpen(false);
   }, { passive: true });
-  window.addEventListener("resize", skyPositionMenu, { passive: true });
+  window.addEventListener("resize", () => { if (yearMenu && !yearMenu.hidden && !skyPositionMenu()) skyMenuOpen(false); }, { passive: true });
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && yearMenu && !yearMenu.hidden) skyMenuOpen(false);
   });
@@ -2678,6 +2685,9 @@
 
   document.querySelectorAll(".mt").forEach(tab=>{
     tab.addEventListener("click",()=>{
+      /* Switching grouping closes the year menu: it would otherwise hang
+         over the morph while the wall rebuilds underneath it. */
+      if (typeof skyMenuOpen === "function") skyMenuOpen(false);
       document.querySelectorAll(".mt").forEach(t=>{
         t.classList.remove("active");
         t.setAttribute("aria-selected","false");
