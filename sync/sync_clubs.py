@@ -44,7 +44,7 @@ STORAGE_BUCKET = "project-images"
 PORTAL_HOST = "my.rotaract3292.org"
 
 GOAL_STATUSES = {"inprogress", "completed", "canceled"}
-PLAIN_MEMBER = {"club member", "member", "general member", ""}
+PLAIN_MEMBER = {"club member", "member", "general member", "n/a", ""}
 
 
 # --------------------------------------------------------------------------
@@ -76,10 +76,50 @@ def norm_key(s):
 _HONORIFICS = {"rtr", "rotaractor", "rotarian", "mr", "mrs", "ms", "dr", "miss"}
 
 
+def _person_tokens(s):
+    return [t for t in re.split(r"[^a-z0-9]+", (s or "").lower()) if t and t not in _HONORIFICS]
+
+
+def _edit_distance(a, b):
+    if a == b:
+        return 0
+    prev = list(range(len(b) + 1))
+    for i, ca in enumerate(a, 1):
+        cur = [i]
+        for j, cb in enumerate(b, 1):
+            cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
+        prev = cur
+    return prev[-1]
+
+
+def person_matches(a, b):
+    """Fuzzy person match tolerant of honorifics, middle names and typos.
+
+    Portal vs website spellings drift ('Manoj Khati' vs 'Manoj Khati
+    Chhetri', 'Hemant' vs 'Hemanta', 'Upadhaya' vs 'Upadhyaya').
+    """
+    ta, tb = _person_tokens(a), _person_tokens(b)
+    if not ta or not tb:
+        return False
+    if set(ta) <= set(tb) or set(tb) <= set(ta):
+        return True
+    ja, jb = "".join(ta), "".join(tb)
+    if ja.startswith(jb) or jb.startswith(ja):
+        return True
+    return ((ta[0] == tb[0] and _edit_distance(ta[-1], tb[-1]) <= 2)
+            or (ta[-1] == tb[-1] and _edit_distance(ta[0], tb[0]) <= 2))
+
+
 def norm_person(s):
-    """Lenient person-name key for BOD photo matching (honorifics dropped)."""
-    tokens = [t for t in re.split(r"[^a-z0-9]+", (s or "").lower()) if t and t not in _HONORIFICS]
-    return "".join(tokens)
+    """Joined token key (honorifics dropped) — used for storage paths."""
+    return "".join(_person_tokens(s))
+
+
+def find_portal_person(name, bod):
+    for m in bod or []:
+        if person_matches(name, m.get("name")):
+            return m
+    return None
 
 
 def slug_for_portal_name(portal_name, directory):
@@ -200,6 +240,48 @@ def _blank(v):
     return v is None or (isinstance(v, str) and not v.strip()) or (isinstance(v, list) and not v)
 
 
+BOARD_EXCLUDE_DESIGNATIONS = {"past president", "club advisor"}
+
+
+def complete_board(existing, portal_bod):
+    """Append portal members missing from an existing board (one-off repair).
+
+    Existing entries keep name/role/photo untouched except: blank role is
+    filled from the portal match, missing photo is filled from the portal.
+    Portal-only designations that clubs usually omit from boards
+    (Past President, Club Advisor) are not appended.
+    Returns (new_entries_board, changes[]).
+    """
+    changes = []
+    notes = []
+    raw_board = [dict(b) for b in (existing.get("board") or [])]
+    board = []
+    for entry in raw_board:
+        if not (entry.get("name") or "").strip():
+            changes.append("dropped fully-empty board entry")
+            continue
+        board.append(entry)
+    for entry in board:
+        p = find_portal_person(entry.get("name"), portal_bod)
+        if not p:
+            continue
+        if not (entry.get("role") or "").strip() and (p.get("role") or "").strip():
+            entry["role"] = p["role"]
+            changes.append(f"role filled for {entry.get('name')}: {p['role']}")
+        if not (entry.get("photo") or "").strip() and (p.get("photo") or "").strip():
+            entry["photo"] = p["photo"]
+            changes.append(f"board photo: filled for {entry.get('name')}")
+    for m in portal_bod:
+        if find_portal_person(m.get("name"), board):
+            continue
+        if (m.get("role") or "").strip().lower() in BOARD_EXCLUDE_DESIGNATIONS:
+            notes.append(f"skipped (not a board post): {m.get('name')} ({m.get('role')})")
+            continue
+        board.append({"name": m["name"], "role": m["role"], "photo": m.get("photo") or ""})
+        changes.append(f"board: +{m.get('name')} ({m.get('role')})")
+    return board, changes, notes
+
+
 def merge_profile(existing, portal, slug):
     """Return (row_or_None, changes[]). None row = nothing to write.
 
@@ -242,12 +324,11 @@ def merge_profile(existing, portal, slug):
             changes.append(f"board: +{len(portal['bod'])} entries from portal")
     else:
         # Never touch names/roles/photos that exist; only fill missing photos.
-        by_person = {norm_person(m.get("name")): m for m in portal["bod"]}
         new_board = []
         for entry in row["board"]:
             entry = dict(entry)
             if not (entry.get("photo") or "").strip():
-                p = by_person.get(norm_person(entry.get("name")))
+                p = find_portal_person(entry.get("name"), portal["bod"])
                 if p and (p.get("photo") or "").strip():
                     entry["photo"] = p["photo"]
                     changes.append(f"board photo: filled for {entry.get('name')}")
@@ -465,6 +546,44 @@ def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
     dry = "--dry-run" in argv
     directory = load_directory()
+    if "--complete-boards" in argv:
+        # One-off repair: append portal members missing from existing boards.
+        existing = fetch_profiles()
+        members = fetch_zone_members()
+        print(f"Zone VII members fetched: {len(members)}", flush=True)
+        members_by_slug = {}
+        for m in members:
+            slug = slug_for_portal_name(m.get("club"), directory)
+            if slug:
+                members_by_slug.setdefault(slug, []).append(m)
+        opener = da.make_opener(cookies=[])
+        changed = 0
+        for slug, row in sorted(existing.items()):
+            bod = normalize_bod(members_by_slug.get(slug, []))
+            if not bod:
+                continue
+            base = {"club_slug": slug, "board": row.get("board") or [],
+                    "about": row.get("about") or "", "vision": row.get("vision") or "",
+                    "goals": row.get("goals") or []}
+            new_board, changes, notes = complete_board(base, bod)
+            for c in changes:
+                print(f"{slug}: {c}", flush=True)
+            if not changes:
+                for nt in notes:
+                    print(f"{slug}: {nt}", flush=True)
+                print(f"{slug}: board complete", flush=True)
+                continue
+            base["board"] = new_board
+            if dry:
+                changed += 1
+                continue
+            new_row, n = rehost_board_photos(base, opener)
+            if n:
+                print(f"{slug}: rehosted {n} board photo(s) to storage", flush=True)
+            upsert_profile(new_row)
+            changed += 1
+        print(f"done: {changed} row(s) {'would be ' if dry else ''}updated", flush=True)
+        return 0
     if "--rehost-only" in argv:
         # No portal login needed: profile images are public GETs server-side.
         existing = fetch_profiles()

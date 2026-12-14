@@ -113,6 +113,7 @@ class ParseTests(unittest.TestCase):
             {"name": "Rtr. Ben", "designation": "Club Member", "profile_image": "", "status": "Enabled"},
             {"name": "Rtr. Cid", "designation": "Secretary", "profile_image": "", "status": "Disabled"},
             {"name": "Rtr. Dee", "designation": "", "profile_image": "", "status": "Enabled"},
+            {"name": "Rtr. Eve", "designation": "N/A", "profile_image": "", "status": "Enabled"},
         ]
         got = sc.normalize_bod(rows)
         self.assertEqual(got, [{"name": "Rtr. Asha", "role": "President", "photo": "http://x/a.jpg"}])
@@ -189,6 +190,49 @@ class RehostTests(unittest.TestCase):
         self.assertTrue(sc.is_portal_photo("https://my.rotaract3292.org/storage/x.jpg"))
         self.assertFalse(sc.is_portal_photo("https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/x.jpg"))
         self.assertFalse(sc.is_portal_photo("team/x.jpg"))
+
+
+class CompleteBoardTests(unittest.TestCase):
+    def test_appends_missing_and_fills_blanks(self):
+        existing = {"board": [
+            {"name": "Rtr. Prez", "role": "President", "photo": "team/prez.jpg"},
+            {"name": "Rtr. NoRole", "role": "", "photo": ""},
+        ]}
+        bod = [
+            {"name": "Prez", "role": "President", "photo": "http://p/prez.jpg"},
+            {"name": "NoRole", "role": "Secretary", "photo": "http://p/norole.jpg"},
+            {"name": "New VP", "role": "Vice President", "photo": "http://p/vp.jpg"},
+            {"name": "Old Prez", "role": "Past President", "photo": ""},
+            {"name": "Advisor A", "role": "Club Advisor", "photo": ""},
+        ]
+        board, changes, notes = sc.complete_board(existing, bod)
+        self.assertEqual(board[0]["photo"], "team/prez.jpg")       # untouched
+        self.assertEqual(board[1]["role"], "Secretary")            # blank filled
+        self.assertEqual(board[1]["photo"], "http://p/norole.jpg") # photo filled
+        self.assertEqual(board[2]["name"], "New VP")               # appended
+        self.assertEqual(len(board), 3)                            # advisor/PP excluded
+        self.assertTrue(any("skipped" in c for c in notes))
+
+    def test_noop_when_complete(self):
+        existing = {"board": [{"name": "A", "role": "President", "photo": "x.jpg"}]}
+        bod = [{"name": "A", "role": "President", "photo": "http://p/a.jpg"}]
+        board, changes, notes = sc.complete_board(existing, bod)
+        self.assertEqual(changes, [])
+        self.assertEqual(board[0]["photo"], "x.jpg")
+
+    def test_name_variants_do_not_duplicate(self):
+        existing = {"board": [
+            {"name": "Manoj Khati Chhetri", "role": "President", "photo": "team/m.jpg"},
+            {"name": "", "role": "", "photo": ""},
+        ]}
+        bod = [
+            {"name": "Rtr. Manoj Khati", "role": "President", "photo": "http://p/m.jpg"},
+            {"name": "Rtr. Hemant Rawal", "role": "Public Image Chair", "photo": ""},
+        ]
+        board, changes, notes = sc.complete_board(existing, bod)
+        names = [b["name"] for b in board]
+        self.assertEqual(names, ["Manoj Khati Chhetri", "Rtr. Hemant Rawal"])
+        self.assertTrue(any("empty" in c for c in changes))
 
 
 if __name__ == "__main__":
