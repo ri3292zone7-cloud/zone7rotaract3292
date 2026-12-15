@@ -57,6 +57,7 @@ export const PEOPLE = [
    depends on storage hotlinks. */
 export const PROJECTS = [
   {
+    id: 'through-the-lens-a-beginner-s-photography-workshop-d3292-62403',
     title: "Through the Lens - A Beginner's Photography Workshop",
     category: 'Virtual Activity',
     date: '2026-12-11',
@@ -64,6 +65,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62403.jpg'
   },
   {
+    id: 'twinship-renewal-with-rac-central-lumbini-d3292-62406',
     title: 'Twinship Renewal with RAC Central Lumbini',
     category: 'Twin Club Formation',
     date: '2026-11-28',
@@ -71,6 +73,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62406.jpg'
   },
   {
+    id: '1st-ps-meet-pokhara-d3292-62402',
     title: '1st PS Meet, Pokhara',
     category: 'District Event',
     date: '2026-11-28',
@@ -78,6 +81,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62402.jpg'
   },
   {
+    id: 'zonal-express-d3292-62391',
     title: 'Zonal Express',
     category: 'Fund Raising',
     date: '2026-11-26',
@@ -85,6 +89,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62391.jpg'
   },
   {
+    id: 'letterhead-exchange-with-rotaract-club-of-kantipur-dental-college-d3292-62404',
     title: 'Letterhead Exchange with Rotaract Club of Kantipur Dental College',
     category: 'Letterhead Exchange',
     date: '2026-11-19',
@@ -92,6 +97,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62404.jpg'
   },
   {
+    id: 'r-tihar-d3292-62405',
     title: 'R-Tihar',
     category: 'Fellowship',
     date: '2026-11-06',
@@ -99,6 +105,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62405.jpg'
   },
   {
+    id: 'dhading-flood-relief-d3292-62396',
     title: 'Dhading Flood Relief',
     category: 'Special Area Projects',
     date: '2026-09-03',
@@ -106,6 +113,7 @@ export const PROJECTS = [
     cover: '/media/liberty/ry2627/62396.jpg'
   },
   {
+    id: '15th-club-installation-d3292-62399',
     title: '15th Club Installation',
     category: 'Installation',
     date: '2026-08-15',

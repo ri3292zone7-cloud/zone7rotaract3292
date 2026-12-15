@@ -92,6 +92,22 @@ function coverFor(project) {
   return local || project.cover || project.img;
 }
 
+/* "On the cover" always leads with a group photo: a curated map of project id
+   to a photo from that report showing the club together. The hero takes the
+   newest mapped project still in the current Rotary year. New group-photo
+   reports get added here; the project grid keeps each report's own cover. */
+const GROUP_COVERS = {
+  'd3292-62406': '/media/liberty/ry2627/62406-group.jpg',
+  'd3292-62405': '/media/liberty/ry2627/62405.jpg',
+  'd3292-62396': '/media/liberty/ry2627/62396.jpg',
+  'd3292-62399': '/media/liberty/ry2627/62399.jpg'
+};
+
+function groupPhotoFor(project) {
+  const match = /d3292-(\d+)/.exec((project && project.id) || '');
+  return (match && GROUP_COVERS[`d3292-${match[1]}`]) || '';
+}
+
 /* ------------------------------------------------------------- shared ------ */
 
 function Kicker({ children, className = '' }) {
@@ -197,7 +213,7 @@ function Hero({ active, lead }) {
           <figure className="relative">
             <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--paper-2)]">
               <img
-                src={coverFor(lead)}
+                src={groupPhotoFor(lead) || coverFor(lead)}
                 alt={lead.title}
                 className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.025]"
               />
@@ -217,7 +233,7 @@ function Hero({ active, lead }) {
             </figcaption>
             <div
               aria-hidden="true"
-              className="lib-kicker absolute -left-3 top-8 hidden -rotate-6 border-2 border-[var(--red)] bg-[var(--paper)] px-3 py-2 text-[var(--red)] sm:block"
+              className="lib-kicker absolute -left-3 top-20 hidden -rotate-6 border-2 border-[var(--red)] bg-[var(--paper)] px-3 py-2 text-[var(--red)] sm:block"
             >
               Est. 01 May 2012
             </div>
@@ -549,7 +565,7 @@ function App() {
   const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
   const projects = liveProjects && liveProjects.length ? liveProjects : PROJECTS;
   const active = board ? board.length : null;
-  const lead = projects[0] || PROJECTS[0];
+  const lead = projects.find(groupPhotoFor) || projects[0] || PROJECTS[0];
 
   return (
     <div className="min-h-screen bg-[var(--paper)] font-sans text-[var(--ink)] antialiased">
