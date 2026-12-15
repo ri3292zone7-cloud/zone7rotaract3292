@@ -2529,11 +2529,27 @@ let _clubChart = null, _categoryChart = null, _trendChart = null;
 const CHART_PALETTE = ["#E11A6E","#A80F52","#F2A900","#1B1836","#8a6300","#1c8a4d","#3a3170","#c2185b","#5b4fd1","#d9822b"];
 
 let _anCache = null;
+/* Parse YYYY-MM-DD literally (no Date/timezone shifts at month boundaries).
+   Rotary year = Jul-Jun. Implausible years (portal junk like 1899/1970/2033)
+   return null so they land in the unusable-date bucket, never a year pill. */
+const AN_MIN_RY = 2009;
+function anDateParts(dateStr){
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(dateStr || "").trim());
+  if(!m) return null;
+  const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+  if(mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  return { y, mo, d };
+}
 function anRYStart(dateStr){
-  if(!dateStr) return null;
-  const d = new Date(dateStr);
-  if(isNaN(d)) return null;
-  return d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+  const p = anDateParts(dateStr);
+  if(!p) return null;
+  const ry = p.mo >= 7 ? p.y : p.y - 1;
+  return (ry >= AN_MIN_RY && ry <= anCurrentRY() + 1) ? ry : null;
+}
+function anMonthIdx(dateStr){
+  const p = anDateParts(dateStr);
+  if(!p) return -1;
+  return p.mo >= 7 ? p.mo - 7 : p.mo + 5;
 }
 function anRYLabel(start){ return `${start}-${String(start + 1).slice(2)}`; }
 function anNum(v){ const n = parseFloat(v); return isNaN(n) ? 0 : n; }
@@ -2543,7 +2559,7 @@ function anSum(rows, field){ return rows.reduce((s, p) => s + anNum(p[field]), 0
 
 async function loadAnalytics(){
   if(_anCache && _anCache.club === currentClub){ anRenderYear(); return; }
-  const { rows: all } = await ZONE7_DB.getAllProjects({ withCount: true });
+  const { rows: all, merged, mergedByClub } = await ZONE7_DB.getAnalyticsProjects();
   const clubMode = !!CLUB_DIRECTORY[currentClub];
   const mine = clubMode ? all.filter(p => p.club_slug === currentClub) : all;
   const byYear = {};
@@ -2555,7 +2571,7 @@ async function loadAnalytics(){
   });
   const cur = anCurrentRY();
   const years = Array.from(new Set([...Object.keys(byYear).map(Number), cur])).sort((a, b) => b - a);
-  _anCache = { club: currentClub, clubMode, all, mine, byYear, years, undated, sel: cur };
+  _anCache = { club: currentClub, clubMode, all, mine, byYear, years, undated, merged: merged || 0, mergedByClub: mergedByClub || {}, sel: cur };
   const title = document.getElementById("anTitle");
   if(title && title.firstChild) title.firstChild.textContent = clubMode ? "Club Analytics " : "Zone 7 Analytics ";
   anRenderPills();
@@ -2575,12 +2591,16 @@ function anRenderPills(){
     anRenderYear();
   }));
   const note = document.getElementById("anNote");
-  if(c.undated){
-    note.hidden = false;
-    note.textContent = `${c.undated} ${c.clubMode ? "of your club's" : "zone"} project${c.undated === 1 ? "" : "s"} ${c.undated === 1 ? "has" : "have"} no date — included in lifetime totals, but not in any single year.`;
-  } else {
-    note.hidden = true;
+  const notes = [];
+  const mergedN = c.clubMode ? (c.mergedByClub[currentClub] || 0) : c.merged;
+  if(mergedN){
+    notes.push(`${mergedN} duplicate cop${mergedN === 1 ? "y was" : "ies were"} merged into ${c.clubMode ? "the matching district report" : "their district reports"} — each event counts once.${c.clubMode && c.merged > mergedN ? ` (${c.merged} across the zone.)` : ""}`);
   }
+  if(c.undated){
+    notes.push(`${c.undated} ${c.clubMode ? "of your club's" : "zone"} project${c.undated === 1 ? "" : "s"} ${c.undated === 1 ? "has" : "have"} no usable date — included in lifetime totals, but not in any single year.`);
+  }
+  note.hidden = !notes.length;
+  note.textContent = notes.join(" ");
 }
 
 function anRenderYear(){
@@ -2594,7 +2614,7 @@ function anRenderYear(){
     <div class="a-stat"><b>${rows.length}</b><span>Projects in ${label}</span></div>
     <div class="a-stat"><b>${anFmt(anSum(rows, "attendees"))}</b><span>Attendees reached</span></div>
     <div class="a-stat"><b>${anFmt(anSum(rows, "volunteer_hours"))}</b><span>Volunteer hours</span></div>
-    <div class="a-stat"><b>${new Set(rows.map(p => { const d = new Date(p.date); return d.getMonth() >= 6 ? d.getMonth() - 6 : d.getMonth() + 6; })).size} / 12</b><span>Active months</span></div>`;
+    <div class="a-stat"><b>${new Set(rows.map(p => anMonthIdx(p.date)).filter(i => i >= 0)).size} / 12</b><span>Active months</span></div>`;
 
   const share = document.getElementById("anShare");
   share.hidden = false;
@@ -2625,8 +2645,8 @@ function anRenderYear(){
     const monthLabels = ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec", "Jan", "Feb", "Mar", "Apr", "May", "Jun"];
     const monthCounts = new Array(12).fill(0);
     rows.forEach(p => {
-      const d = new Date(p.date);
-      monthCounts[d.getMonth() >= 6 ? d.getMonth() - 6 : d.getMonth() + 6]++;
+      const i = anMonthIdx(p.date);
+      if(i >= 0) monthCounts[i]++;
     });
     const dk = document.documentElement.classList.contains("dark");
     try {
@@ -2694,7 +2714,7 @@ function anRenderYear(){
     }));
   }
   document.getElementById("anLifeTotal").textContent = datedYears.length
-    ? `Since ${datedYears[datedYears.length - 1]} — ${c.mine.length} project${c.mine.length === 1 ? "" : "s"} · ${anFmt(anSum(c.mine, "attendees"))} attendees · ${anFmt(anSum(c.mine, "volunteer_hours"))} volunteer hours${c.undated ? ` · ${c.undated} undated included in these totals` : ""}.`
+    ? `Since ${datedYears[datedYears.length - 1]} — ${c.mine.length} project${c.mine.length === 1 ? "" : "s"} · ${anFmt(anSum(c.mine, "attendees"))} attendees · ${anFmt(anSum(c.mine, "volunteer_hours"))} volunteer hours${c.undated ? ` · ${c.undated} with unusable dates included in these totals` : ""}.`
     : "";
 }
 if(currentClub && CLUB_DIRECTORY[currentClub]){
@@ -2942,6 +2962,7 @@ document.getElementById("projectForm").addEventListener("submit", async (e) => {
       await ZONE7_DB.saveProject(currentClub, project);
     }
     showToast(`Project saved ✓ (${project.project_code})`);
+    _anCache = null;
     document.getElementById("editingBanner").style.display = "none";
     await renderProjectList();
     resetForm();
@@ -2959,6 +2980,7 @@ document.getElementById("deleteBtn").addEventListener("click", async () => {
   if(confirm("Delete this project? This can't be undone.")){
     try{
       await ZONE7_DB.deleteProject(currentClub, editingId);
+      _anCache = null;
       showToast("Project deleted");
       await renderProjectList();
       resetForm();

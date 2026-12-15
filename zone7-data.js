@@ -298,6 +298,42 @@ function zone7CacheGet(key, ttlMs){
 function zone7CacheSet(key, val){
   try{ localStorage.setItem("z7c_" + key, JSON.stringify({ t: Date.now(), v: val })); }catch(e){}
 }
+/* Analytics dedupe: the same event often exists twice — once as the district
+   sync import (id ends -d3292-<portalId>) and once as a manual admin upload.
+   Group by club + normalized title + date; when a group holds at most one
+   district row, merge the manual copies into the district canonical row
+   (filling any empty attendees/hours/category/location). District-vs-district
+   same-title groups are separate portal reports and are kept apart.
+   Returns { rows, merged, mergedByClub }. */
+function zone7AnalyticsDedupe(rows){
+  const norm = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+  const isEmpty = (v) => v === null || v === undefined || v === "";
+  const groups = new Map();
+  (rows || []).forEach((r) => {
+    const key = `${r.club_slug || ""}|${norm(r.title)}|${r.date || ""}`;
+    if(!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(r);
+  });
+  const out = [];
+  let merged = 0;
+  const mergedByClub = {};
+  groups.forEach((group) => {
+    const district = group.filter(r => /-d3292-\d+$/.test(r.id || ""));
+    if(group.length === 1 || district.length > 1){ out.push(...group); return; }
+    const canonical = district[0] || group[0];
+    group.forEach((r) => {
+      if(r === canonical) return;
+      merged++;
+      mergedByClub[canonical.club_slug] = (mergedByClub[canonical.club_slug] || 0) + 1;
+      ["attendees", "volunteer_hours", "category", "location"].forEach((f) => {
+        if(isEmpty(canonical[f]) && !isEmpty(r[f])) canonical[f] = r[f];
+      });
+    });
+    out.push(canonical);
+  });
+  return { rows: out, merged, mergedByClub };
+}
+
 /* Drop a club's cached project pages + homepage batch after an admin
    write, so the next list render refetches instead of showing stale rows. */
 function zone7CacheBustClub(clubSlug){
@@ -305,7 +341,7 @@ function zone7CacheBustClub(clubSlug){
     for(let i = localStorage.length - 1; i >= 0; i--){
       const k = localStorage.key(i);
       if(!k) continue;
-      if(k === "z7c_p_" + clubSlug || k.indexOf("z7c_p_page_" + clubSlug) === 0 || k.indexOf("z7c_batch_") === 0) localStorage.removeItem(k);
+      if(k === "z7c_p_" + clubSlug || k.indexOf("z7c_p_page_" + clubSlug) === 0 || k.indexOf("z7c_batch_") === 0 || k === "z7c_analytics_all") localStorage.removeItem(k);
     }
   }catch(e){}
 }
@@ -428,6 +464,35 @@ const ZONE7_DB = {
     } catch(e){
       console.error("ZONE7_DB.getAllProjects error", e);
       return opts.withCount ? { rows: [], total: null } : (this._allCache || []);
+    }
+  },
+
+  /* Analytics collection: EVERY project row, paginated until a short page
+     (the old single limit=1000 fetch silently dropped rows beyond the first
+     1000 by updated.desc — at 2,452 rows that hid most of every older year),
+     then deduped district-vs-manual via zone7AnalyticsDedupe. Slim fields
+     only; cached 3 min like the other public reads and busted on writes. */
+  async getAnalyticsProjects(){
+    try{
+      const cached = zone7CacheGet("analytics_all", 180000);
+      if(cached && Array.isArray(cached.rows)){ this._analyticsCache = cached; return cached; }
+      const cols = "id,club_slug,title,category,date,location,attendees,volunteer_hours,project_code,updated";
+      const all = [];
+      const PAGE = 1000;
+      for(let offset = 0; offset < 20000; offset += PAGE){
+        const res = await fetch(`${REST_URL}?select=${cols}&order=updated.desc&limit=${PAGE}&offset=${offset}`, { headers: REST_HEADERS });
+        if(!res.ok) throw new Error("Fetch failed: " + res.status);
+        const page = await res.json();
+        all.push(...page);
+        if(page.length < PAGE) break;
+      }
+      const deduped = zone7AnalyticsDedupe(all);
+      zone7CacheSet("analytics_all", deduped);
+      this._analyticsCache = deduped;
+      return deduped;
+    } catch(e){
+      console.error("ZONE7_DB.getAnalyticsProjects error", e);
+      return this._analyticsCache || zone7CacheGet("analytics_all", Infinity) || { rows: [], merged: 0, mergedByClub: {} };
     }
   },
 
