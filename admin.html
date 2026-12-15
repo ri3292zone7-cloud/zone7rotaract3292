@@ -176,11 +176,12 @@
   .a-chart-wrap{position:relative; width:100%;}
   /* Club analytics (year-first) */
   #view-analytics .analytics-stats{grid-template-columns:repeat(4,1fr);}
-  .an-years{display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;}
-  .an-year{padding:7px 13px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:rgba(27,24,54,.62); font-family:'Inter'; font-size:.8rem; font-weight:700; cursor:pointer; transition:background .18s, color .18s, border-color .18s;}
-  .an-year:hover{border-color:var(--magenta);}
-  .an-year.active{background:var(--magenta-deep); border-color:transparent; color:#fff;}
-  .an-year .an-cur{font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.04em; opacity:.75; margin-left:5px;}
+  .an-years{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px;}
+  .an-year-drop{position:relative; display:inline-flex; align-items:center;}
+  .an-year-select{appearance:none; -webkit-appearance:none; padding:8px 40px 8px 16px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:var(--magenta-deep); font-family:'Inter'; font-size:.84rem; font-weight:800; letter-spacing:.01em; cursor:pointer; transition:border-color .18s, box-shadow .18s;}
+  .an-year-select:hover{border-color:var(--magenta);}
+  .an-year-select:focus-visible{outline:none; border-color:var(--magenta); box-shadow:0 0 0 3px rgba(225,26,110,.16);}
+  .an-year-caret{position:absolute; right:15px; pointer-events:none; font-size:.72rem; color:var(--magenta-deep);}
   .an-note{font-size:.78rem; color:rgba(27,24,54,.55); margin:-4px 0 12px; line-height:1.5;}
   .an-share{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:.85rem; margin-bottom:18px; line-height:1.55;}
   .an-share b{color:var(--magenta-deep);}
@@ -654,7 +655,7 @@
     /* Analytics + barometer: scannable, not billboard-size */
     .analytics-stats{gap:8px; margin-bottom:14px;}
     #view-analytics .analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px;}
-    .an-year{padding:6px 11px; font-size:.76rem;}
+    .an-year-select{padding:7px 36px 7px 13px; font-size:.8rem; min-height:42px;}
     .an-share{font-size:.8rem; margin-bottom:12px;}
     .an-cat{grid-template-columns:96px 1fr 30px; font-size:.8rem; margin:8px 0;}
     .an-life-head,.an-life-row{grid-template-columns:1.05fr .6fr .85fr .8fr .75fr; gap:5px; font-size:.78rem;}
@@ -984,7 +985,7 @@
           <div class="an-cal-up" id="anCalUp"><p class="an-empty">Loading upcoming events…</p></div>
         </div>
       </div>
-      <div class="an-years" id="anYears" role="tablist" aria-label="Rotary year"></div>
+      <div class="an-years" id="anYears"></div>
       <p class="an-note" id="anNote" hidden></p>
       <div class="analytics-stats" id="analyticsStats"><div aria-hidden="true"><div class="z7skel"></div><div class="z7skel"></div><div class="z7skel"></div></div></div>
       <div class="an-share" id="anShare" hidden></div>
@@ -2637,14 +2638,13 @@ function anRenderPills(){
   const c = _anCache;
   const cur = anCurrentRY();
   const wrap = document.getElementById("anYears");
-  wrap.innerHTML = c.years.map(y =>
-    `<button type="button" class="an-year${y === c.sel ? " active" : ""}" data-ry="${y}" role="tab" aria-selected="${y === c.sel}">${anRYLabel(y)}${y === cur ? '<span class="an-cur">current</span>' : ""}</button>`
-  ).join("");
-  wrap.querySelectorAll(".an-year").forEach(b => b.addEventListener("click", () => {
-    _anCache.sel = Number(b.dataset.ry);
-    anRenderPills();
+  wrap.innerHTML = `<div class="an-year-drop"><select id="anYearSelect" class="an-year-select" aria-label="Rotary year">${c.years.map(y =>
+    `<option value="${y}"${y === c.sel ? " selected" : ""}>${anRYLabel(y)}${y === cur ? " · current" : ""}</option>`
+  ).join("")}</select><span class="an-year-caret" aria-hidden="true">▾</span></div>`;
+  document.getElementById("anYearSelect").addEventListener("change", (e) => {
+    _anCache.sel = Number(e.target.value);
     anRenderYear();
-  }));
+  });
   const note = document.getElementById("anNote");
   const notes = [];
   const mergedN = c.clubMode ? (c.mergedByClub[currentClub] || 0) : c.merged;
@@ -4238,8 +4238,8 @@ html.dark .mm-step-btn{background:#1A1730}
 html.dark .mm-sec-head .mm-sub{color:rgba(233,231,247,.5)}
 html.dark .mm-sticky button{background:#1F1C38; border-color:var(--line); color:var(--ink)}
 html.dark .mm-sticky button.primary{background:var(--magenta-deep); color:#fff}
-html.dark .an-year{background:#1A1730; color:rgba(233,231,247,.65)}
-html.dark .an-year.active{background:var(--magenta-deep); color:#fff}
+html.dark .an-year-select{background:#1A1730; color:#F0569A}
+html.dark .an-year-caret{color:#F0569A}
 html.dark .an-note,html.dark .an-empty{color:rgba(233,231,247,.55)}
 html.dark .an-life-head{color:rgba(233,231,247,.5)}
 html.dark .an-life-total{color:rgba(233,231,247,.65)}
