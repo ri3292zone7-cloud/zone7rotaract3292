@@ -522,6 +522,9 @@
   .sb-item:hover{background:rgba(225,26,110,0.07);}
   .sb-item.active{background:var(--ink); color:#fff;}
   .sb-item .ic{font-size:1.05rem; width:20px; text-align:center; flex-shrink:0;}
+  button.sb-item{width:100%; border:0; background:none; font-family:inherit; text-align:left;}
+  .sb-item.sb-logout{color:var(--magenta-deep);}
+  html.dark .sb-item.sb-logout{color:#F0569A;}
   body.has-sidebar #dashboard > .wrap{margin-left:230px; max-width:none; padding-right:28px;}
   .view{display:none;}
   .view.active{display:block;}
@@ -806,6 +809,8 @@
     <div class="sb-label">Explore</div>
     <div class="sb-item" data-view="district"><span class="ic">🌏</span>District Overview</div>
     <div class="sb-item" data-view="distevents"><span class="ic">🎪</span>District Events &amp; Bidding</div>
+    <div class="sb-label">Session</div>
+    <button type="button" class="sb-item sb-logout" id="sbLogoutBtn"><span class="ic">🚪</span>Log Out</button>
   </nav>
   <div class="wrap">
     <div class="dash-header">
@@ -1851,10 +1856,13 @@ function mobBuildSheet(visible, rest){
       if(label.indexOf(icon) === 0) label = label.slice(icon.length).trim();
       return '<button type="button" class="sh-item" data-view="' + v + '"><span class="ic">' + icon + '</span>' + (label || MOB_SHORT[v] || v) + '</button>';
     }).join("");
-  }).join("");
-  Array.prototype.forEach.call(body.querySelectorAll(".sh-item"), function(b){
+  }).join("") + '<div class="sh-group">Session</div>' +
+    '<button type="button" class="sh-item sh-logout" data-logout="1"><span class="ic">🚪</span>Log Out</button>';
+  Array.prototype.forEach.call(body.querySelectorAll(".sh-item[data-view]"), function(b){
     b.addEventListener("click", function(){ mobBuzz(); switchView(b.getAttribute("data-view")); mobClose(); });
   });
+  var sheetLogout = body.querySelector("[data-logout]");
+  if(sheetLogout) sheetLogout.addEventListener("click", function(){ mobBuzz(); mobClose(); doLogout(); });
 }
 function mobOpen(){ document.getElementById("mobSheet").classList.add("open"); document.getElementById("mobSheetBackdrop").classList.add("open"); }
 function mobClose(){
@@ -3417,7 +3425,7 @@ if(ZONE7_DB.isZonal()){
   renderGuestList();
 }
 
-document.getElementById("logoutBtn").addEventListener("click", () => {
+function doLogout(){
   ZONE7_DB.logout();
   ZONE7_DB.logoutZonal();
   currentClub = null;
@@ -3429,7 +3437,10 @@ document.getElementById("logoutBtn").addEventListener("click", () => {
   document.getElementById("zonalPassword").value = "";
   document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership"].includes(el.dataset.view) ? "none" : "flex"));
   document.getElementById("viewClubBtn").style.display = "inline-flex";
-}, {once: false});
+}
+document.getElementById("logoutBtn").addEventListener("click", doLogout);
+var sbLogout = document.getElementById("sbLogoutBtn");
+if(sbLogout) sbLogout.addEventListener("click", doLogout);
 
 /* ---- Zonal Team / Leadership management ---- */
 let editingLeaderId = null;
