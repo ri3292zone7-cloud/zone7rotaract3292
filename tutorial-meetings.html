@@ -636,6 +636,15 @@ const SECTIONS = [
 ];
 
 
+function inlineImg(body, src, alt) {
+  if (!src) return body;
+  var fig = '<div class="phase-img"><img src="' + src + '" alt="' + (alt || "") + '" loading="lazy"></div>';
+  var m = body.match(/<\/(p|table|ol|ul|blockquote)>/i);
+  if (!m) return fig + body;
+  var idx = m.index + m[0].length;
+  return body.slice(0, idx) + fig + body.slice(idx);
+}
+
 function render(){
   document.getElementById("guideList").innerHTML = SECTIONS.map((s,i) => `
     <div class="guide-block" id="${s.id}" data-reveal style="--d:${(i*0.05).toFixed(2)}s">
@@ -651,8 +660,7 @@ function render(){
       </div>
       <div class="guide-body">
         <div class="guide-body-inner">
-          ${s.img ? `<div class="phase-img"><img src="${s.img}" alt="${s.alt}" loading="lazy"></div>` : ""}
-          ${s.body}
+          ${inlineImg(s.body, s.img, s.alt)}
           <div class="guide-stat"><div class="g-icon">${s.stat.icon}</div><p>${s.stat.text}</p></div>
           <div class="key-points-label">Key Points</div>
           <ul class="key-points">
