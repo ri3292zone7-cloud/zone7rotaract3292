@@ -242,7 +242,7 @@ html.dark .tool-btn kbd{background:rgba(255,255,255,.08);color:var(--faint)}
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -485,7 +485,7 @@ const SECTIONS = [
     id:"district-grants", icon:"coin",
     title:"District Grants: the fast track",
     tagline:"Small-scale, short-term, local, decided by the District Governor",
-    img:"media/images/handbook-grants.svg",
+    img:"media/learn/handbook-grants-district-grants.svg",
     alt:"Illustration of grant funding and application documents",
     body:`<p class="intro">District Grants support small, urgent, community-specific projects. Every year the District Governor fixes the total pool and splits it between Rotary and Rotaract clubs, sets the amount per approved project, and decides the matching share that sponsoring Rotary clubs and partner Rotaract clubs pay. Rotaract clubs apply as implementation partners with their sponsoring Rotary club, and the funds go to the sponsoring Rotary club.</p>
       <ol class="steps">
@@ -510,7 +510,7 @@ const SECTIONS = [
     id:"global-grants", icon:"globe",
     title:"Global Grants: the big leagues",
     tagline:"Large, international, sustainable, run through the Grant Center",
-    img:"media/images/handbook-grants.svg",
+    img:"media/learn/handbook-grants-global-grants.svg",
     alt:"Illustration of a globe representing international grants",
     body:`<p class="intro">A Global Grant is a commitment to design and deliver a project with lasting, measurable change. It demands planning, partnerships, transparent finances and timely reporting. A good idea alone is not enough. Before you begin, the project must meet every qualification below.</p>
       <ol class="steps">
@@ -538,7 +538,7 @@ const SECTIONS = [
     id:"money-rules", icon:"bank",
     title:"The money rules that protect everyone",
     tagline:"Where funds live, how they move, and what you may never do",
-    img:"media/images/handbook-grants.svg",
+    img:"media/learn/handbook-grants-money-rules.svg",
     alt:"Illustration of a bank with coins and funding rules",
     body:`<p class="intro">Grant money is public trust. The directory's rules are short and absolute. Clubs that respect them keep qualifying for more funding, and clubs that don't lose it for everyone.</p>`,
     stat:{icon:SPARK_SVG, text:`<span>At least 15% of Global Grant funding</span> must come from outside the project country. It is the rule that makes a project genuinely international.`},
@@ -555,7 +555,7 @@ const SECTIONS = [
     id:"apply", icon:"pen",
     title:"The application, done properly",
     tagline:"Grant Center, club approval, district approval, 90 days of buffer",
-    img:"media/images/handbook-grants.svg",
+    img:"media/learn/handbook-grants-apply.svg",
     alt:"Illustration of an application form being prepared",
     body:`<p class="intro">Precision beats speed. A rejected application usually fails because the plan or the paperwork was incomplete, not because the idea was bad. Treat the application like the club's best report card.</p>`,
     stat:{icon:SPARK_SVG, text:`Submitting <span>at least 90 days before</span> planned travel or project start is a hard rule. Mark the calendar the day you decide to apply.`},
@@ -571,7 +571,7 @@ const SECTIONS = [
     id:"reporting", icon:"clip",
     title:"Reporting & record-keeping",
     tagline:"Twelve months, two months, five years. The calendar that never lies",
-    img:"media/images/handbook-grants.svg",
+    img:"media/learn/handbook-grants-reporting.svg",
     alt:"Illustration of a clipboard with reports and records",
     body:`<p class="intro">A grant is not finished when the money arrives or when the project ends. It is finished when every report is in and every record is filed. The directory's deadlines are strict.</p>`,
     stat:{icon:SPARK_SVG, text:`Keep all financial and project documents for <span>at least 5 years</span>. Long after the project ends, that file can still be audited.`},

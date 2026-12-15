@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -500,6 +500,7 @@ const TICKER_ITEMS = ["Officer roles","Monthly rhythm","Quorum first","Treasurer
 const SECTIONS = [
   {
     id:"seats", icon:"people",
+    img:"media/learn/tutorial-board-seats.svg", alt:"Illustration: Your Board: The Seats — Six positions, one shared responsibility",
     title:"Your Board: The Seats",
     tagline:"Six positions, one shared responsibility",
     body:`<p class="intro">Every board meeting starts with people knowing their job. The board runs the club between general meetings, and each seat has a specific responsibility; when one is unclear, the meeting is where it shows. These are the core roles from the standard Rotaract structure; your constitution names the exact titles and terms.</p>
@@ -528,6 +529,7 @@ const SECTIONS = [
   },
   {
     id:"rhythm", icon:"bell",
+    img:"media/learn/tutorial-board-rhythm.svg", alt:"Illustration: The Monthly Rhythm — Same cadence, every month, all year",
     title:"The Monthly Rhythm",
     tagline:"Same cadence, every month, all year",
     body:`<p class="intro">Most clubs hold board meetings monthly, roughly a week before the first general meeting of the month, so board decisions have time to reach members. A predictable flow keeps the meeting under an hour and the club moving.</p>
@@ -554,6 +556,7 @@ const SECTIONS = [
   },
   {
     id:"quorum", icon:"vote",
+    img:"media/learn/tutorial-board-quorum.svg", alt:"Illustration: Quorum & Voting Rules — A decision is only valid if the board is properly constituted",
     title:"Quorum & Voting Rules",
     tagline:"A decision is only valid if the board is properly constituted",
     body:`<p class="intro">Quorum is the minimum number of officers who must be present for decisions to be valid. Rules differ between meeting types; check your constitution, but the common pattern across clubs looks like this.</p>
@@ -580,6 +583,7 @@ const SECTIONS = [
   },
   {
     id:"money", icon:"coin",
+    img:"media/learn/tutorial-board-money.svg", alt:"Illustration: Money: Budget & Treasurer — Own the numbers or the numbers own you",
     title:"Money: Budget & Treasurer",
     tagline:"Own the numbers or the numbers own you",
     body:`<p class="intro">The treasurer's job is not collecting money; it is keeping the club's finances so clear that anyone could follow them. The board's job is to know the numbers every month, not at the end of the year.</p>
@@ -604,6 +608,7 @@ const SECTIONS = [
   },
   {
     id:"decisions", icon:"agenda",
+    img:"media/learn/tutorial-board-decisions.svg", alt:"Illustration: Decisions Between Meetings — Small team, fast calls, clear records",
     title:"Decisions Between Meetings",
     tagline:"Small team, fast calls, clear records",
     body:`<p class="intro">The club cannot wait a month for every decision. The art is delegating the small things so the board only spends its meeting time on what truly needs the room.</p>
@@ -624,6 +629,7 @@ const SECTIONS = [
   },
   {
     id:"transition", icon:"pen",
+    img:"media/learn/tutorial-board-transition.svg", alt:"Illustration: Transition & Handover — The year ends, the club continues",
     title:"Transition & Handover",
     tagline:"The year ends, the club continues",
     body:`<p class="intro">A Rotaract club's real test is whether it survives its own leadership change. The president-elect shadows all year, and the handover is a document trail, not a conversation.</p>

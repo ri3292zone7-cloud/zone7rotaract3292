@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -499,6 +499,7 @@ const TICKER_ITEMS = ["Call to order","Approval of minutes","Officer reports","C
 const SECTIONS = [
   {
     id:"meeting-types", icon:"bell",
+    img:"media/learn/tutorial-meetings-meeting-types.svg", alt:"Illustration: Which Meeting, When — General, board and special meetings, each with a job",
     title:"Which Meeting, When",
     tagline:"General, board and special meetings, each with a job",
     body:`<p class="intro">Rotaract clubs run on a few distinct meeting types. Knowing which one you are in keeps expectations honest: a general meeting is not a board meeting, and neither is a planning session pretending to be one. Typical patterns below; your constitution sets the exact frequency and notice rules.</p>
@@ -526,6 +527,7 @@ const SECTIONS = [
   },
   {
     id:"agenda", icon:"agenda",
+    img:"media/learn/tutorial-meetings-agenda.svg", alt:"Illustration: The Agenda: A Meeting's Backbone — Same order every time, so nothing gets missed",
     title:"The Agenda: A Meeting's Backbone",
     tagline:"Same order every time, so nothing gets missed",
     body:`<p class="intro">A predictable order of business is what separates a meeting from a chat. When members can anticipate what comes next, they prepare, they speak up, and the meeting moves. This is the classic order used by Rotaract clubs across the zone; adapt the format from the Sample Agenda Paper in the guides folder.</p>
@@ -551,6 +553,7 @@ const SECTIONS = [
   },
   {
     id:"motions", icon:"vote",
+    img:"media/learn/tutorial-meetings-motions.svg", alt:"Illustration: Motions, Debate & Voting — How a group actually decides things",
     title:"Motions, Debate & Voting",
     tagline:"How a group actually decides things",
     body:`<p class="intro">Decisions get made by motion: a formal proposal that members can discuss and vote on. It sounds heavy, but the rhythm is simple and it protects the club from decisions that only the loudest voices wanted.</p>
@@ -575,6 +578,7 @@ const SECTIONS = [
   },
   {
     id:"attendance", icon:"clip",
+    img:"media/learn/tutorial-meetings-attendance.svg", alt:"Illustration: Attendance That Means Something — The sheet is a record, the follow-up is the point",
     title:"Attendance That Means Something",
     tagline:"The sheet is a record, the follow-up is the point",
     body:`<p class="intro">Attendance tracking exists for three reasons: quorum (knowing a decision is valid), recognition (knowing who shows up), and care (knowing who stopped showing up). A simple sign-in sheet covers all three, provided someone actually follows up.</p>`,
@@ -591,6 +595,7 @@ const SECTIONS = [
   },
   {
     id:"minutes", icon:"pen",
+    img:"media/learn/tutorial-meetings-minutes.svg", alt:"Illustration: Minutes & Meeting Reports — If it is not written down, it did not happen",
     title:"Minutes & Meeting Reports",
     tagline:"If it is not written down, it did not happen",
     body:`<p class="intro">Minutes are the club's institutional memory, what the next board (and next year's board) will rely on. The District 3292 Directory prints a general meeting minute sample; good minutes record decisions and owners, not a transcript of every sentence.</p>`,
@@ -608,6 +613,7 @@ const SECTIONS = [
   },
   {
     id:"hosting", icon:"people",
+    img:"media/learn/tutorial-meetings-hosting.svg", alt:"Illustration: Hosting Great Guests & Visitors — Visiting Rotaractors, alumni and Rotary guests are the club's PR",
     title:"Hosting Great Guests & Visitors",
     tagline:"Visiting Rotaractors, alumni and Rotary guests are the club's PR",
     body:`<p class="intro">A general meeting is also the front door of your club. When a visiting Rotaractor, a past president or a Rotarian walks in, how you receive them decides whether they come back, and what they tell everyone else about your club.</p>

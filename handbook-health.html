@@ -255,7 +255,7 @@ html.dark .tool-btn kbd{background:rgba(255,255,255,.08);color:var(--faint)}
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -499,7 +499,7 @@ const SECTIONS = [
     id:"how-it-works", icon:"clip",
     title:"How the checkup works",
     tagline:"One review team, 1–2 hours, seven steps, twice a year",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-how-it-works.svg",
     alt:"Illustration of the health checkup process",
     body:`<p class="intro">The directory defines a simple, repeatable process, no consultants needed, just honest discussion.</p>
       <ol class="steps">
@@ -538,7 +538,7 @@ const SECTIONS = [
     id:"club-experience", icon:"users",
     title:"Club Experience: 15 items",
     tagline:"Meetings, engagement, inclusiveness, recognition, fellowship",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-club-experience.svg",
     alt:"Illustration of the club experience section",
     body:`<p class="intro">The first section asks whether being in your club feels good, because everything else follows from that. Sample checks from the directory's theme:</p>`,
     stat:{icon:SPARK_SVG, text:`Meeting quality is the <span>single most visible health signal</span>; visitors see it in the first five minutes.`},
@@ -560,7 +560,7 @@ const SECTIONS = [
     id:"service-socials", icon:"calendar",
     title:"Service &amp; Socials: 14 items",
     tagline:"Service projects, community involvement, social events, leadership",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-service-socials.svg",
     alt:"Illustration of the service and socials section",
     body:`<p class="intro">This section measures what the club does, in the community and for its own members. Sample checks from the directory's theme:</p>`,
     stat:{icon:SPARK_SVG, text:`Weak here? The <span>7 Areas of Focus chapter</span> has 42 ready project designs, starting at NPR 5,000.`},
@@ -583,7 +583,7 @@ const SECTIONS = [
     id:"members", icon:"userplus",
     title:"Members: 16 items",
     tagline:"Growth, diversity, retention, induction, mentoring, alumni",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-members.svg",
     alt:"Illustration of the members section",
     body:`<p class="intro">Membership is the club's engine room. The official section carries 16 items; these sample checks follow its themes.</p>`,
     stat:{icon:SPARK_SVG, text:`Retention beats recruitment: <span>a member who is mentored in year one</span> is overwhelmingly likely to stay past year three.`},
@@ -603,7 +603,7 @@ const SECTIONS = [
     id:"public-image", icon:"camera",
     title:"Public Image: 15 items",
     tagline:"Website, social media, media coverage, branding, visibility",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-public-image.svg",
     alt:"Illustration of the public image section",
     body:`<p class="intro">If nobody knows what the club does, the club doesn't exist in the community's mind. The directory's themes, sampled:</p>`,
     stat:{icon:SPARK_SVG, text:`Posting <span>within 48 hours of every event</span> keeps the club's feed alive; a silent club reads as an inactive club.`},
@@ -625,7 +625,7 @@ const SECTIONS = [
     id:"business-ops", icon:"chart",
     title:"Business &amp; Operations: 15 items",
     tagline:"Strategic plan, goals, continuity, finances, reporting",
-    img:"media/images/handbook-health.svg",
+    img:"media/learn/handbook-health-business-ops.svg",
     alt:"Illustration of the business and operations section",
     body:`<p class="intro">The least glamorous section, and the one whose failure silently kills clubs. Sample checks from the directory's theme:</p>`,
     stat:{icon:SPARK_SVG, text:`A club with <span>written goals and a named treasurer</span> survives leadership changes; one without them does not.`},

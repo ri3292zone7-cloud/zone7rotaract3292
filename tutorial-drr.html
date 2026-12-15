@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -502,6 +502,7 @@ const TICKER_ITEMS = ["Know your DRR","Milestone visit","Real status report","Fo
 const SECTIONS = [
   {
     id:"who", icon:"people",
+    img:"media/learn/tutorial-drr-who.svg", alt:"Illustration: Who Is the DRR? — The district's Rotaract leader, working for you",
     title:"Who Is the DRR?",
     tagline:"The district's Rotaract leader, working for you",
     body:`<p class="intro">The District Rotaract Representative is the Rotaractor who leads the whole district's Rotaract program on behalf of the District Governor, usually chairing or co-chairing the District Rotaract Committee and working through the ZRRs who look after the zones.</p>
@@ -528,6 +529,7 @@ const SECTIONS = [
   },
   {
     id:"means", icon:"bell",
+    img:"media/learn/tutorial-drr-means.svg", alt:"Illustration: What a DRR Visit Means — Recognition, coaching and a direct line to the district",
     title:"What a DRR Visit Means",
     tagline:"Recognition, coaching and a direct line to the district",
     body:`<p class="intro">A DRR visit is not a bigger ZRR visit; it is a different kind of moment for the club. Understanding what it carries changes how seriously you prepare for it.</p>
@@ -548,6 +550,7 @@ const SECTIONS = [
   },
   {
     id:"prepare", icon:"agenda",
+    img:"media/learn/tutorial-drr-prepare.svg", alt:"Illustration: Preparing the Club — The district deserves your best paperwork",
     title:"Preparing the Club",
     tagline:"The district deserves your best paperwork",
     body:`<p class="intro">Preparation for a DRR visit follows the same discipline as a ZRR visit, with higher polish. The DRR sees many clubs a year; the ones that stand out are the ones that arrived ready.</p>
@@ -571,6 +574,7 @@ const SECTIONS = [
   },
   {
     id:"host", icon:"clip",
+    img:"media/learn/tutorial-drr-host.svg", alt:"Illustration: Hosting the DRR — Structure the hour; fill it with the club's real life",
     title:"Hosting the DRR",
     tagline:"Structure the hour; fill it with the club's real life",
     body:`<p class="intro">The visit format can vary: a general meeting, a working session, or a project site visit. Whatever the format, these are the moments that make it work.</p>
@@ -592,6 +596,7 @@ const SECTIONS = [
   },
   {
     id:"useful", icon:"pen",
+    img:"media/learn/tutorial-drr-useful.svg", alt:"Illustration: Making the Visit Useful — Turn the hour into programs, advice and connections",
     title:"Making the Visit Useful",
     tagline:"Turn the hour into programs, advice and connections",
     body:`<p class="intro">The visit's value is not the ceremony; it is what the club takes from it. Five kinds of results are worth chasing explicitly.</p>
@@ -613,6 +618,7 @@ const SECTIONS = [
   },
   {
     id:"after", icon:"vote",
+    img:"media/learn/tutorial-drr-after.svg", alt:"Illustration: After the Visit — Close the loop with the district",
     title:"After the Visit",
     tagline:"Close the loop with the district",
     body:`<p class="intro">The DRR's visit feeds the district's picture of your club, and your club's place in the district. The follow-up is short, but it is how the visit becomes a relationship.</p>

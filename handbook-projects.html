@@ -219,7 +219,7 @@ html.dark .tool-btn kbd{background:rgba(255,255,255,.08);color:var(--faint)}
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -464,7 +464,7 @@ const SECTIONS = [
     id:"peace", icon:"peace",
     title:"Peacebuilding & Conflict Prevention",
     tagline:"Dialogue, understanding and cooperation",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-peace.svg",
     alt:"Illustration of the peace area of focus",
     body:`<p class="intro">Promote dialogue, understanding and cooperation to prevent conflicts and foster peace, through peace education, mediation training and community reconciliation.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Peace Talks at Tea Time.</span> Host 3 monthly "Tea &amp; Talk" gatherings with diverse community members, invite local leaders to share peaceful conflict resolution stories, and let youth volunteers act as dialogue facilitators. Budget NPR 10,000 · Timeline 3 months.</p></div>`,
@@ -482,7 +482,7 @@ const SECTIONS = [
     id:"disease", icon:"plus",
     title:"Disease Prevention & Treatment",
     tagline:"Vaccination, medical camps, awareness",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-disease.svg",
     alt:"Illustration of the disease prevention area of focus",
     body:`<p class="intro">Reduce the spread of diseases and strengthen healthcare systems, through vaccination programs, medical camps and health awareness campaigns.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Checkup in Your Pocket.</span> Partner with a local health post for BP, sugar and BMI screening; run a health talk on diet and exercise; distribute health tip leaflets. Reaches 200 people. Budget NPR 8,000 · Timeline 1 day.</p></div>`,
@@ -502,7 +502,7 @@ const SECTIONS = [
     id:"wash", icon:"drop",
     title:"Water, Sanitation & Hygiene (WASH)",
     tagline:"Clean water, safe sanitation, hygiene education",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-wash.svg",
     alt:"Illustration of the water and sanitation area of focus",
     body:`<p class="intro">Provide clean water, safe sanitation and hygiene education to improve health and living conditions.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Soap &amp; Smile.</span> Handwashing demonstrations in 3 schools, soap bars and posters for classrooms, and a school hygiene quiz competition. Reaches 300 schoolchildren. Budget NPR 15,000 · Timeline 2 weeks.</p></div>`,
@@ -520,7 +520,7 @@ const SECTIONS = [
     id:"maternal", icon:"heart",
     title:"Maternal & Child Health",
     tagline:"Medical care and nutrition for mothers and children",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-maternal.svg",
     alt:"Illustration of the maternal and child health area of focus",
     body:`<p class="intro">Reduce maternal and child mortality by improving medical care and nutrition, through prenatal care programs, nutrition support and child immunizations.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Mother's Circle.</span> A local nurse gives a free maternal health talk, printed checklists guide safe pregnancy and newborn care, and basic hygiene kits (soap, sanitary pads) are distributed. Educates 30 pregnant women and mothers. Budget NPR 12,000 · Timeline 1 month.</p></div>`,
@@ -538,7 +538,7 @@ const SECTIONS = [
     id:"education", icon:"book",
     title:"Basic Education & Literacy",
     tagline:"Quality education and lower illiteracy",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-education.svg",
     alt:"Illustration of the basic education area of focus",
     body:`<p class="intro">Support quality education and reduce illiteracy, through teacher training, school materials and adult literacy programs.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Reading Corner.</span> Collect used books from community donors, set up a small reading space in a school, and run weekly volunteer reading sessions. Budget NPR 5,000 · Timeline ongoing after setup.</p></div>`,
@@ -556,7 +556,7 @@ const SECTIONS = [
     id:"economy", icon:"briefcase",
     title:"Community Economic Development",
     tagline:"Livelihoods, entrepreneurship, vocational training",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-economy.svg",
     alt:"Illustration of the community economic development area of focus",
     body:`<p class="intro">Create sustainable livelihoods and reduce poverty through entrepreneurship, vocational training and microfinance.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: Skill in a Day.</span> Partner with a local tailor or trainer for a 1-day sewing or handicraft workshop, teach simple products like cloth bags or keychains, and link participants to local markets. Trains 20 women or youth. Budget NPR 15,000 · Timeline 1 day.</p></div>`,
@@ -574,7 +574,7 @@ const SECTIONS = [
     id:"environment", icon:"leaf",
     title:"Protecting the Environment",
     tagline:"Conservation, waste management, climate action",
-    img:"media/images/handbook-projects.svg",
+    img:"media/learn/handbook-projects-environment.svg",
     alt:"Illustration of the environment area of focus",
     body:`<p class="intro">Conserve natural resources and address climate change, through tree planting, waste management and renewable energy projects.</p>
       <div class="guide-stat"><div class="g-icon">${SPARK_SVG}</div><p><span>Featured project: One Member, One Tree.</span> Every club member plants one tree in a community location, the municipality provides saplings, and a short awareness talk covers waste segregation. Budget NPR 5,000 · Timeline 1 week.</p></div>`,

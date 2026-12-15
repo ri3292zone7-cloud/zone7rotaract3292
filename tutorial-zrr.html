@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -502,6 +502,7 @@ const TICKER_ITEMS = ["ZRR by name","Two visits","Status report","Welcome proper
 const SECTIONS = [
   {
     id:"who", icon:"people",
+    img:"media/learn/tutorial-zrr-who.svg", alt:"Illustration: Who Is the ZRR? — Your club's link to the district, one zone away",
     title:"Who Is the ZRR?",
     tagline:"Your club's link to the district, one zone away",
     body:`<p class="intro">The Zonal Rotaract Representative sits between the clubs and the district: above the clubs, below the DRR. A ZRR is a trained Rotaract leader who looks after a cluster of clubs (in our case, Zone 7 and its nine clubs) and is supported by Assistant DRRs in the work.</p>
@@ -528,6 +529,7 @@ const SECTIONS = [
   },
   {
     id:"why-two", icon:"bell",
+    img:"media/learn/tutorial-zrr-why-two.svg", alt:"Illustration: Why Two Visits a Year — Monitoring with a human face",
     title:"Why Two Visits a Year",
     tagline:"Monitoring with a human face",
     body:`<p class="intro">The district expects each club to host at least two ZRR visits a year, spread across the year, not two weeks before the district conference. The visits exist for three reasons, and understanding them changes how you prepare.</p>
@@ -548,6 +550,7 @@ const SECTIONS = [
   },
   {
     id:"before", icon:"agenda",
+    img:"media/learn/tutorial-zrr-before.svg", alt:"Illustration: Before the Visit — A prepared club makes the visit a pleasure",
     title:"Before the Visit",
     tagline:"A prepared club makes the visit a pleasure",
     body:`<p class="intro">Ninety percent of a good visit happens before the ZRR arrives. The board agrees the date and agenda with the ZRR in advance, and the club walks in ready to show its real self, good and bad.</p>
@@ -571,6 +574,7 @@ const SECTIONS = [
   },
   {
     id:"hosting", icon:"clip",
+    img:"media/learn/tutorial-zrr-hosting.svg", alt:"Illustration: Hosting the Visit — The meeting, the project, the conversation",
     title:"Hosting the Visit",
     tagline:"The meeting, the project, the conversation",
     body:`<p class="intro">A visit usually has three parts: the meeting, the activity, and the conversation. Run the meeting in your normal format; the ZRR wants to see the club as it is, not a performance.</p>
@@ -593,6 +597,7 @@ const SECTIONS = [
   },
   {
     id:"agenda", icon:"pen",
+    img:"media/learn/tutorial-zrr-agenda.svg", alt:"Illustration: A Visit Agenda That Works — Structure the hour so nothing is wasted",
     title:"A Visit Agenda That Works",
     tagline:"Structure the hour so nothing is wasted",
     body:`<p class="intro">Whether the visit is a full general meeting or a shorter working session, a written agenda shared with the ZRR beforehand keeps it useful. Adapt this flow to your club's format and the visit's purpose.</p>
@@ -620,6 +625,7 @@ const SECTIONS = [
   },
   {
     id:"after", icon:"vote",
+    img:"media/learn/tutorial-zrr-after.svg", alt:"Illustration: After the Visit — The minutes make the visit permanent",
     title:"After the Visit",
     tagline:"The minutes make the visit permanent",
     body:`<p class="intro">A visit that is not followed up is a visit that evaporates. The follow-up is short, but it is what turns a pleasant hour into a strengthened club.</p>

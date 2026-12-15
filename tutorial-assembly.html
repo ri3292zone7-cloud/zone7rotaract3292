@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -500,6 +500,7 @@ const TICKER_ITEMS = ["Regular assembly","Statutory assembly","June and July","J
 const SECTIONS = [
   {
     id:"whatis", icon:"calendar",
+    img:"media/learn/tutorial-assembly-whatis.svg", alt:"Illustration: What an Assembly Actually Is — The full membership, sitting as a body",
     title:"What an Assembly Actually Is",
     tagline:"The full membership, sitting as a body",
     body:`<p class="intro">The club assembly is the meeting of the whole membership, and in most Rotaract structures it is the club's governing voice: it elects officers, sets the budget and the annual plan, and approves the big decisions the board proposes. In many constitutions it is also where the year's programme is presented to the members for approval.</p>
@@ -526,6 +527,7 @@ const SECTIONS = [
   },
   {
     id:"agenda", icon:"agenda",
+    img:"media/learn/tutorial-assembly-agenda.svg", alt:"Illustration: Building the Agenda — The order of business that makes or breaks the room",
     title:"Building the Agenda",
     tagline:"The order of business that makes or breaks the room",
     body:`<p class="intro">A statutory assembly fails when it wanders; it succeeds when the agenda is a tight, published order. The standard sequence, used across clubs and mirrored in the Directory's assembly minutes, is deliberately short.</p>
@@ -553,6 +555,7 @@ const SECTIONS = [
   },
   {
     id:"quorum", icon:"vote",
+    img:"media/learn/tutorial-assembly-quorum.svg", alt:"Illustration: Quorum & Genuine Attendance — A real assembly needs more than a full room",
     title:"Quorum & Genuine Attendance",
     tagline:"A real assembly needs more than a full room",
     body:`<p class="intro">Quorum for an assembly is commonly a majority of all members in good standing, not merely of those who show up. When it is not reached, the assembly cannot pass binding items; many clubs then treat the meeting as a consultation and reschedule the governance items.</p>
@@ -575,6 +578,7 @@ const SECTIONS = [
   },
   {
     id:"facilitation", icon:"bell",
+    img:"media/learn/tutorial-assembly-facilitation.svg", alt:"Illustration: Running the Room — Structure keeps members generous with their time",
     title:"Running the Room",
     tagline:"Structure keeps members generous with their time",
     body:`<p class="intro">A hundred members and no structure becomes a hundred different meetings. The chair's discipline, not the size of the room, decides whether an assembly feels empowering or exhausting.</p>
@@ -597,6 +601,7 @@ const SECTIONS = [
   },
   {
     id:"followups", icon:"clip",
+    img:"media/learn/tutorial-assembly-followups.svg", alt:"Illustration: Recording & Follow-up — The assembly ends; its record begins",
     title:"Recording & Follow-up",
     tagline:"The assembly ends; its record begins",
     body:`<p class="intro">The minutes of an assembly are a governance document, not a diary. They are signed, kept with the club's official records, shared with members, and they turn votes into action items that have owners and deadlines.</p>

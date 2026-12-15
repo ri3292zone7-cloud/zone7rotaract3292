@@ -256,7 +256,7 @@ html.has-subnav .guide-block,html.has-subnav .video-section,html.has-subnav .sco
 .guide-head:hover{background:none}
 .guide-chevron{display:none}
 .checklist-label,.guide-links-label{display:none}
-.phase-img{display:none}
+.phase-img{display:block}
 .ticker{display:none}
 #progress{display:none}
 .guide-head h3{font-size:1.25rem}
@@ -503,6 +503,7 @@ const TICKER_ITEMS = ["Licensed bank","Club = logistics","Six weeks out","Publis
 const SECTIONS = [
   {
     id:"legal", icon:"law",
+    img:"media/learn/tutorial-blood-legal.svg", alt:"Illustration: Legal & Medical Basics — The rules are not paperwork; they are the safety",
     title:"Legal & Medical Basics",
     tagline:"The rules are not paperwork; they are the safety",
     body:`<p class="intro">A blood donation camp is a medical procedure event, regulated by the state. The blood bank runs the medical side; the club runs the logistics side. Neither can do the other's job, and the rules are the reason why.</p>
@@ -531,6 +532,7 @@ const SECTIONS = [
   },
   {
     id:"partner", icon:"people",
+    img:"media/learn/tutorial-blood-partner.svg", alt:"Illustration: Partnering with a Blood Bank — The partnership makes the camp legal, safe and possible",
     title:"Partnering with a Blood Bank",
     tagline:"The partnership makes the camp legal, safe and possible",
     body:`<p class="intro">Everything follows from the partnership. A blood bank agrees to bring staff, equipment and medical responsibility to your venue; the club brings donors, logistics and promotion. Do this step properly and the camp runs itself medically.</p>
@@ -554,6 +556,7 @@ const SECTIONS = [
   },
   {
     id:"eligibility", icon:"vote",
+    img:"media/learn/tutorial-blood-eligibility.svg", alt:"Illustration: Donor Eligibility — Screening protects donors; publish the basics honestly",
     title:"Donor Eligibility",
     tagline:"Screening protects donors; publish the basics honestly",
     body:`<p class="intro">Eligibility protects the donor, not just the blood. The blood bank's staff do the final screening, but the club must communicate the basics so members and the public know whether they are likely to qualify, and come prepared.</p>
@@ -583,6 +586,7 @@ const SECTIONS = [
   },
   {
     id:"planning", icon:"bell",
+    img:"media/learn/tutorial-blood-planning.svg", alt:"Illustration: Planning & Promotion — Six weeks of planning make six hours of smooth camp",
     title:"Planning & Promotion",
     tagline:"Six weeks of planning make six hours of smooth camp",
     body:`<p class="intro">A blood camp is a full club project: it needs a chair, a plan, a budget and real promotion. Use the same planning discipline as any big program; this is the timeline that works.</p>
@@ -608,6 +612,7 @@ const SECTIONS = [
   },
   {
     id:"day", icon:"agenda",
+    img:"media/learn/tutorial-blood-day.svg", alt:"Illustration: The Day-Of Flow — Every donor moves through the same five stations",
     title:"The Day-Of Flow",
     tagline:"Every donor moves through the same five stations",
     body:`<p class="intro">A well-run camp is a five-station flow, with volunteers at each point and clear signage. Donors enter at one end and leave with a certificate at the other; the flow is the same whether the camp collects forty units or a hundred.</p>
@@ -629,6 +634,7 @@ const SECTIONS = [
   },
   {
     id:"firstaid", icon:"clip",
+    img:"media/learn/tutorial-blood-firstaid.svg", alt:"Illustration: First Aid & Emergencies — Fainting is common, panic is optional",
     title:"First Aid & Emergencies",
     tagline:"Fainting is common, panic is optional",
     body:`<p class="intro">Most donors feel fine; a few feel faint, and that is normal, not a crisis. The difference between a handled moment and a story is preparation: know the likely reactions, keep the calm routine, and let medical staff handle anything medical.</p>
@@ -650,6 +656,7 @@ const SECTIONS = [
   },
   {
     id:"after", icon:"pen",
+    img:"media/learn/tutorial-blood-after.svg", alt:"Illustration: After the Camp — Records, thanks and the next camp",
     title:"After the Camp",
     tagline:"Records, thanks and the next camp",
     body:`<p class="intro">The camp ends when the beds are cleared, but the project ends when the report is filed. The records make the camp repeatable, reportable and increasingly respected.</p>
