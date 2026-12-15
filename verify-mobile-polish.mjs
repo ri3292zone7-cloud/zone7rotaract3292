@@ -95,14 +95,14 @@ async function checkAdmin(browser) {
   });
   assert.equal(tabLayout.display, "grid",
     `Mobile bar should be a fixed five-slot grid: ${JSON.stringify(tabLayout)}`);
-  assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["barometer", "dues", "projects", "guests", "more"],
-    `Mobile bar should read Barometer · Dues · New Project · Requests · More: ${JSON.stringify(tabLayout.slots)}`);
+  assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["analytics", "barometer", "projects", "dues", "more"],
+    `Mobile bar should read Analytics · Barometer · New Project · Dues · More: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(Math.abs(tabLayout.slots[2].centre - tabLayout.viewport / 2) <= 6,
     `New Project should occupy the centre slot: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(tabLayout.fab.width >= 40 && tabLayout.fab.height >= 40 && tabLayout.fab.top < tabLayout.fab.barTop,
     `New Project should be a raised centre button: ${JSON.stringify(tabLayout.fab)}`);
 
-  for (const view of ["dues", "barometer", "guests", "projects"]) {
+  for (const view of ["dues", "barometer", "analytics", "projects"]) {
     await page.$eval(`#mobTabbar .mob-tab[data-view="${view}"]`, el => el.click());
     const active = await page.evaluate(() => ({
       view: document.querySelector(".view.active")?.id,
@@ -123,11 +123,11 @@ async function checkAdmin(browser) {
       return r.top >= 0 && r.bottom <= innerHeight + 1;
     })()
   }));
-  for (const label of ["Your Projects", "Club Page (BOD & About)", "Zone Events", "Analytics", "Meeting Minutes", "Treasury"]) {
+  for (const label of ["Your Projects", "Club Page (BOD & About)", "Zone Events", "Requests", "Meeting Minutes", "Treasury"]) {
     assert.ok(sheet.labels.some(item => item.includes(label)),
       `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
   }
-  for (const label of ["New Project", "Barometer", "Dues", "Requests"]) {
+  for (const label of ["New Project", "Barometer", "Dues", "Analytics"]) {
     assert.ok(!sheet.labels.some(item => item === label),
       `"${label}" already has a bar slot and should not repeat in More: ${JSON.stringify(sheet.labels)}`);
   }

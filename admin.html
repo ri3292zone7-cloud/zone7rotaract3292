@@ -203,6 +203,40 @@
   .an-life-row .an-best{display:block; font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.03em; color:var(--magenta-deep); margin-top:1px;}
   .an-life-row>span:first-child{white-space:nowrap;}
   .an-life-total{margin-top:12px; padding-top:11px; border-top:1px solid var(--line); font-size:.82rem; color:rgba(27,24,54,.62); line-height:1.55;}
+  /* Analytics landing: coming-up tip + Rotaract calendar */
+  .an-tip{display:flex; gap:14px; align-items:flex-start; background:color-mix(in srgb,var(--magenta) 8%,var(--paper)); border:1px solid var(--line); border-left:4px solid var(--magenta); border-radius:14px; padding:16px 18px; margin-bottom:18px;}
+  .an-tip-main{flex:1; min-width:0;}
+  .an-tip-kicker{font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--magenta-deep); margin-bottom:6px;}
+  .an-tip h4{font-size:1.05rem; margin-bottom:6px;}
+  .an-tip p{font-size:.88rem; line-height:1.55; color:color-mix(in srgb,var(--ink) 78%,transparent); margin-bottom:12px;}
+  .an-tip-actions{display:flex; flex-wrap:wrap; gap:8px;}
+  .an-tip-learn{display:inline-flex; align-items:center; padding:8px 14px; border-radius:100px; background:var(--magenta-deep); color:#fff; font-size:.82rem; font-weight:700; text-decoration:none;}
+  .an-tip-cal{padding:8px 14px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-size:.82rem; font-weight:700; cursor:pointer;}
+  .an-tip-x{flex-shrink:0; width:32px; height:32px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--magenta-deep); font-weight:800; cursor:pointer;}
+  .an-cal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
+  .an-cal-nav{display:flex; gap:6px; margin-bottom:14px;}
+  .an-cal-nav button{min-width:36px; height:36px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-size:.85rem; font-weight:800; cursor:pointer;}
+  .an-cal-body{display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start;}
+  .an-cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
+  .an-cal-dow{text-align:center; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:color-mix(in srgb,var(--ink) 55%,transparent); padding:2px 0 4px;}
+  .an-cal-day{min-height:52px; border:1px solid var(--line); border-radius:10px; padding:6px 7px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; font-size:.85rem;}
+  .an-cal-day.dim{opacity:.38;}
+  .an-cal-day.has-ev{background:color-mix(in srgb,var(--magenta) 12%,transparent); border-color:color-mix(in srgb,var(--magenta) 45%,transparent); font-weight:700;}
+  .an-cal-day.today{outline:2px solid var(--magenta-deep); outline-offset:-2px;}
+  .an-cal-dot{font-size:.68rem; font-weight:800; color:#fff; background:var(--magenta-deep); border-radius:100px; min-width:18px; height:18px; padding:0 5px; display:inline-flex; align-items:center; justify-content:center;}
+  .an-cal-uph{font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--magenta-deep); margin-bottom:10px;}
+  .an-up-row{width:100%; display:flex; gap:12px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:10px 4px; cursor:pointer; font-family:'Inter'; color:var(--ink);}
+  .an-up-row:hover{background:rgba(225,26,110,.06);}
+  .an-up-date{flex-shrink:0; width:52px; text-align:center; background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:7px 4px;}
+  .an-up-date b{display:block; font-family:'Poppins'; font-size:1.15rem; line-height:1; color:var(--magenta-deep);}
+  .an-up-date small{font-size:.62rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:color-mix(in srgb,var(--ink) 60%,transparent);}
+  .an-up-main{min-width:0; display:flex; flex-direction:column; gap:2px;}
+  .an-up-title{font-weight:700; font-size:.9rem; overflow-wrap:anywhere;}
+  .an-up-when{font-size:.78rem; color:var(--magenta-deep); font-weight:700;}
+  .an-cal-tbd{font-size:.78rem; color:color-mix(in srgb,var(--ink) 55%,transparent); margin-top:10px; line-height:1.5;}
+  .an-cal-nav button:focus-visible,.an-up-row:focus-visible,.an-tip-cal:focus-visible,.an-tip-x:focus-visible,.an-tip-learn:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
+  html.dark .an-up-row:hover{background:rgba(225,26,110,.12);}
+  @media (max-width:860px){ .an-cal-body{grid-template-columns:1fr;} .an-cal-day{min-height:44px;} }
   @media (max-width:1020px){ #view-analytics .analytics-stats{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:860px){ .an-grid2{grid-template-columns:1fr;} .an-grid2 .an-card{margin-bottom:18px;} .an-grid2 .an-card:last-child{margin-bottom:0;} }
   /* Treasury: chips + card ledger */
@@ -792,13 +826,13 @@
 <div id="dashboard">
   <nav class="admin-sidebar" id="adminSidebar">
     <div class="sb-label">Club</div>
-    <div class="sb-item active" data-view="projects"><span class="ic">➕</span>New Project</div>
+    <div class="sb-item active" data-view="analytics"><span class="ic">📊</span>Analytics</div>
+    <div class="sb-item" data-view="projects"><span class="ic">➕</span>New Project</div>
     <div class="sb-item" data-view="projects-list"><span class="ic">📁</span>Your Projects</div>
     <div class="sb-item" data-view="clubpage"><span class="ic">🏠</span>Club Page (BOD &amp; About)</div>
     <div class="sb-item" data-view="barometer"><span class="ic">🎯</span>District Barometer</div>
     <div class="sb-item" data-view="dues"><span class="ic">💵</span>RI &amp; District Dues</div>
     <div class="sb-item" data-view="events"><span class="ic">📅</span>Zone Events</div>
-    <div class="sb-item" data-view="analytics"><span class="ic">📊</span>Analytics</div>
     <div class="sb-label">Club Administration</div>
     <div class="sb-item" data-view="minutes"><span class="ic">📝</span>Meeting Minutes</div>
     <div class="sb-item" data-view="finance"><span class="ic">💰</span>Treasury</div>
@@ -935,6 +969,21 @@
     <div class="view" id="view-analytics">
     <div class="panel analytics-panel">
       <h3 id="anTitle">Club Analytics <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(your club, by Rotary year)</span></h3>
+      <div class="an-tip" id="anTip" role="region" aria-label="Coming up" hidden></div>
+      <div class="a-chart-card an-card an-cal-card">
+        <div class="an-cal-head">
+          <h4 class="a-subhead" id="anCalTitle">Rotaract Calendar</h4>
+          <div class="an-cal-nav">
+            <button type="button" id="anCalPrev" aria-label="Previous month">‹</button>
+            <button type="button" id="anCalTodayBtn">Today</button>
+            <button type="button" id="anCalNext" aria-label="Next month">›</button>
+          </div>
+        </div>
+        <div class="an-cal-body">
+          <div class="an-cal-grid" id="anCalGrid" role="grid" aria-label="Calendar month"><p class="an-empty">Loading calendar…</p></div>
+          <div class="an-cal-up" id="anCalUp"><p class="an-empty">Loading upcoming events…</p></div>
+        </div>
+      </div>
       <div class="an-years" id="anYears" role="tablist" aria-label="Rotary year"></div>
       <p class="an-note" id="anNote" hidden></p>
       <div class="analytics-stats" id="analyticsStats"><div aria-hidden="true"><div class="z7skel"></div><div class="z7skel"></div><div class="z7skel"></div></div></div>
@@ -1742,13 +1791,19 @@ function showToast(msg){
 function switchView(name){
   const zonalOnly = ["guides","zrr","leadership"];
   if(zonalOnly.includes(name) && !ZONE7_DB.isZonal()){
-    name = "projects"; // club admins can never open zonal-only panels
+    name = "analytics"; // club admins can never open zonal-only panels; land on the club home
   }
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === "view-" + name));
   document.querySelectorAll(".sb-item[data-view]").forEach(el => el.classList.toggle("active", el.dataset.view === name));
   mobSyncActive(name);
   document.body.classList.toggle("mm-on", name === "minutes");
   if(name === "district") districtAskHeight();
+  if(name === "analytics"){
+    (async () => {
+      try{ await loadAnalytics(); }catch(e){ console.warn("analytics load failed:", e); }
+      try{ await loadClubHome(); }catch(e){ console.warn("club home load failed:", e); }
+    })();
+  }
   if(window.innerWidth <= 900){ window.scrollTo(0, 0); }
 }
 /* District Overview iframe: same-origin embed with content far taller than
@@ -1773,8 +1828,8 @@ document.querySelectorAll(".sb-item[data-view]").forEach(el => {
 });
 
 /* ── Mobile app shell: bottom tab bar + "More" bottom sheet ── */
-/* Fixed order: Barometer · Dues · New Project (centre) · Requests · More */
-var MOB_PINNED = ["barometer","dues","projects","guests"];
+/* Fixed order: Analytics · Barometer · New Project (centre) · Dues · More */
+var MOB_PINNED = ["analytics","barometer","projects","dues"];
 var MOB_SHORT = {
   projects:"New Project", "projects-list":"Your Projects", events:"Events", clubpage:"Club Page", dues:"Dues",
   guides:"Guides", zrr:"ZRR", leadership:"Zonal Team", barometer:"Barometer",
@@ -1908,7 +1963,7 @@ async function enterDashboard(slug){
   document.getElementById("dashboard").style.display = "block";
   document.body.classList.add("has-sidebar");
   document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership"].includes(el.dataset.view) ? "none" : "flex"));
-  switchView("projects");
+  switchView("analytics");
   syncMobNav();
   setDashTitle(CLUB_DIRECTORY[slug].name);
   const logoEl = document.getElementById("dashClubLogo");
@@ -2717,6 +2772,182 @@ function anRenderYear(){
     ? `Since ${datedYears[datedYears.length - 1]} — ${c.mine.length} project${c.mine.length === 1 ? "" : "s"} · ${anFmt(anSum(c.mine, "attendees"))} attendees · ${anFmt(anSum(c.mine, "volunteer_hours"))} volunteer hours${c.undated ? ` · ${c.undated} with unusable dates included in these totals` : ""}.`
     : "";
 }
+
+/* ---- Analytics landing home: coming-up tip + Rotaract calendar ----
+   Data is the live zone events feed (ZONE7_DB.getEvents). The tip card
+   appears when the nearest dated event is within 45 days; dismissing it
+   is remembered per event id so the same tip does not nag every login. */
+let _anCalEvents = null;
+let _anCalMonth = null; /* {y, mo} with mo 1-12 */
+let _anHomeLoading = null;
+
+const AN_MONTHS_FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const AN_MONTHS_SHORT = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+
+const AN_TIP_RULES = [
+  { k: ["blood"], tip: "Confirm the venue, donor registration desk and refreshments with the Red Cross team now, and line up marshals for donor flow — a calm camp reports itself.", href: "/handbook-health", label: "The Club Health Checkup" },
+  { k: ["quiz"], tip: "Run practice rounds this week — the Rota Quiz training ground covers every topic card, and timed rounds match the live quiz format.", href: "/rkt-quiz", label: "Rota Quiz training" },
+  { k: ["futsal","tournament","football","cricket","sport"], tip: "Lock the basics early: confirm venue, fixtures and both squads, keep a first-aid kit pitch-side, and photograph the teams after the final whistle for your report cover.", href: "/tutorials#execution", label: "Service Project Execution" },
+  { k: ["installation","handover","charter ceremony"], tip: "Start the handover file this week: outgoing board minutes, accounts, project records and logins, plus a rehearsal run-through of the ceremony program.", href: "/tutorials#leadership", label: "Leadership & Officer Transition" },
+  { k: ["conference","assembly","ps meet","pets","sets","summit","dlts"], tip: "Send your President & Secretary with a one-page club brief — top 3 wins, top 3 asks, one resolution you want discussed — and a notebook for district updates.", href: "/tutorials#leadership", label: "Leadership & Officer Transition" },
+  { k: ["rotasia","convention","international","exchange","twin"], tip: "Book travel and leave early — international events fill fast. Brief your club beforehand on the one idea worth bringing back.", href: "/tutorials#international", label: "International & Twin Clubs" },
+  { k: ["rotaract week","world rotaract","recognition","award"], tip: "Plan one public-facing activity and post daily: a service post in the morning, a member story at midday, impact numbers by evening.", href: "/tutorials#recognition", label: "Recognition & Events" },
+  { k: ["fundrais","sahayatra","donation drive"], tip: "Put the budget in writing before you ask anyone: target, costs, and exactly where every rupee goes — then report the same numbers afterwards.", href: "/tutorials#finance", label: "Finance & Fundraising" },
+  { k: ["grant"], tip: "Grants reward paperwork: quotes before spending, a dedicated bank account, and reports filed on the district timeline.", href: "/handbook-grants", label: "Grants: Funding Service" },
+  { k: [], tip: "Log the project while details are fresh — title, date, attendance and hours take two minutes now and save an hour at reporting time.", href: "/tutorials#execution", label: "Service Project Execution" }
+];
+
+function anTodayParts(){
+  const n = new Date();
+  return { y: n.getFullYear(), mo: n.getMonth() + 1, d: n.getDate() };
+}
+function anDaysUntil(parts, today){
+  const t = today || anTodayParts();
+  return Math.round((Date.UTC(parts.y, parts.mo - 1, parts.d) - Date.UTC(t.y, t.mo - 1, t.d)) / 86400000);
+}
+function anEventParts(ev){ return anDateParts(ev && ev.event_date); }
+function anTipFor(ev){
+  const hay = `${ev.title || ""} ${ev.description || ""}`.toLowerCase();
+  for(const r of AN_TIP_RULES){ if(r.k.length && r.k.some(k => hay.includes(k))) return r; }
+  return AN_TIP_RULES[AN_TIP_RULES.length - 1];
+}
+function anCountdown(days){
+  if(days === 0) return "Today";
+  if(days === 1) return "Tomorrow";
+  if(days < 14) return `In ${days} days`;
+  if(days < 31) return `In about ${Math.round(days / 7)} weeks`;
+  return `In ${days} days`;
+}
+function anFmtDate(p){ return `${AN_MONTHS_SHORT[p.mo - 1]} ${p.d}, ${p.y}`; }
+function anDatedEvents(){
+  return (_anCalEvents || [])
+    .map(ev => ({ ev, p: anEventParts(ev) }))
+    .filter(x => x.p)
+    .sort((a, b) => anDaysUntil(a.p) - anDaysUntil(b.p));
+}
+
+async function loadClubHome(){
+  if(_anHomeLoading) return _anHomeLoading;
+  _anHomeLoading = (async () => {
+    try{
+      const events = await ZONE7_DB.getEvents();
+      _anCalEvents = events || [];
+      if(!_anCalMonth){ const t = anTodayParts(); _anCalMonth = { y: t.y, mo: t.mo }; }
+      anRenderTip();
+      anRenderCalendar();
+    }catch(err){ console.warn("club home load failed:", err); }
+  })();
+  try{ await _anHomeLoading; }finally{ _anHomeLoading = null; }
+}
+
+function anRenderTip(){
+  const wrap = document.getElementById("anTip");
+  if(!wrap) return;
+  const next = anDatedEvents().find(x => anDaysUntil(x.p) >= 0);
+  if(!next || anDaysUntil(next.p) > 45){ wrap.hidden = true; wrap.innerHTML = ""; return; }
+  const ev = next.ev, days = anDaysUntil(next.p);
+  const key = "z7_an_tip_dismissed_" + (ev.id || ev.title || "");
+  let dismissed = false;
+  try{ dismissed = localStorage.getItem(key) === "1"; }catch(e){}
+  if(dismissed){ wrap.hidden = true; wrap.innerHTML = ""; return; }
+  const rule = anTipFor(ev);
+  wrap.innerHTML = `
+    <div class="an-tip-main">
+      <p class="an-tip-kicker">📅 Coming up · ${anCountdown(days)} · ${anFmtDate(next.p)}</p>
+      <h4>${zone7Esc(ev.title || "Upcoming event")}</h4>
+      <p>${zone7Esc(rule.tip)}</p>
+      <div class="an-tip-actions">
+        <a class="an-tip-learn" href="${rule.href}" target="_blank" rel="noopener">Learn: ${zone7Esc(rule.label)} ↗</a>
+        <button type="button" class="an-tip-cal" id="anTipCal">View in calendar</button>
+      </div>
+    </div>
+    <button type="button" class="an-tip-x" id="anTipDismiss" aria-label="Dismiss this tip">✕</button>`;
+  wrap.hidden = false;
+  const dismissBtn = document.getElementById("anTipDismiss");
+  if(dismissBtn) dismissBtn.addEventListener("click", () => {
+    try{ localStorage.setItem(key, "1"); }catch(e){}
+    wrap.hidden = true; wrap.innerHTML = "";
+  });
+  const calBtn = document.getElementById("anTipCal");
+  if(calBtn) calBtn.addEventListener("click", () => {
+    _anCalMonth = { y: next.p.y, mo: next.p.mo };
+    anRenderCalendar();
+    const card = document.querySelector(".an-cal-card");
+    if(card) card.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+}
+
+function anShiftCalMonth(delta){
+  if(!_anCalMonth){ const t = anTodayParts(); _anCalMonth = { y: t.y, mo: t.mo }; }
+  let mo = _anCalMonth.mo + delta, y = _anCalMonth.y;
+  while(mo < 1){ mo += 12; y--; }
+  while(mo > 12){ mo -= 12; y++; }
+  _anCalMonth = { y, mo };
+  anRenderCalendar();
+}
+
+function anRenderCalendar(){
+  const grid = document.getElementById("anCalGrid");
+  const up = document.getElementById("anCalUp");
+  const title = document.getElementById("anCalTitle");
+  if(!grid || !_anCalMonth) return;
+  const { y, mo } = _anCalMonth;
+  if(title) title.textContent = `Rotaract Calendar · ${AN_MONTHS_FULL[mo - 1]} ${y}`;
+  grid.setAttribute("aria-label", `Calendar month: ${AN_MONTHS_FULL[mo - 1]} ${y}`);
+  const byDay = {};
+  anDatedEvents().forEach(x => {
+    const k = `${x.p.y}-${x.p.mo}-${x.p.d}`;
+    (byDay[k] = byDay[k] || []).push(x.ev);
+  });
+  const lead = (new Date(Date.UTC(y, mo - 1, 1)).getUTCDay() + 6) % 7; /* Monday-start columns */
+  const daysIn = new Date(Date.UTC(y, mo, 0)).getUTCDate();
+  const prevDays = new Date(Date.UTC(y, mo - 1, 0)).getUTCDate();
+  const today = anTodayParts();
+  let html = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(d => `<span class="an-cal-dow">${d}</span>`).join("");
+  for(let i = lead - 1; i >= 0; i--) html += `<span class="an-cal-day dim" aria-hidden="true"><span>${prevDays - i}</span></span>`;
+  for(let d = 1; d <= daysIn; d++){
+    const evs = byDay[`${y}-${mo}-${d}`] || [];
+    const isToday = today.y === y && today.mo === mo && today.d === d;
+    html += `<span class="an-cal-day${isToday ? " today" : ""}${evs.length ? " has-ev" : ""}"${isToday ? ' aria-current="date"' : ""}><span class="an-cal-dnum">${d}</span>${evs.length ? `<span class="an-cal-dot" title="${zone7Esc(evs.map(e => e.title).join(", "))}">${evs.length > 1 ? evs.length : "●"}</span>` : ""}</span>`;
+  }
+  const tail = (7 - ((lead + daysIn) % 7)) % 7;
+  for(let d = 1; d <= tail; d++) html += `<span class="an-cal-day dim" aria-hidden="true"><span>${d}</span></span>`;
+  grid.innerHTML = html;
+
+  if(up){
+    const dated = anDatedEvents();
+    const upcoming = dated.filter(x => anDaysUntil(x.p) >= 0).slice(0, 6);
+    const tbd = (_anCalEvents || []).filter(ev => !anEventParts(ev));
+    let u = `<h5 class="an-cal-uph">Upcoming</h5>`;
+    if(!upcoming.length){
+      u += `<p class="an-empty">No upcoming events yet — add one in Zone Events.</p>`;
+    } else {
+      u += upcoming.map(x => {
+        const days = anDaysUntil(x.p);
+        return `<button type="button" class="an-up-row" data-y="${x.p.y}" data-mo="${x.p.mo}" aria-label="${zone7Esc(x.ev.title || "")}, ${anCountdown(days)}"><span class="an-up-date"><b>${x.p.d}</b><small>${AN_MONTHS_SHORT[x.p.mo - 1]}</small></span><span class="an-up-main"><span class="an-up-title">${zone7Esc(x.ev.title || "")}</span><span class="an-up-when">${anCountdown(days)} · ${anFmtDate(x.p)}</span></span></button>`;
+      }).join("");
+    }
+    if(tbd.length){
+      u += `<p class="an-cal-tbd">No date yet: ${tbd.slice(0, 3).map(e => zone7Esc(e.title || "")).join(" · ")}${tbd.length > 3 ? ` +${tbd.length - 3} more` : ""}</p>`;
+    }
+    up.innerHTML = u;
+    up.querySelectorAll(".an-up-row").forEach(b => b.addEventListener("click", () => {
+      _anCalMonth = { y: Number(b.dataset.y), mo: Number(b.dataset.mo) };
+      anRenderCalendar();
+    }));
+  }
+}
+
+(function wireAnCalNav(){
+  const today = anTodayParts();
+  const prev = document.getElementById("anCalPrev");
+  const next = document.getElementById("anCalNext");
+  const todayBtn = document.getElementById("anCalTodayBtn");
+  if(prev) prev.addEventListener("click", () => anShiftCalMonth(-1));
+  if(next) next.addEventListener("click", () => anShiftCalMonth(1));
+  if(todayBtn) todayBtn.addEventListener("click", () => { _anCalMonth = { y: today.y, mo: today.mo }; anRenderCalendar(); });
+})();
+
 if(currentClub && CLUB_DIRECTORY[currentClub]){
   enterDashboard(currentClub); // fire and forget — function is async internally
 }
@@ -3050,6 +3281,9 @@ document.getElementById("saveEventBtn").addEventListener("click", async () => {
     await ZONE7_DB.saveEvent(event);
     showToast("Event saved ✓");
     await renderEventList();
+    try{ localStorage.removeItem("z7c_events"); ZONE7_DB._eventsCache = null; }catch(e){}
+    _anCalEvents = null;
+    loadClubHome();
     resetEventForm();
   } catch(err){
     console.error(err);
@@ -3066,6 +3300,9 @@ document.getElementById("deleteEventBtn").addEventListener("click", async () => 
       await ZONE7_DB.deleteEvent(editingEventId);
       showToast("Event deleted");
       await renderEventList();
+      try{ localStorage.removeItem("z7c_events"); ZONE7_DB._eventsCache = null; }catch(e){}
+      _anCalEvents = null;
+      loadClubHome();
       resetEventForm();
     } catch(err){
       console.error(err);
