@@ -228,13 +228,14 @@
     transition:transform .25s ease-out, box-shadow .25s ease-out, border-color .25s ease-out;
   }
   .club-card:hover{transform:translateY(-3px); box-shadow:0 8px 24px -12px rgba(27,24,54,.25); border-color:rgba(27,24,54,.2);}
-  /* Mixed-fit logo stages: each crest uses its natural shape, exactly as on the home page.
-     Circles stay circles (Balkumari, Sukedhara); wide lockups run edge to edge
+  /* Mixed-fit logo stages: each crest uses its natural shape, inset inside the card
+     with its own rounded frame instead of bleeding to the card edges.
+     Circles stay circles (Balkumari, Sukedhara); wide lockups fill the stage
      (Baneshwor, Liberty, Height, Sankhu, New Road); tall emblems stand full height
      (West, Tripureswor). Stages stay light except West's black. */
   .club-mark{
-    width:calc(100% + 48px); height:210px; margin:-24px -24px 20px;
-    border:0; border-bottom:1px solid rgba(27,24,54,.08); border-radius:0;
+    width:100%; height:210px; margin:0 0 20px;
+    border:1px solid rgba(27,24,54,.08); border-radius:12px;
     background:#fff; display:flex; align-items:center; justify-content:center;
     padding:0; overflow:hidden;
   }
@@ -251,7 +252,7 @@
   .club-mark.fit-photo img{object-fit:contain; object-position:center;}
   .club-mark.fit-tall{padding:10px 20px;}
   .club-mark.fit-tall img{object-fit:contain;}
-  .club-mark.stage-dark{background:#0a0a0b; border-bottom-color:rgba(255,255,255,.14);}
+  .club-mark.stage-dark{background:#0a0a0b; border-color:rgba(255,255,255,.14);}
   .club-mark.stage-dark img{background:#0a0a0b;}
   .club-card h4{font-family:'Poppins',sans-serif; font-size:0.98rem; font-weight:700; letter-spacing:-0.005em; line-height:1.4; margin-bottom:4px;}
   .club-card p{font-size:0.8rem; letter-spacing:0.02em; color:rgba(27,24,54,0.68);}
@@ -261,7 +262,7 @@
   }
   html.dark .club-card p{color:rgba(233,231,247,0.66);}
   html.dark .club-card:hover{border-color:rgba(233,231,247,.26); box-shadow:0 10px 26px -14px rgba(0,0,0,.7);}
-  html.dark .club-mark{border-bottom-color:rgba(255,255,255,.1);}
+  html.dark .club-mark{border-color:rgba(255,255,255,.1);}
   .club-card:focus-visible{outline:3px solid var(--magenta); outline-offset:3px;}
   .skip-link{position:absolute; left:-9999px; top:0; z-index:9999; background:var(--ink); color:#fff; padding:10px 18px; border-radius:0 0 8px 0; font-weight:700; font-size:.88rem;}
   .skip-link:focus{left:0;}
