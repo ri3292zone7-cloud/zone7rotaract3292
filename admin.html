@@ -826,7 +826,7 @@
 <div id="dashboard">
   <nav class="admin-sidebar" id="adminSidebar">
     <div class="sb-label">Club</div>
-    <div class="sb-item active" data-view="analytics"><span class="ic">📊</span>Analytics</div>
+    <div class="sb-item active" data-view="analytics"><span class="ic">📊</span>Dashboard</div>
     <div class="sb-item" data-view="projects"><span class="ic">➕</span>New Project</div>
     <div class="sb-item" data-view="projects-list"><span class="ic">📁</span>Your Projects</div>
     <div class="sb-item" data-view="clubpage"><span class="ic">🏠</span>Club Page (BOD &amp; About)</div>
@@ -968,7 +968,7 @@
 
     <div class="view" id="view-analytics">
     <div class="panel analytics-panel">
-      <h3 id="anTitle">Club Analytics <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(your club, by Rotary year)</span></h3>
+      <h3 id="anTitle">Club Dashboard <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(your club, by Rotary year)</span></h3>
       <div class="an-tip" id="anTip" role="region" aria-label="Coming up" hidden></div>
       <div class="a-chart-card an-card an-cal-card">
         <div class="an-cal-head">
@@ -1833,7 +1833,7 @@ var MOB_PINNED = ["analytics","barometer","projects","dues"];
 var MOB_SHORT = {
   projects:"New Project", "projects-list":"Your Projects", events:"Events", clubpage:"Club Page", dues:"Dues",
   guides:"Guides", zrr:"ZRR", leadership:"Zonal Team", barometer:"Barometer",
-  analytics:"Analytics", minutes:"Minutes", finance:"Treasury",
+  analytics:"Dashboard", minutes:"Minutes", finance:"Treasury",
   guests:"Requests", district:"District", distevents:"Dist. Events"
 };
 function mobVisible(){
@@ -2628,7 +2628,7 @@ async function loadAnalytics(){
   const years = Array.from(new Set([...Object.keys(byYear).map(Number), cur])).sort((a, b) => b - a);
   _anCache = { club: currentClub, clubMode, all, mine, byYear, years, undated, merged: merged || 0, mergedByClub: mergedByClub || {}, sel: cur };
   const title = document.getElementById("anTitle");
-  if(title && title.firstChild) title.firstChild.textContent = clubMode ? "Club Analytics " : "Zone 7 Analytics ";
+  if(title && title.firstChild) title.firstChild.textContent = clubMode ? "Club Dashboard " : "Zone 7 Dashboard ";
   anRenderPills();
   anRenderYear();
 }

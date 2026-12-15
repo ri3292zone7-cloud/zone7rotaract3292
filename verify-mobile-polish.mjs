@@ -96,7 +96,7 @@ async function checkAdmin(browser) {
   assert.equal(tabLayout.display, "grid",
     `Mobile bar should be a fixed five-slot grid: ${JSON.stringify(tabLayout)}`);
   assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["analytics", "barometer", "projects", "dues", "more"],
-    `Mobile bar should read Analytics · Barometer · New Project · Dues · More: ${JSON.stringify(tabLayout.slots)}`);
+    `Mobile bar should read Dashboard · Barometer · New Project · Dues · More: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(Math.abs(tabLayout.slots[2].centre - tabLayout.viewport / 2) <= 6,
     `New Project should occupy the centre slot: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(tabLayout.fab.width >= 40 && tabLayout.fab.height >= 40 && tabLayout.fab.top < tabLayout.fab.barTop,
@@ -127,7 +127,7 @@ async function checkAdmin(browser) {
     assert.ok(sheet.labels.some(item => item.includes(label)),
       `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
   }
-  for (const label of ["New Project", "Barometer", "Dues", "Analytics"]) {
+  for (const label of ["New Project", "Barometer", "Dues", "Dashboard"]) {
     assert.ok(!sheet.labels.some(item => item === label),
       `"${label}" already has a bar slot and should not repeat in More: ${JSON.stringify(sheet.labels)}`);
   }
