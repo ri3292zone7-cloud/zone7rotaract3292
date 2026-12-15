@@ -176,12 +176,35 @@
   .a-chart-wrap{position:relative; width:100%;}
   /* Club analytics (year-first) */
   #view-analytics .analytics-stats{grid-template-columns:repeat(4,1fr);}
-  .an-years{display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px;}
-  .an-year-drop{position:relative; display:inline-flex; align-items:center;}
-  .an-year-select{appearance:none; -webkit-appearance:none; padding:8px 40px 8px 16px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:var(--magenta-deep); font-family:'Inter'; font-size:.84rem; font-weight:800; letter-spacing:.01em; cursor:pointer; transition:border-color .18s, box-shadow .18s;}
-  .an-year-select:hover{border-color:var(--magenta);}
-  .an-year-select:focus-visible{outline:none; border-color:var(--magenta); box-shadow:0 0 0 3px rgba(225,26,110,.16);}
-  .an-year-caret{position:absolute; right:15px; pointer-events:none; font-size:.72rem; color:var(--magenta-deep);}
+  .an-years{display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:14px;}
+  .an-year-label{font-size:.68rem; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:rgba(27,24,54,.48);}
+  .an-year-drop{position:relative; display:inline-flex; align-items:center; z-index:40;}
+  .an-year-drop.open{z-index:90;}
+  .an-year-pill{display:inline-flex; align-items:center; gap:10px; min-height:48px; padding:7px 7px 7px 9px; border-radius:100px; border:1px solid rgba(225,26,110,.26); background:linear-gradient(135deg,#ffffff 0%,#fff6fa 100%); box-shadow:0 12px 26px rgba(27,24,54,.08),0 3px 10px rgba(168,15,82,.10),inset 0 1px 0 #fff; font-family:'Inter'; cursor:pointer; transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;}
+  .an-year-pill:hover{transform:translateY(-1px); border-color:rgba(225,26,110,.5); box-shadow:0 16px 32px rgba(27,24,54,.10),0 5px 14px rgba(168,15,82,.14),inset 0 1px 0 #fff;}
+  .an-year-pill:active{transform:translateY(0) scale(.99);}
+  .an-year-pill:focus-visible{outline:none; border-color:var(--magenta); box-shadow:0 0 0 4px rgba(225,26,110,.16),0 12px 26px rgba(27,24,54,.08);}
+  .an-year-drop.open .an-year-pill{border-color:rgba(225,26,110,.58); box-shadow:0 0 0 4px rgba(225,26,110,.13),0 16px 32px rgba(27,24,54,.10),inset 0 1px 0 #fff;}
+  .an-year-icon{display:inline-flex; align-items:center; justify-content:center; width:32px; height:32px; flex:0 0 auto; border-radius:50%; background:rgba(225,26,110,.12); color:var(--magenta-deep);}
+  .an-year-icon svg{width:16px; height:16px;}
+  .an-year-value{font-family:'Poppins'; font-size:1.02rem; font-weight:800; letter-spacing:.015em; line-height:1; color:var(--ink); white-space:nowrap;}
+  .an-year-current{padding:5px 9px; border-radius:100px; background:linear-gradient(135deg,var(--magenta),var(--magenta-deep)); color:#fff; font-size:.6rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; line-height:1; box-shadow:0 4px 10px rgba(168,15,82,.25); white-space:nowrap;}
+  .an-year-chevron{display:inline-flex; align-items:center; justify-content:center; width:33px; height:33px; flex:0 0 auto; border-radius:50%; background:linear-gradient(135deg,var(--magenta),var(--magenta-deep)); color:#fff; box-shadow:0 6px 13px rgba(168,15,82,.28); transition:transform .2s ease;}
+  .an-year-chevron svg{width:15px; height:15px;}
+  .an-year-drop.open .an-year-chevron{transform:rotate(180deg);}
+  .an-year-menu{position:absolute; top:calc(100% + 9px); left:0; width:max(242px,100%); max-width:calc(100vw - 40px); max-height:min(330px,62vh); overflow-y:auto; padding:7px; border:1px solid rgba(27,24,54,.09); border-radius:19px; background:linear-gradient(180deg,#ffffff,#fffafc); box-shadow:0 24px 50px rgba(27,24,54,.18),0 5px 16px rgba(168,15,82,.10); transform-origin:top left; animation:anYearMenuIn .16s ease both; scrollbar-width:thin; scrollbar-color:rgba(225,26,110,.35) transparent;}
+  .an-year-menu[hidden]{display:none !important;}
+  @keyframes anYearMenuIn{from{opacity:0; transform:translateY(-5px) scale(.985);}to{opacity:1; transform:translateY(0) scale(1);}}
+  .an-year-menu-head{padding:9px 11px 6px; font-size:.62rem; font-weight:800; letter-spacing:.15em; text-transform:uppercase; color:rgba(27,24,54,.42);}
+  .an-year-option{width:100%; min-height:44px; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:9px 11px; border:0; border-radius:13px; background:transparent; color:var(--ink); font-family:'Inter'; font-size:.9rem; font-weight:650; text-align:left; cursor:pointer; transition:background .15s ease,color .15s ease,transform .15s ease;}
+  .an-year-option:hover,.an-year-option:focus-visible{background:rgba(225,26,110,.08); outline:none; transform:translateX(2px);}
+  .an-year-option.active{background:linear-gradient(135deg,rgba(225,26,110,.15),rgba(168,15,82,.10)); color:var(--magenta-deep); font-weight:800;}
+  .an-year-option-main{display:inline-flex; align-items:center; gap:9px; min-width:0;}
+  .an-year-option-badge{padding:4px 7px; border-radius:100px; border:1px solid rgba(225,26,110,.35); background:rgba(255,255,255,.68); color:var(--magenta-deep); font-size:.58rem; font-weight:800; letter-spacing:.1em; text-transform:uppercase; line-height:1; white-space:nowrap;}
+  .an-year-option.active .an-year-option-badge{background:#fff;}
+  .an-year-option-check{display:inline-flex; align-items:center; justify-content:center; width:23px; height:23px; flex:0 0 auto; border-radius:50%;}
+  .an-year-option-check svg{width:13px; height:13px;}
+  .an-year-option.active .an-year-option-check{background:var(--magenta-deep); color:#fff; box-shadow:0 3px 8px rgba(168,15,82,.28);}
   .an-note{font-size:.78rem; color:rgba(27,24,54,.55); margin:-4px 0 12px; line-height:1.5;}
   .an-share{background:var(--cream); border:1px solid var(--line); border-radius:12px; padding:11px 14px; font-size:.85rem; margin-bottom:18px; line-height:1.55;}
   .an-share b{color:var(--magenta-deep);}
@@ -659,7 +682,11 @@
     /* Analytics + barometer: scannable, not billboard-size */
     .analytics-stats{gap:8px; margin-bottom:14px;}
     #view-analytics .analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; margin-bottom:12px;}
-    .an-year-select{padding:7px 36px 7px 13px; font-size:.8rem; min-height:42px;}
+    .an-years{gap:9px; margin-bottom:12px;}
+    .an-year-label{font-size:.62rem; letter-spacing:.14em;}
+    .an-year-pill{min-height:48px; padding:7px 7px 7px 9px; gap:9px;}
+    .an-year-menu{width:max(248px,100%);}
+    .an-year-option{min-height:48px; font-size:.92rem;}
     .an-share{font-size:.8rem; margin-bottom:12px;}
     .an-cat{grid-template-columns:96px 1fr 30px; font-size:.8rem; margin:8px 0;}
     .an-life-head,.an-life-row{grid-template-columns:1.05fr .6fr .85fr .8fr .75fr; gap:5px; font-size:.78rem;}
@@ -2634,21 +2661,97 @@ async function loadAnalytics(){
   _anCache = { club: currentClub, clubMode, all, mine, byYear, years, undated, merged: merged || 0, mergedByClub: mergedByClub || {}, sel: cur };
   const title = document.getElementById("anTitle");
   if(title && title.firstChild) title.firstChild.textContent = clubMode ? "Club Dashboard " : "Zone 7 Dashboard ";
-  anRenderPills();
+  anRenderYearSelect();
   anRenderYear();
 }
 
-function anRenderPills(){
+function anCloseYearMenu(focusButton){
+  const drop = document.getElementById("anYearDrop");
+  const btn = document.getElementById("anYearSelect");
+  const menu = document.getElementById("anYearMenu");
+  if(drop) drop.classList.remove("open");
+  if(btn) btn.setAttribute("aria-expanded", "false");
+  if(menu) menu.hidden = true;
+  if(focusButton && btn) btn.focus();
+}
+function anRenderYearSelect(){
   const c = _anCache;
   const cur = anCurrentRY();
   const wrap = document.getElementById("anYears");
-  wrap.innerHTML = `<div class="an-year-drop"><select id="anYearSelect" class="an-year-select" aria-label="Rotary year">${c.years.map(y =>
-    `<option value="${y}"${y === c.sel ? " selected" : ""}>${anRYLabel(y)}${y === cur ? " · current" : ""}</option>`
-  ).join("")}</select><span class="an-year-caret" aria-hidden="true">▾</span></div>`;
-  document.getElementById("anYearSelect").addEventListener("change", (e) => {
-    _anCache.sel = Number(e.target.value);
-    anRenderYear();
+  const checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>';
+  wrap.innerHTML = `<span class="an-year-label" id="anYearLabel">Rotary year</span><div class="an-year-drop" id="anYearDrop"><button type="button" id="anYearSelect" class="an-year-pill" data-ry="${c.sel}" aria-haspopup="listbox" aria-expanded="false" aria-label="Rotary year ${anRYLabel(c.sel)}${c.sel === cur ? ", current" : ""} — change year"><span class="an-year-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 11h18"/></svg></span><span class="an-year-value" id="anYearValue">${anRYLabel(c.sel)}</span>${c.sel === cur ? '<span class="an-year-current">Current</span>' : ""}<span class="an-year-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button><div class="an-year-menu" id="anYearMenu" role="listbox" aria-label="Rotary year" hidden><div class="an-year-menu-head">Rotary year</div>${c.years.map(y =>
+    `<button type="button" class="an-year-option${y === c.sel ? " active" : ""}" role="option" aria-selected="${y === c.sel}" data-ry="${y}"><span class="an-year-option-main"><span>${anRYLabel(y)}</span>${y === cur ? '<span class="an-year-option-badge">Current</span>' : ""}</span><span class="an-year-option-check" aria-hidden="true">${y === c.sel ? checkSvg : ""}</span></button>`
+  ).join("")}</div></div>`;
+  const drop = document.getElementById("anYearDrop");
+  const btn = document.getElementById("anYearSelect");
+  const menu = document.getElementById("anYearMenu");
+  const options = [...menu.querySelectorAll(".an-year-option")];
+  const activeIndex = () => Math.max(0, options.findIndex(o => o.classList.contains("active")));
+  const openMenu = (focusOption) => {
+    menu.hidden = false;
+    drop.classList.add("open");
+    btn.setAttribute("aria-expanded", "true");
+    if(focusOption && options[activeIndex()]) options[activeIndex()].focus();
+  };
+  const syncYear = (y) => {
+    _anCache.sel = y;
+    btn.dataset.ry = String(y);
+    document.getElementById("anYearValue").textContent = anRYLabel(y);
+    btn.setAttribute("aria-label", `Rotary year ${anRYLabel(y)}${y === cur ? ", current" : ""} — change year`);
+    let badge = btn.querySelector(".an-year-current");
+    if(y === cur && !badge){
+      badge = document.createElement("span");
+      badge.className = "an-year-current";
+      badge.textContent = "Current";
+      btn.insertBefore(badge, btn.querySelector(".an-year-chevron"));
+    }
+    if(y !== cur && badge) badge.remove();
+    options.forEach(o => {
+      const on = Number(o.dataset.ry) === y;
+      o.classList.toggle("active", on);
+      o.setAttribute("aria-selected", String(on));
+      const check = o.querySelector(".an-year-option-check");
+      if(check) check.innerHTML = on ? checkSvg : "";
+    });
+  };
+  btn.addEventListener("click", (e) => {
+    if(menu.hidden) openMenu(e.detail === 0);
+    else anCloseYearMenu(true);
   });
+  btn.addEventListener("keydown", (e) => {
+    if(e.key !== "ArrowDown" && e.key !== "ArrowUp") return;
+    e.preventDefault();
+    const idx = activeIndex();
+    const next = e.key === "ArrowUp" ? Math.max(0, idx - 1) : Math.min(options.length - 1, idx + 1);
+    openMenu(false);
+    if(options[next]) options[next].focus();
+  });
+  menu.addEventListener("keydown", (e) => {
+    const idx = options.indexOf(document.activeElement);
+    if(e.key === "Escape"){ e.preventDefault(); anCloseYearMenu(true); }
+    else if(e.key === "ArrowDown"){ e.preventDefault(); (options[Math.min(options.length - 1, idx + 1)] || options[0])?.focus(); }
+    else if(e.key === "ArrowUp"){ e.preventDefault(); (options[Math.max(0, idx - 1)] || options[0])?.focus(); }
+    else if(e.key === "Home"){ e.preventDefault(); options[0]?.focus(); }
+    else if(e.key === "End"){ e.preventDefault(); options[options.length - 1]?.focus(); }
+    else if(e.key === "Tab"){ anCloseYearMenu(false); }
+  });
+  options.forEach(o => o.addEventListener("click", () => {
+    syncYear(Number(o.dataset.ry));
+    anCloseYearMenu(true);
+    anRenderYear();
+  }));
+  if(!window.__anYearOutsideBound){
+    window.__anYearOutsideBound = true;
+    document.addEventListener("click", (e) => {
+      const d = document.getElementById("anYearDrop");
+      if(d && !d.contains(e.target)) anCloseYearMenu(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if(e.key !== "Escape") return;
+      const d = document.getElementById("anYearDrop");
+      if(d && d.classList.contains("open") && d.contains(document.activeElement)) anCloseYearMenu(true);
+    });
+  }
   const note = document.getElementById("anNote");
   const notes = [];
   const mergedN = c.clubMode ? (c.mergedByClub[currentClub] || 0) : c.merged;
@@ -2768,7 +2871,7 @@ function anRenderYear(){
     }).join("");
     lifeEl.querySelectorAll(".an-life-row").forEach(b => b.addEventListener("click", () => {
       _anCache.sel = Number(b.dataset.ry);
-      anRenderPills();
+      anRenderYearSelect();
       anRenderYear();
     }));
   }
@@ -4257,8 +4360,18 @@ html.dark .mm-step-btn{background:#1A1730}
 html.dark .mm-sec-head .mm-sub{color:rgba(233,231,247,.5)}
 html.dark .mm-sticky button{background:#1F1C38; border-color:var(--line); color:var(--ink)}
 html.dark .mm-sticky button.primary{background:var(--magenta-deep); color:#fff}
-html.dark .an-year-select{background:#1A1730; color:#F0569A}
-html.dark .an-year-caret{color:#F0569A}
+html.dark .an-year-label{color:rgba(233,231,247,.5)}
+html.dark .an-year-pill{background:linear-gradient(135deg,#241E40,#17132B); border-color:rgba(240,86,154,.38); box-shadow:0 12px 26px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+html.dark .an-year-drop.open .an-year-pill{border-color:rgba(240,86,154,.65); box-shadow:0 0 0 4px rgba(240,86,154,.14),0 16px 32px rgba(0,0,0,.30)}
+html.dark .an-year-value{color:#F5F2FF}
+html.dark .an-year-icon{background:rgba(240,86,154,.16); color:#F0569A}
+html.dark .an-year-menu{background:linear-gradient(180deg,#221D3B,#17132B); border-color:rgba(255,255,255,.11); box-shadow:0 24px 50px rgba(0,0,0,.45)}
+html.dark .an-year-menu-head{color:rgba(233,231,247,.45)}
+html.dark .an-year-option{color:#EDEAF8}
+html.dark .an-year-option:hover,html.dark .an-year-option:focus-visible{background:rgba(240,86,154,.13)}
+html.dark .an-year-option.active{background:rgba(240,86,154,.18); color:#FF8AB8}
+html.dark .an-year-option-badge{background:rgba(240,86,154,.12); border-color:rgba(240,86,154,.42); color:#FF8AB8}
+html.dark .an-year-option.active .an-year-option-badge{background:rgba(23,19,43,.72)}
 html.dark .an-note,html.dark .an-empty{color:rgba(233,231,247,.55)}
 html.dark .an-life-head{color:rgba(233,231,247,.5)}
 html.dark .an-life-total{color:rgba(233,231,247,.65)}

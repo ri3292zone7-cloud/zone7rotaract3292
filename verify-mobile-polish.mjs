@@ -196,36 +196,43 @@ async function checkAdmin(browser) {
 
   // Analytics: club-first year view
   await page.evaluate(() => switchView("analytics"));
-  await page.waitForFunction(() => document.querySelectorAll("#anYears .an-year").length > 0, { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelectorAll("#anYears .an-year-option").length > 0, { timeout: 20000 });
   const an1 = await page.evaluate(() => ({
-    pills: document.querySelectorAll("#anYears .an-year").length,
-    activePills: document.querySelectorAll("#anYears .an-year.active").length,
+    options: document.querySelectorAll("#anYears .an-year-option").length,
+    selectedOptions: document.querySelectorAll("#anYears .an-year-option.active").length,
+    buttonYear: document.getElementById("anYearSelect")?.dataset.ry,
+    menuHidden: document.getElementById("anYearMenu")?.hidden,
     stats: document.querySelectorAll("#analyticsStats .a-stat").length,
     shareShown: !document.getElementById("anShare").hidden && document.getElementById("anShare").textContent.trim().length > 10,
     lifeRows: document.querySelectorAll("#anLife .an-life-row").length,
     lifeTotal: document.getElementById("anLifeTotal").textContent.trim().length > 10,
     overflowX: document.documentElement.scrollWidth - innerWidth
   }));
-  assert.ok(an1.pills >= 1 && an1.activePills === 1 && an1.stats === 4 && an1.shareShown && an1.lifeTotal && an1.overflowX <= 1,
-    `Analytics should render a club year view (pills, 4 stats, share strip, lifetime): ${JSON.stringify(an1)}`);
-  if (an1.pills > 1) {
-    await page.click("#anYears .an-year:last-child");
+  assert.ok(an1.options >= 1 && an1.selectedOptions === 1 && an1.buttonYear && an1.menuHidden && an1.stats === 4 && an1.shareShown && an1.lifeTotal && an1.overflowX <= 1,
+    `Analytics should render a club year view (dropdown, 4 stats, share strip, lifetime): ${JSON.stringify(an1)}`);
+  if (an1.options > 1) {
+    await page.click("#anYearSelect");
+    await page.waitForFunction(() => !document.getElementById("anYearMenu").hidden, { timeout: 5000 });
+    await page.click("#anYears .an-year-option:last-child");
     await new Promise(r => setTimeout(r, 500));
     const an2 = await page.evaluate(() => ({
-      pillYear: document.querySelector("#anYears .an-year.active")?.dataset.ry,
+      buttonYear: document.getElementById("anYearSelect")?.dataset.ry,
+      selectedYear: document.querySelector("#anYears .an-year-option.active")?.dataset.ry,
+      menuHidden: document.getElementById("anYearMenu")?.hidden,
       lifeYear: document.querySelector("#anLife .an-life-row.active")?.dataset.ry,
       overflowX: document.documentElement.scrollWidth - innerWidth
     }));
-    assert.ok(an2.pillYear && an2.pillYear === an2.lifeYear && an2.overflowX <= 1,
-      `Switching the analytics year should sync pills, stats and lifetime highlight: ${JSON.stringify(an2)}`);
+    assert.ok(an2.buttonYear && an2.buttonYear === an2.selectedYear && an2.buttonYear === an2.lifeYear && an2.menuHidden && an2.overflowX <= 1,
+      `Switching the analytics year should sync dropdown, stats and lifetime highlight: ${JSON.stringify(an2)}`);
     await page.click("#anLife .an-life-row:first-child");
     await new Promise(r => setTimeout(r, 500));
     const an3 = await page.evaluate(() => ({
-      pillYear: document.querySelector("#anYears .an-year.active")?.dataset.ry,
+      buttonYear: document.getElementById("anYearSelect")?.dataset.ry,
+      selectedYear: document.querySelector("#anYears .an-year-option.active")?.dataset.ry,
       lifeYear: document.querySelector("#anLife .an-life-row.active")?.dataset.ry
     }));
-    assert.ok(an3.pillYear && an3.pillYear === an3.lifeYear,
-      `Clicking a lifetime row should jump the year selector to it: ${JSON.stringify(an3)}`);
+    assert.ok(an3.buttonYear && an3.buttonYear === an3.selectedYear && an3.buttonYear === an3.lifeYear,
+      `Clicking a lifetime row should jump the year dropdown to it: ${JSON.stringify(an3)}`);
   }
 
   // Treasury: chips + card ledger
