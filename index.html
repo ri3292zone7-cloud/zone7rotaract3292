@@ -484,6 +484,13 @@
     border-bottom:1px solid rgba(27,24,54,.12);
     box-shadow:0 16px 30px -28px rgba(27,24,54,.22);
     position:relative; overflow:hidden;
+    /* Own stacking context AT 0. The column tiles live in .mosaic-stack
+       (z-index:1); without this, those stacks tie with `.about .wrap`'s
+       z-index:1 context, and because the wall comes later in the DOM they
+       paint OVER the RY dropdown inside the wrap — in Avenue/Club/A–Z the
+       open menu read as transparent. Capping the wall below the wrap keeps
+       the menu opaque above every mode. */
+    z-index:0;
   }
   .mosaic-frame::before{
     content:""; position:absolute; top:-80px; right:-60px; width:280px; height:280px; border-radius:50%;
