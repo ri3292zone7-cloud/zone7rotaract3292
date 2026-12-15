@@ -553,6 +553,7 @@
     ".rgpt-typing span{width:7px;height:7px;border-radius:50%;background:#E11A6E;animation:rgptBlink 1.2s infinite}",
     ".rgpt-typing span:nth-child(2){animation-delay:.2s}.rgpt-typing span:nth-child(3){animation-delay:.4s}",
     "@keyframes rgptBlink{0%,80%,100%{opacity:.25}40%{opacity:1}}",
+    "@media (prefers-reduced-motion:reduce){#rgpt-head .rgpt-avatar svg,.rgpt-typing span{animation:none!important}}",
     "#rgpt-sugg{display:flex;gap:8px;padding:10px 14px 0;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}",
     "#rgpt-sugg::-webkit-scrollbar{display:none}",
     "#rgpt-sugg button{flex-shrink:0;font-size:.74rem;font-weight:600;color:#A80F52;background:rgba(225,26,110,.08);border:1px solid rgba(225,26,110,.18);border-radius:100px;padding:6px 12px;cursor:pointer;transition:background .15s}",

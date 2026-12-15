@@ -56,7 +56,7 @@
       "#z7-members .z7m-info{padding:12px 14px 16px;}",
       "#z7-members .z7m-info h5{font-weight:700;font-size:.9rem;line-height:1.3;color:#1B1836;margin:0 0 2px;font-family:inherit;}",
       "#z7-members .z7m-role{font-weight:700;font-size:.74rem;line-height:1.4;color:var(--z7m-accent,#A80F52);display:block;font-family:inherit;}",
-      "#z7-members .z7m-meta{font-weight:600;font-size:.7rem;line-height:1.4;color:rgba(27,24,54,.5);margin-top:4px;font-family:inherit;}",
+      "#z7-members .z7m-meta{font-weight:600;font-size:.7rem;line-height:1.4;color:rgba(27,24,54,.7);margin-top:4px;font-family:inherit;}",
       "#z7-members .z7m-link{display:inline-block;margin-top:16px;font-weight:700;font-size:.82rem;line-height:1;color:var(--z7m-accent,#A80F52);font-family:inherit;}",
       "#z7-members .z7m-empty{padding:40px 20px;text-align:center;opacity:.55;font-weight:500;font-size:.9rem;line-height:1.5;font-family:inherit;}",
       "/* Baneshwor sketch page: pencil borders, hard offset shadow, post-it initials. */",

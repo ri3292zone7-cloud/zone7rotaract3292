@@ -25,6 +25,15 @@ const ORB_GRADS = [
   'from-[#FBBF24] to-[#F59E0B]'
 ];
 
+/* High-contrast fills for full-size monogram tiles on the board wall. */
+const MONO_GRADS = [
+  'from-[#7C3AED] to-[#5B21B6] text-white',
+  'from-[#DB2777] to-[#9D174D] text-white',
+  'from-[#0284C7] to-[#075985] text-white',
+  'from-[#059669] to-[#065F46] text-white',
+  'from-[#B45309] to-[#78350F] text-white'
+];
+
 function initialsOf(name) {
   return name
     .trim()
@@ -206,6 +215,29 @@ function StatsBand() {
 
 /* -------------------------------------------------------------- board ---- */
 
+function BoardFace({ name, photo, grad = MONO_GRADS[0] }) {
+  if (photo) {
+    return (
+      <img
+        src={photo}
+        alt={name}
+        loading="lazy"
+        decoding="async"
+        className="h-full w-full object-cover object-[center_22%] transition-transform duration-700 group-hover:scale-[1.04]"
+      />
+    );
+  }
+  return (
+    <div
+      role="img"
+      aria-label={name}
+      className={`grid h-full w-full place-items-center bg-linear-to-br ${grad}`}
+    >
+      <span className="clay-display text-5xl leading-none font-black sm:text-6xl lg:text-7xl">{initialsOf(name)}</span>
+    </div>
+  );
+}
+
 function Board({ board }) {
   const list = board && board.length ? board : BOARD;
   const president = list[0];
@@ -218,41 +250,39 @@ function Board({ board }) {
           title={`${list.length} faces, one board.`}
           sub={`From the president’s seat to every chair — the ${CLUB.short} team that plans, funds and delivers the year.`}
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-          <article className="clay-card clay-lift relative overflow-hidden rounded-[40px] bg-clay-card/75 p-7 backdrop-blur-xl sm:col-span-2 sm:rounded-[48px] sm:p-9 xl:col-span-2 xl:row-span-2">
-            <div aria-hidden="true" className="absolute inset-x-0 top-0 h-2 bg-linear-to-r from-[#A78BFA] to-[#7C3AED]" />
-            <div className="flex h-full flex-col items-start gap-5">
-              <Avatar
-                name={president.name}
-                photo={president.photo}
-                grad={ORB_GRADS[0]}
-                className="h-28 w-28 rounded-[32px] sm:h-36 sm:w-36"
-                text="3.5rem"
-              />
-              <div className="mt-auto">
-                <p className="text-xs font-bold tracking-[0.18em] uppercase text-clay-pink">{president.role || 'President'} · RY 2026–27</p>
-                <h3 className="clay-display mt-2 text-2xl font-extrabold text-clay-ink sm:text-3xl">{president.name}</h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-clay-mut sm:text-base">
-                  Leading {CLUB.short} — one Wednesday evening at a time.
-                </p>
-              </div>
+        <div className="mt-10 grid grid-cols-2 gap-3 sm:mt-12 sm:gap-5 lg:grid-cols-3">
+          <article className="clay-card clay-lift group relative col-span-2 grid overflow-hidden rounded-[28px] bg-clay-card/80 backdrop-blur-xl sm:rounded-[40px] lg:col-span-3 lg:grid-cols-[minmax(0,.78fr)_minmax(0,1.22fr)]">
+            <div aria-hidden="true" className="absolute inset-x-0 top-0 z-10 h-2 bg-linear-to-r from-[#A78BFA] to-[#7C3AED]" />
+            <div className="relative aspect-[4/5] w-full overflow-hidden bg-clay-card-strong lg:aspect-auto lg:min-h-[560px]">
+              <BoardFace name={president.name} photo={president.photo} grad={MONO_GRADS[0]} />
+            </div>
+            <div className="flex flex-col justify-end p-6 sm:p-10 lg:p-12">
+              <p className="text-xs font-bold tracking-[0.18em] uppercase text-clay-pink">
+                {president.role || 'President'} · RY 2026–27
+              </p>
+              <h3 className="clay-display mt-2 text-3xl leading-[1.05] font-black text-clay-ink sm:text-4xl lg:text-5xl">
+                {president.name}
+              </h3>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-clay-mut sm:text-base">
+                Leading {CLUB.short} — one Wednesday evening at a time.
+              </p>
             </div>
           </article>
 
           {officers.map((m, i) => (
             <article
               key={`${m.name}-${m.role}`}
-              className="clay-card clay-lift relative flex flex-col overflow-hidden rounded-[32px] bg-clay-card/75 p-6 backdrop-blur-xl"
+              className="clay-card clay-lift group relative flex flex-col overflow-hidden rounded-[22px] bg-clay-card/80 backdrop-blur-xl sm:rounded-[32px]"
             >
-              <Avatar
-                name={m.name}
-                photo={m.photo}
-                grad={ORB_GRADS[(i + 2) % ORB_GRADS.length]}
-                className="h-16 w-16 rounded-[22px]"
-                text="1.5rem"
-              />
-              <h3 className="clay-display mt-4 text-lg font-extrabold text-clay-ink">{m.name}</h3>
-              <p className="mt-1 text-xs font-bold tracking-[0.12em] uppercase text-clay-mut">{m.role}</p>
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-clay-card-strong">
+                <BoardFace name={m.name} photo={m.photo} grad={MONO_GRADS[(i + 1) % MONO_GRADS.length]} />
+              </div>
+              <div className="flex flex-1 flex-col px-3.5 py-3.5 sm:px-5 sm:py-5">
+                <h3 className="clay-display text-[0.98rem] leading-tight font-extrabold text-clay-ink sm:text-xl">{m.name}</h3>
+                <p className="mt-1 text-[0.58rem] font-bold tracking-[0.08em] uppercase text-clay-mut sm:mt-1.5 sm:text-[0.68rem] sm:tracking-[0.12em]">
+                  {m.role || 'Member'}
+                </p>
+              </div>
             </article>
           ))}
         </div>
@@ -481,12 +511,14 @@ function App() {
   return (
     <div className="min-h-screen bg-clay-canvas font-sans text-clay-ink antialiased">
       <Blobs />
-      <Hero vision={vision} />
-      <StatsBand />
-      <Board board={board} />
-      <Projects vision={vision} />
-      <About goals={goals} />
-      <Meetup />
+      <main id="main">
+        <Hero vision={vision} />
+        <StatsBand />
+        <Board board={board} />
+        <Projects vision={vision} />
+        <About goals={goals} />
+        <Meetup />
+      </main>
       <Footer />
     </div>
   );

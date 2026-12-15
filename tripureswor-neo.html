@@ -16,7 +16,7 @@
 <style>
 /* ---------- Minimalist Modern tokens ---------- */
 :root{
-  --bg:#FAFAFA; --fg:#0F172A; --muted:#F1F5F9; --muted-fg:#64748B;
+  --bg:#FAFAFA; --fg:#0F172A; --muted:#F1F5F9; --muted-fg:#5B6B82;
   --accent:#0052FF; --accent-2:#4D7CFF; --accent-fg:#FFFFFF;
   --border:#E2E8F0; --card:#FFFFFF;
   --shadow-sm:0 1px 3px rgba(0,0,0,.06);
@@ -225,21 +225,27 @@ html.dark .hero-mark{opacity:.12;}
 .pcount b{color:var(--accent);}
 
 /* ---------- board ---------- */
-.board-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
-.board-grid.center-offset > :nth-child(2){transform:translateY(24px);}
-.board-grid.center-offset > :nth-child(2):hover{transform:translateY(20px);}
-.bcard{background:var(--card); border:1px solid var(--border); border-radius:16px; box-shadow:var(--shadow-md); padding:32px 28px; text-align:left; transition:box-shadow .3s, transform .3s;}
+.board-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; align-items:start;}
+.bcard{background:var(--card); border:1px solid var(--border); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; text-align:left; box-shadow:var(--shadow-md); transition:box-shadow .3s, transform .3s;}
 .bcard:hover{box-shadow:var(--shadow-xl); transform:translateY(-4px);}
-.bcard img{width:88px; height:88px; border-radius:50%; object-fit:cover; margin-bottom:20px; background:var(--muted);}
+.bface{position:relative; width:100%; aspect-ratio:4/5; overflow:hidden; background:var(--muted);}
+.bface img{width:100%; height:100%; object-fit:cover; object-position:center 22%; display:block; transition:transform .5s cubic-bezier(.16,1,.3,1);}
+.bcard:hover .bface img{transform:scale(1.04);}
 .binit{
-  width:88px; height:88px; border-radius:50%; margin-bottom:20px;
-  display:flex; align-items:center; justify-content:center;
-  background:linear-gradient(135deg, var(--accent), var(--accent-2)); color:#fff;
-  font-family:'Calistoga',serif; font-size:1.6rem;
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg, rgba(0,82,255,.18), rgba(77,124,255,.06)); color:var(--accent);
+  font-family:'Calistoga',serif; font-size:clamp(3.5rem,9vw,6rem); line-height:1;
 }
-.bcard h3{font-family:'Inter',sans-serif; font-weight:600; font-size:1.1rem; letter-spacing:-.01em; margin-bottom:6px;}
-.bcard p{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);}
-.board-soon{grid-column:1/-1; text-align:center; padding:56px 32px;}
+.bmeta{padding:20px 22px 22px; border-top:1px solid var(--border);}
+.bmeta h3{font-family:'Calistoga',Georgia,serif; font-weight:400; font-size:1.35rem; line-height:1.2; letter-spacing:-.01em; margin-bottom:6px;}
+.bmeta p{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent);}
+.bcard.featured{grid-column:1/-1; display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); border-radius:28px;}
+.bcard.featured .bface{aspect-ratio:auto; min-height:560px; height:100%;}
+.bcard.featured .bmeta{display:flex; flex-direction:column; justify-content:flex-end; padding:52px 48px; border-top:0; border-left:1px solid var(--border); background:linear-gradient(135deg, var(--card) 50%, rgba(0,82,255,.06));}
+.bcard.featured .bnum{display:block; margin-bottom:18px; font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase; color:var(--accent);}
+.bcard.featured .bmeta h3{font-size:clamp(2.4rem,4.6vw,4rem); line-height:1.03; letter-spacing:-.02em; margin-bottom:16px;}
+.bcard.featured .bmeta p{font-size:12px;}
+.board-soon{grid-column:1/-1; text-align:center; padding:56px 32px; background:var(--card); border:1px solid var(--border); border-radius:20px;}
 .board-soon h3{font-family:'Inter',sans-serif; font-weight:600; font-size:1.25rem; margin-bottom:8px;}
 .board-soon p{color:var(--muted-fg);}
 
@@ -320,7 +326,7 @@ html.dark{--fest:#FBBF24; --crim:#FB7185; --fest-soft:rgba(251,191,36,.14); --cr
 .ph-fallback.crim{background:linear-gradient(135deg, var(--crim), var(--fest));}
 .pcard .pt{padding:24px 28px 30px; display:flex; flex-direction:column; flex:1;}
 .pcat[data-tone="crim"]{color:var(--crim);}
-.pcat[data-tone="fest"]{color:var(--fest);}
+.pcat[data-tone="fest"]{color:#B45309;}
 
 /* ---------- field gallery rail ---------- */
 .rail-wrap{position:relative;}
@@ -360,7 +366,6 @@ dialog#lightbox img{width:100%; max-height:76vh; object-fit:contain; background:
   .proj-grid,.proj-grid.two{grid-template-columns:1fr;}
   .facts{grid-template-columns:1fr 1fr;}
   .board-grid{grid-template-columns:1fr 1fr;}
-  .board-grid.center-offset > :nth-child(2){transform:none;}
 }
 @media (max-width:860px){
   section.block{padding:5.5rem 0;}
@@ -372,8 +377,10 @@ dialog#lightbox img{width:100%; max-height:76vh; object-fit:contain; background:
   .file-grid,.cta-inner{grid-template-columns:1fr; gap:24px;}
   .stats{grid-template-columns:1fr 1fr; gap:32px 0; padding:4rem 0;}
   .stat:nth-child(3){border-left:none;}
-  .board-grid{grid-template-columns:1fr;}
-  .bcard{max-width:440px;}
+  .board-grid{gap:16px;}
+  .bcard.featured{grid-template-columns:1fr; border-radius:24px;}
+  .bcard.featured .bface{aspect-ratio:4/5; min-height:0;}
+  .bcard.featured .bmeta{padding:30px 28px 32px; border-left:0; border-top:1px solid var(--border);}
 }
 @media (max-width:640px){
   body{font-size:16px; line-height:1.65;}
@@ -388,17 +395,37 @@ dialog#lightbox img{width:100%; max-height:76vh; object-fit:contain; background:
   .btn{width:100%; justify-content:center;}
   .btnrow{flex-direction:column;}
   .stat{padding:8px 20px;}
+  .board-grid{gap:12px;}
+  .bcard{border-radius:16px;}
+  .bmeta{padding:14px 14px 16px;}
+  .bmeta h3{font-size:1.05rem; margin-bottom:4px;}
+  .bmeta p{font-size:9.5px; letter-spacing:.08em;}
+  .bcard.featured{border-radius:22px;}
+  .bcard.featured .bmeta{padding:24px 22px 26px;}
+  .bcard.featured .bnum{margin-bottom:12px; font-size:11px;}
+  .bcard.featured .bmeta h3{font-size:2.15rem; margin-bottom:10px;}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important; transition:none !important;}
   html{scroll-behavior:auto;}
   .reveal{opacity:1; transform:none;}
 }
+.skip-link{position:absolute; left:-9999px; top:0; z-index:9999; background:var(--fg); color:var(--bg); padding:10px 18px; border-radius:0 0 8px 0; font-weight:700; font-size:.88rem; text-decoration:none;}
+.skip-link:focus{left:0;}
+/* Dark-mode legible accent for text: #0052FF is fine on white cards but only ~3:1 on navy. */
+html.dark .badge span, html.dark .fact b, html.dark .pcat, html.dark .plink, html.dark .pcount b,
+html.dark .binit, html.dark .bmeta p, html.dark .bcard.featured .bnum, html.dark .shot figcaption span,
+html.dark .lb-cap span, html.dark .rail-btn:hover, html.dark .lb-x:hover, html.dark .foot-in nav a:hover{color:#8FAEFF;}
+html.dark #goalCount{color:#8FAEFF !important;}
+html.dark .grad-text{background-image:linear-gradient(to right,#8FAEFF,#B4C6FF);}
+html.dark #z7-members .z7m-kicker, html.dark #z7-members .z7m-link{color:#8FAEFF;}
+html.dark :focus-visible{box-shadow:0 0 0 2px var(--bg), 0 0 0 4px #8FAEFF;}
 </style>
+<script>try{var t=localStorage.getItem("z7-theme");if(!t){var h=localStorage.getItem("hb-theme");if(h==="dark"||h==="light"){localStorage.setItem("z7-theme",h);t=h}}if(t==="dark")document.documentElement.classList.add("dark");document.documentElement.style.background=document.documentElement.classList.contains("dark")?"#0B1220":"#FAFAFA";}catch(e){}</script>
 </head>
 <body>
-
-<body><div id="siteNav" data-current="clubs" data-cta="join"><style>
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="siteNav" data-current="clubs" data-cta="join"><style>
 /* Pre-hydration nav: pixel-matches what site-nav.js renders (same file ships
    every club page), so club-to-club hops never visibly restyle the navbar.
    site-nav.js replaces this whole block on load — identical paint, no snap. */
@@ -432,6 +459,7 @@ dialog#lightbox img{width:100%; max-height:76vh; object-fit:contain; background:
 
 <script src="site-nav.js" defer></script>
 
+<main id="main">
 <!-- HERO -->
 <header class="hero" id="top">
   <img class="hero-mark" src="media/logos/tripureswor.jpg" alt="" aria-hidden="true">
@@ -558,7 +586,7 @@ dialog#lightbox img{width:100%; max-height:76vh; object-fit:contain; background:
       <div class="mrow"><b>Sponsor</b>Rotary Club of Tripureswor</div>
     </div>
   </div>
-</div>
+</main>
 
 <footer>
   <div class="foot-in">
@@ -688,12 +716,17 @@ function renderBoard(board){
     grid.innerHTML = `<div class="card board-soon"><h3>Board dropping soon</h3><p>The 2026–27 crew hasn't been pinned to the wall yet — check back after the next club assembly.</p></div>`;
     return;
   }
-  grid.classList.toggle("center-offset", rows.length % 3 === 0 && rows.length > 3);
-  grid.innerHTML = rows.map(m => {
+  grid.innerHTML = rows.map((m, i) => {
     const photo = src(m.photo);
-    const face = photo ? `<img src="${esc(photo)}" alt="${esc(m.name)}" loading="lazy" decoding="async">`
-      : `<div class="binit">${esc((m.name || "?").replace(/^Rtr\.\s*/i, "").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join(""))}</div>`;
-    return `<div class="bcard">${face}<h3>${esc(m.name || "—")}</h3><p>${esc(m.role || "")}</p></div>`;
+    const name = m.name || "-";
+    const initials = name.replace(/^Rtr\.\s*/i, "").trim().split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase() || "?";
+    const face = photo ? `<img src="${esc(photo)}" alt="${esc(name)}" loading="lazy" decoding="async">`
+      : `<div class="binit" role="img" aria-label="${esc(name)}">${esc(initials)}</div>`;
+    const featured = i === 0;
+    return `<article class="bcard${featured ? " featured" : ""}">
+      <div class="bface">${face}</div>
+      <div class="bmeta">${featured ? `<span class="bnum">The board · RY 2026-27</span>` : ""}<h3>${esc(name)}</h3><p>${esc(m.role || "")}</p></div>
+    </article>`;
   }).join("");
 }
 function renderFile(profile){

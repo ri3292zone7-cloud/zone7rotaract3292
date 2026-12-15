@@ -32,6 +32,7 @@ html.dark {
   --color-clay-ink: #edeaf7;
   --color-clay-mut: #bdb8d2;
   --color-clay-acc: #a78bfa;
+  --color-clay-pink: #f472b6;
   --clay-sink: rgba(0, 0, 0, 0.45);
   --clay-lift: rgba(255, 255, 255, 0.04);
   --clay-inner-tint: rgba(0, 0, 0, 0.14);
@@ -45,6 +46,35 @@ body {
   background: var(--color-clay-canvas);
   color: var(--color-clay-ink);
   -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-clay-acc);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 9999;
+  padding: 10px 18px;
+  border-radius: 0 0 10px 0;
+  background: var(--color-clay-ink);
+  color: var(--color-clay-canvas);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+html.dark .clay-btn-white {
+  background-color: var(--color-clay-card-strong);
+  color: #fff;
+}
+
+.skip-link:focus {
+  left: 0;
 }
 
 .clay-display {
