@@ -568,7 +568,7 @@
     "</div>" +
     crisisPills +
     '<div class="nav-actions">' +
-    '<a href="/admin" class="nav-admin">Club Admin</a>' +
+    '<a href="/admin" class="nav-admin">Login</a>' +
     ctaHtml +
     '<button type="button" id="navThemeBtn" class="nav-btn nav-theme" aria-label="Toggle night mode" title="Toggle night mode" data-z7-theme aria-pressed="false">' + M_ICO + "</button>" +
     '<button type="button" id="navRotaGpt" class="nav-rgpt" aria-label="Open RotaGPT chat" title="RotaGPT chat">' + STAR + "</button>" +
@@ -779,7 +779,7 @@
       z7SheetItem("/volunteers", "🚨", "Volunteer") +
       '<div class="sh-group">Account</div>' +
       '<div class="sh-foot">' +
-      z7SheetItem("/admin", "🛠️", "Club Admin") +
+      z7SheetItem("/admin", "🛠️", "Login") +
       "</div></div>";
     document.body.appendChild(z7Sheet);
     function z7SheetOpen(o) {
