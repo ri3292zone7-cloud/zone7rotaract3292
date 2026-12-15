@@ -205,7 +205,11 @@
   .an-life-row>span:first-child{white-space:nowrap;}
   .an-life-total{margin-top:12px; padding-top:11px; border-top:1px solid var(--line); font-size:.82rem; color:rgba(27,24,54,.62); line-height:1.55;}
   /* Analytics landing: coming-up tip + Rotaract calendar */
-  .an-tip{display:flex; gap:14px; align-items:flex-start; background:color-mix(in srgb,var(--magenta) 8%,var(--paper)); border:1px solid var(--line); border-left:4px solid var(--magenta); border-radius:14px; padding:16px 18px; margin-bottom:18px;}
+  .an-tip{display:flex; gap:14px; align-items:flex-start; background:color-mix(in srgb,var(--magenta) 8%,var(--paper)); border:1px solid var(--line); border-left:4px solid var(--magenta); border-radius:14px; padding:16px 18px; margin-bottom:18px; animation:anTipIn .3s ease both; transition:opacity .25s ease, transform .25s ease;}
+  .an-tip[hidden]{display:none !important;}
+  .an-tip.leaving{opacity:0; transform:translateY(-6px);}
+  @keyframes anTipIn{from{opacity:0; transform:translateY(-6px);}to{opacity:1; transform:translateY(0);}}
+  @media (prefers-reduced-motion:reduce){ .an-tip{animation:none; transition:none;} }
   .an-tip-main{flex:1; min-width:0;}
   .an-tip-kicker{font-size:.7rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--magenta-deep); margin-bottom:6px;}
   .an-tip h4{font-size:1.05rem; margin-bottom:6px;}
@@ -2840,16 +2844,28 @@ async function loadClubHome(){
   try{ await _anHomeLoading; }finally{ _anHomeLoading = null; }
 }
 
+const AN_TIP_SNOOZE_MS = 7 * 86400000; /* a dismissed tip returns after a week */
+/* Old permanent-dismiss values ("1") parse to a 1970 timestamp and count as expired. */
+function anTipSnoozed(stored, now){
+  const ts = Number(stored);
+  if(!stored || isNaN(ts)) return false;
+  const elapsed = (now || Date.now()) - ts;
+  return elapsed >= 0 && elapsed < AN_TIP_SNOOZE_MS;
+}
+
 function anRenderTip(){
   const wrap = document.getElementById("anTip");
   if(!wrap) return;
+  const hide = () => { wrap.hidden = true; wrap.innerHTML = ""; wrap.dataset.tipId = ""; wrap.classList.remove("leaving"); };
   const next = anDatedEvents().find(x => anDaysUntil(x.p) >= 0);
-  if(!next || anDaysUntil(next.p) > 45){ wrap.hidden = true; wrap.innerHTML = ""; return; }
+  if(!next || anDaysUntil(next.p) > 45){ hide(); return; }
   const ev = next.ev, days = anDaysUntil(next.p);
   const key = "z7_an_tip_dismissed_" + (ev.id || ev.title || "");
-  let dismissed = false;
-  try{ dismissed = localStorage.getItem(key) === "1"; }catch(e){}
-  if(dismissed){ wrap.hidden = true; wrap.innerHTML = ""; return; }
+  let stored = null;
+  try{ stored = localStorage.getItem(key); }catch(e){}
+  if(anTipSnoozed(stored)){ hide(); return; }
+  /* Already showing this exact tip: keep the live card (and its handlers) instead of replaying the entrance on every render. */
+  if(wrap.dataset.tipId === (ev.id || ev.title || "") && !wrap.hidden && wrap.querySelector(".an-tip-main")) return;
   const rule = anTipFor(ev);
   wrap.innerHTML = `
     <div class="an-tip-main">
@@ -2863,10 +2879,13 @@ function anRenderTip(){
     </div>
     <button type="button" class="an-tip-x" id="anTipDismiss" aria-label="Dismiss this tip">✕</button>`;
   wrap.hidden = false;
+  wrap.dataset.tipId = ev.id || ev.title || "";
   const dismissBtn = document.getElementById("anTipDismiss");
   if(dismissBtn) dismissBtn.addEventListener("click", () => {
-    try{ localStorage.setItem(key, "1"); }catch(e){}
-    wrap.hidden = true; wrap.innerHTML = "";
+    try{ localStorage.setItem(key, String(Date.now())); }catch(e){}
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){ hide(); return; }
+    wrap.classList.add("leaving");
+    setTimeout(hide, 260);
   });
   const calBtn = document.getElementById("anTipCal");
   if(calBtn) calBtn.addEventListener("click", () => {
