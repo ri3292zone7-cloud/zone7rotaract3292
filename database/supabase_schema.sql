@@ -4,7 +4,7 @@
 -- ===================================================================
 -- PROJECTS
 -- ===================================================================
-alter table projects add column if not exists project_code text;
+alter table projects add column if not exists project_code text; -- legacy: district imports used to mint local codes (SUKE-01…); the site now shows the district report id from projects.id ("<slug>-d3292-<reportId>") instead
 
 create table if not exists projects (
   id text primary key,

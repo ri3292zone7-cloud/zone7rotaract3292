@@ -20,7 +20,7 @@ What it does (read-only on the district side, writes only to Zone 7 Supabase):
    storage `project-images/{covers,gallery}/d3292-{id}-{n}.jpg`. The ladder in
    `sync_district.py` degrades quality and finally stops media as the rolling
    35-day upload budget fills.
-6. Upserts the project row (`on_conflict=id`, so re-runs never duplicate) with the next per-club `project_code`.
+6. Upserts the project row (`on_conflict=id`, so re-runs never duplicate). The district report number (from the synced id `<slug>-d3292-<reportId>`) is the only project number shown — no locally minted codes are created.
 7. Advances the watermark — but never past a report that failed for a transient
    reason (network, DNS, upload). The watermark is held just below the lowest
    failed id, and rows already in Supabase are skipped, so the retry is cheap.

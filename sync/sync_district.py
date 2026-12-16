@@ -214,7 +214,6 @@ def main(argv=None):
         return
     opener = fetch_details.make_opener()
     img_opener = import_images.district_opener()
-    counters = {}
     synced = 0
     failed_ids = []
     for r in kept:
@@ -263,13 +262,10 @@ def main(argv=None):
             p = to_project(d, strict_ry=False)
             p['cover'] = cover
             p['gallery'] = gallery
-            if r['_slug'] not in counters:
-                counters[r['_slug']] = import_projects.existing_codes(r['_slug'])
-            p['project_code'] = import_projects.next_code(counters, r['_slug'])
             p['updated'] = int(time.time() * 1000)
             import_projects.upsert(p)
             synced += 1
-            print(f"{rid}: synced {p['club_slug']} {p['project_code']}", flush=True)
+            print(f"{rid}: synced {p['club_slug']}", flush=True)
         except ValueError as e:
             print(f'{rid}: quarantined ({e})', flush=True)
         except Exception as e:  # noqa: BLE001 — keep going

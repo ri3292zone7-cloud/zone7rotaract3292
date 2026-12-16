@@ -2398,13 +2398,11 @@ let baroQuickChecked = [];         // quick mode: ticked item ids
 let baroCriteria = [];
 let baroClubProjects = [];
 let baroOptionProjects = [];       // current-year (RY 2026-27) subset offered by the proof pickers
-// Portal (my.rotaract3292.org) report number carried inside district-synced project ids
-// ("<slug>-d3292-<portalId>"); "" for admin-entered projects. This replaces our locally
-// minted sequential project_code (SUKE-/BALK-...) in everything the Barometer displays.
+// District portal report number carried inside district-synced project ids
+// ("<slug>-d3292-<portalId>"); "" for admin-entered projects. It is the only
+// project number we show — no locally minted codes.
 function baroPortalRef(idOrObj){
-  const id = (idOrObj && typeof idOrObj === "object") ? (idOrObj.id || "") : String(idOrObj || "");
-  const m = String(id).match(/-d3292-(\d+)$/);
-  return m ? "#" + m[1] : "";
+  return zone7DistrictRef(idOrObj);
 }
 let baroAutoIds = new Set();
 
@@ -2598,7 +2596,7 @@ function renderBaroItem(item){
         const checked = linked.some(l => l.id === p.id);
         const ref = baroPortalRef(p);
         return `<label class="baro-multi-item">
-          <input type="checkbox" class="baro-multi-check" data-id="${item.id}" data-pid="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code || p.code || '')}" ${checked?'checked':''}>
+          <input type="checkbox" class="baro-multi-check" data-id="${item.id}" data-pid="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(baroPortalRef(p))}" ${checked?'checked':''}>
 ${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}
         </label>`;
       }).join("");
@@ -2613,7 +2611,7 @@ ${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+'
     } else {
       const opts = optSource.map(p => {
         const ref = baroPortalRef(p);
-        return `<option value="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(p.project_code || p.code || '')}">${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}</option>`;
+        return `<option value="${zone7Esc(p.id)}" data-title="${zone7Esc(p.title)}" data-code="${zone7Esc(baroPortalRef(p))}">${ref ? zone7Esc(ref) + ' · ' : ''}${zone7Esc(p.title)}${p.date ? ' ('+p.date+')' : ''}</option>`;
       }).join("");
       bodyExtra += `
         <select class="baro-proj-select${linked.length?' linked':''}" data-id="${item.id}">
@@ -3397,7 +3395,7 @@ function repDetailHtml(p){
   const facts = [
     repFact("Venue", p.location), repFact("Date", p.date), repFact("Attendees", p.attendees),
     repFact("Volunteer hours", p.volunteer_hours), repFact("Duration", p.duration),
-    repFact("Jointly with", p.jointly_with), repFact("Code", p.project_code)
+    repFact("Jointly with", p.jointly_with), repFact("District report", zone7DistrictRef(p))
   ].filter(Boolean).join("");
   return `<div class="rep-detail-in">${p.cover ? `<img class="rep-detail-img" src="${zone7Esc(p.cover)}" alt="" loading="lazy" decoding="async">` : ""}<div class="rep-facts">${facts || '<span class="rep-fact">No extra details recorded.</span>'}</div></div>`;
 }
@@ -3420,7 +3418,7 @@ async function renderProjectList(){
       const filtered = all.filter(p => {
         if(projRYFilter !== "all" && String(anRYStart(p.date)) !== projRYFilter) return false;
         if(projCatFilter !== "all" && (p.category || "") !== projCatFilter) return false;
-        if(q && !`${p.title || ""} ${p.project_code || ""} ${p.category || ""}`.toLowerCase().includes(q)) return false;
+        if(q && !`${p.title || ""} ${zone7DistrictRef(p)} ${p.category || ""}`.toLowerCase().includes(q)) return false;
         return true;
       });
       projTotal = filtered.length;
@@ -3446,11 +3444,10 @@ async function renderProjectList(){
     return;
   }
   const clubLabel = repClubLabel();
-  list.innerHTML = projects.map((p, idx) => {
-    const num = projPage * projPageSize + idx + 1;
+  list.innerHTML = projects.map((p) => {
     const ry = anRYStart(p.date);
     return `<tr class="rep-row" data-id="${zone7Esc(p.id)}">
-      <td class="rep-num" data-label="#"><button type="button" class="rep-exp" aria-expanded="false" aria-label="Details for ${zone7Esc(p.title)}">${REP_CHEV}</button><span class="rep-code">${zone7Esc(p.project_code || num)}</span></td>
+      <td class="rep-num" data-label="#"><button type="button" class="rep-exp" aria-expanded="false" aria-label="Details for ${zone7Esc(p.title)}">${REP_CHEV}</button><span class="rep-code">${zone7Esc(zone7DistrictRef(p) || "—")}</span></td>
       <td class="rep-title-cell" data-label="Title"><button type="button" class="rep-title">${zone7Esc(p.title)}</button></td>
       <td data-label="Rota Year">${ry !== null ? anRYLabel(ry) : "—"}</td>
       <td data-label="Type">${repType(p)}</td>
@@ -3529,7 +3526,6 @@ function resetForm(){
   document.getElementById("coverPreview").style.display = "none";
   document.getElementById("coverPreview").src = "";
   document.getElementById("coverPreview").dataset.value = "";
-  document.getElementById("coverPreview").dataset.code = "";
   document.getElementById("deleteBtn").style.display = "none";
   document.getElementById("editingBanner").style.display = "none";
   renderGalleryPreview();
@@ -3553,7 +3549,6 @@ async function loadProjectIntoForm(id){
   const cp = document.getElementById("coverPreview");
   if(p.cover){ cp.src = p.cover; cp.style.display = "block"; cp.dataset.value = p.cover; }
   else { cp.style.display = "none"; cp.dataset.value = ""; }
-  cp.dataset.code = p.project_code || "";
   document.getElementById("deleteBtn").style.display = "inline-flex";
   renderGalleryPreview();
 
@@ -3639,28 +3634,13 @@ document.getElementById("projectForm").addEventListener("submit", async (e) => {
     summary: document.getElementById("pSummary").value.trim(),
     body: document.getElementById("pBody").value.trim(),
     cover: document.getElementById("coverPreview").dataset.value || "",
-    gallery: galleryImages,
-    project_code: document.getElementById("coverPreview").dataset.code || ""
+    gallery: galleryImages
   };
   const submitBtn = e.target.querySelector('button[type="submit"]');
   submitBtn.disabled = true; submitBtn.textContent = "Saving…";
   try{
-    if(!editingId){
-      let attempts = 0;
-      while(true){
-        project.project_code = await ZONE7_DB.nextProjectCode(currentClub);
-        try{
-          await ZONE7_DB.saveProject(currentClub, project);
-          break;
-        } catch(err){
-          if(attempts++ < 3 && /409|duplicate/i.test(err.message)) continue;
-          throw err;
-        }
-      }
-    } else {
-      await ZONE7_DB.saveProject(currentClub, project);
-    }
-    showToast(`Project saved ✓ (${project.project_code})`);
+    await ZONE7_DB.saveProject(currentClub, project);
+    showToast("Project saved ✓");
     _anCache = null;
     document.getElementById("editingBanner").style.display = "none";
     await renderProjectList();

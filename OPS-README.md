@@ -35,9 +35,10 @@ patch. The one-time operating checklist lives below; everything else is ~5 min/m
 - PostgREST silently caps responses at **1,000 rows**. `zone7-data.js` therefore
   always passes `limit`/`offset`; lists on the site are capped by design
   (mosaic 400, carousel 12/club, gallery 80/club, club page 60, admin pager 25).
-- New project codes come from `nextProjectCode()` (max code + 1), NOT a count,
-  and the DB unique constraint makes duplicates fail loudly. Admin retries 3x on
-  a 409 before showing an error.
+- Project numbers are the district portal's report id, parsed from district-synced
+  project ids (`<slug>-d3292-<reportId>` → `#61129`) by `zone7DistrictRef()`.
+  The legacy `projects.project_code` column is kept for history but is no longer
+  written or displayed; admin-entered projects simply show no number.
 - Project images and guide files are uploaded to Storage (URLs in the DB), never
   base64. Old guide rows still carry `file_data` and keep working.
 - Deleting a project/guide also deletes its Storage objects (best effort).

@@ -2492,7 +2492,7 @@
       ["Volunteer hours", f.volunteer_hours? f.volunteer_hours+" hrs" : ""],
       ["Duration", f.duration],
       ["With", f.jointly_with],
-      ["Code", f.project_code]
+      ["District report", zone7DistrictRef(f.id || p.id)]
     ].filter(r=>r[1]);
     svEls.meta.innerHTML=rows.map(([k,v])=>`<div><dt>${svEsc(k)}</dt><dd>${svEsc(v)}</dd></div>`).join("");
 
