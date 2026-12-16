@@ -3868,7 +3868,7 @@ document.addEventListener("keydown", (e) => { if(e.key === "Escape") zrrOverlay.
   .dcal-dots span{width:6px; height:6px; border-radius:100px; background:var(--line); cursor:pointer; transition:width .25s, background .25s;}
   .dcal-dots span.active{background:var(--magenta); width:22px;}
   .dcal-grid{background:#fff; border:1px solid var(--line); border-radius:14px; padding:10px; align-content:start;}
-  @media (max-width:760px){ .dcal-inner{grid-template-columns:1fr; padding:20px;} .dcal-grid{max-width:320px; margin:0 auto;} .dcal-nav{width:42px; height:42px;} .dcal-cell{font-size:0.86rem;} }
+  @media (max-width:760px){ .dcal-inner{grid-template-columns:1fr; padding:16px;} .dcal-grid{width:100%; max-width:none; margin:0; padding:12px; gap:6px;} .dcal-nav{width:44px; height:44px;} .dcal-title h4{font-size:1.28rem;} .dcal-dow{font-size:.72rem; padding-bottom:6px;} .dcal-cell{font-size:1rem; border-radius:10px;} #dcalList li{font-size:.92rem; padding:11px 14px; margin-bottom:10px;} }
   /* live-calendar states (rendered by initDCal, shared with the events list) */
   #dcalList li.dcal-empty{background:transparent; border-style:dashed; color:rgba(27,24,54,0.5);}
   .events-empty{padding:30px 0; color:rgba(27,24,54,0.5); font-size:0.9rem;}
