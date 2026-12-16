@@ -954,7 +954,7 @@
     <div class="sb-item active" data-view="analytics"><span class="ic">📊</span>Dashboard</div>
     <div class="sb-item" data-view="projects"><span class="ic">➕</span>New Project</div>
     <div class="sb-item" data-view="projects-list"><span class="ic">📁</span>Reports</div>
-    <div class="sb-item" data-view="clubpage"><span class="ic">🏠</span>Club Page (BOD &amp; About)</div>
+    <div class="sb-item" data-view="clubpage"><span class="ic">🏠</span>Club Members</div>
     <div class="sb-item" data-view="barometer"><span class="ic">🎯</span>District Barometer</div>
     <div class="sb-item" data-view="dues"><span class="ic">💵</span>RI &amp; District Dues</div>
     <div class="sb-item" data-view="events"><span class="ic">📅</span>Zone Events</div>
@@ -1034,8 +1034,8 @@
 
           <div class="field-row">
             <div>
-              <label for="pCategory">Category</label>
-              <input type="text" id="pCategory" placeholder="e.g. Health, Education, Environment">
+              <label for="pCategory">Avenue</label>
+              <select id="pCategory"><option value="">Select avenue…</option></select>
             </div>
             <div>
               <label for="pDate">Project Date</label>
@@ -2021,7 +2021,7 @@ document.querySelectorAll(".sb-item[data-view]").forEach(el => {
 /* Fixed order: Analytics · Barometer · New Project (centre) · Requests · More */
 var MOB_PINNED = ["analytics","barometer","projects","guests"];
 var MOB_SHORT = {
-  projects:"New Project", "projects-list":"Reports", events:"Events", clubpage:"Club Page", dues:"Dues",
+  projects:"New Project", "projects-list":"Reports", events:"Events", clubpage:"Club Members", dues:"Dues",
   guides:"Guides", zrr:"ZRR", leadership:"Zonal Team", barometer:"Barometer",
   analytics:"Dashboard", minutes:"Minutes", finance:"Treasury",
   guests:"Requests", district:"District", distevents:"Dist. Events"
@@ -3409,7 +3409,7 @@ async function projFetchAll(){
 function projPopulateFilters(rows){
   const rySel = document.getElementById("projRY"), catSel = document.getElementById("projCat");
   if(!rySel || !catSel) return;
-  const years = new Set([anCurrentRY()]), cats = new Set();
+  const years = new Set([anCurrentRY()]), cats = new Set(PORTAL_AVENUES);
   (rows || []).forEach(p => {
     const ry = anRYStart(p.date); if(ry !== null) years.add(ry);
     const c = (p.category || "").trim(); if(c) cats.add(c);
@@ -3429,6 +3429,15 @@ function repDetailHtml(p){
   ].filter(Boolean).join("");
   return `<div class="rep-detail-in">${p.cover ? `<img class="rep-detail-img" src="${zone7Esc(p.cover)}" alt="" loading="lazy" decoding="async">` : ""}<div class="rep-facts">${facts || '<span class="rep-fact">No extra details recorded.</span>'}</div></div>`;
 }
+
+/* Avenue select mirrors the district portal's list (legacy free-text values
+   from old admin entries stay selectable via loadProjectIntoForm). */
+(function(){
+  const sel = document.getElementById("pCategory");
+  if(!sel) return;
+  sel.innerHTML = `<option value="">Select avenue…</option>` +
+    PORTAL_AVENUES.map(a => `<option value="${zone7Esc(a)}">${zone7Esc(a)}</option>`).join("");
+})();
 
 async function renderProjectList(){
   const list = document.getElementById("projList");
@@ -3582,7 +3591,12 @@ async function loadProjectIntoForm(id){
   document.getElementById("formTitle").textContent = "Edit Project";
   document.getElementById("projectId").value = p.id;
   document.getElementById("pTitle").value = p.title || "";
-  document.getElementById("pCategory").value = p.category || "";
+  const catSel = document.getElementById("pCategory");
+  const catVal = p.category || "";
+  if(catVal && ![...catSel.options].some(o => o.value === catVal)){
+    catSel.insertAdjacentHTML("beforeend", `<option value="${zone7Esc(catVal)}">${zone7Esc(catVal)}</option>`);
+  }
+  catSel.value = catVal;
   document.getElementById("pDate").value = p.date || "";
   document.getElementById("pLocation").value = p.location || "";
   document.getElementById("pAttendees").value = p.attendees ?? "";

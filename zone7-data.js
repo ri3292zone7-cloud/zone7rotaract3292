@@ -39,6 +39,31 @@ const CLUB_DIRECTORY = {
   tripureswor:       { name:"Rotaract Club of Tripureswor",             ig:"ractripureswor",              logo:"media/logos/tripureswor.jpg" }
 };
 
+/* Avenue names exactly as the district portal (my.rotaract3292.org) uses
+   them on reports. Synced projects already carry these in `category`; this
+   list feeds the admin Avenue filter and the project form so a club can only
+   file a report under a real portal avenue. Extend it when the portal adds
+   one (values seen 2026-12 from 2,295 synced reports; 'N/A' excluded here but
+   still filterable when a report carries it). */
+const PORTAL_AVENUES = [
+  "Blood Donation", "Charity", "Cleaning Campaing", "Club Assembly",
+  "Club Special Event", "Collaboration / Partnership / Volunteering",
+  "Counseling", "Dental Camp", "Disaster Relief & Emergency Response",
+  "Disease Prevention and Treatment", "District Event", "Donation",
+  "DRR Thematic Area", "DRR Visit", "Felicitation / Recognition",
+  "Fellowship", "Financial Literacy", "First Aid / Emergency Services",
+  "Fund Raising", "Goodwill Visit", "Health Camp", "Installation",
+  "International Online Exchange", "Joint meeting with Rotary Club",
+  "Joint Meeting with Rotaract Club", "Letterhead Exchange",
+  "Logistics Distribution", "New Membership Induction", "Polio Eradication",
+  "Public Relation", "Public Speaking", "RNLM (TEACH)", "Road Safety",
+  "Rotary Nepal Literacy Mission", "Sanitation", "Scholarships",
+  "School Support Program", "Signature Project", "Special Area Projects",
+  "Training / Workshops", "Tree Plantation", "Twin Club Formation",
+  "Virtual Activity", "Women Empowerment",
+  "Youth Exchange / IDYEP / ICYEP", "ZRR Visit"
+];
+
 /* Demo login gate — front-end only. Anyone who reads this file can see
    these, so treat them as "keep casual visitors out," not real security.
    For real per-club security, move to Supabase Auth (happy to wire up

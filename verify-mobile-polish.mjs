@@ -123,7 +123,7 @@ async function checkAdmin(browser) {
       return r.top >= 0 && r.bottom <= innerHeight + 1;
     })()
   }));
-  for (const label of ["Reports", "Club Page (BOD & About)", "Zone Events", "Dues", "Meeting Minutes", "Treasury"]) {
+  for (const label of ["Reports", "Club Members", "Zone Events", "Dues", "Meeting Minutes", "Treasury"]) {
     assert.ok(sheet.labels.some(item => item.includes(label)),
       `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
   }
