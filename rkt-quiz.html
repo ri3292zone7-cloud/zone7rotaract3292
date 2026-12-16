@@ -35,10 +35,7 @@
   button{font-family:'Inter';}
   .wrap{max-width:1060px; margin:0 auto; padding:0 28px; overflow-x:hidden;} @media (max-width: 600px){ .wrap{padding:0 20px;} }
 
-  .hero{padding:64px 0 26px; position:relative; overflow:hidden;}
-  .hero::before,.hero::after{content:""; position:absolute; border-radius:50%; pointer-events:none;}
-  .hero::before{top:-150px; right:-140px; width:380px; height:380px; background:radial-gradient(circle, rgba(225,26,110,0.14), transparent 70%);}
-  .hero::after{bottom:-160px; left:-140px; width:360px; height:360px; background:radial-gradient(circle, rgba(242,169,0,0.16), transparent 70%);}
+  .hero{padding-top:64px; padding-bottom:26px; position:relative; overflow:hidden;}
   .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--magenta-deep); background:rgba(225,26,110,0.09); padding:8px 16px; border-radius:100px; margin-bottom:20px;}
   .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
   .hero h1{font-size:clamp(2rem,4.4vw,2.8rem); max-width:680px;}
@@ -239,9 +236,12 @@
     .modes{gap:10px; margin:18px 0 40px;}
     .mode-card{padding:18px;}
     .mode-card::after{top:12px; right:14px; width:30px; height:30px; font-size:.85rem;}
-    .panel{padding:8px;}
-    .p-shell{max-height:calc(100dvh - 16px); border-radius:20px;}
-    .p-head{padding:10px 12px; gap:8px;}
+    .panel{padding:8px; background:rgba(21,18,42,.45); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);}
+    .panel::before,.panel::after{display:none;}
+    .p-shell{max-height:calc(100dvh - 16px); border-radius:20px; border:1px solid var(--line); box-shadow:0 18px 44px rgba(8,6,24,.28); animation:none;}
+    .p-shell::before{display:none;}
+    .hero{padding-left:24px; padding-right:24px;}
+    .p-head{padding:10px 12px; gap:8px; background:none;}
     .p-ico{width:38px; height:38px; border-radius:12px; font-size:1.15rem;}
     .p-name{font-size:.98rem;}
     .p-hint{display:none;}
