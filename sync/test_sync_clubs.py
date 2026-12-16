@@ -1,4 +1,5 @@
 """Unit tests for sync_clubs' fill-missing-only merge policy."""
+import hashlib
 import unittest
 
 import sync_clubs as sc
@@ -172,19 +173,34 @@ class RehostTests(unittest.TestCase):
         def fake_upload(path, data, ctype):
             uploaded[path] = data
 
+        h = hashlib.sha1(b"imgbytes").hexdigest()[:8]
         row = {"club_slug": "sankhu", "board": [
             {"name": "Rtr. Asha Sharma", "role": "President",
              "photo": "https://my.rotaract3292.org/storage/profile_images/x.jpg"},
             {"name": "Ben", "role": "Secretary", "photo": "team/ben.jpg"},
             {"name": "Cid", "role": "Treasurer", "photo": ""},
         ]}
-        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch, _upload=fake_upload)
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch,
+                                            _upload=fake_upload, _exists=lambda p: False)
         self.assertEqual(n, 1)
         self.assertTrue(new_row["board"][0]["photo"].startswith(
-            "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/sankhu-ashasharma.jpg"))
+            f"https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/sankhu-ashasharma-{h}.jpg"))
         self.assertEqual(new_row["board"][1]["photo"], "team/ben.jpg")
         self.assertEqual(new_row["board"][2]["photo"], "")
-        self.assertEqual(list(uploaded), ["board/sankhu-ashasharma.jpg"])
+        self.assertEqual(list(uploaded), [f"board/sankhu-ashasharma-{h}.jpg"])
+
+    def test_existing_object_is_reused_not_reuploaded(self):
+        uploaded = []
+        row = {"club_slug": "sankhu", "members": [
+            {"name": "Rtr. X Y", "photo": "https://my.rotaract3292.org/a.jpg"}]}
+        new_row, n = sc.rehost_board_photos(
+            row, None,
+            _fetch=lambda u: (b"imgbytes", "image/jpeg"),
+            _upload=lambda p, d, c: uploaded.append(p),
+            _exists=lambda p: True)
+        self.assertEqual(n, 1)
+        self.assertEqual(uploaded, [])
+        self.assertIn("members/sankhu-xy-", new_row["members"][0]["photo"])
 
     def test_portal_host_detection(self):
         self.assertTrue(sc.is_portal_photo("https://my.rotaract3292.org/storage/x.jpg"))
@@ -322,16 +338,18 @@ class MembersMergeTests(unittest.TestCase):
         def fake_upload(path, data, ctype):
             uploaded[path] = data
 
+        h = hashlib.sha1(b"imgbytes").hexdigest()[:8]
         row = {"club_slug": "sankhu", "board": [], "members": [
             {"name": "Rtr. X Y", "photo": "https://my.rotaract3292.org/storage/profile_images/x.jpg"},
             {"name": "Rtr. Z", "photo": "members/z.jpg"},
         ]}
-        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch, _upload=fake_upload)
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch,
+                                            _upload=fake_upload, _exists=lambda p: False)
         self.assertEqual(n, 1)
         self.assertTrue(new_row["members"][0]["photo"].startswith(
-            "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-xy.jpg"))
+            f"https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-xy-{h}.jpg"))
         self.assertEqual(new_row["members"][1]["photo"], "members/z.jpg")
-        self.assertEqual(list(uploaded), ["members/sankhu-xy.jpg"])
+        self.assertEqual(list(uploaded), [f"members/sankhu-xy-{h}.jpg"])
 
 
 

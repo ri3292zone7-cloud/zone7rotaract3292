@@ -20,6 +20,7 @@ hand:  python3 sync_clubs.py [--dry-run]
 Auth reuses district_auth.py (session files locally, env creds in CI).
 """
 import html as html_lib
+import hashlib
 import json
 import os
 import re
@@ -511,13 +512,35 @@ def _upload_storage(path, data, content_type):
         r.read()
 
 
-def rehost_board_photos(row, opener, _fetch=None, _upload=None):
+def _versioned_path(path, data):
+    """Content-addressed suffix for a storage path.
+
+    The bucket's anon policy allows INSERT but not UPDATE, so re-uploading to
+    an existing path fails with an RLS 403. A hash suffix makes every upload a
+    fresh object, and identical bytes keep the same path (reused, not re-sent).
+    """
+    base, ext = os.path.splitext(path)
+    return f"{base}-{hashlib.sha1(data).hexdigest()[:8]}{ext}"
+
+
+def _object_exists(path):
+    req = urllib.request.Request(public_storage_url(path), method="HEAD",
+                                 headers=_sb_headers())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def rehost_board_photos(row, opener, _fetch=None, _upload=None, _exists=None):
     """Replace portal-hosted board AND member photos with rehosted storage URLs.
 
     Returns (new_row, rehosted_count). Failures keep the portal URL.
     """
     fetch_bytes = _fetch or (lambda u: _download(opener, u))
     upload = _upload or _upload_storage
+    exists = _exists or _object_exists
     slug = row["club_slug"]
     new_row = dict(row)
     total = 0
@@ -531,12 +554,16 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None):
             if is_portal_photo(photo):
                 try:
                     data, ctype = fetch_bytes(photo)
-                    path = path_fn(slug, entry.get("name") or "", _photo_ext(photo, ctype))
-                    upload(path, data, ctype)
+                    path = _versioned_path(
+                        path_fn(slug, entry.get("name") or "",
+                                _photo_ext(photo, ctype)), data)
+                    if not exists(path):
+                        upload(path, data, ctype)
                     entry["photo"] = public_storage_url(path)
                     total += 1
                 except Exception as e:
-                    print(f"  rehost failed for {slug}/{entry.get('name')}: {e}", flush=True)
+                    print(f"  rehost failed for {slug}/{entry.get('name')}: {e} "
+                          f"url={photo[:110]}", flush=True)
             out.append(entry)
         return out
 
@@ -548,8 +575,15 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None):
 
 def _download(opener, url):
     req = urllib.request.Request(url, headers=da.UA)
-    with opener.open(req, timeout=60) as r:
-        return r.read(), r.headers.get_content_type()
+    try:
+        with opener.open(req, timeout=60) as r:
+            return r.read(), r.headers.get_content_type()
+    except Exception:
+        # Portal images are public GETs. A stale/expired district session can
+        # make the authenticated opener fail (observed HTTP 400), so retry
+        # cookie-less before giving up.
+        with da.make_opener(cookies=[]).open(req, timeout=60) as r:
+            return r.read(), r.headers.get_content_type()
 
 
 # --------------------------------------------------------------------------
@@ -697,18 +731,21 @@ def main(argv=None):
         opener = da.make_opener(cookies=[])
         changed = 0
         for slug, row in sorted(existing.items()):
-            n_portal = sum(1 for b in row.get("board") or [] if is_portal_photo(b.get("photo")))
-            if not n_portal:
+            n_board = sum(1 for b in row.get("board") or [] if is_portal_photo(b.get("photo")))
+            n_members = sum(1 for m in row.get("members") or [] if is_portal_photo(m.get("photo")))
+            if not n_board and not n_members:
                 continue
             if dry:
-                print(f"{slug}: {n_portal} portal photo(s) would be rehosted", flush=True)
+                print(f"{slug}: {n_board} board + {n_members} member portal photo(s) would be rehosted", flush=True)
                 changed += 1
                 continue
             base = {"club_slug": slug, "board": row.get("board") or [],
                     "about": row.get("about") or "", "vision": row.get("vision") or "",
                     "goals": row.get("goals") or []}
+            if "members" in row:
+                base["members"] = row.get("members") or []
             new_row, n = rehost_board_photos(base, opener)
-            print(f"{slug}: rehosted {n} board photo(s) to storage", flush=True)
+            print(f"{slug}: rehosted {n} photo(s) to storage", flush=True)
             if n:
                 upsert_profile(new_row)
                 changed += 1
