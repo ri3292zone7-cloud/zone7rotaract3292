@@ -407,9 +407,10 @@
     .mm-step-btn{width:44px; height:44px;}
     .mm-sec-head{font-size:.86rem; padding:12px 14px;}
     .mm-sec-body{padding-left:12px; padding-right:12px;}
-    #guestTabs{display:flex; flex-wrap:nowrap; width:100%; overflow-x:auto; scrollbar-width:none;}
-    #guestTabs::-webkit-scrollbar{display:none;}
-    #guestTabs .bmt{flex:1 1 auto; white-space:nowrap; padding:8px 10px; font-size:.72rem;}
+    #guestTabs{display:flex; flex-wrap:nowrap; width:100%; overflow:hidden;}
+    #guestTabs .bmt{flex:1 1 0; min-width:0; justify-content:center; text-align:center; white-space:nowrap; padding:8px 8px; font-size:.72rem;}
+    #guestTabs .jr-full{display:none;}
+    #guestTabs .jr-short{display:inline;}
     #guestTabs .jr-count{margin-left:4px; padding:1px 6px; font-size:.64rem; white-space:nowrap;}
     #view-guests .proj-item .info{min-width:0; flex:1 1 100%;}
     #view-guests .proj-item .info h4{display:flex; align-items:center; gap:6px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
@@ -566,6 +567,7 @@
   .bmt.active{background:var(--ink); color:#fff;}
   .bmt:hover:not(.active){color:var(--magenta-deep);}
   .jr-count{display:inline-block; margin-left:6px; padding:1px 8px; border-radius:100px; background:rgba(225,26,110,0.12); color:var(--magenta-deep); font-size:.7rem; font-weight:800;}
+  .jr-short{display:none;}
 .bmt.active .jr-count{background:rgba(255,255,255,.25); color:#fff;}
   .baro-mode-note{font-size:.8rem; color:rgba(27,24,54,.55); margin-bottom:16px; max-width:640px; line-height:1.5;}
   .baro-doc-row{margin-top:8px;}
@@ -1538,8 +1540,8 @@
     <div class="panel">
       <h3 style="margin-bottom:2px;">Join Requests <span id="guestViewScope" style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);"></span></h3>
       <div class="baro-mode-tabs" id="guestTabs" style="margin:12px 0 16px;">
-        <button type="button" class="bmt active" data-list="apps">Membership Applications <span class="jr-count" id="appTabCount"></span></button>
-        <button type="button" class="bmt" data-list="guests">Guest Visit Requests <span class="jr-count" id="guestTabCount"></span></button>
+        <button type="button" class="bmt active" data-list="apps"><span class="jr-full">Membership Applications</span><span class="jr-short">Applications</span> <span class="jr-count" id="appTabCount"></span></button>
+        <button type="button" class="bmt" data-list="guests"><span class="jr-full">Guest Visit Requests</span><span class="jr-short">Guest Visits</span> <span class="jr-count" id="guestTabCount"></span></button>
       </div>
       <div id="appListWrap">
         <div class="proj-list" id="appList"></div>
@@ -1817,6 +1819,108 @@
         </div>
       </div>
 
+    </div>
+
+    <div class="de-event" style="--de-c:#4338CA">
+      <div class="de-hero">
+        <svg viewBox="0 0 800 235" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs><linearGradient id="dcHero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#312E81"/><stop offset="1" stop-color="#4338CA"/></linearGradient></defs>
+          <rect width="800" height="235" fill="url(#dcHero)"/>
+          <g stroke="rgba(255,255,255,.16)" stroke-width="2" fill="none">
+            <rect x="70" y="34" width="660" height="112" rx="10"/>
+            <path d="M70 170h660"/>
+          </g>
+          <rect x="330" y="118" width="140" height="34" rx="5" fill="rgba(255,255,255,.22)"/>
+          <rect x="392" y="152" width="16" height="18" fill="rgba(255,255,255,.22)"/>
+          <g fill="rgba(255,255,255,.30)">
+            <circle cx="150" cy="205" r="8"/><circle cx="190" cy="205" r="8"/><circle cx="230" cy="205" r="8"/><circle cx="270" cy="205" r="8"/>
+            <circle cx="350" cy="205" r="8"/><circle cx="390" cy="205" r="8"/><circle cx="430" cy="205" r="8"/><circle cx="470" cy="205" r="8"/>
+            <circle cx="550" cy="205" r="8"/><circle cx="590" cy="205" r="8"/><circle cx="630" cy="205" r="8"/><circle cx="670" cy="205" r="8"/>
+            <circle cx="170" cy="180" r="8"/><circle cx="210" cy="180" r="8"/><circle cx="250" cy="180" r="8"/>
+            <circle cx="370" cy="180" r="8"/><circle cx="410" cy="180" r="8"/><circle cx="450" cy="180" r="8"/>
+            <circle cx="570" cy="180" r="8"/><circle cx="610" cy="180" r="8"/><circle cx="650" cy="180" r="8"/>
+          </g>
+        </svg>
+        <div class="de-hero-inner">
+          <span class="de-hero-tag">Event 3 &middot; RY 2026-27</span>
+          <h3>19th Rotaract District Conference</h3>
+          <p>The district&rsquo;s biggest gathering of the year &mdash; two days, a thousand-plus Rotaractors, and the election of the next DRR.</p>
+        </div>
+      </div>
+      <div class="de-body">
+        <div class="de-facts">
+          <div class="de-fact"><b>📅 Proposed date</b><span>29&ndash;30 January 2027</span></div>
+          <div class="de-fact"><b>⏱ Duration</b><span>2 days</span></div>
+          <div class="de-fact"><b>👥 Expected turnout</b><span>Approx. 1,000&ndash;1,200 participants</span></div>
+          <div class="de-fact"><b>🏢 Venue needed</b><span>Two air-conditioned halls (1,000&ndash;1,200 + 300 seats)</span></div>
+        </div>
+
+        <div class="de-sec">
+          <h4>What is it, in plain words</h4>
+          <p>The Rotaract District Conference is the largest annual gathering of Rotaractors and Rotaract Clubs across Nepal and Bhutan: young leaders, professionals and changemakers from every club in District 3292, on one stage. It is part formal district business, part celebration &mdash; a platform to strengthen the Rotaract network, exchange ideas, build cross-club friendships and raise the public image of Rotary and Rotaract together. Representatives of other youth organizations, government bodies and civil society are invited too, so the conference doubles as the district&rsquo;s dialogue with the wider youth sector.</p>
+        </div>
+
+        <div class="de-sec">
+          <h4>How the two days break down</h4>
+          <div class="de-seg">
+            <div class="seg"><b>🎤 Day one &mdash; Rotaract business</b><span>Inaugural ceremony, then the District Session where club representatives address district affairs, priorities and initiatives. Keynote talks, panels and interactive dialogues around the year&rsquo;s theme run alongside, with speakers from youth networks, government, civil society and other partner organizations.</span></div>
+            <div class="seg"><b>🤝 Day two &mdash; wider engagement</b><span>Organized jointly by the District Rotaract Committee and the Rotaract District Committee, welcoming Rotarians, Rotaractors and distinguished guests. Thematic panels and deliberative sessions, and the selection and official announcement of the next District Rotaract Representative (DRR) under the district&rsquo;s policies and procedures.</span></div>
+          </div>
+        </div>
+
+        <div class="de-sec">
+          <h4>What your club must arrange (the logistics checklist)</h4>
+          <div class="de-checks">
+            <div class="de-check">Hall 1: ≈1,000&ndash;1,200 theatre seating (reserved), podium with desktop mic, dais for 10 officials with front table</div>
+            <div class="de-check">Hall 2: ≈300 theatre seating, podium with desktop mic, dais for up to 8</div>
+            <div class="de-check">At least 2 volunteers at the entrance for delegate verification</div>
+            <div class="de-check">Branding: flex banners with LED display (both halls), selfie standee, checkerboard backdrop, photo stand, welcome gate</div>
+            <div class="de-check">LED screen 20 ft × 10 ft for Hall 1, with HDMI/Type-C adapters, pointer, power and a dedicated technician</div>
+            <div class="de-check">Sound: 4&ndash;6 wireless + 1 desktop mic (Hall 1); 2 wireless + 1 desktop mic (Hall 2)</div>
+            <div class="de-check">Stage and venue decoration in the official theme; adequate lighting and uninterrupted power</div>
+            <div class="de-check">Professional photographer / videographer (managed by District 3292)</div>
+            <div class="de-check">Delegate kit: ID card + holder, schedule, food coupons, diary &amp; pen, kit bag</div>
+            <div class="de-check">Catering across both days: breakfast, lunch, hi-tea and dinner</div>
+          </div>
+        </div>
+
+        <div class="de-sec">
+          <h4>Who does what &mdash; RDC vs Host Club</h4>
+          <table class="de-table">
+            <thead><tr><th>Responsibility area</th><th class="de-rdc">RDC</th><th class="de-host">Host club</th></tr></thead>
+            <tbody>
+              <tr><td>Venue, delegate kit, LED screen, food, hospitality</td><td class="de-rdc">&mdash;</td><td class="de-host">✔</td></tr>
+              <tr><td>Event schedule &amp; agenda</td><td class="de-rdc">✔</td><td class="de-host">&mdash;</td></tr>
+              <tr><td>Speakers, facilitators &amp; sessions</td><td class="de-rdc">✔</td><td class="de-host">&mdash;</td></tr>
+              <tr><td>Master of ceremony</td><td class="de-rdc">✔</td><td class="de-host">&mdash;</td></tr>
+              <tr><td>Social media &amp; promotions</td><td class="de-rdc">✔</td><td class="de-host">✔</td></tr>
+              <tr><td>All other logistics (listed above)</td><td class="de-rdc">&mdash;</td><td class="de-host">✔</td></tr>
+              <tr><td>Finances (fundraising to cover expenses)</td><td class="de-rdc">Pre-approved program cost</td><td class="de-host">Everything else</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="de-sec">
+          <h4>What to put in your bid</h4>
+          <ul class="de-submit">
+            <li><span><b>Expression of Interest (EOI)</b> letter on your official club letterhead</span></li>
+            <li><span><b>Minutes of the general meeting</b> approving the decision to host, signed by President and Secretary (digital signatures accepted)</span></li>
+            <li><span>The <b>completed bidding form</b> plus any additional supporting documents it asks for</span></li>
+            <li><span>The <b>whole bid as one PDF</b> &mdash; late submissions are not considered</span></li>
+          </ul>
+        </div>
+
+        <div class="de-cta">
+          <div class="emails">
+            <b>Deadline: 25 November 2026, 11:59 PM</b><br>
+            Per the official bid document &mdash; submit the complete bid as a PDF to the Rotaract District Committee.
+          </div>
+          <div class="dl">
+            <a class="de-dl-btn" href="media/guides/19th%20District%20Conference%20Bidding%20document.pdf" download>📄 Bidding Document (PDF)</a>
+            <a class="de-dl-btn" href="media/guides/Bidding%20Form%20-%20District%20Conference.docx" download>📋 Bidding Form (DOCX)</a>
+          </div>
+        </div>
+      </div>
     </div>
 
     <div class="de-event" style="--de-c:#0E7490">
