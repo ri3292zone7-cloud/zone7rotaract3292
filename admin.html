@@ -96,7 +96,7 @@
   .proj-item .info span{font-size:0.76rem; color:rgba(27,24,54,0.5);}
   .no-projects{color:rgba(27,24,54,0.5); font-size:0.9rem; padding:20px 0; text-align:center;}
 
-  /* Reports table (portal-style): Your Projects */
+  /* Reports table (portal-style): Reports */
   .rep-filters{display:flex; gap:10px; align-items:center; flex-wrap:nowrap; margin-bottom:14px;}
   .rep-search{position:relative; flex:0 1 300px; max-width:340px;}
   .rep-search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:rgba(27,24,54,.4); pointer-events:none;}
@@ -934,7 +934,7 @@
     <div class="sb-label">Club</div>
     <div class="sb-item active" data-view="analytics"><span class="ic">📊</span>Dashboard</div>
     <div class="sb-item" data-view="projects"><span class="ic">➕</span>New Project</div>
-    <div class="sb-item" data-view="projects-list"><span class="ic">📁</span>Your Projects</div>
+    <div class="sb-item" data-view="projects-list"><span class="ic">📁</span>Reports</div>
     <div class="sb-item" data-view="clubpage"><span class="ic">🏠</span>Club Page (BOD &amp; About)</div>
     <div class="sb-item" data-view="barometer"><span class="ic">🎯</span>District Barometer</div>
     <div class="sb-item" data-view="dues"><span class="ic">💵</span>RI &amp; District Dues</div>
@@ -969,7 +969,7 @@
 
     <div class="dash-body view" id="view-projects-list">
       <div class="panel">
-        <h3>Your Projects</h3>
+        <h3>Reports</h3>
         <div class="rep-filters">
           <div class="rep-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -1949,7 +1949,7 @@ document.querySelectorAll(".sb-item[data-view]").forEach(el => {
 /* Fixed order: Analytics · Barometer · New Project (centre) · Requests · More */
 var MOB_PINNED = ["analytics","barometer","projects","guests"];
 var MOB_SHORT = {
-  projects:"New Project", "projects-list":"Your Projects", events:"Events", clubpage:"Club Page", dues:"Dues",
+  projects:"New Project", "projects-list":"Reports", events:"Events", clubpage:"Club Page", dues:"Dues",
   guides:"Guides", zrr:"ZRR", leadership:"Zonal Team", barometer:"Barometer",
   analytics:"Dashboard", minutes:"Minutes", finance:"Treasury",
   guests:"Requests", district:"District", distevents:"Dist. Events"
@@ -3264,13 +3264,13 @@ async function renderProjectList(){
     }
   } catch(err){
     console.warn("project list failed:", err);
-    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">Couldn't load projects, check your connection and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</td></tr>`;
+    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">Couldn't load reports, check your connection and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</td></tr>`;
     document.getElementById("projRetry").addEventListener("click", (e) => { e.preventDefault(); renderProjectList(); });
     return;
   }
   const pager = document.getElementById("projPager");
   if(!projects.length){
-    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">${filtering ? "No projects match the current filters." : "No projects yet, add your first one on the right."}</td></tr>`;
+    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">${filtering ? "No reports match the current filters." : "No reports yet, add your first one on the right."}</td></tr>`;
     pager.style.display = "none";
     return;
   }

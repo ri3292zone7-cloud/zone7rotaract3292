@@ -1855,7 +1855,7 @@ export default function AdminPage() {
 
             <div className="dash-body view" style={view === 'projects' ? { display: 'block' } : undefined}>
               <div className="panel">
-                <h3>Your Projects</h3>
+                <h3>Reports</h3>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginBottom: 10 }}>
                   <input type="search" placeholder="Search title, code, category…" value={projSearch} onChange={e => { setProjSearch(e.target.value); setProjPage(0); }} style={{ flex: 1, padding: '8px 12px', border: '1px solid rgba(27,24,54,0.15)', borderRadius: 8, font: 'inherit', fontSize: '0.85rem' }} />
                 </div>
