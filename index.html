@@ -105,8 +105,9 @@
     background:var(--ink);
   }
   .hero-slides{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
-  .hero-slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0; z-index:1; will-change:opacity; transition:opacity 1s ease;}
-  .hero-slide.is-active{opacity:1; z-index:2;}
+  .hero-slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0; z-index:1; will-change:opacity, transform; transition:opacity .7s ease;}
+  .hero-slide.is-active{opacity:1; z-index:2; animation:heroZoom 3.6s linear forwards;}
+  @keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
   .hero-shade{position:absolute; inset:0; z-index:0; pointer-events:none;
     background:
       linear-gradient(180deg, rgba(15,12,28,0.72) 0%, rgba(15,12,28,0.55) 38%, rgba(27,24,54,0.88) 82%, var(--ink) 100%),
@@ -115,7 +116,7 @@
   .hero-slide-cap{position:absolute; z-index:1; right:24px; bottom:20px; display:inline-flex; align-items:center; gap:8px; color:rgba(255,255,255,.85); background:rgba(15,12,28,.45); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.18); padding:7px 14px; border-radius:100px; font-size:.72rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase; pointer-events:none;}
   .hero-slide-cap .dot{width:6px; height:6px; border-radius:50%; background:var(--gold); flex-shrink:0;}
   @media(max-width:760px){ .hero-slide-cap{display:none;} }
-  @media (prefers-reduced-motion: reduce){ .hero-slide{transition:none;} }
+  @media (prefers-reduced-motion: reduce){ .hero-slide{transition:none; animation:none;} }
   .hero::before{
     content:"";
     position:absolute; inset:0; z-index:0; pointer-events:none;
@@ -1453,7 +1454,7 @@
     slides.forEach(function(s, i){ s.classList.toggle("is-active", i === idx); });
     if(cap) cap.textContent = LABELS[idx] || "";
   }
-  function start(){ if(timer || paused || !visible || reduce) return; timer = setInterval(function(){ show(idx + 1); }, 5000); }
+  function start(){ if(timer || paused || !visible || reduce) return; timer = setInterval(function(){ show(idx + 1); }, 3500); }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   hero.addEventListener("mouseenter", function(){ paused = true; stop(); });
   hero.addEventListener("mouseleave", function(){ paused = false; start(); });
