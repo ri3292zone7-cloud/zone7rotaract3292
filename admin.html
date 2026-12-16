@@ -10,6 +10,7 @@
 <link rel="icon" type="image/png" href="favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://pdlolyghlgztjrpxwytl.supabase.co" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
@@ -2142,14 +2143,19 @@ async function enterDashboard(slug){
   const safe = async (fn) => { try{ await fn(); } catch(err){ console.warn("dashboard init failed:", err); } };
   await safe(renderProjectList);
   safe(resetForm);
-  safe(loadAnalytics);
-  safe(loadBarometer);
-  safe(loadClubPage);
-  safe(initDuesCalc);
-  safe(loadMinutesPanel);
-  safe(renderLedger);
-  safe(renderGuestList);
-  safe(renderApplicationsList);
+  // switchView("analytics") above already triggers loadAnalytics + loadClubHome.
+  // Off-screen views load one per idle period: with everything fired at once,
+  // the visible dashboard and Reports list waited behind ~30 parallel requests.
+  const idleQueue = [loadBarometer, loadClubPage, initDuesCalc, loadMinutesPanel, renderLedger, renderGuestList, renderApplicationsList];
+  const pumpIdle = () => {
+    const fn = idleQueue.shift();
+    if(!fn) return;
+    safe(fn);
+    if("requestIdleCallback" in window) requestIdleCallback(pumpIdle, { timeout: 1200 });
+    else setTimeout(pumpIdle, 150);
+  };
+  if("requestIdleCallback" in window) requestIdleCallback(pumpIdle, { timeout: 1200 });
+  else setTimeout(pumpIdle, 150);
 }
 
 function initDuesCalc(){
@@ -3359,6 +3365,13 @@ function repClubLabel(){
   const n = c && c.name ? c.name : "";
   return zone7Esc(n.replace(/^Rotaract Club of /, "RAC ") || currentClub || "—");
 }
+let _projFilterRows = null, _projFilterAt = 0, _projFilterClub = null;
+async function projFetchFilterValues(){
+  if(_projFilterRows && _projFilterClub === currentClub && Date.now() - _projFilterAt < 30000) return _projFilterRows;
+  const rows = await ZONE7_DB.getProjectFilterValues(currentClub);
+  _projFilterRows = rows || []; _projFilterAt = Date.now(); _projFilterClub = currentClub;
+  return _projFilterRows;
+}
 async function projFetchAll(){
   if(_projAllRows && _projFiltersClub === currentClub && Date.now() - _projAllAt < 30000) return _projAllRows;
   const page = await ZONE7_DB.getProjectsPage(currentClub, 0, 500);
@@ -3413,10 +3426,12 @@ async function renderProjectList(){
       projTotal = filtered.length;
       projects = filtered.slice(projPage * projPageSize, (projPage + 1) * projPageSize);
     } else {
+      // Start the (slim) dropdown source alongside the page fetch instead of
+      // after it, and never make the table wait for it.
+      projFetchFilterValues().then(projPopulateFilters).catch(() => {});
       const page = await ZONE7_DB.getProjectsPage(currentClub, projPage * projPageSize, projPageSize);
       projects = page.rows;
       projTotal = page.total;
-      if(_projFiltersClub !== currentClub){ projFetchAll().then(projPopulateFilters).catch(() => {}); }
     }
   } catch(err){
     console.warn("project list failed:", err);

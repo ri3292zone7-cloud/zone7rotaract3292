@@ -400,6 +400,14 @@ const ZONE7_DB = {
   _cache: {}, // clubSlug -> [projects], fallback if a fetch fails
 
   async getEvents(){
+    // Two views (home cards + calendar) ask at once on the first load; share
+    // one request instead of firing two identical ones.
+    if(this._eventsPromise) return this._eventsPromise;
+    this._eventsPromise = this._loadEvents();
+    try { return await this._eventsPromise; } finally { this._eventsPromise = null; }
+  },
+
+  async _loadEvents(){
     try{
       const cached = zone7CacheGet("events", 600000);
       if(cached){ this._eventsCache = cached; return cached; }
@@ -618,6 +626,37 @@ const ZONE7_DB = {
     } catch(e){
       console.error("ZONE7_DB.searchProjects error", e);
       return { rows: [], total: 0 };
+    }
+  },
+
+  /* Lightweight dropdown source for the admin list: only the fields the Rota
+     Year / Avenue filters need, so opening Reports doesn't download every
+     full row (covers, body, etc.) just to fill two selects. */
+  async getProjectFilterValues(clubSlug){
+    const key = "p_filter_" + clubSlug;
+    const fetchValues = async () => {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      try{
+        const res = await fetch(`${REST_URL}?select=id,date,category&club_slug=eq.${encodeURIComponent(clubSlug)}&order=date.desc&limit=1000`, {
+          headers: REST_HEADERS,
+          signal: ctrl.signal
+        });
+        if(!res.ok) throw new Error("Fetch failed: " + res.status);
+        const rows = await res.json();
+        zone7CacheSet(key, rows);
+        return rows;
+      } finally { clearTimeout(timer); }
+    };
+    const cached = zone7CacheGet(key, 300000);
+    if(cached){
+      fetchValues().catch(e => console.warn("filter revalidate failed:", e));
+      return cached;
+    }
+    try { return await fetchValues(); }
+    catch(e){
+      console.error("ZONE7_DB.getProjectFilterValues error", e);
+      return [];
     }
   },
 
