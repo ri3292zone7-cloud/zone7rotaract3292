@@ -505,7 +505,12 @@ def _upload_storage(path, data, content_type):
     req = urllib.request.Request(
         f"{SUPABASE_URL}/storage/v1/object/{STORAGE_BUCKET}/{path}",
         data=data,
-        headers=_sb_headers({"Content-Type": content_type or "image/jpeg", "x-upsert": "true"}),
+        headers=_sb_headers({"Content-Type": content_type or "image/jpeg",
+                             "x-upsert": "true",
+                             # Objects default to private,no-cache, which makes the
+                             # browser revalidate every image on every view. A year
+                             # of caching keeps repeat views off Supabase (egress).
+                             "cache-control": "max-age=31536000"}),
         method="POST",
     )
     with urllib.request.urlopen(req, timeout=60) as r:
