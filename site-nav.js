@@ -774,9 +774,6 @@
       z7SheetItem("/about", "ℹ️", "About Us") +
       z7SheetItem("/gallery", "🖼️", "Gallery") +
       z7ClubsHtml +
-      '<div class="sh-group">Service</div>' +
-      z7SheetItem("/flood-help", "🛟", "Flood Help") +
-      z7SheetItem("/volunteers", "🚨", "Volunteer") +
       '<div class="sh-group">Account</div>' +
       '<div class="sh-foot">' +
       z7SheetItem("/admin", "🛠️", "Login") +
