@@ -106,7 +106,7 @@
   }
   .hero-slides{position:absolute; inset:0; z-index:0; overflow:hidden; pointer-events:none;}
   .hero-slide{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; opacity:0; z-index:1; will-change:opacity, transform; transition:opacity .7s ease;}
-  .hero-slide.is-active{opacity:1; z-index:2; animation:heroZoom 3.6s linear forwards;}
+  .hero-slide.is-active{opacity:1; z-index:2; animation:heroZoom 4.6s linear forwards;}
   @keyframes heroZoom{from{transform:scale(1.08);}to{transform:scale(1);}}
   .hero-shade{position:absolute; inset:0; z-index:0; pointer-events:none;
     background:
@@ -1458,7 +1458,7 @@
     slides.forEach(function(s, i){ s.classList.toggle("is-active", i === idx); });
     if(cap) cap.textContent = LABELS[idx] || "";
   }
-  function start(){ if(timer || paused || !visible || reduce) return; timer = setInterval(function(){ show(idx + 1); }, 3500); }
+  function start(){ if(timer || paused || !visible || reduce) return; timer = setInterval(function(){ show(idx + 1); }, 4500); }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
   hero.addEventListener("focusin", function(){ paused = true; stop(); });
   hero.addEventListener("focusout", function(){ paused = false; start(); });
