@@ -67,7 +67,7 @@ async function checkAdmin(browser) {
   assert.ok(Math.abs(header.title.top - header.actions.top) <= 8,
     `Dashboard actions wrap away from the title on mobile: ${JSON.stringify(header)}`);
 
-  // Mobile bottom bar: Barometer · Dues · New Project (centre) · Requests · More
+  // Mobile bottom bar: Dashboard · Barometer · New Project (centre) · Requests · More
   const tabLayout = await page.evaluate(() => {
     const bar = document.querySelector("#mobTabbar");
     const barRect = bar.getBoundingClientRect();
@@ -95,14 +95,14 @@ async function checkAdmin(browser) {
   });
   assert.equal(tabLayout.display, "grid",
     `Mobile bar should be a fixed five-slot grid: ${JSON.stringify(tabLayout)}`);
-  assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["analytics", "barometer", "projects", "dues", "more"],
-    `Mobile bar should read Dashboard · Barometer · New Project · Dues · More: ${JSON.stringify(tabLayout.slots)}`);
+  assert.deepEqual(tabLayout.slots.map(slot => slot.view), ["analytics", "barometer", "projects", "guests", "more"],
+    `Mobile bar should read Dashboard · Barometer · New Project · Requests · More: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(Math.abs(tabLayout.slots[2].centre - tabLayout.viewport / 2) <= 6,
     `New Project should occupy the centre slot: ${JSON.stringify(tabLayout.slots)}`);
   assert.ok(tabLayout.fab.width >= 40 && tabLayout.fab.height >= 40 && tabLayout.fab.top < tabLayout.fab.barTop,
     `New Project should be a raised centre button: ${JSON.stringify(tabLayout.fab)}`);
 
-  for (const view of ["dues", "barometer", "analytics", "projects"]) {
+  for (const view of ["guests", "barometer", "analytics", "projects"]) {
     await page.$eval(`#mobTabbar .mob-tab[data-view="${view}"]`, el => el.click());
     const active = await page.evaluate(() => ({
       view: document.querySelector(".view.active")?.id,
@@ -123,11 +123,11 @@ async function checkAdmin(browser) {
       return r.top >= 0 && r.bottom <= innerHeight + 1;
     })()
   }));
-  for (const label of ["Your Projects", "Club Page (BOD & About)", "Zone Events", "Requests", "Meeting Minutes", "Treasury"]) {
+  for (const label of ["Your Projects", "Club Page (BOD & About)", "Zone Events", "Dues", "Meeting Minutes", "Treasury"]) {
     assert.ok(sheet.labels.some(item => item.includes(label)),
       `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
   }
-  for (const label of ["New Project", "Barometer", "Dues", "Dashboard"]) {
+  for (const label of ["New Project", "Barometer", "Requests", "Dashboard"]) {
     assert.ok(!sheet.labels.some(item => item === label),
       `"${label}" already has a bar slot and should not repeat in More: ${JSON.stringify(sheet.labels)}`);
   }
