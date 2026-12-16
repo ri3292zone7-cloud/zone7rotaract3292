@@ -87,6 +87,15 @@
     var mc0 = document.querySelector('meta[name="theme-color"]');
     if (mc0) mc0.content = z7IsDark() ? "#0E0C1A" : "#FFF8EF";
   } catch (e) {}
+  // Pages without the early-paint snippet would otherwise drop the saved
+  // choice on navigation; restore it here so the toggle stays on
+  // everywhere until the user turns it off again.
+  try {
+    var storedTheme = localStorage.getItem("z7-theme") || localStorage.getItem("hb-theme") || localStorage.getItem("z7guides-theme");
+    if ((storedTheme === "dark" || storedTheme === "light") && z7IsDark() !== (storedTheme === "dark")) {
+      z7Apply(storedTheme === "dark", true);
+    }
+  } catch (e) {}
 
   // --- Fix: mobile browsers paint the plain white <html> background during
   // rubber-band/elastic overscroll (pulling past the top/bottom of the page),

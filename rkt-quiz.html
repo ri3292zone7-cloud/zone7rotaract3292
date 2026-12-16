@@ -27,6 +27,7 @@
   :root{
     --ink:#1B1836; --magenta:#E11A6E; --magenta-deep:#A80F52; --gold:#F2A900;
     --cream:#FFF8EF; --paper:#FFFDF9; --line: rgba(27,24,54,0.1);
+    --quiz-soft:rgba(27,24,54,.6); --quiz-faint:rgba(27,24,54,.42);
   }
   *{box-sizing:border-box; margin:0; padding:0;} img{max-width:100%; display:block;}
   html{overflow-x:hidden;font-family:'Inter',sans-serif; background:var(--cream); color:var(--ink);}
@@ -252,7 +253,44 @@
     .deck-nav button{padding:10px 16px;}
     .kbd-hint{display:none;}
   }
+
+  /* night mode */
+  html.dark{--quiz-soft:rgba(233,231,247,.72); --quiz-faint:rgba(233,231,247,.52);}
+  html.dark .hero p.sub,html.dark .mode-card p,html.dark .result p.blurb,html.dark .flash-card .f-why,html.dark .fig-read{color:rgba(233,231,247,.72)}
+  html.dark .hero .note,html.dark .deck-count,html.dark .result .pt-line,html.dark .cat-break .cb-n{color:rgba(233,231,247,.62)}
+  html.dark .p-hint,html.dark .flash-card .f-flip,html.dark .q-progress,html.dark .ring .ring-val span,html.dark .kbd-hint{color:rgba(233,231,247,.5)}
+  html.dark .eyebrow,html.dark .fig-no,html.dark .hero .note a,html.dark .q-feedback a,html.dark .hud .points,html.dark .sprint-score,html.dark .ring .ring-val b{color:#FF8AB8}
+  html.dark .eyebrow{background:rgba(225,26,110,.14)}
+  html.dark .meta-chip{background:rgba(233,231,247,.1);color:rgba(233,231,247,.78)}
+  html.dark .meta-chip.hot{background:rgba(242,169,0,.18);color:#F5C04E}
+  html.dark .mode-card::after{background:rgba(233,231,247,.1);color:rgba(233,231,247,.65)}
+  html.dark .fig-video-wrap{background:#12102A}
+  html.dark .fig-vidbtn{background:var(--magenta-deep);border-color:var(--magenta-deep);color:#fff}
+  html.dark .p-back{background:#221E3E;color:#EDEAF8;border-color:rgba(233,231,247,.18)}
+  html.dark .p-body{scrollbar-color:rgba(233,231,247,.3) transparent}
+  html.dark .p-body::-webkit-scrollbar-thumb{background:rgba(233,231,247,.22);border-color:#1B1836}
+  html.dark .chip{background:#221E3E;color:rgba(233,231,247,.78);border-color:rgba(233,231,247,.16)}
+  html.dark .chip:hover{border-color:var(--magenta);color:#FF8AB8}
+  html.dark .chip.active{background:var(--magenta-deep);border-color:var(--magenta-deep);color:#fff}
+  html.dark .flash-card{background:#1D1933}
+  html.dark .flash-card .f-a{color:#5BD598}
+  html.dark .deck-nav button,html.dark .q-next,html.dark .btn{background:var(--magenta-deep)}
+  html.dark .deck-nav button.ghost,html.dark .btn.ghost{background:transparent;color:#EDEAF8;border-color:rgba(233,231,247,.2)}
+  html.dark .btn.gold{color:#241A05}
+  html.dark .q-opt{background:#1D1933;color:#EDEAF8}
+  html.dark .q-opt .letter{background:rgba(233,231,247,.1);color:#EDEAF8}
+  html.dark .q-opt.correct{background:rgba(28,138,77,.16)}
+  html.dark .q-opt.wrong{background:rgba(192,57,43,.16)}
+  html.dark .q-feedback.good b{color:#5BD598}
+  html.dark .q-feedback.bad b{color:#FF8A7A}
+  html.dark .hud .streak{color:#F5C04E}
+  html.dark .review .rv{background:#1D1933;color:#EDEAF8}
+  html.dark .review .rv b{color:#FF8A7A}
+  html.dark .review .rv .rv-a{color:#5BD598}
+  html.dark .kbd-hint kbd{background:#221E3E;color:#EDEAF8}
+  html.dark footer{background:#0A0918;color:rgba(233,231,247,.55)}
 </style>
+<script>document.documentElement.classList.add("pt-enter");try{var t=localStorage.getItem("z7-theme");if(!t){var h=localStorage.getItem("hb-theme");if(h==="dark"||h==="light"){localStorage.setItem("z7-theme",h);t=h}}if(t==="dark")document.documentElement.classList.add("dark")}catch(e){}document.documentElement.style.background=document.documentElement.classList.contains("dark")?"#0E0C1A":"#FFF8EF";</script>
 </head>
 <body>
 
@@ -355,7 +393,7 @@
         <div class="stage">
           <div id="qzSetup">
         <h3 style="font-size:1.25rem; margin-bottom:8px;">Pick your battlefield.</h3>
-        <p style="font-size:0.9rem; color:rgba(27,24,54,.6); margin-bottom:22px; line-height:1.6;">Choose one topic for a focused run, or take the full mix. Ten questions either way, drawn fresh from the bank.</p>
+        <p style="font-size:0.9rem; color:var(--quiz-soft); margin-bottom:22px; line-height:1.6;">Choose one topic for a focused run, or take the full mix. Ten questions either way, drawn fresh from the bank.</p>
         <div class="chip-row" style="margin-bottom:24px;" id="qzTopicRow"></div>
         <button class="btn gold" id="qzStart">Start the Challenge →</button>
       </div>
@@ -420,7 +458,7 @@
         <div class="stage">
           <div id="spSetup">
         <h3 style="font-size:1.25rem; margin-bottom:8px;">Acronym sprint.</h3>
-        <p style="font-size:0.9rem; color:rgba(27,24,54,.6); margin-bottom:22px; line-height:1.6;">Fifteen initials, six seconds each. Answer fast, keep the streak alive, and finish with a score your club will hear about.</p>
+        <p style="font-size:0.9rem; color:var(--quiz-soft); margin-bottom:22px; line-height:1.6;">Fifteen initials, six seconds each. Answer fast, keep the streak alive, and finish with a score your club will hear about.</p>
         <button class="btn gold" id="spStart">Start the Sprint →</button>
       </div>
       <div id="spPlay" style="display:none">
@@ -895,7 +933,7 @@
     quizMissed.forEach(function(q){ if (perCat[q.c]) perCat[q.c].ok++; });
     var catNames = Object.keys(perCat);
     if (catNames.length > 1){
-      $("qzCatBreak").innerHTML = '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(27,24,54,.4); margin-bottom:8px;">By topic</div>' + catNames.map(function(c){
+      $("qzCatBreak").innerHTML = '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--quiz-faint); margin-bottom:8px;">By topic</div>' + catNames.map(function(c){
         var d = perCat[c];
         var p = Math.round(((d.tot - d.ok) / d.tot) * 100);
         return '<div class="cb"><span>' + esc(catName(c)) + '</span><div class="cb-bar"><span style="width:' + (100 - p) + '%"></span></div><span class="cb-n">' + (d.tot - d.ok) + '/' + d.tot + '</span></div>';
@@ -904,7 +942,7 @@
       $("qzCatBreak").innerHTML = "";
     }
 
-    $("qzReview").innerHTML = quizMissed.length ? '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(27,24,54,.4); margin-bottom:8px;">Review your misses</div>' + quizMissed.map(function(q){
+    $("qzReview").innerHTML = quizMissed.length ? '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--quiz-faint); margin-bottom:8px;">Review your misses</div>' + quizMissed.map(function(q){
       return '<div class="rv"><b>' + esc(q.q) + '</b><br><span class="rv-a">' + esc(q.o[q.a]) + '</span> · ' + esc(q.why) + '</div>';
     }).join("") : "";
   }
@@ -1018,7 +1056,7 @@
     $("spBlurb").textContent = v.b;
     ringTo($("spRing"), pct);
     if (pct >= 0.8) confettiBurst();
-    $("spReview").innerHTML = spMissed.length ? '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:rgba(27,24,54,.4); margin-bottom:8px;">Missed acronyms</div>' + spMissed.map(function(a){
+    $("spReview").innerHTML = spMissed.length ? '<div style="font-size:.74rem; font-weight:800; text-transform:uppercase; letter-spacing:.1em; color:var(--quiz-faint); margin-bottom:8px;">Missed acronyms</div>' + spMissed.map(function(a){
       return '<div class="rv"><b>' + esc(a.ab) + '</b> · <span class="rv-a">' + esc(a.full) + '</span></div>';
     }).join("") : "";
   }
