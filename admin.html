@@ -173,6 +173,25 @@
     html.dark .rep-act{background:none;}
   }
 
+  /* Club Page members (admin-only district roster) */
+  .cp-mhead{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .cp-mhead h3{margin:0;}
+  .cp-sub{font-weight:500; font-size:.78rem; color:rgba(27,24,54,.5);}
+  .cp-note{margin-top:12px; font-size:.78rem; color:rgba(27,24,54,.5);}
+  .mem-photo{width:38px; height:38px; border-radius:9px; object-fit:cover; border:1px solid var(--line); background:var(--cream); display:block;}
+  .mem-init{display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:9px; background:rgba(225,26,110,.1); color:var(--magenta-deep); font-weight:800; font-size:.72rem;}
+  .mem-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:#17a34a;}
+  .mem-dot.off{background:#9ca3af;}
+  .mem-email{display:inline-block; max-width:170px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; vertical-align:middle;}
+  #memRefresh{font-size:1.05rem; line-height:1;}
+  html.dark .cp-sub,html.dark .cp-note{color:rgba(233,231,247,.5);}
+  html.dark .mem-photo{border-color:rgba(233,231,247,.16); background:#221E3E;}
+  html.dark .mem-init{background:rgba(147,165,255,.14); color:#93A5FF;}
+  @media (max-width:760px){
+    .cp-mhead{align-items:stretch;}
+    .cp-mhead .btn{min-height:44px;}
+  }
+
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
   .impact-grid{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 18px; margin-bottom:20px;}
   .impact-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:12px;}
@@ -1063,6 +1082,36 @@
     </div>
 
     <div class="view" id="view-clubpage">
+    <div class="panel" id="cpMembersCard">
+      <div class="cp-mhead">
+        <h3>Members <span class="cp-sub">(district roster · shown here in Club Admin only)</span></h3>
+        <button class="btn btn-ghost" id="cpEditBtn" type="button">✏ Edit Club Page</button>
+      </div>
+      <div class="rep-filters">
+        <div class="rep-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="memSearch" placeholder="Search..." aria-label="Search members">
+        </div>
+        <label class="rep-f-label" for="memBlood">Blood Group:</label>
+        <select id="memBlood" aria-label="Filter by blood group"><option value="all">All</option></select>
+        <label class="rep-f-label" for="memProf">Profession:</label>
+        <select id="memProf" aria-label="Filter by profession"><option value="all">All</option></select>
+        <label class="rep-f-label" for="memRole">Club Designation:</label>
+        <select id="memRole" aria-label="Filter by designation"><option value="all">All</option></select>
+        <label class="rep-f-label" for="memStatus">Status:</label>
+        <select id="memStatus" aria-label="Filter by status"><option value="all">All</option></select>
+        <button type="button" class="rep-act" id="memRefresh" title="Refresh members" aria-label="Refresh members">↻</button>
+      </div>
+      <div class="rep-wrap">
+        <table class="rep-table" aria-label="Club members">
+          <thead><tr><th>District ID</th><th>Photo</th><th>Name</th><th>Zone</th><th>Club</th><th>Designation</th><th>Blood Group</th><th>Email</th><th>Phone</th><th>Status</th><th style="text-align:right">Actions</th></tr></thead>
+          <tbody id="cpMembersBody"></tbody>
+        </table>
+      </div>
+      <p class="cp-note" id="cpMembersNote"></p>
+    </div>
+
+    <div id="cpEditor" hidden>
     <div class="panel">
       <h3>Board of Directors <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(shown on your club page)</span></h3>
       <div class="proj-list" id="boardList" style="margin-bottom:14px;"></div>
@@ -1079,8 +1128,10 @@
       <button class="btn btn-ghost" id="addGoalBtn" type="button">+ Add Goal</button>
 
       <div class="form-actions" style="margin-top:26px;">
+        <button class="btn btn-ghost" id="cpDoneBtn" type="button">Done</button>
         <button class="btn btn-primary" id="cpSaveBtn" type="button">Save Club Page</button>
       </div>
+    </div>
     </div>
     </div>
 
@@ -2131,16 +2182,18 @@ function initDuesCalc(){
 }
 
 /* ---- Club Page: BOD + About/Vision/Goals ---- */
-let cpBoard = [], cpGoals = [];
+let cpBoard = [], cpGoals = [], cpMembers = [];
 
 async function loadClubPage(){
   const p = await ZONE7_DB.getClubProfile(currentClub);
   cpBoard = (p && p.board) || [];
   cpGoals = (p && p.goals) || [];
+  cpMembers = (p && Array.isArray(p.members)) ? p.members : [];
   document.getElementById("cpAbout").value = (p && p.about) || "";
   document.getElementById("cpVision").value = (p && p.vision) || "";
   renderBoardList();
   renderGoalsList();
+  renderMembersTable();
 }
 
 function renderBoardList(){
@@ -2225,6 +2278,109 @@ document.getElementById("cpSaveBtn").addEventListener("click", async () => {
   } finally {
     btn.disabled = false; btn.textContent = "Save Club Page";
   }
+});
+
+/* ---- Club Page members table (admin-only district roster) ---- */
+function memInitials(name){
+  return (name || "").replace(/^Rtr\.?\s*/i, "").split(/\s+/).filter(Boolean)
+    .map(w => w[0]).join("").slice(0,2).toUpperCase() || "-";
+}
+function memPhoto(m){
+  if(m.photo) return `<img class="mem-photo" src="${zone7Esc(zone7MediaPath(m.photo))}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`;
+  return `<span class="mem-init" aria-hidden="true">${zone7Esc(memInitials(m.name))}</span>`;
+}
+function cpMemberRows(){
+  if(cpMembers.length) return cpMembers;
+  // Until the nightly roster sync has run, show the board entries we do have.
+  return (cpBoard || []).map(b => ({
+    district_id:"", name:b.name||"", role:b.role||"", photo:b.photo||"",
+    blood_group:"", profession:"", email:"", phone:"", status:"Active",
+    zone:"", club:"", joined:""
+  }));
+}
+function memDetailHtml(m){
+  const fact = (l, v) => (v ? `<span class="rep-fact"><b>${l}</b>${zone7Esc(v)}</span>` : "");
+  const facts = fact("District ID", m.district_id) + fact("Designation", m.role) +
+    fact("Blood group", m.blood_group) + fact("Profession", m.profession) +
+    fact("Email", m.email) + fact("Phone", m.phone) + fact("Status", m.status) +
+    fact("Zone", m.zone) + fact("Club", m.club) + fact("Joined", m.joined);
+  return `<div class="rep-detail-in">${m.photo ? `<img class="rep-detail-img" src="${zone7Esc(zone7MediaPath(m.photo))}" alt="" loading="lazy" decoding="async">` : ""}<div class="rep-facts">${facts || '<span class="rep-fact">No extra details recorded.</span>'}</div></div>`;
+}
+function renderMembersTable(){
+  const rows = cpMemberRows();
+  const fill = (id, field) => {
+    const sel = document.getElementById(id);
+    if(!sel) return;
+    const cur = sel.value;
+    const vals = [...new Set(rows.map(r => String(r[field] || "").trim()).filter(Boolean))].sort();
+    sel.innerHTML = `<option value="all">All</option>` + vals.map(v => `<option value="${zone7Esc(v)}">${zone7Esc(v)}</option>`).join("");
+    sel.value = vals.includes(cur) ? cur : "all";
+  };
+  fill("memBlood", "blood_group"); fill("memProf", "profession");
+  fill("memRole", "role"); fill("memStatus", "status");
+  const q = (document.getElementById("memSearch").value || "").trim().toLowerCase();
+  const blood = document.getElementById("memBlood").value;
+  const prof = document.getElementById("memProf").value;
+  const role = document.getElementById("memRole").value;
+  const status = document.getElementById("memStatus").value;
+  const list = rows.filter(m => {
+    if(blood !== "all" && String(m.blood_group || "").trim() !== blood) return false;
+    if(prof !== "all" && String(m.profession || "").trim() !== prof) return false;
+    if(role !== "all" && String(m.role || "").trim() !== role) return false;
+    if(status !== "all" && String(m.status || "").trim() !== status) return false;
+    if(q && !`${m.name||""} ${m.email||""} ${m.district_id||""} ${m.role||""} ${m.club||""}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const body = document.getElementById("cpMembersBody");
+  body.innerHTML = list.length ? list.map(m => {
+    const clubLabel = String(m.club || "").replace(/^Rotaract Club of /, "RAC ");
+    const active = /active|enabled/i.test(m.status || "Active");
+    return `<tr class="rep-row">
+      <td class="rep-num" data-label="District ID"><button type="button" class="rep-exp" aria-expanded="false" aria-label="Details for ${zone7Esc(m.name)}">${REP_CHEV}</button><span class="rep-code">${zone7Esc(m.district_id || "—")}</span></td>
+      <td data-label="Photo">${memPhoto(m)}</td>
+      <td class="rep-title-cell" data-label="Name"><button type="button" class="rep-title">${zone7Esc(m.name || "Unnamed")}</button></td>
+      <td data-label="Zone">${zone7Esc(m.zone || "—")}</td>
+      <td data-label="Club">${zone7Esc(clubLabel || "—")}</td>
+      <td data-label="Designation">${zone7Esc(m.role || "Member")}</td>
+      <td data-label="Blood Group">${zone7Esc(m.blood_group || "—")}</td>
+      <td data-label="Email">${m.email ? `<a class="mem-email" href="mailto:${zone7Esc(m.email)}">${zone7Esc(m.email)}</a>` : "—"}</td>
+      <td data-label="Phone">${m.phone ? `<a href="tel:${zone7Esc(m.phone)}">${zone7Esc(m.phone)}</a>` : "—"}</td>
+      <td data-label="Status"><span class="mem-dot${active ? "" : " off"}" title="${zone7Esc(m.status || "Active")}"></span></td>
+      <td class="rep-acts" data-label="Actions"><button type="button" class="rep-act" title="View member" aria-label="View ${zone7Esc(m.name)}">${REP_EYE}</button></td>
+    </tr>
+    <tr class="rep-detail" hidden><td colspan="11">${memDetailHtml(m)}</td></tr>`;
+  }).join("") : `<tr><td colspan="11" class="no-projects" style="border:none">No members match the current filters.</td></tr>`;
+  body.querySelectorAll(".rep-row").forEach(row => {
+    const det = row.nextElementSibling;
+    const toggle = () => {
+      if(!det) return;
+      const show = det.hidden;
+      det.hidden = !show;
+      const exp = row.querySelector(".rep-exp");
+      if(exp){ exp.classList.toggle("open", show); exp.setAttribute("aria-expanded", String(show)); }
+    };
+    row.querySelector(".rep-exp")?.addEventListener("click", toggle);
+    row.querySelector(".rep-title")?.addEventListener("click", toggle);
+    row.querySelector(".rep-act")?.addEventListener("click", toggle);
+  });
+  document.getElementById("cpMembersNote").textContent = cpMembers.length
+    ? `${rows.length} member${rows.length === 1 ? "" : "s"} from the district roster · contact details are visible only here in Club Admin.`
+    : "Showing board entries only — the full member roster arrives with the nightly district sync.";
+}
+
+["memSearch","memBlood","memProf","memRole","memStatus"].forEach(id => {
+  const el = document.getElementById(id);
+  if(el) el.addEventListener(id === "memSearch" ? "input" : "change", renderMembersTable);
+});
+document.getElementById("memRefresh").addEventListener("click", () => loadClubPage());
+document.getElementById("cpEditBtn").addEventListener("click", () => {
+  document.getElementById("cpMembersCard").hidden = true;
+  document.getElementById("cpEditor").hidden = false;
+});
+document.getElementById("cpDoneBtn").addEventListener("click", () => {
+  document.getElementById("cpEditor").hidden = true;
+  document.getElementById("cpMembersCard").hidden = false;
+  renderMembersTable();
 });
 
 /* ---- District Barometer ---- */

@@ -235,5 +235,105 @@ class CompleteBoardTests(unittest.TestCase):
         self.assertTrue(any("empty" in c for c in changes))
 
 
+class MemberNormalizeTests(unittest.TestCase):
+    def test_normalize_members_maps_full_bio_fields(self):
+        rows = [
+            {"id": 1, "name": "Rtr. Rajay Bajracharya", "designation": "Past President",
+             "profile_image": "http://my.rotaract3292.org/a.jpg", "status": "Enabled",
+             "club": "RAC Sukedhara", "zone": "Zone VII",
+             "district_id": "RTR12804", "blood_group": "O (+ve)",
+             "profession": "Architect", "email": "rajay2bajracharya@x.com",
+             "phone": "9861283557", "join_date": "2015-06-10"},
+            {"id": 2, "name": "Rtr. Sejeena Pradhan", "designation": "Service Project Chair",
+             "profile_image": "", "status": "Enabled", "club": "RAC Sukedhara",
+             "memberId": "RTR22216", "bloodGroup": "O (+ve)",
+             "occupation": "Engineer", "email_address": "p@x.com",
+             "mobile_no": "9843137097"},
+        ]
+        got = sc.normalize_members(rows)
+        self.assertEqual([g["name"] for g in got],
+                         ["Rtr. Rajay Bajracharya", "Rtr. Sejeena Pradhan"])
+        first = got[0]
+        self.assertEqual(first["district_id"], "RTR12804")
+        self.assertEqual(first["role"], "Past President")
+        self.assertEqual(first["blood_group"], "O (+ve)")
+        self.assertEqual(first["profession"], "Architect")
+        self.assertEqual(first["email"], "rajay2bajracharya@x.com")
+        self.assertEqual(first["phone"], "9861283557")
+        self.assertEqual(first["status"], "Active")
+        self.assertEqual(first["zone"], "Zone VII")
+        self.assertEqual(first["club"], "RAC Sukedhara")
+        self.assertEqual(first["joined"], "2015-06-10")
+        second = got[1]
+        self.assertEqual(second["district_id"], "RTR22216")
+        self.assertEqual(second["blood_group"], "O (+ve)")
+        self.assertEqual(second["profession"], "Engineer")
+        self.assertEqual(second["email"], "p@x.com")
+        self.assertEqual(second["phone"], "9843137097")
+
+    def test_normalize_members_heuristic_keys_and_dedupe(self):
+        rows = [
+            {"name": "Rtr. X", "designation": "President", "District ID": "RTR1",
+             "Blood Group": "B (+ve)", "E-mail": "x@x.com", "Contact No": "9800",
+             "Profession ": "Teacher"},
+            {"name": "Rtr. X", "designation": "President", "district_id": "RTR1"},
+            {"name": "", "designation": "Member"},
+        ]
+        got = sc.normalize_members(rows)
+        self.assertEqual(len(got), 1)
+        self.assertEqual(got[0]["district_id"], "RTR1")
+        self.assertEqual(got[0]["blood_group"], "B (+ve)")
+        self.assertEqual(got[0]["email"], "x@x.com")
+        self.assertEqual(got[0]["phone"], "9800")
+        self.assertEqual(got[0]["profession"], "Teacher")
+
+    def test_normalize_members_disabled_status_kept(self):
+        got = sc.normalize_members([{"name": "Rtr. Off", "designation": "Member",
+                                      "status": "Disabled"}])
+        self.assertEqual(got[0]["status"], "Disabled")
+
+
+class MembersMergeTests(unittest.TestCase):
+    def test_members_are_refreshed_from_portal(self):
+        existing = {"club_slug": "sankhu", "board": [], "about": "", "vision": "",
+                    "goals": [], "members": [{"name": "Old", "email": "o@x"}]}
+        p = portal(members=[{"name": "New", "email": "n@x"}])
+        row, changes = sc.merge_profile(existing, p, "sankhu")
+        self.assertIsNotNone(row)
+        self.assertEqual([m["name"] for m in row["members"]], ["New"])
+
+    def test_members_kept_when_portal_has_none(self):
+        existing = {"club_slug": "sankhu", "board": [], "about": "", "vision": "",
+                    "goals": [], "members": [{"name": "Old"}]}
+        row, changes = sc.merge_profile(existing, portal(members=[]), "sankhu")
+        self.assertIsNone(row)  # nothing changed
+        self.assertEqual(existing["members"], [{"name": "Old"}])
+
+    def test_new_profile_gets_members(self):
+        row, changes = sc.merge_profile(None, portal(members=[{"name": "New"}]), "sankhu")
+        self.assertEqual(row["members"], [{"name": "New"}])
+
+    def test_rehost_member_photos(self):
+        def fake_fetch(url):
+            return b"imgbytes", "image/jpeg"
+
+        uploaded = {}
+
+        def fake_upload(path, data, ctype):
+            uploaded[path] = data
+
+        row = {"club_slug": "sankhu", "board": [], "members": [
+            {"name": "Rtr. X Y", "photo": "https://my.rotaract3292.org/storage/profile_images/x.jpg"},
+            {"name": "Rtr. Z", "photo": "members/z.jpg"},
+        ]}
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch, _upload=fake_upload)
+        self.assertEqual(n, 1)
+        self.assertTrue(new_row["members"][0]["photo"].startswith(
+            "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-xy.jpg"))
+        self.assertEqual(new_row["members"][1]["photo"], "members/z.jpg")
+        self.assertEqual(list(uploaded), ["members/sankhu-xy.jpg"])
+
+
+
 if __name__ == "__main__":
     unittest.main()

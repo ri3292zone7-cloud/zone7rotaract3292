@@ -46,6 +46,7 @@ create table if not exists club_profiles (
   about text,
   vision text,
   goals jsonb default '[]'::jsonb,
+  members jsonb default '[]'::jsonb,
   updated bigint
 );
 alter table club_profiles enable row level security;

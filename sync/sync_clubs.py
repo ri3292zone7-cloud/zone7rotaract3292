@@ -46,6 +46,46 @@ PORTAL_HOST = "my.rotaract3292.org"
 GOAL_STATUSES = {"inprogress", "completed", "canceled"}
 PLAIN_MEMBER = {"club member", "member", "general member", "n/a", ""}
 
+# Admin-only member bio fields. The portal membersList API is undocumented and
+# its key names drift, so each field lists candidate keys and then falls back to
+# a contains-match over the whole row (e.g. "Blood Group" -> blood_group).
+MEMBER_KEY_ALIASES = {
+    "district_id": ("district_id", "districtid", "member_id", "memberid",
+                    "rotaract_id", "rotaractid", "rtr_id", "rtrid", "member_code"),
+    "blood_group": ("blood_group", "bloodgroup", "blood"),
+    "profession": ("profession", "occupation"),
+    "email": ("email", "email_address", "emailaddress", "e_mail"),
+    "phone": ("phone", "phone_no", "phone_number", "mobile", "mobile_no",
+              "mobile_number", "contact", "contact_no"),
+    "joined": ("join_date", "joined", "joined_date", "joining_date",
+               "date_of_join"),
+}
+MEMBER_KEY_CONTAINS = {
+    "district_id": ("district", "memberid"),
+    "blood_group": ("blood",),
+    "profession": ("profession", "occupation"),
+    "email": ("email",),
+    "phone": ("phone", "mobile", "contact"),
+    "joined": ("join",),
+}
+
+
+def _key_norm(k):
+    return re.sub(r"[^a-z0-9]", "", str(k).lower())
+
+
+def _member_field(m, field, normalized=None):
+    norm = normalized if normalized is not None else {_key_norm(k): v for k, v in m.items()}
+    for cand in MEMBER_KEY_ALIASES.get(field, ()):
+        v = norm.get(_key_norm(cand))
+        if v not in (None, "") and not isinstance(v, (dict, list)):
+            return str(v).strip()
+    for sub in MEMBER_KEY_CONTAINS.get(field, ()):
+        for k, v in norm.items():
+            if sub in k and v not in (None, "") and not isinstance(v, (dict, list)):
+                return str(v).strip()
+    return ""
+
 
 # --------------------------------------------------------------------------
 # Directory / naming
@@ -221,7 +261,45 @@ def normalize_bod(member_rows):
     return out
 
 
-def portal_club(row, profile=None, bod=None):
+def normalize_members(member_rows):
+    """Portal member rows -> full admin-only member records.
+
+    Unlike normalize_bod (which feeds the public board), this keeps EVERY
+    member of the club plus bio fields that never appear on public pages:
+    district id, blood group, profession, email, phone, status, joined.
+    """
+    out, seen = [], set()
+    for m in member_rows or []:
+        if not isinstance(m, dict):
+            continue
+        name = str(m.get("name") or "").strip()
+        if not name:
+            continue
+        norm = {_key_norm(k): v for k, v in m.items()}
+        district_id = _member_field(m, "district_id", norm)
+        dedupe = district_id.lower() or name.lower()
+        if dedupe in seen:
+            continue
+        seen.add(dedupe)
+        status_raw = str(m.get("status") or m.get("status_text") or "").strip()
+        out.append({
+            "district_id": district_id,
+            "name": name,
+            "role": str(m.get("designation") or "").strip(),
+            "photo": str(m.get("profile_image") or "").strip(),
+            "blood_group": _member_field(m, "blood_group", norm),
+            "profession": _member_field(m, "profession", norm),
+            "email": _member_field(m, "email", norm),
+            "phone": _member_field(m, "phone", norm),
+            "status": "Active" if status_raw.lower() in ("", "enabled", "active") else status_raw.title(),
+            "zone": str(m.get("zone") or "").strip(),
+            "club": str(m.get("club") or "").strip(),
+            "joined": _member_field(m, "joined", norm),
+        })
+    return out
+
+
+def portal_club(row, profile=None, bod=None, members=None):
     return {
         "portal_id": row.get("id"),
         "name": row.get("name"),
@@ -229,6 +307,7 @@ def portal_club(row, profile=None, bod=None):
         "vision": (profile or {}).get("vision", ""),
         "goals": (profile or {}).get("goals", []),
         "bod": bod or [],
+        "members": members or [],
     }
 
 
@@ -238,6 +317,10 @@ def portal_club(row, profile=None, bod=None):
 
 def _blank(v):
     return v is None or (isinstance(v, str) and not v.strip()) or (isinstance(v, list) and not v)
+
+
+def _members_sig(members):
+    return json.dumps(members or [], sort_keys=True, default=str)
 
 
 BOARD_EXCLUDE_DESIGNATIONS = {"past president", "club advisor"}
@@ -296,6 +379,7 @@ def merge_profile(existing, portal, slug):
             "about": "",
             "vision": (portal["vision"] or "").strip(),
             "goals": portal["goals"],
+            "members": portal.get("members") or [],
         }
         if portal["bod"]:
             changes.append(f"board: +{len(portal['bod'])} entries from portal")
@@ -303,6 +387,8 @@ def merge_profile(existing, portal, slug):
             changes.append("vision: filled from portal")
         if row["goals"]:
             changes.append(f"goals: +{len(row['goals'])} from portal")
+        if row["members"]:
+            changes.append(f"members: +{len(row['members'])} from portal")
         return (row if changes else None), changes
 
     row = {
@@ -311,7 +397,14 @@ def merge_profile(existing, portal, slug):
         "about": existing.get("about") or "",
         "vision": existing.get("vision") or "",
         "goals": existing.get("goals") or [],
+        "members": existing.get("members") or [],
     }
+    # Admin-only roster mirror: refreshed when the portal returns members,
+    # never wiped by an empty/failed fetch (those keep the stored list).
+    portal_members = portal.get("members") or []
+    if portal_members and _members_sig(portal_members) != _members_sig(row["members"]):
+        row["members"] = portal_members
+        changes.append(f"members: {len(portal_members)} refreshed from portal")
     if _blank(row["vision"]) and (portal["vision"] or "").strip():
         row["vision"] = portal["vision"].strip()
         changes.append("vision: filled from portal")
@@ -398,6 +491,11 @@ def board_photo_path(slug, person_name, ext):
     return f"board/{slug}-{key}{ext}"
 
 
+def member_photo_path(slug, person_name, ext):
+    key = norm_person(person_name) or "member"
+    return f"members/{slug}-{key}{ext}"
+
+
 def public_storage_url(path):
     return f"{SUPABASE_URL}/storage/v1/object/public/{STORAGE_BUCKET}/{path}"
 
@@ -414,30 +512,38 @@ def _upload_storage(path, data, content_type):
 
 
 def rehost_board_photos(row, opener, _fetch=None, _upload=None):
-    """Replace portal-hosted board photos with rehosted storage URLs.
+    """Replace portal-hosted board AND member photos with rehosted storage URLs.
 
     Returns (new_row, rehosted_count). Failures keep the portal URL.
     """
     fetch_bytes = _fetch or (lambda u: _download(opener, u))
     upload = _upload or _upload_storage
     slug = row["club_slug"]
-    new_board, count = [], 0
-    for entry in row.get("board") or []:
-        entry = dict(entry)
-        photo = entry.get("photo") or ""
-        if is_portal_photo(photo):
-            try:
-                data, ctype = fetch_bytes(photo)
-                path = board_photo_path(slug, entry.get("name") or "", _photo_ext(photo, ctype))
-                upload(path, data, ctype)
-                entry["photo"] = public_storage_url(path)
-                count += 1
-            except Exception as e:
-                print(f"  rehost failed for {slug}/{entry.get('name')}: {e}", flush=True)
-        new_board.append(entry)
     new_row = dict(row)
-    new_row["board"] = new_board
-    return new_row, count
+    total = 0
+
+    def _rehost(entries, path_fn):
+        nonlocal total
+        out = []
+        for entry in entries or []:
+            entry = dict(entry)
+            photo = entry.get("photo") or ""
+            if is_portal_photo(photo):
+                try:
+                    data, ctype = fetch_bytes(photo)
+                    path = path_fn(slug, entry.get("name") or "", _photo_ext(photo, ctype))
+                    upload(path, data, ctype)
+                    entry["photo"] = public_storage_url(path)
+                    total += 1
+                except Exception as e:
+                    print(f"  rehost failed for {slug}/{entry.get('name')}: {e}", flush=True)
+            out.append(entry)
+        return out
+
+    new_row["board"] = _rehost(row.get("board"), board_photo_path)
+    if "members" in row:
+        new_row["members"] = _rehost(row.get("members"), member_photo_path)
+    return new_row, total
 
 
 def _download(opener, url):
@@ -530,7 +636,8 @@ def build_updates(portal_rows, existing, directory, profile_fetcher, members_by_
         except Exception as e:
             profile = {}
             report.append(f"{slug}: profile fetch failed ({e}) — vision/goals skipped")
-        club = portal_club(raw, profile, normalize_bod(members_by_slug.get(slug, [])))
+        club = portal_club(raw, profile, normalize_bod(members_by_slug.get(slug, [])),
+                           normalize_members(members_by_slug.get(slug, [])))
         row, changes = merge_profile(existing.get(slug), club, slug)
         if row:
             updates.append(row)
@@ -611,6 +718,13 @@ def main(argv=None):
     print(f"portal clubs fetched: {len(portal_rows)}", flush=True)
     members = fetch_zone_members()
     print(f"Zone VII members fetched: {len(members)}", flush=True)
+    if members:
+        # Key names only (never values) so the CI log shows what the portal
+        # API actually returns; the tolerant mapping above then gets tuned.
+        member_keys = set()
+        for m in members:
+            member_keys.update(str(k) for k, v in m.items() if v not in (None, "", [], {}))
+        print("member fields available: " + ", ".join(sorted(member_keys)), flush=True)
     members_by_slug = {}
     for m in members:
         slug = slug_for_portal_name(m.get("club"), directory)
@@ -660,7 +774,7 @@ def main(argv=None):
 
 
 def _row_sig(row):
-    return json.dumps({k: row.get(k) for k in ("board", "about", "vision", "goals")},
+    return json.dumps({k: row.get(k) for k in ("board", "about", "vision", "goals", "members")},
                       sort_keys=True, default=str)
 
 
