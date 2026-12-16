@@ -4469,17 +4469,27 @@ document.querySelectorAll(".mm-step-btn[data-step]").forEach(btn => btn.addEvent
 }));
 function mmInitSections(){
   document.querySelectorAll("[data-mmsec]").forEach(sec => {
+    if(sec.dataset.mmflat !== undefined) return; // always-visible step, nothing to toggle
     const head = sec.querySelector(".mm-sec-head");
     if(!head || head.dataset.bound) return;
     head.dataset.bound = "1";
     head.addEventListener("click", () => {
-      const open = sec.classList.toggle("open");
+      const open = !sec.classList.contains("open");
+      // One section at a time: the minutes are a guided top-to-bottom flow, not
+      // seven independent panels the secretary has to juggle.
+      document.querySelectorAll("[data-mmsec].open").forEach(other => {
+        if(other === sec) return;
+        other.classList.remove("open");
+        const h = other.querySelector(".mm-sec-head");
+        if(h) h.setAttribute("aria-expanded", "false");
+      });
+      sec.classList.toggle("open", open);
       head.setAttribute("aria-expanded", open ? "true" : "false");
     });
   });
   // Letterhead is saved once — keep it tucked away when it already has content.
   const sponsor = document.getElementById("mmSponsor");
-  const letterheadSec = document.querySelectorAll("[data-mmsec]")[0];
+  const letterheadSec = document.getElementById("mmLetterheadSec");
   if(sponsor && sponsor.value.trim() && letterheadSec){
     letterheadSec.classList.remove("open");
     const head = letterheadSec.querySelector(".mm-sec-head");
@@ -4497,13 +4507,51 @@ function mmInitSections(){
   // park the sticky bar on <body> like the tab bar, shown only via body.mm-on.
   const sticky = document.querySelector(".mm-sticky");
   if(sticky && sticky.parentElement !== document.body) document.body.appendChild(sticky);
+  // Start the flow on the first working section instead of a wall of closed panels.
+  const secs = [...document.querySelectorAll("[data-mmsec]")];
+  if(!secs.some(s => s.classList.contains("open"))){
+    const first = secs.find(s => s.dataset.mmflat === undefined && s.id !== "mmLetterheadSec") || secs[0];
+    if(first){
+      first.classList.add("open");
+      first.querySelector(".mm-sec-head")?.setAttribute("aria-expanded", "true");
+    }
+  }
   mmSyncSteppers();
 }
 
 async function loadMinutesPanel(){
   await renderMMSaved();
   await prefillMMLetterhead();
+  mmRestoreLocalDraft();
   mmInitSections();
+}
+
+/* Autosave + recovery: every edit is written to localStorage, so a closed tab,
+   dead connection or accidental navigation never loses the secretary's work.
+   A draft younger than 7 days is restored on the next open (Clear Form
+   discards it; saving clears it). */
+const mmDraftKey = () => "z7_mm_draft_" + currentClub;
+let mmAutosaveTimer = null;
+function mmAutosave(){
+  clearTimeout(mmAutosaveTimer);
+  mmAutosaveTimer = setTimeout(() => {
+    try{ localStorage.setItem(mmDraftKey(), JSON.stringify({ t: Date.now(), data: collectMM() })); }catch(e){}
+  }, 600);
+}
+["input","change"].forEach(ev => document.getElementById("view-minutes").addEventListener(ev, mmAutosave));
+function mmRestoreLocalDraft(){
+  if(mmEditId) return false;
+  try{
+    const raw = localStorage.getItem(mmDraftKey());
+    if(!raw) return false;
+    const d = JSON.parse(raw);
+    if(!d || !d.data || Date.now() - d.t > 7*24*3600*1000){ localStorage.removeItem(mmDraftKey()); return false; }
+    const hasValue = Object.values(d.data).some(v => Array.isArray(v) ? v.length : (v !== "" && v != null && v !== 0 && v !== "0"));
+    if(!hasValue) return false;
+    fillMM(null, d.data);
+    showToast("Restored your unsaved draft");
+    return true;
+  }catch(e){ return false; }
 }
 
 async function prefillMMLetterhead(){
@@ -4590,7 +4638,7 @@ function fillMM(id, m){
   mmSpecial.value=m.sSpecial||""; mmTotalSunshine.value=m.sTotal||""; mmNext.value=m.next||""; mmAdjourn.value=m.adjourn||"";
   mmSyncSteppers();
 }
-document.getElementById("mmClearBtn").addEventListener("click", () => { fillMM(null, {}); prefillMMLetterhead(); });
+document.getElementById("mmClearBtn").addEventListener("click", () => { localStorage.removeItem(mmDraftKey()); fillMM(null, {}); prefillMMLetterhead(); });
 document.getElementById("mmSaveBtn").addEventListener("click", async () => {
   const m = collectMM();
   const id = mmEditId || ("min-" + Date.now().toString(36));
