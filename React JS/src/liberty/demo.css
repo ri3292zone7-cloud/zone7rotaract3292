@@ -190,6 +190,54 @@ a {
   }
 }
 
+/* ------------------------------------------------------------ cover series */
+
+.lib-cover-img {
+  transition: opacity 0.7s ease;
+}
+.lib-cover-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: color-mix(in srgb, var(--ink) 25%, transparent);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+.lib-cover-dot.active {
+  width: 26px;
+  background: var(--red);
+}
+.lib-cover-nav {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.lib-cover-nav:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+.lib-cover-dot:focus-visible,
+.lib-cover-nav:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lib-cover-img {
+    transition: none;
+  }
+}
+
 /* ----------------------------------------------------------------- focus */
 
 .lib-btn:focus-visible,

@@ -1,4 +1,4 @@
-import { StrictMode } from 'react';
+import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowDown,
@@ -92,21 +92,17 @@ function coverFor(project) {
   return local || project.cover || project.img;
 }
 
-/* "On the cover" always leads with a group photo: a curated map of project id
-   to a photo from that report showing the club together. The hero takes the
-   newest mapped project still in the current Rotary year. New group-photo
-   reports get added here; the project grid keeps each report's own cover. */
-const GROUP_COVERS = {
-  'd3292-62406': '/media/liberty/ry2627/62406-group.jpg',
-  'd3292-62405': '/media/liberty/ry2627/62405.jpg',
-  'd3292-62396': '/media/liberty/ry2627/62396.jpg',
-  'd3292-62399': '/media/liberty/ry2627/62399.jpg'
-};
-
-function groupPhotoFor(project) {
-  const match = /d3292-(\d+)/.exec((project && project.id) || '');
-  return (match && GROUP_COVERS[`d3292-${match[1]}`]) || '';
-}
+/* "On the cover" rotates through this Rotary year's zonal-meeting group
+   photos only — led by the 2nd Zonal Meeting at Liberty College itself.
+   Images are committed copies in media/liberty/zonal (plus the PS Meet group
+   already in ry2627); the project grid keeps each report's own cover. */
+const COVER_SLIDES = [
+  { src: '/media/liberty/zonal/zonal-meeting-2.jpg', title: '2nd Zonal Meeting', date: '2026-09-05' },
+  { src: '/media/liberty/zonal/zonal-meeting-1.jpg', title: '1st Zonal Meeting', date: '2026-08-08' },
+  { src: '/media/liberty/zonal/zonal-meeting-3.jpg', title: '3rd Zonal Meeting', date: '2026-10-03' },
+  { src: '/media/liberty/ry2627/62406-group.jpg', title: '1st PS Meet, Pokhara', date: '2026-11-28' },
+  { src: '/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg', title: '1st PS Meet, Pokhara', date: '2026-11-28' }
+];
 
 /* ------------------------------------------------------------- shared ------ */
 
@@ -159,8 +155,19 @@ function Portrait({ name, photo, className = '' }) {
 
 /* ---------------------------------------------------------------- hero ----- */
 
-function Hero({ active, lead }) {
+function Hero({ active }) {
   const countLabel = active ? `${active} names` : 'The crew';
+  const [idx, setIdx] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const total = COVER_SLIDES.length;
+  useEffect(() => {
+    if(paused || total < 2) return;
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setInterval(() => setIdx(i => (i + 1) % total), 4500);
+    return () => clearInterval(t);
+  }, [paused, total]);
+  const go = (n) => setIdx(((n % total) + total) % total);
+  const slide = COVER_SLIDES[idx] || COVER_SLIDES[0];
   return (
     <header className="relative overflow-hidden">
       <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
@@ -210,13 +217,25 @@ function Hero({ active, lead }) {
             </div>
           </div>
 
-          <figure className="relative">
-            <div className="relative overflow-hidden border border-[var(--line)] bg-[var(--paper-2)]">
-              <img
-                src={groupPhotoFor(lead) || coverFor(lead)}
-                alt={lead.title}
-                className="aspect-[4/5] w-full object-cover transition-transform duration-700 ease-out hover:scale-[1.025]"
-              />
+          <figure
+            className="relative"
+            onMouseEnter={() => setPaused(true)}
+            onMouseLeave={() => setPaused(false)}
+            onFocus={() => setPaused(true)}
+            onBlur={() => setPaused(false)}
+          >
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-[var(--line)] bg-[var(--paper-2)]">
+              {COVER_SLIDES.map((s, i) => (
+                <img
+                  key={s.src}
+                  src={s.src}
+                  alt={i === idx ? s.title : ""}
+                  aria-hidden={i !== idx}
+                  loading={i === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  className={`lib-cover-img absolute inset-0 h-full w-full object-cover ${i === idx ? "opacity-100" : "pointer-events-none opacity-0"}`}
+                />
+              ))}
               <span className="lib-kicker absolute top-4 left-4 bg-[var(--paper)] px-3 py-1.5 text-[var(--ink)]">
                 On the cover
               </span>
@@ -224,13 +243,31 @@ function Hero({ active, lead }) {
                 aria-hidden="true"
                 className="lib-kicker absolute -right-9 bottom-10 rotate-[-90deg] origin-bottom-right text-[var(--paper)] mix-blend-difference"
               >
-                {fmtDate(lead.date)}
+                {fmtDate(slide.date)}
               </span>
             </div>
             <figcaption className="mt-3 flex items-start justify-between gap-4 border-t border-[var(--line)] pt-3">
-              <span className="lib-display text-base leading-snug font-semibold">{lead.title}</span>
-              <span className="lib-kicker shrink-0 pt-0.5 text-[var(--muted)]">{fmtDate(lead.date)}</span>
+              <span className="lib-display text-base leading-snug font-semibold">{slide.title}</span>
+              <span className="lib-kicker shrink-0 pt-0.5 text-[var(--muted)]">{fmtDate(slide.date)}</span>
             </figcaption>
+            <div className="mt-3 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-1.5" aria-label="Cover photos">
+                {COVER_SLIDES.map((s, i) => (
+                  <button
+                    key={s.src}
+                    type="button"
+                    className={`lib-cover-dot${i === idx ? " active" : ""}`}
+                    onClick={() => go(i)}
+                    aria-label={`Show cover photo ${i + 1} of ${total}: ${s.title}`}
+                    aria-current={i === idx}
+                  />
+                ))}
+              </div>
+              <div className="flex gap-2">
+                <button type="button" className="lib-cover-nav" onClick={() => go(idx - 1)} aria-label="Previous cover photo">‹</button>
+                <button type="button" className="lib-cover-nav" onClick={() => go(idx + 1)} aria-label="Next cover photo">›</button>
+              </div>
+            </div>
             <div
               aria-hidden="true"
               className="lib-kicker absolute -left-3 top-20 hidden -rotate-6 border-2 border-[var(--red)] bg-[var(--paper)] px-3 py-2 text-[var(--red)] sm:block"
@@ -565,12 +602,11 @@ function App() {
   const goals = profile && Array.isArray(profile.goals) && profile.goals.length ? profile.goals : GOALS;
   const projects = liveProjects && liveProjects.length ? liveProjects : PROJECTS;
   const active = board ? board.length : null;
-  const lead = projects.find(groupPhotoFor) || projects[0] || PROJECTS[0];
 
   return (
     <div className="min-h-screen bg-[var(--paper)] font-sans text-[var(--ink)] antialiased">
       <main id="main">
-        <Hero active={active} lead={lead} />
+        <Hero active={active} />
         <StatsBand />
         <Projects projects={projects} />
         <BoardSection board={board} />
