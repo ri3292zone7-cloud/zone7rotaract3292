@@ -96,6 +96,83 @@
   .proj-item .info span{font-size:0.76rem; color:rgba(27,24,54,0.5);}
   .no-projects{color:rgba(27,24,54,0.5); font-size:0.9rem; padding:20px 0; text-align:center;}
 
+  /* Reports table (portal-style): Your Projects */
+  .rep-filters{display:flex; gap:10px; align-items:center; flex-wrap:nowrap; margin-bottom:14px;}
+  .rep-search{position:relative; flex:0 1 300px; max-width:340px;}
+  .rep-search svg{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:rgba(27,24,54,.4); pointer-events:none;}
+  .rep-search input{width:100%; padding:9px 12px 9px 34px; border:1px solid var(--line); border-radius:9px; font-family:'Inter'; font-size:.88rem; background:#fff; color:var(--ink);}
+  .rep-search input:focus{outline:none; border-color:var(--magenta); box-shadow:0 0 0 3px rgba(225,26,110,.12);}
+  .rep-f-label{font-size:.82rem; color:rgba(27,24,54,.55); font-weight:600; white-space:nowrap;}
+  .rep-filters select{padding:8px 30px 8px 12px; border:1px solid var(--line); border-radius:9px; font-family:'Inter'; font-size:.86rem; color:var(--ink); background-color:#fff; background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>"); background-repeat:no-repeat; background-position:right 10px center; min-width:128px; cursor:pointer;}
+  .rep-filters select:focus{outline:none; border-color:var(--magenta); box-shadow:0 0 0 3px rgba(225,26,110,.12);}
+  .rep-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:#fff;}
+  .rep-table{width:100%; border-collapse:collapse; min-width:780px; font-size:.88rem;}
+  .rep-table th{text-align:left; font-weight:600; color:rgba(27,24,54,.55); font-size:.8rem; padding:12px 14px; border-bottom:1px solid var(--line); white-space:nowrap;}
+  .rep-table td{padding:12px 14px; border-bottom:1px solid rgba(27,24,54,.07); color:rgba(27,24,54,.78); vertical-align:middle;}
+  .rep-table tbody tr:last-child td{border-bottom:none;}
+  .rep-table tr.rep-row:hover{background:rgba(225,26,110,.03);}
+  .rep-table tr.rep-row.selected{background:rgba(225,26,110,.06);}
+  .rep-num{color:rgba(27,24,54,.55); white-space:nowrap;}
+  .rep-exp{display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; margin-right:4px; padding:0; background:none; border:none; color:#4f5bd5; cursor:pointer; vertical-align:middle; transition:transform .15s;}
+  .rep-exp svg{width:13px; height:13px;}
+  .rep-exp.open{transform:rotate(90deg);}
+  .rep-title{color:#4f5bd5; font-weight:600; background:none; border:none; padding:0; font:inherit; text-align:left; cursor:pointer;}
+  .rep-title:hover{text-decoration:underline;}
+  .rep-when{white-space:nowrap; line-height:1.5;}
+  .rep-when b{display:block; color:var(--ink); font-weight:700;}
+  .rep-acts{white-space:nowrap; text-align:right;}
+  .rep-act{display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:9px; border:1px solid transparent; background:none; color:rgba(27,24,54,.55); cursor:pointer; text-decoration:none; transition:color .15s, background .15s;}
+  .rep-act svg{width:17px; height:17px;}
+  .rep-act:hover{color:#4f5bd5; background:rgba(79,91,213,.08);}
+  .rep-act:focus-visible,.rep-title:focus-visible,.rep-exp:focus-visible{outline:2px solid #4f5bd5; outline-offset:2px;}
+  .rep-detail td{background:#FCFBF7;}
+  .rep-detail[hidden]{display:none !important;}
+  .rep-detail-in{display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap;}
+  .rep-detail-img{width:110px; height:76px; object-fit:cover; border-radius:10px; border:1px solid var(--line); flex-shrink:0;}
+  .rep-facts{display:flex; flex-wrap:wrap; gap:8px 22px; font-size:.84rem;}
+  .rep-fact b{display:block; font-size:.66rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:rgba(27,24,54,.45); margin-bottom:2px;}
+  html.dark .rep-search input,html.dark .rep-filters select{background-color:#1A1730; color:#EDEAF8; border-color:rgba(233,231,247,.16);}
+  html.dark .rep-search svg{color:rgba(233,231,247,.45);}
+  html.dark .rep-f-label{color:rgba(233,231,247,.55);}
+  html.dark .rep-wrap{background:#1A1730;}
+  html.dark .rep-table th{color:rgba(233,231,247,.55); border-bottom-color:rgba(233,231,247,.12);}
+  html.dark .rep-table td{color:rgba(233,231,247,.8); border-bottom-color:rgba(233,231,247,.08);}
+  html.dark .rep-num{color:rgba(233,231,247,.55);}
+  html.dark .rep-title,html.dark .rep-exp{color:#93A5FF;}
+  html.dark .rep-when b{color:#EDEAF8;}
+  html.dark .rep-act{color:rgba(233,231,247,.65);}
+  html.dark .rep-act:hover{color:#93A5FF; background:rgba(147,165,255,.12);}
+  html.dark .rep-detail td{background:#141126;}
+  html.dark .rep-fact b{color:rgba(233,231,247,.45);}
+  @media (max-width:980px){ .rep-filters{flex-wrap:wrap;} }
+  @media (max-width:760px){
+    .rep-f-label{display:none;}
+    .rep-search{flex:1 1 100%; max-width:none;}
+    .rep-filters select{flex:1 1 0; min-width:0;}
+    .rep-wrap{overflow:visible; border:none; background:transparent;}
+    .rep-table, .rep-table tbody{display:block; width:100%;}
+    .rep-table{min-width:0;}
+    .rep-table thead{display:none;}
+    /* one compact line per project: [›] Title… [eye][pencil] */
+    .rep-table tbody tr.rep-row{display:flex; align-items:center; gap:4px; border:1px solid var(--line); border-radius:12px; background:#fff; padding:6px 8px; margin-bottom:8px; min-height:52px;}
+    .rep-table td{display:none; border:none; padding:0;}
+    .rep-table td.rep-num{display:flex; align-items:center; flex:0 0 auto;}
+    .rep-num .rep-code{display:none;}
+    .rep-exp{width:34px; height:34px; margin:0;}
+    .rep-table td.rep-title-cell{display:block; flex:1 1 auto; min-width:0; padding:0;}
+    .rep-title{display:block; width:100%; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:.9rem; line-height:1.35;}
+    .rep-table td.rep-acts{display:flex; align-items:center; flex:0 0 auto;}
+    .rep-act{width:38px; height:38px; border:none; background:none; margin:0;}
+    .rep-table tbody tr.rep-detail{display:block; margin-bottom:8px;}
+    .rep-table tbody tr.rep-detail td{display:block; border:1px solid var(--line); border-radius:12px; padding:12px 14px;}
+    .rep-detail-in{gap:12px;}
+    .rep-detail-img{width:84px; height:60px;}
+    #projPager .btn{min-height:44px; padding:10px 14px;}
+    #projPageInfo{font-size:.78rem; text-align:center;}
+    html.dark .rep-table tbody tr.rep-row{background:#1A1730;}
+    html.dark .rep-act{background:none;}
+  }
+
   .field-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
   .impact-grid{background:#fff; border:1px solid var(--line); border-radius:14px; padding:16px 18px 18px; margin-bottom:20px;}
   .impact-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; margin-bottom:12px;}
@@ -893,10 +970,22 @@
     <div class="dash-body view" id="view-projects-list">
       <div class="panel">
         <h3>Your Projects</h3>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
-          <input type="search" id="projSearch" placeholder="Search title, code, category…" style="flex:1; padding:8px 12px; border:1px solid rgba(27,24,54,0.15); border-radius:8px; font:inherit; font-size:0.85rem;">
+        <div class="rep-filters">
+          <div class="rep-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" id="projSearch" placeholder="Search..." aria-label="Search projects">
+          </div>
+          <label class="rep-f-label" for="projRY">Rota Year:</label>
+          <select id="projRY" aria-label="Filter by Rota Year"><option value="all">All</option></select>
+          <label class="rep-f-label" for="projCat">Avenue:</label>
+          <select id="projCat" aria-label="Filter by avenue"><option value="all">All</option></select>
         </div>
-        <div class="proj-list" id="projList"></div>
+        <div class="rep-wrap">
+          <table class="rep-table">
+            <thead><tr><th>#</th><th>Title</th><th>Rota Year</th><th>Type</th><th>Avenue</th><th>Club</th><th>Updated</th><th style="text-align:right">Actions</th></tr></thead>
+            <tbody id="projList"></tbody>
+          </table>
+        </div>
         <div class="proj-pager" id="projPager" style="display:none; align-items:center; justify-content:space-between; margin-top:12px; gap:10px;">
           <button class="btn btn-ghost" id="projPrev">← Prev</button>
           <span id="projPageInfo" style="font-size:0.85rem; color:rgba(27,24,54,0.55);"></span>
@@ -3086,66 +3175,145 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 // logout handled below
 
 let projPage = 0, projPageSize = 25, projSearchTerm = "", projTotal = 0;
+let projRYFilter = "all", projCatFilter = "all";
+let _projAllRows = null, _projAllAt = 0, _projFiltersClub = null;
+
+const REP_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+const REP_PENCIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>';
+const REP_CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
+
+function repOrdinal(n){
+  const s = ["th","st","nd","rd"], v = n % 100;
+  return n + ((s[(v - 20) % 10] || s[v] || s[0]));
+}
+function repWhen(iso){
+  if(!iso) return "—";
+  const d = new Date(iso);
+  if(isNaN(d)) return zone7Esc(String(iso));
+  const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  let h = d.getHours(); const ap = h >= 12 ? "pm" : "am"; h = h % 12 || 12;
+  return `<b>${repOrdinal(d.getDate())} ${mon[d.getMonth()]}, ${d.getFullYear()}</b>${h}:${String(d.getMinutes()).padStart(2, "0")} ${ap}`;
+}
+function repType(p){
+  if(p.host_status) return zone7Esc(p.host_status.charAt(0).toUpperCase() + p.host_status.slice(1));
+  return String(p.id || "").includes("-d3292-") ? "District" : "Club";
+}
+function repClubLabel(){
+  const c = CLUB_DIRECTORY[currentClub];
+  const n = c && c.name ? c.name : "";
+  return zone7Esc(n.replace(/^Rotaract Club of /, "RAC ") || currentClub || "—");
+}
+async function projFetchAll(){
+  if(_projAllRows && _projFiltersClub === currentClub && Date.now() - _projAllAt < 30000) return _projAllRows;
+  const page = await ZONE7_DB.getProjectsPage(currentClub, 0, 500);
+  _projAllRows = page.rows || []; _projAllAt = Date.now(); _projFiltersClub = currentClub;
+  return _projAllRows;
+}
+function projPopulateFilters(rows){
+  const rySel = document.getElementById("projRY"), catSel = document.getElementById("projCat");
+  if(!rySel || !catSel) return;
+  const years = new Set([anCurrentRY()]), cats = new Set();
+  (rows || []).forEach(p => {
+    const ry = anRYStart(p.date); if(ry !== null) years.add(ry);
+    const c = (p.category || "").trim(); if(c) cats.add(c);
+  });
+  rySel.innerHTML = `<option value="all">All</option>` + [...years].sort((a, b) => b - a).map(y => `<option value="${y}"${String(y) === projRYFilter ? " selected" : ""}>${anRYLabel(y)}</option>`).join("");
+  catSel.innerHTML = `<option value="all">All</option>` + [...cats].sort().map(c => `<option value="${zone7Esc(c)}"${c === projCatFilter ? " selected" : ""}>${zone7Esc(c)}</option>`).join("");
+}
+function repFact(label, val){
+  if(val === null || val === undefined || val === "") return "";
+  return `<span class="rep-fact"><b>${label}</b>${zone7Esc(val)}</span>`;
+}
+function repDetailHtml(p){
+  const facts = [
+    repFact("Venue", p.location), repFact("Date", p.date), repFact("Attendees", p.attendees),
+    repFact("Volunteer hours", p.volunteer_hours), repFact("Duration", p.duration),
+    repFact("Jointly with", p.jointly_with), repFact("Code", p.project_code)
+  ].filter(Boolean).join("");
+  return `<div class="rep-detail-in">${p.cover ? `<img class="rep-detail-img" src="${zone7Esc(p.cover)}" alt="" loading="lazy" decoding="async">` : ""}<div class="rep-facts">${facts || '<span class="rep-fact">No extra details recorded.</span>'}</div></div>`;
+}
 
 async function renderProjectList(){
   const list = document.getElementById("projList");
-  list.innerHTML = `<div aria-hidden="true"><div class="z7skel"></div><div class="z7skel"></div><div class="z7skel"></div></div>`;
+  list.innerHTML = `<tr><td colspan="8" style="border:none;padding:14px 4px"><div aria-hidden="true"><div class="z7skel"></div><div class="z7skel"></div><div class="z7skel"></div></div></td></tr>`;
   if(typeof navigator !== "undefined" && navigator.onLine === false){
-    list.innerHTML = `<div class="no-projects">You're offline, reconnect and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</div>`;
+    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">You're offline, reconnect and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</td></tr>`;
     document.getElementById("projRetry").addEventListener("click", (e) => { e.preventDefault(); renderProjectList(); });
     return;
   }
   const q = projSearchTerm.trim().toLowerCase();
-  let projects;
+  const filtering = !!q || projRYFilter !== "all" || projCatFilter !== "all";
+  let projects = [];
   try {
-    if(q){
-      const found = await ZONE7_DB.searchProjects(currentClub, q, 50);
-      projects = found.rows;
-      projTotal = found.total;
+    if(filtering){
+      const all = await projFetchAll();
+      projPopulateFilters(all);
+      const filtered = all.filter(p => {
+        if(projRYFilter !== "all" && String(anRYStart(p.date)) !== projRYFilter) return false;
+        if(projCatFilter !== "all" && (p.category || "") !== projCatFilter) return false;
+        if(q && !`${p.title || ""} ${p.project_code || ""} ${p.category || ""}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+      projTotal = filtered.length;
+      projects = filtered.slice(projPage * projPageSize, (projPage + 1) * projPageSize);
     } else {
       const page = await ZONE7_DB.getProjectsPage(currentClub, projPage * projPageSize, projPageSize);
       projects = page.rows;
       projTotal = page.total;
+      if(_projFiltersClub !== currentClub){ projFetchAll().then(projPopulateFilters).catch(() => {}); }
     }
   } catch(err){
     console.warn("project list failed:", err);
-    list.innerHTML = `<div class="no-projects">Couldn't load projects, check your connection and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</div>`;
+    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">Couldn't load projects, check your connection and <a href="#" id="projRetry" style="color:var(--magenta-deep); font-weight:700;">try again</a>.</td></tr>`;
     document.getElementById("projRetry").addEventListener("click", (e) => { e.preventDefault(); renderProjectList(); });
     return;
   }
+  const pager = document.getElementById("projPager");
   if(!projects.length){
-    list.innerHTML = q
-      ? `<div class="no-projects">No projects match “${zone7Esc(q)}”.</div>`
-      : `<div class="no-projects">No projects yet, add your first one on the right.</div>`;
-    document.getElementById("projPager").style.display = "none";
+    list.innerHTML = `<tr><td colspan="8" class="no-projects" style="border:none">${filtering ? "No projects match the current filters." : "No projects yet, add your first one on the right."}</td></tr>`;
+    pager.style.display = "none";
     return;
   }
-  list.innerHTML = projects.map(p => `
-    <div class="proj-item" data-id="${zone7Esc(p.id)}">
-      <img src="${zone7Esc(p.cover || '')}" alt="" loading="lazy" decoding="async">
-      <div class="info">
-        <h4>${zone7Esc(p.title)}</h4>
-        <span>${zone7Esc(p.project_code || '–')} · ${zone7Esc(p.category || "Uncategorized")} · ${zone7Esc(p.date || "No date")}</span>
-      </div>
-    </div>
-  `).join("");
-  list.querySelectorAll(".proj-item").forEach(el => {
-    el.addEventListener("click", () => {
-      list.querySelectorAll(".proj-item").forEach(x => x.classList.remove("selected"));
-      el.classList.add("selected");
-      loadProjectIntoForm(el.dataset.id);
+  const clubLabel = repClubLabel();
+  list.innerHTML = projects.map((p, idx) => {
+    const num = projPage * projPageSize + idx + 1;
+    const ry = anRYStart(p.date);
+    return `<tr class="rep-row" data-id="${zone7Esc(p.id)}">
+      <td class="rep-num" data-label="#"><button type="button" class="rep-exp" aria-expanded="false" aria-label="Details for ${zone7Esc(p.title)}">${REP_CHEV}</button><span class="rep-code">${zone7Esc(p.project_code || num)}</span></td>
+      <td class="rep-title-cell" data-label="Title"><button type="button" class="rep-title">${zone7Esc(p.title)}</button></td>
+      <td data-label="Rota Year">${ry !== null ? anRYLabel(ry) : "—"}</td>
+      <td data-label="Type">${repType(p)}</td>
+      <td data-label="Avenue">${zone7Esc(p.category || "—")}</td>
+      <td data-label="Club">${clubLabel}</td>
+      <td data-label="Updated"><span class="rep-when">${repWhen(p.updated)}</span></td>
+      <td class="rep-acts" data-label="Actions"><a class="rep-act" href="project.html?club=${encodeURIComponent(currentClub || "")}&id=${encodeURIComponent(p.id)}" target="_blank" rel="noopener" title="View project" aria-label="View ${zone7Esc(p.title)}">${REP_EYE}</a><button type="button" class="rep-act" data-act="edit" title="Edit project" aria-label="Edit ${zone7Esc(p.title)}">${REP_PENCIL}</button></td>
+    </tr>
+    <tr class="rep-detail" hidden><td colspan="8">${repDetailHtml(p)}</td></tr>`;
+  }).join("");
+  list.querySelectorAll(".rep-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      if(e.target.closest('a.rep-act') || e.target.closest(".rep-exp")) return;
+      list.querySelectorAll(".rep-row").forEach(x => x.classList.remove("selected"));
+      row.classList.add("selected");
+      loadProjectIntoForm(row.dataset.id);
     });
   });
-  const pager = document.getElementById("projPager");
+  list.querySelectorAll(".rep-exp").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const row = btn.closest(".rep-row");
+      const det = row ? row.nextElementSibling : null;
+      if(!det) return;
+      const open = det.hidden;
+      det.hidden = !open;
+      btn.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+  });
   const pages = Math.max(1, Math.ceil(projTotal / projPageSize));
-  if(q){
-    pager.style.display = "none";
-  } else {
-    pager.style.display = "flex";
-    document.getElementById("projPageInfo").textContent = `Page ${projPage + 1} of ${pages} · ${projTotal} projects`;
-    document.getElementById("projPrev").disabled = projPage <= 0;
-    document.getElementById("projNext").disabled = projPage >= pages - 1;
-  }
+  pager.style.display = "flex";
+  document.getElementById("projPageInfo").textContent = `Page ${projPage + 1} of ${pages} · ${projTotal} project${projTotal === 1 ? "" : "s"}`;
+  document.getElementById("projPrev").disabled = projPage <= 0;
+  document.getElementById("projNext").disabled = projPage >= pages - 1;
 }
 
 let projSearchTimer = null;
@@ -3154,6 +3322,16 @@ document.getElementById("projSearch").addEventListener("input", (e) => {
   projPage = 0;
   clearTimeout(projSearchTimer);
   projSearchTimer = setTimeout(renderProjectList, 300);
+});
+document.getElementById("projRY").addEventListener("change", (e) => {
+  projRYFilter = e.target.value;
+  projPage = 0;
+  renderProjectList();
+});
+document.getElementById("projCat").addEventListener("change", (e) => {
+  projCatFilter = e.target.value;
+  projPage = 0;
+  renderProjectList();
 });
 
 document.getElementById("projPrev").addEventListener("click", () => {
@@ -3218,12 +3396,12 @@ async function loadProjectIntoForm(id){
 }
 
 document.getElementById("editingBannerClear").addEventListener("click", () => {
-  document.querySelectorAll("#projList .proj-item").forEach(x => x.classList.remove("selected"));
+  document.querySelectorAll("#projList .rep-row").forEach(x => x.classList.remove("selected"));
   resetForm();
 });
 
 document.getElementById("cancelEditBtn").addEventListener("click", () => {
-  document.querySelectorAll("#projList .proj-item").forEach(x => x.classList.remove("selected"));
+  document.querySelectorAll("#projList .rep-row").forEach(x => x.classList.remove("selected"));
   resetForm();
 });
 
