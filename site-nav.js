@@ -359,8 +359,9 @@
     "#siteNav .learn-subnav a{flex-shrink:0;font-size:.82rem;font-weight:500;color:var(--nav-ink-soft);padding:11px 13px;margin:3px 0;white-space:nowrap;border-radius:100px;transition:color .15s,background .15s}",
     "#siteNav .learn-subnav a:hover{color:var(--nav-ink);background:rgba(127,127,127,.1)}",
     "#siteNav .learn-subnav a.current{color:var(--nav-brand);font-weight:700}",
-    "#siteNav .learn-chapters{display:none;align-items:center;justify-content:center;background:var(--nav-surface);border:1px solid var(--nav-border);color:var(--nav-ink-soft);cursor:pointer;font-family:'Inter',sans-serif;font-size:.78rem;font-weight:700;padding:0 14px;height:34px;border-radius:100px;margin:3px 0;flex-shrink:0;white-space:nowrap;transition:color .15s,background .15s,border-color .15s}",
+    "#siteNav .learn-chapters{display:none;align-items:center;justify-content:center;background:var(--nav-surface);border:1px solid var(--nav-border);color:var(--nav-ink);cursor:pointer;font-family:'Inter',sans-serif;width:40px;height:40px;padding:0;border-radius:12px;flex-shrink:0;transition:color .15s,background .15s,border-color .15s}",
     "#siteNav .learn-chapters:hover{color:var(--nav-ink);border-color:var(--nav-border);background:rgba(127,127,127,.1)}",
+    "#siteNav .learn-chapters:focus-visible{outline:2px solid var(--nav-brand);outline-offset:2px}",
     "@media (max-width:920px){#siteNav .learn-chapters{display:inline-flex}}",
     "body.lspot{overflow:hidden}",
     "#lspotlight{position:fixed;inset:0;z-index:900;background:rgba(24,22,44,.34);backdrop-filter:blur(18px) saturate(1.25);-webkit-backdrop-filter:blur(18px) saturate(1.25);opacity:0;pointer-events:none;transition:opacity .18s ease}",
@@ -468,7 +469,7 @@
     "#z7TabBar .z7tab.join-tab .join-orb{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#E11A6E,#A80F52);display:flex;align-items:center;justify-content:center;margin-top:-26px;border:3px solid var(--nav-surface);box-shadow:0 10px 24px rgba(225,26,110,.42);flex-shrink:0;transition:transform .15s}",
     "#z7TabBar .z7tab.join-tab:active .join-orb{transform:scale(.94)}",
     "#z7TabBar .z7tab.join-tab.active::after{display:none}",
-    "@media (max-width:920px){#siteNav .learn-subnav-inner{padding:8px 14px 10px;gap:10px}#siteNav .learn-tabs{min-width:0;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}#siteNav .learn-subnav a{font-size:.8rem;padding:9px 12px;flex-shrink:0;scroll-snap-align:start}}",
+    "@media (max-width:920px){#siteNav .learn-subnav-inner{padding:8px 14px 10px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center}#siteNav .learn-chapters{grid-column:1;justify-self:start}#siteNav .learn-tabs{grid-column:2;justify-self:center;min-width:0;max-width:100%;overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}#siteNav .learn-subnav a{font-size:.8rem;padding:9px 10px;flex-shrink:0;scroll-snap-align:start}}",
     "@media (max-width:380px){#siteNav .learn-subnav-inner{padding:8px 10px}#siteNav .learn-subnav a{font-size:.75rem;padding:8px 10px}}",
     "@media (max-width:920px){#siteNav .nav-search-pill{height:40px;padding:0 15px 0 16px;gap:8px;font-size:.86rem}#siteNav .nav-search-pill .ns-label{display:inline}#siteNav .nav-search-pill kbd{display:none}}",
     "@media (max-width:920px){#siteNav .bt-r{display:none}}",
@@ -506,14 +507,13 @@
     document.documentElement.classList.add("has-subnav");
     subnavHtml =
       '<div class="learn-subnav show"><div class="learn-subnav-inner">' +
+      (current === "tutorials"
+        ? '<button type="button" class="learn-chapters" id="learnChaptersBtn" aria-label="Open Learn hub chapters" title="Chapters"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>'
+        : "") +
       '<div class="learn-tabs">' +
       item("/guides", "Resources", "resources") +
       item("/rkt-quiz", "RotaQuiz", "quiz") +
       item("/tutorials", "Learn hub", "tutorials") +
-      "</div>" +
-      (current === "tutorials"
-        ? '<button type="button" class="learn-chapters" id="learnChaptersBtn" aria-label="Open Learn hub chapters">Chapters</button>'
-        : "") +
       "</div></div>";
   }
 
