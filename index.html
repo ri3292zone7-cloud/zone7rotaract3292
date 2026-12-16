@@ -1442,8 +1442,9 @@
 </header>
 <script>
 /* Homepage hero cover: crossfades through this Rotary year's zonal-meeting group photos.
-   Pauses on hover/focus, when the hero is off-screen or the tab is hidden, and never
-   auto-advances under reduced-motion (first slide stays as the static cover). */
+   Pauses only while keyboard focus is inside the hero, when it is off-screen or the tab
+   is hidden, and never auto-advances under reduced-motion (first slide stays static).
+   Deliberately no hover pause: a parked cursor must not freeze the rotation. */
 (function(){
   var hero = document.querySelector(".hero");
   var slides = hero ? hero.querySelectorAll(".hero-slide") : [];
@@ -1459,8 +1460,6 @@
   }
   function start(){ if(timer || paused || !visible || reduce) return; timer = setInterval(function(){ show(idx + 1); }, 3500); }
   function stop(){ if(timer){ clearInterval(timer); timer = null; } }
-  hero.addEventListener("mouseenter", function(){ paused = true; stop(); });
-  hero.addEventListener("mouseleave", function(){ paused = false; start(); });
   hero.addEventListener("focusin", function(){ paused = true; stop(); });
   hero.addEventListener("focusout", function(){ paused = false; start(); });
   document.addEventListener("visibilitychange", function(){ if(document.hidden) stop(); else start(); });
