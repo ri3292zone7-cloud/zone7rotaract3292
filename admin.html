@@ -386,6 +386,8 @@
   .mm-sec.open .mm-chev{transform:rotate(180deg);}
   .mm-sec-body{display:none; padding:2px 16px 16px;}
   .mm-sec.open .mm-sec-body{display:block;}
+  .mm-sec.mm-flat .mm-sec-body{display:block; padding-top:4px;}
+  .mm-sec.mm-flat .mm-sec-head{cursor:default;}
   .mm-grid2{display:grid; grid-template-columns:1fr 1fr; gap:12px; align-items:start;}
   .mm-att{display:grid; grid-template-columns:repeat(3,1fr); gap:12px 16px;}
   .mm-step{display:flex; align-items:center; gap:6px;}
@@ -399,6 +401,21 @@
     .mm-sticky button{flex:1; padding:13px 10px; border-radius:14px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-weight:800; font-size:.88rem; cursor:pointer; box-shadow:0 10px 26px rgba(27,24,54,.18);}
     .mm-sticky button.primary{background:var(--magenta-deep); border-color:transparent; color:#fff;}
     #view-minutes .panel{padding-bottom:86px;}
+  }
+  @media (max-width:600px){
+    .mm-att{grid-template-columns:repeat(2,1fr); gap:10px 12px;}
+    .mm-step-btn{width:44px; height:44px;}
+    .mm-sec-head{font-size:.86rem; padding:12px 14px;}
+    .mm-sec-body{padding-left:12px; padding-right:12px;}
+    #guestTabs{display:flex; flex-wrap:nowrap; width:100%; overflow-x:auto; scrollbar-width:none;}
+    #guestTabs::-webkit-scrollbar{display:none;}
+    #guestTabs .bmt{flex:1 1 auto; white-space:nowrap; padding:8px 10px; font-size:.72rem;}
+    #guestTabs .jr-count{margin-left:4px; padding:1px 6px; font-size:.64rem; white-space:nowrap;}
+    #view-guests .proj-item .info{min-width:0; flex:1 1 100%;}
+    #view-guests .proj-item .info h4{display:flex; align-items:center; gap:6px; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+    #view-guests .proj-item .info h4 span{flex:0 0 auto; white-space:nowrap;}
+    #view-guests .proj-item .info > span{display:block; overflow-wrap:anywhere;}
+    #view-guests .proj-item > div:last-child{margin-left:0 !important; width:100%; justify-content:flex-end;}
   }
   @media (max-width:860px){ .a-chart-grid{grid-template-columns:1fr;} }
 
@@ -1255,124 +1272,104 @@
 
     <div class="view" id="view-minutes">
     <div class="panel">
-      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(official format, section by section)</span></h3>
+      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(fill top to bottom, then download the PDF)</span></h3>
 
-      <div class="mm-grid2">
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Club Letterhead<span class="mm-sub">saved once, reused every time</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec mm-flat" data-mmsec data-mmflat>
+        <div class="mm-sec-head"><span>1 &middot; Meeting</span><span class="mm-sub">title, when, where, who</span></div>
         <div class="mm-sec-body">
-      <div class="row3">
-        <div><label>Sponsoring Rotary Club</label><input type="text" id="mmSponsor" placeholder="Rotary Club of ..."></div>
-        <div><label>Chartered On</label><input type="text" id="mmChartered" placeholder="e.g. 5th November 1997"></div>
-        <div><label>RI District</label><input type="text" id="mmDistrict" value="3292 Nepal and Bhutan"></div>
-      </div>
-      <div class="row2">
-        <div><label>Club Motto</label><input type="text" id="mmMotto" placeholder='e.g. "Unleashing possibilities"'></div>
-        <div><label>Rotary Year</label><input type="text" id="mmRY" value="2026-27"></div>
-      </div>
+          <div class="row3">
+            <div><label>Minutes Title</label><input type="text" id="mmTitle" placeholder="Regular Meeting #674"></div>
+            <div><label>Date</label><input type="date" id="mmDate"></div>
+            <div><label>Day</label><input type="text" id="mmDay" placeholder="e.g. Sunday"></div>
+          </div>
+          <div class="row3">
+            <div><label>Venue</label><input type="text" id="mmVenue"></div>
+            <div><label>Time Started</label><input type="time" id="mmStart"></div>
+            <div><label>Time Ended</label><input type="time" id="mmEnd"></div>
+          </div>
+          <div class="row2">
+            <div><label>Chaired By (President)</label><input type="text" id="mmChair" placeholder="President Rtr. ..."></div>
+            <div><label>Recorded By (Secretary)</label><input type="text" id="mmSecretary"></div>
+          </div>
         </div>
       </div>
 
-      <div class="mm-sec open" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="true"><span>Meeting Details</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec mm-flat" data-mmsec data-mmflat>
+        <div class="mm-sec-head"><span>2 &middot; Attendance</span><span class="mm-sub">tap + / &minus;</span></div>
         <div class="mm-sec-body">
-      <div class="row3">
-        <div><label>Minutes Title</label><input type="text" id="mmTitle" placeholder="Regular Meeting #674"></div>
-        <div><label>Date</label><input type="date" id="mmDate"></div>
-        <div><label>Day</label><input type="text" id="mmDay" placeholder="e.g. Sunday"></div>
-      </div>
-      <div class="row3">
-        <div><label>Venue</label><input type="text" id="mmVenue"></div>
-        <div><label>Time Started</label><input type="time" id="mmStart"></div>
-        <div><label>Time Ended</label><input type="time" id="mmEnd"></div>
-      </div>
-      <div class="row2">
-        <div><label>Chaired By (President)</label><input type="text" id="mmChair" placeholder="President Rtr. ..."></div>
-        <div><label>Recorded By (Secretary)</label><input type="text" id="mmSecretary"></div>
-      </div>
-        </div>
-      </div>
-      </div>
-
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Opening<span class="mm-sub">SAA, quorum, silence, guests</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
-        <div class="mm-sec-body">
-      <div id="mmOpenList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="open">+ Add Opening Note</button>
+          <div class="mm-att">
+            <div><label>General Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="-1" aria-label="Fewer general members">&minus;</button><span class="mm-step-val" id="mmAGenVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="1" aria-label="More general members">+</button><input type="hidden" id="mmAGen" value="0"></div></div>
+            <div><label>Board Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="-1" aria-label="Fewer board members">&minus;</button><span class="mm-step-val" id="mmABoardVal">0</span><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="1" aria-label="More board members">+</button><input type="hidden" id="mmABoard" value="0"></div></div>
+            <div><label>Guests</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="-1" aria-label="Fewer guests">&minus;</button><span class="mm-step-val" id="mmAGuestVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="1" aria-label="More guests">+</button><input type="hidden" id="mmAGuest" value="0"></div></div>
+            <div><label>Visiting Rotaractors</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="-1" aria-label="Fewer visiting Rotaractors">&minus;</button><span class="mm-step-val" id="mmAVisRacVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="1" aria-label="More visiting Rotaractors">+</button><input type="hidden" id="mmAVisRac" value="0"></div></div>
+            <div><label>Visiting Rotarians</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="-1" aria-label="Fewer visiting Rotarians">&minus;</button><span class="mm-step-val" id="mmAVisRotVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="1" aria-label="More visiting Rotarians">+</button><input type="hidden" id="mmAVisRot" value="0"></div></div>
+            <div><label>District Officials</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmADist" data-d="-1" aria-label="Fewer district officials">&minus;</button><span class="mm-step-val" id="mmADistVal">0</span><button type="button" class="mm-step-btn" data-step="mmADist" data-d="1" aria-label="More district officials">+</button><input type="hidden" id="mmADist" value="0"></div></div>
+            <div><label>Special Sunshine</label><input type="text" id="mmSpecial" placeholder="Rs. 3000/- (name)"></div>
+            <div><label>Total Sunshine Collected</label><input type="text" id="mmTotalSunshine" placeholder="Rs. 3300/-"></div>
+          </div>
         </div>
       </div>
 
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Happy Moments Sharing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec mm-flat" data-mmsec data-mmflat>
+        <div class="mm-sec-head"><span>3 &middot; Agenda &amp; discussions</span><span class="mm-sub">what was decided</span></div>
         <div class="mm-sec-body">
-      <div id="mmHappyList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="happy">+ Add Happy Moment</button>
+          <label>Agenda items</label>
+          <div id="mmAgendaList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="agenda">+ Add Agenda Item</button>
+          <div class="row2" style="margin-top:16px;">
+            <div><label>Apologies</label><textarea id="mmApologies" rows="2" placeholder="Apologies received from ... due to ..."></textarea></div>
+            <div><label>Previous Minutes Approval</label><textarea id="mmPrevApproval" rows="2" placeholder="Minutes of meeting no. X were circulated and passed by members present."></textarea></div>
+          </div>
+          <label style="margin-top:16px;">Discussions &amp; decisions</label>
+          <div id="mmDiscList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="disc">+ Add Discussion Item</button>
         </div>
       </div>
 
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Agenda of the Meeting</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec mm-flat" data-mmsec data-mmflat>
+        <div class="mm-sec-head"><span>4 &middot; Notes</span><span class="mm-sub">optional</span></div>
         <div class="mm-sec-body">
-      <div id="mmAgendaList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="agenda">+ Add Agenda Item</button>
-      <div class="row2" style="margin-top:16px;">
-        <div><label>Apologies</label><textarea id="mmApologies" rows="2" placeholder="Apologies received from ... due to ..."></textarea></div>
-        <div><label>Previous Minutes Approval</label><textarea id="mmPrevApproval" rows="2" placeholder="Minutes of meeting no. X were circulated and passed by members present."></textarea></div>
-      </div>
+          <label>Opening notes</label>
+          <div id="mmOpenList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="open">+ Add Opening Note</button>
+          <label style="margin-top:16px;">Happy moments sharing</label>
+          <div id="mmHappyList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="happy">+ Add Happy Moment</button>
+          <label style="margin-top:16px;">Remarks <span class="mm-sub">guests / officials</span></label>
+          <div id="mmRemarkList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="remark">+ Add Remark</button>
+          <label style="margin-top:16px;">Information sharing</label>
+          <div id="mmInfoList"></div>
+          <button class="btn btn-ghost small" type="button" data-mmadd="info">+ Add Info Item</button>
         </div>
       </div>
 
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Discussions &amp; Decisions<span class="mm-sub">numbered, one per topic</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec mm-flat" data-mmsec data-mmflat>
+        <div class="mm-sec-head"><span>5 &middot; Closing</span></div>
         <div class="mm-sec-body">
-      <div id="mmDiscList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="disc">+ Add Discussion Item</button>
+          <div class="row2">
+            <div><label>Vote of Thanks</label><textarea id="mmThanks" rows="2" placeholder="Joint Secretary / SAA acknowledged the presence of..."></textarea></div>
+            <div><label>Sergeant-at-Arms Announcement</label><textarea id="mmSaa" rows="2" placeholder="Presented by Acting SAA Rtr. ..."></textarea></div>
+          </div>
+          <div class="row2" style="margin-top:16px;">
+            <div><label>Next Meeting No. &amp; Date</label><input type="text" id="mmNext" placeholder="Meeting no. 675 will be held on ..."></div>
+            <div><label>Adjourned At</label><input type="time" id="mmAdjourn"></div>
+          </div>
         </div>
       </div>
 
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Remarks<span class="mm-sub">guests / officials</span></span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+      <div class="mm-sec" data-mmsec id="mmLetterheadSec">
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Club Letterhead<span class="mm-sub">saved once, reused every time</span></span><span class="mm-chev" aria-hidden="true">&#8964;</span></button>
         <div class="mm-sec-body">
-      <div id="mmRemarkList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="remark">+ Add Remark</button>
-        </div>
-      </div>
-
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Information Sharing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
-        <div class="mm-sec-body">
-      <div id="mmInfoList"></div>
-      <button class="btn btn-ghost small" type="button" data-mmadd="info">+ Add Info Item</button>
-        </div>
-      </div>
-
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Attendance</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
-        <div class="mm-sec-body">
-      <div class="mm-att">
-        <div><label>General Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="-1" aria-label="Fewer general members">−</button><span class="mm-step-val" id="mmAGenVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGen" data-d="1" aria-label="More general members">+</button><input type="hidden" id="mmAGen" value="0"></div></div>
-        <div><label>Board Members</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="-1" aria-label="Fewer board members">−</button><span class="mm-step-val" id="mmABoardVal">0</span><button type="button" class="mm-step-btn" data-step="mmABoard" data-d="1" aria-label="More board members">+</button><input type="hidden" id="mmABoard" value="0"></div></div>
-        <div><label>Guests</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="-1" aria-label="Fewer guests">−</button><span class="mm-step-val" id="mmAGuestVal">0</span><button type="button" class="mm-step-btn" data-step="mmAGuest" data-d="1" aria-label="More guests">+</button><input type="hidden" id="mmAGuest" value="0"></div></div>
-        <div><label>Visiting Rotaractors</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="-1" aria-label="Fewer visiting Rotaractors">−</button><span class="mm-step-val" id="mmAVisRacVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRac" data-d="1" aria-label="More visiting Rotaractors">+</button><input type="hidden" id="mmAVisRac" value="0"></div></div>
-        <div><label>Visiting Rotarians</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="-1" aria-label="Fewer visiting Rotarians">−</button><span class="mm-step-val" id="mmAVisRotVal">0</span><button type="button" class="mm-step-btn" data-step="mmAVisRot" data-d="1" aria-label="More visiting Rotarians">+</button><input type="hidden" id="mmAVisRot" value="0"></div></div>
-        <div><label>District Officials</label><div class="mm-step"><button type="button" class="mm-step-btn" data-step="mmADist" data-d="-1" aria-label="Fewer district officials">−</button><span class="mm-step-val" id="mmADistVal">0</span><button type="button" class="mm-step-btn" data-step="mmADist" data-d="1" aria-label="More district officials">+</button><input type="hidden" id="mmADist" value="0"></div></div>
-        <div><label>Special Sunshine</label><input type="text" id="mmSpecial" placeholder="Rs. 3000/- (name)"></div>
-        <div><label>Total Sunshine Collected</label><input type="text" id="mmTotalSunshine" placeholder="Rs. 3300/-"></div>
-      </div>
-        </div>
-      </div>
-
-      <div class="mm-sec" data-mmsec>
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Closing</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
-        <div class="mm-sec-body">
-      <div class="row2">
-        <div><label>Vote of Thanks</label><textarea id="mmThanks" rows="2" placeholder="Joint Secretary / SAA acknowledged the presence of..."></textarea></div>
-        <div><label>Sergeant-at-Arms Announcement</label><textarea id="mmSaa" rows="2" placeholder="Presented by Acting SAA Rtr. ..."></textarea></div>
-      </div>
-      <div class="row2" style="margin-top:16px;">
-        <div><label>Next Meeting No. &amp; Date</label><input type="text" id="mmNext" placeholder="Meeting no. 675 will be held on ..."></div>
-        <div><label>Adjourned At</label><input type="time" id="mmAdjourn"></div>
-      </div>
+          <div class="row3">
+            <div><label>Sponsoring Rotary Club</label><input type="text" id="mmSponsor" placeholder="Rotary Club of ..."></div>
+            <div><label>Chartered On</label><input type="text" id="mmChartered" placeholder="e.g. 5th November 1997"></div>
+            <div><label>RI District</label><input type="text" id="mmDistrict" value="3292 Nepal and Bhutan"></div>
+          </div>
+          <div class="row2">
+            <div><label>Club Motto</label><input type="text" id="mmMotto" placeholder='e.g. "Unleashing possibilities"'></div>
+            <div><label>Rotary Year</label><input type="text" id="mmRY" value="2026-27"></div>
+          </div>
         </div>
       </div>
 
@@ -1383,7 +1380,7 @@
       </div>
 
       <div class="mm-sec" data-mmsec style="margin-top:18px;">
-        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Saved Minutes</span><span class="mm-chev" aria-hidden="true">⌄</span></button>
+        <button type="button" class="mm-sec-head" aria-expanded="false"><span>Saved Minutes</span><span class="mm-chev" aria-hidden="true">&#8964;</span></button>
         <div class="mm-sec-body">
           <div class="proj-list" id="mmSavedList"></div>
         </div>
@@ -1978,7 +1975,7 @@ function showToast(msg){
 }
 
 function switchView(name){
-  const zonalOnly = ["guides","zrr","leadership"];
+  const zonalOnly = ["guides","zrr","leadership","events"];
   if(zonalOnly.includes(name) && !ZONE7_DB.isZonal()){
     name = "analytics"; // club admins can never open zonal-only panels; land on the club home
   }
@@ -2152,7 +2149,7 @@ async function enterDashboard(slug){
   document.getElementById("loginView").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
   document.body.classList.add("has-sidebar");
-  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership"].includes(el.dataset.view) ? "none" : "flex"));
+  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","events"].includes(el.dataset.view) ? "none" : "flex"));
   switchView("analytics");
   syncMobNav();
   setDashTitle(CLUB_DIRECTORY[slug].name);
@@ -3838,7 +3835,7 @@ document.getElementById("zonalLoginBtn").addEventListener("click", () => {
     document.getElementById("dashClubLogo").style.display = "none";
     document.getElementById("viewClubBtn").style.display = "none";
     document.body.classList.add("has-sidebar");
-    document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","guests","district","distevents"].includes(el.dataset.view) ? "flex" : "none"));
+    document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","guests","district","distevents","events"].includes(el.dataset.view) ? "flex" : "none"));
     switchView("guides");
     syncMobNav();
     renderGuideList();
@@ -4180,7 +4177,7 @@ if(ZONE7_DB.isZonal()){
   document.getElementById("dashClubLogo").style.display = "none";
   document.getElementById("viewClubBtn").style.display = "none";
   document.body.classList.add("has-sidebar");
-  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","guests","district","distevents"].includes(el.dataset.view) ? "flex" : "none"));
+  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","guests","district","distevents","events"].includes(el.dataset.view) ? "flex" : "none"));
   switchView("guides");
   syncMobNav();
   renderGuideList();
@@ -4199,7 +4196,7 @@ function doLogout(){
   document.getElementById("loginView").style.display = "flex";
   document.getElementById("password").value = "";
   document.getElementById("zonalPassword").value = "";
-  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership"].includes(el.dataset.view) ? "none" : "flex"));
+  document.querySelectorAll(".sb-item[data-view]").forEach(el => el.style.display = (["guides","zrr","leadership","events"].includes(el.dataset.view) ? "none" : "flex"));
   document.getElementById("viewClubBtn").style.display = "inline-flex";
 }
 document.getElementById("logoutBtn").addEventListener("click", doLogout);
