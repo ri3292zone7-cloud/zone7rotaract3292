@@ -1409,6 +1409,9 @@
     <img class="hero-slide is-active" src="media/liberty/zonal/zonal-meeting-2.jpg" alt="" fetchpriority="high" decoding="async">
     <img class="hero-slide" src="media/liberty/zonal/zonal-meeting-1.jpg" alt="" fetchpriority="low" decoding="async">
     <img class="hero-slide" src="media/liberty/zonal/zonal-meeting-3.jpg" alt="" fetchpriority="low" decoding="async">
+    <img class="hero-slide" src="media/liberty/zonal/prev-zonal-meeting-11.jpg" alt="" fetchpriority="low" decoding="async">
+    <img class="hero-slide" src="media/liberty/zonal/prev-district-conference-18.jpg" alt="" fetchpriority="low" decoding="async">
+    <img class="hero-slide" src="media/liberty/zonal/prev-zonal-round-quiz.jpg" alt="" fetchpriority="low" decoding="async">
   </div>
   <div class="hero-shade" aria-hidden="true"></div>
   <p class="hero-slide-cap"><span class="dot" aria-hidden="true"></span><span id="heroSlideCapText">2nd Zonal Meeting · Sep 5, 2026</span></p>
@@ -1445,7 +1448,7 @@
   var hero = document.querySelector(".hero");
   var slides = hero ? hero.querySelectorAll(".hero-slide") : [];
   var cap = document.getElementById("heroSlideCapText");
-  var LABELS = ["2nd Zonal Meeting · Sep 5, 2026","1st Zonal Meeting · Aug 8, 2026","3rd Zonal Meeting · Oct 3, 2026"];
+  var LABELS = ["2nd Zonal Meeting · Sep 5, 2026","1st Zonal Meeting · Aug 8, 2026","3rd Zonal Meeting · Oct 3, 2026","11th Zonal Meeting · Jun 6, 2026","18th Rotaract District Conference · May 8, 2026","Zonal Round — Rota Quiz · Jan 10, 2026"];
   if(!hero || slides.length < 2) return;
   var idx = 0, timer = null, paused = false, visible = true;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
