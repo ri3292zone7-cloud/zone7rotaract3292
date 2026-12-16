@@ -65,5 +65,42 @@ class BudgetLadderTests(unittest.TestCase):
                          'degraded')
 
 
+class RecheckTests(unittest.TestCase):
+    def test_text_hash_ignores_media_and_timestamps(self):
+        a = {"title": "T", "summary": "S", "cover": "x", "updated": 1}
+        b = {"title": "T", "summary": "S", "cover": "y", "updated": 2}
+        self.assertEqual(sd.text_hash(a), sd.text_hash(b))
+
+    def test_text_hash_detects_edits(self):
+        self.assertNotEqual(sd.text_hash({"title": "T", "summary": "S"}),
+                            sd.text_hash({"title": "T", "summary": "S2"}))
+
+    def test_fingerprint_records_capped_media_sources(self):
+        fp = sd.fingerprint({"title": "T"}, ["c", "g1", "g2", "g3", "g4", "g5"])
+        self.assertEqual(fp["c"], "c")
+        self.assertEqual(fp["g"], ["g1", "g2", "g3", "g4"])
+
+    def test_change_detection_separates_text_from_media(self):
+        old = sd.fingerprint({"title": "T"}, ["c", "g1"])
+        text = sd.fingerprint({"title": "T2"}, ["c", "g1"])
+        media = sd.fingerprint({"title": "T"}, ["c2", "g1"])
+        self.assertTrue(sd.text_changed(old, text))
+        self.assertFalse(sd.media_changed(old, text))
+        self.assertFalse(sd.text_changed(old, media))
+        self.assertTrue(sd.media_changed(old, media))
+
+    def test_current_ry_only(self):
+        rows = [{"id": 5, "current_rota_year_id": "2026-27"},
+                {"id": 4, "current_rota_year_id": "2025-26"},
+                {"id": 3, "current_rota_year_id": "2026-27"}]
+        self.assertEqual([r["id"] for r in sd.current_ry_only(rows, "2026-27")],
+                         [5, 3])
+
+    def test_prune_fingerprints_keeps_seen_and_caps(self):
+        fps = {str(i): {"h": str(i)} for i in range(10)}
+        kept = sd.prune_fingerprints(fps, keep={"1", "2", "9"}, cap=2)
+        self.assertEqual(sorted(kept), ["2", "9"])
+
+
 if __name__ == '__main__':
     unittest.main()

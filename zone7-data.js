@@ -569,9 +569,11 @@ const ZONE7_DB = {
     }
   },
 
-  /* Paged admin list: stale-while-revalidate. Cached pages render instantly;
-     a background refetch keeps them fresh. 12s timeout so a hung request
-     surfaces the retry UI instead of spinning forever. */
+  /* Paged admin list: stale-while-revalidate. Cached pages render instantly
+     (kept 30 min: writes bust it via zone7CacheBustClub, and a cached hit still
+     revalidates in the background), so revisiting a club's reports costs no
+     visible round trip. 12s timeout so a hung request surfaces the retry UI
+     instead of spinning forever. */
   async getProjectsPage(clubSlug, offset, limit){
     const key = "p_page_" + clubSlug + "_" + offset + "_" + limit;
     const cols = "id,club_slug,title,category,date,location,cover,updated,attendees,volunteer_hours,duration,jointly_with,host_status";
@@ -597,9 +599,14 @@ const ZONE7_DB = {
         return out;
       } finally { clearTimeout(timer); }
     };
-    const cached = zone7CacheGet(key, 120000);
+    const cached = zone7CacheGet(key, 1800000);
     if(cached){
-      fetchPage().catch(e => console.warn("page revalidate failed:", e));
+      this._pageRevalidated = this._pageRevalidated || {};
+      const now = Date.now();
+      if(now - (this._pageRevalidated[key] || 0) > 30000){
+        this._pageRevalidated[key] = now;
+        fetchPage().catch(e => console.warn("page revalidate failed:", e));
+      }
       return cached;
     }
     try{

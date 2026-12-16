@@ -25,6 +25,12 @@ What it does (read-only on the district side, writes only to Zone 7 Supabase):
    reason (network, DNS, upload). The watermark is held just below the lowest
    failed id, and rows already in Supabase are skipped, so the retry is cheap.
    Out-of-scope rows still advance the watermark (logged to stdout).
+8. Rechecks the **current Rota Year** for edits: every in-scope report of the
+   current RY is re-read and compared with a fingerprint (text hash + source
+   media urls) stored in `district-sync-state.json`. Unchanged reports are
+   skipped; edited text is updated in place; changed images are rehosted only
+   for what changed (same storage budget ladder). Past-year reports are not
+   rechecked automatically. `--no-recheck` skips this pass.
 
 ## Repair: import specific reports (gap from a failed run)
 

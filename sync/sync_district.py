@@ -6,10 +6,10 @@ ids newer than last_seen_id, then reuses the one-shot pipeline modules:
   zone7_filter -> fetch_details -> district_parse -> images_pipeline/
   import_images -> map_district_to_zone7 -> import_projects.
 
-Limitations (documented, not hidden):
-- New reports only. Edits to old reports don't resurface in the desc-by-id
-  list, so they are NOT picked up. Fix manually via admin panel.
-- District has no webhooks; run on a schedule (see SYNC-README.md).
+Edits: each run also rechecks every in-scope report of the CURRENT Rota Year
+(zone7_filter.RY) against fingerprints kept in the state file, so edited text
+or media is re-imported without re-uploading unchanged images. Past-year
+reports are not rechecked automatically; --ids still forces a specific report.
 
 Storage budget (added 2026-11-02 after the Free-plan 1 GB quota outage):
 media_log is a rolling 35-day ledger of uploaded bytes; image quality
@@ -18,6 +18,7 @@ budgets fill. A 402 from Supabase aborts the run WITHOUT advancing the
 watermark, so affected reports retry on the next run.
 """
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -31,7 +32,7 @@ import import_images
 import import_projects
 from map_district_to_zone7 import to_project
 from images_pipeline import storage_paths, shrink_jpeg
-from zone7_filter import keep_row_any_ry
+from zone7_filter import keep_row_any_ry, RY as CURRENT_RY
 
 STATE = 'district-sync-state.json'
 
@@ -55,6 +56,185 @@ MODE_DEGRADED = ((960, 0.62), (720, 0.55))
 # handful, so only the first N gallery images are rehosted. Override with
 # Z7_MAX_GALLERY when a report really needs the full set.
 MAX_GALLERY = int(os.environ.get('Z7_MAX_GALLERY', '4'))
+
+# --- edit recheck (CURRENT Rota Year only) ----------------------------------
+# New reports arrive through the id watermark; edits keep their id and would
+# otherwise never be seen again. Each run re-reads the detail page of every
+# in-scope report of the current Rota Year and compares a fingerprint with the
+# one stored in the state file, so unchanged reports cost no storage uploads.
+RECHECK_MAX = int(os.environ.get('Z7_RECHECK_MAX', '400'))
+RECHECK_STATE_CAP = 600
+RECHECK_DELAY_S = 0.8
+TEXT_FIELDS = ('title', 'category', 'date', 'location', 'summary', 'body',
+               'attendees', 'volunteer_hours', 'duration', 'jointly_with',
+               'host_status')
+
+
+def text_hash(project):
+    """Stable hash of a report's text fields (media and timestamps excluded)."""
+    payload = {k: project.get(k) for k in TEXT_FIELDS}
+    return hashlib.sha256(
+        json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()[:16]
+
+
+def fingerprint(project, urls):
+    """What an edited report would change: text hash + source media urls."""
+    urls = list(urls or [])
+    return {'h': text_hash(project),
+            'c': urls[0] if urls else '',
+            'g': gallery_urls(urls)}
+
+
+def text_changed(old, new):
+    return (old or {}).get('h') != new.get('h')
+
+
+def media_changed(old, new):
+    old = old or {}
+    return ((old.get('c') or '') != new.get('c')
+            or list(old.get('g') or []) != list(new.get('g') or []))
+
+
+def current_ry_only(rows, ry):
+    return [r for r in rows if r.get('current_rota_year_id') == ry]
+
+
+def prune_fingerprints(fps, keep, cap=RECHECK_STATE_CAP):
+    """Drop fingerprints for reports no longer rechecked; cap the rest."""
+    kept = {str(k): v for k, v in fps.items() if str(k) in keep}
+    if len(kept) > cap:
+        for k in sorted(kept, key=lambda x: int(x) if x.isdigit() else 0)[:-cap]:
+            del kept[k]
+    return kept
+
+
+def portal_rows_current_ry(pages=20):
+    """List rows for the current Rota Year (newest first; 2 empty pages stop)."""
+    out, misses, page = [], 0, 1
+    while page <= pages:
+        d = extract_zone7.call_page(page)
+        rows = d.get('data', []) or []
+        if not rows:
+            break
+        ry = current_ry_only(rows, CURRENT_RY)
+        out.extend(ry)
+        misses = 0 if ry else misses + 1
+        if misses >= 2:
+            break
+        page += 1
+        time.sleep(extract_zone7.DELAY_S)
+    return out
+
+
+def existing_project(pid):
+    rows = import_projects.rest(
+        'GET', f'/rest/v1/projects?select=id,title,category,date,location,summary,'
+               f'body,cover,gallery,attendees,volunteer_hours,duration,'
+               f'jointly_with,host_status&id=eq.{pid}&limit=1')
+    return rows[0] if rows else None
+
+
+def recheck_current_ry(state, opener, img_opener):
+    """Refresh current-Rota-Year reports edited on the district portal.
+
+    Only what actually changed is written: text columns always, media only when
+    the source urls changed (and the storage budget allows). Board/about fields
+    are never touched. Returns (checked, updated, failed).
+    """
+    fps = dict(state.get('fingerprints') or {})
+    try:
+        rows = portal_rows_current_ry()
+    except RuntimeError as e:
+        print(f'recheck aborted: {e}', flush=True)
+        return 0, 0, 0
+    if not rows:
+        print('recheck: no current-RY rows returned, fingerprints kept', flush=True)
+        return 0, 0, 0
+    seen = {str(r.get('id')) for r in rows}
+    checked = updated = failed = 0
+    print(f'recheck: {len(rows)} current-RY row(s) on the portal', flush=True)
+    for r in rows[:RECHECK_MAX]:
+        rid = r.get('id')
+        ok, slug, reason = keep_row_any_ry(r)
+        if not ok:
+            continue
+        try:
+            html = fetch_details.fetch(opener, rid)
+            if 'Report Profile' not in html:
+                print(f'{rid}: recheck: not a report page', flush=True)
+                failed += 1
+                continue
+            from district_parse import parse_report_detail
+            d = parse_report_detail(html, rid)
+            d['_slug'] = slug
+            d['_list'] = {k: r.get(k) for k in
+                          ('title', 'clubs', 'avenue', 'project_type',
+                           'start_date', 'end_date', 'current_rota_year_id')}
+            p = to_project(d, strict_ry=False)
+            urls = d.get('images') or []
+            new_fp = fingerprint(p, urls)
+            old_fp = fps.get(str(rid))
+            existing = existing_project(p['id'])
+            if existing is None:
+                continue  # not on our site yet; the new-id pass owns it
+            checked += 1
+            if old_fp is None:
+                if not text_changed(fingerprint(existing, []), new_fp):
+                    fps[str(rid)] = new_fp
+                    print(f'{rid}: recheck: unchanged (seeded)', flush=True)
+                    continue
+                old_fp = {'h': None, 'c': None, 'g': None}  # full refresh
+            want_text = text_changed(old_fp, new_fp)
+            want_media = media_changed(old_fp, new_fp)
+            if not want_text and not want_media:
+                fps[str(rid)] = new_fp
+                continue
+            cover = existing.get('cover') or ''
+            gallery = list(existing.get('gallery') or [])
+            mode = budget_mode(state)
+            if want_media and mode == 'none':
+                print(f'{rid}: recheck: media changed but storage budget '
+                      f'exhausted - text only', flush=True)
+                want_media = False
+            if want_media:
+                (cw, cq), (gw, gq) = (MODE_FULL if mode == 'full'
+                                      else MODE_DEGRADED)
+                cp, gp = storage_paths(rid, 1 + len(gallery_urls(urls)))
+                uploaded = 0
+                if urls and old_fp.get('c') != new_fp['c']:
+                    cdata = shrink_jpeg(
+                        import_images.download(img_opener, urls[0]),
+                        max_width=cw, quality=cq)
+                    cover = import_images.upload(cp, cdata)
+                    uploaded += len(cdata)
+                if mode != 'cover' and list(old_fp.get('g') or []) != new_fp['g']:
+                    gallery = []
+                    for pth, u in zip(gp, gallery_urls(urls)):
+                        gdata = shrink_jpeg(
+                            import_images.download(img_opener, u),
+                            max_width=gw, quality=gq)
+                        gallery.append(import_images.upload(pth, gdata))
+                        uploaded += len(gdata)
+                charge_bytes(state, uploaded)
+            p['cover'] = cover
+            p['gallery'] = gallery
+            p['updated'] = int(time.time() * 1000)
+            import_projects.upsert(p)
+            fps[str(rid)] = new_fp
+            updated += 1
+            kinds = '+'.join(x for x in (('text' if want_text else ''),
+                                        ('media' if want_media else '')) if x)
+            print(f'{rid}: recheck: updated {kinds or "metadata"} ({slug})',
+                  flush=True)
+        except Exception as e:  # noqa: BLE001 - one bad report never stops the run
+            failed += 1
+            print(f'{rid}: recheck FAIL {type(e).__name__} {str(e)[:120]}',
+                  flush=True)
+        time.sleep(RECHECK_DELAY_S)
+    state['fingerprints'] = prune_fingerprints(fps, seen)
+    print(f'recheck (RY {CURRENT_RY}): checked={checked} updated={updated} '
+          f'failed={failed}', flush=True)
+    return checked, updated, failed
 
 
 def gallery_urls(urls, cap=MAX_GALLERY):
@@ -117,6 +297,8 @@ def parse_args(argv=None):
     p.add_argument('--ids', default='',
                    help='comma-separated district report ids to (re)import '
                         'regardless of the watermark; watermark is left alone')
+    p.add_argument('--no-recheck', action='store_true',
+                   help='skip the current-Rota-Year edit recheck')
     return p.parse_args(argv)
 
 
@@ -194,6 +376,12 @@ def main(argv=None):
     print(f'new rows to process: {len(fresh)}', flush=True)
     if not fresh:
         state['last_run'] = datetime.now(timezone.utc).isoformat()
+        if not ids and not args.no_recheck:
+            try:
+                recheck_current_ry(state, fetch_details.make_opener(),
+                                   import_images.district_opener())
+            except Exception as e:  # noqa: BLE001 - never fail the run for this
+                print(f'recheck skipped: {type(e).__name__} {e}', flush=True)
         save_state(state)
         print('nothing new', flush=True)
         return
@@ -279,6 +467,11 @@ def main(argv=None):
             failed_ids.append(rid)
             print(f'{rid}: FAIL {type(e).__name__} {str(e)[:120]}', flush=True)
         time.sleep(1.5)
+    if not ids and not args.no_recheck:
+        try:
+            recheck_current_ry(state, opener, img_opener)
+        except Exception as e:  # noqa: BLE001 - never fail the run for this
+            print(f'recheck skipped: {type(e).__name__} {e}', flush=True)
     state['last_run'] = datetime.now(timezone.utc).isoformat()
     state['total_synced'] = state.get('total_synced', 0) + synced
     if ids:

@@ -1974,6 +1974,7 @@ function switchView(name){
       try{ await loadClubHome(); }catch(e){ console.warn("club home load failed:", e); }
     })();
   }
+  if(name === "projects-list") renderProjectList();
   if(window.innerWidth <= 900){ window.scrollTo(0, 0); }
 }
 /* District Overview iframe: same-origin embed with content far taller than
@@ -3509,6 +3510,19 @@ document.getElementById("projPrev").addEventListener("click", () => {
 document.getElementById("projNext").addEventListener("click", () => {
   projPage++; renderProjectList();
 });
+
+/* Warm the Reports page before the click (hover / keyboard focus / touch on
+   its nav entry, desktop sidebar or mobile sheet), so the one unavoidable
+   round trip starts early. Throttled to once per 30 s. */
+let _projPrefetchAt = 0;
+function projPrefetch(){
+  if(!currentClub || Date.now() - _projPrefetchAt < 30000) return;
+  _projPrefetchAt = Date.now();
+  ZONE7_DB.getProjectsPage(currentClub, projPage * projPageSize, projPageSize).catch(() => {});
+}
+const projNavHit = (e) => e.target && e.target.closest && e.target.closest('[data-view="projects-list"]');
+document.addEventListener("pointerover", (e) => { if(projNavHit(e)) projPrefetch(); }, { passive: true });
+document.addEventListener("focusin", (e) => { if(projNavHit(e)) projPrefetch(); });
 
 function resetForm(){
   editingId = null;
