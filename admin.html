@@ -12,7 +12,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://pdlolyghlgztjrpxwytl.supabase.co" crossorigin>
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
   :root{
     --ink:#1B1836; --magenta:#E11A6E; --magenta-deep:#A80F52; --gold:#F2A900;
@@ -1937,7 +1936,6 @@
 
 <div class="toast" id="toast"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script src="zone7-data.js"></script>
 <script>
 const clubSelect = document.getElementById("clubSelect");
@@ -1950,6 +1948,27 @@ Object.keys(CLUB_DIRECTORY).forEach(slug => {
 let currentClub = ZONE7_DB.currentClub();
 let galleryImages = [];
 let editingId = null;
+
+/* Heavy third-party scripts load on demand. The page used to block on
+   chart.js (~64 KB) and jsPDF (~93 KB) before anything rendered, although the
+   analytics chart is one small bar chart and the PDFs are only built when an
+   export button is pressed. */
+const CHART_SRC = "https://cdn.jsdelivr.net/npm/chart.js";
+const JSPDF_SRC = "https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+const _lazyScripts = {};
+function loadScriptOnce(src){
+  if(_lazyScripts[src]) return _lazyScripts[src];
+  _lazyScripts[src] = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onload = () => resolve();
+    s.onerror = () => { delete _lazyScripts[src]; reject(new Error("Failed to load " + src)); };
+    document.head.appendChild(s);
+  });
+  return _lazyScripts[src];
+}
+function ensureChart(){ return window.Chart ? Promise.resolve() : loadScriptOnce(CHART_SRC); }
+function ensureJsPDF(){ return (window.jspdf && window.jspdf.jsPDF) ? Promise.resolve() : loadScriptOnce(JSPDF_SRC); }
 
 function showToast(msg){
   const t = document.getElementById("toast");
@@ -2207,7 +2226,7 @@ function renderBoardList(){
   const list = document.getElementById("boardList");
   list.innerHTML = cpBoard.length ? cpBoard.map((m,i) => `
     <div class="proj-item" style="cursor:default;">
-      <img src="${m.photo?zone7MediaPath(m.photo):''}" style="${m.photo?'':'display:none;'}">
+      <img src="${m.photo?zone7MediaPath(m.photo):''}" loading="lazy" decoding="async" style="${m.photo?'':'display:none;'}">
       <div class="img-upload" data-i="${i}" style="margin:0; padding:8px 10px; ${m.photo?'display:none;':''}"><span style="font-size:0.75rem;">+ Photo</span></div>
       <div class="info" style="flex:1;">
         <input type="text" value="${zone7Esc(m.name||'')}" placeholder="Name" data-i="${i}" data-f="name" style="margin-bottom:6px;">
@@ -3044,10 +3063,20 @@ function anRenderYear(){
   document.getElementById("anTrendTitle").textContent = `Monthly rhythm · ${label}`;
   const wrap = document.getElementById("anTrendWrap"), empty = document.getElementById("anTrendEmpty");
   if(_trendChart){ _trendChart.destroy(); _trendChart = null; }
-  if(typeof Chart === "undefined" || !rows.length){
+  if(!rows.length){
     wrap.style.display = "none";
     empty.hidden = false;
-    empty.textContent = rows.length ? "Charts couldn't load right now — the numbers above and below are unaffected." : `No projects recorded in ${label} yet.`;
+    empty.textContent = `No projects recorded in ${label} yet.`;
+  } else if(typeof Chart === "undefined"){
+    wrap.style.display = "none";
+    empty.hidden = false;
+    empty.textContent = "Loading chart…";
+    ensureChart().then(() => {
+      const v = document.getElementById("view-analytics");
+      if(v && v.classList.contains("active")) anRenderYear();
+    }).catch(() => {
+      empty.textContent = "Charts couldn't load right now — the numbers above and below are unaffected.";
+    });
   } else {
     wrap.style.display = "";
     empty.hidden = true;
@@ -4465,9 +4494,10 @@ document.getElementById("mmSaveBtn").addEventListener("click", async () => {
   }
 });
 
-document.getElementById("mmPdfBtn").addEventListener("click", () => {
+document.getElementById("mmPdfBtn").addEventListener("click", async () => {
   const m = collectMM();
   const clubName = CLUB_DIRECTORY[currentClub].name.toUpperCase();
+  try { await ensureJsPDF(); } catch { showToast("PDF library couldn't load, check your connection."); return; }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF();
   const W = 182; let y = 16;
@@ -4643,6 +4673,7 @@ document.getElementById("txCsvBtn").addEventListener("click", async () => {
 });
 document.getElementById("txPdfBtn").addEventListener("click", async () => {
   const tx = await ZONE7_DB.getTransactions(currentClub);
+  try { await ensureJsPDF(); } catch { showToast("PDF library couldn't load, check your connection."); return; }
   const { jsPDF } = window.jspdf; const doc = new jsPDF(); let y = 18;
   doc.setFontSize(13); doc.setFont(undefined,"bold");
   doc.text(`${CLUB_DIRECTORY[currentClub].name}, Financial Ledger`,14,y); y+=8;

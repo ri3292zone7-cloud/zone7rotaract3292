@@ -109,11 +109,12 @@
 
   // First real interaction with the page: quietly fetch both stacks in the background.
   var kicked = false;
+  function chatWanted() { return !!document.getElementById("navRotaGpt"); }
   function kick() {
     if (kicked) return;
     kicked = true;
     inject(SEARCH, "search");
-    inject(CHAT, "chat");
+    if (chatWanted()) inject(CHAT, "chat");
   }
   ["pointerdown", "touchstart", "wheel", "keydown", "scroll"].forEach(function (ev) {
     window.addEventListener(ev, kick, { once: true, passive: true, capture: true });
@@ -128,7 +129,7 @@
   });
 
   // Background preload once the main thread is idle (~1.5 s cap) for passive readers.
-  function idleLoad() { inject(SEARCH, "search"); inject(CHAT, "chat"); }
+  function idleLoad() { inject(SEARCH, "search"); if (chatWanted()) inject(CHAT, "chat"); }
   if ("requestIdleCallback" in window) window.requestIdleCallback(idleLoad, { timeout: 1500 });
   else setTimeout(idleLoad, 1500);
 })();
