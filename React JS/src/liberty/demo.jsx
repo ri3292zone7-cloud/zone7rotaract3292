@@ -92,16 +92,14 @@ function coverFor(project) {
   return local || project.cover || project.img;
 }
 
-/* "On the cover" rotates through this Rotary year's zonal-meeting group
-   photos only — led by the 2nd Zonal Meeting at Liberty College itself.
-   Images are committed copies in media/liberty/zonal (plus the PS Meet group
-   already in ry2627); the project grid keeps each report's own cover. */
+/* "On the cover" rotates through Liberty College's own project group photos
+   (newest first) from media/liberty/ry2627. Zonal-meeting and PS Meet group
+   shots belong to the homepage hero, not this club cover. */
 const COVER_SLIDES = [
-  { src: '/media/liberty/zonal/zonal-meeting-2.jpg', title: '2nd Zonal Meeting', date: '2026-09-05' },
-  { src: '/media/liberty/zonal/zonal-meeting-1.jpg', title: '1st Zonal Meeting', date: '2026-08-08' },
-  { src: '/media/liberty/zonal/zonal-meeting-3.jpg', title: '3rd Zonal Meeting', date: '2026-10-03' },
-  { src: '/media/liberty/ry2627/62406-group.jpg', title: '1st PS Meet, Pokhara', date: '2026-11-28' },
-  { src: '/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg', title: '1st PS Meet, Pokhara', date: '2026-11-28' }
+  { src: '/media/liberty/ry2627/62406-group.jpg', title: 'Twinship Renewal with RAC Central Lumbini', date: '2026-11-28' },
+  { src: '/media/liberty/ry2627/62405.jpg', title: 'R-Tihar', date: '2026-11-06' },
+  { src: '/media/liberty/ry2627/62396.jpg', title: 'Dhading Flood Relief', date: '2026-09-03' },
+  { src: '/media/liberty/ry2627/62399.jpg', title: '15th Club Installation', date: '2026-08-15' }
 ];
 
 /* ------------------------------------------------------------- shared ------ */
