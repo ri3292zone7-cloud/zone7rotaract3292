@@ -56,14 +56,24 @@ Runs nightly right after the project sync (own workflow step,
 (verified live 2026-12-14): roster `GET /software/api/clubsList`, each
 club's profile page `/software/clubs/{id}` (vision + goals timeline),
 and `GET /software/api/membersList?query[ZoneID]=7` (designations +
-portraits). Merge is **fill-missing-only**: anything a club already has
-on the website (about, vision, goals, board names/roles/photos) is
-never overwritten; the portal fills blanks, creates rows for clubs
-with none, and fills a missing board photo by normalized-name match.
+portraits). **Vision/goals** merge is **fill-missing-only**: a club's own
+website text (about, vision, goals) is never overwritten; the portal fills
+blanks and creates rows for clubs with none. The **board** is different
+(policy agreed 2026-12-17): it is *derived nightly from the portal roster*
+(`derive_board`) — Active members with a real designation become officers
+(plain designations and honorary posts — Past President, Club Advisor,
+Charter Member — excluded), portal names/roles/photos win, and a new
+president on the portal reaches the site with no manual edits. Entries for
+people *not* on the portal roster (manual extras added in Club Admin) are
+kept; an empty fetch or zero officers leaves the board untouched, so a
+portal outage can never blank it. The same run also regenerates
+`data/members-zone7.json` (privacy-safe fields only — name, club, role,
+photo, joined/year; storage photos only, never portal URLs or private
+fields), which the workflow commits back with the watermark.
 Portal-hosted photos are rehosted into Supabase storage
-(`project-images/board/…`) because the portal serves them with a
-same-site CORP header that browsers block cross-site — use
-`python3 sync_clubs.py --rehost-only` to repair photo URLs without a
+(`project-images/members/…`, reused by board officers) because the portal
+serves them with a same-site CORP header that browsers block cross-site —
+use `python3 sync_clubs.py --rehost-only` to repair photo URLs without a
 portal login (images are public GETs server-side). Merge rules are
 unit-tested in `test_sync_clubs.py`. Note: local api-anything sessions
 expire within hours; GitHub Actions re-logs-in with env credentials
