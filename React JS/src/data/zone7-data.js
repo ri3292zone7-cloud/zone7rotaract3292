@@ -369,7 +369,8 @@ async function zone7UploadImage(file, folder = "misc", maxWidth = 960, quality =
     headers: {
       "apikey": SUPABASE_ANON_KEY,
       "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-      "Content-Type": "image/jpeg"
+      "Content-Type": "image/jpeg",
+      "cache-control": "max-age=31536000"
     },
     body: blob
   });
@@ -858,7 +859,8 @@ const ZONE7_DB = {
       headers: {
         "apikey": SUPABASE_ANON_KEY,
         "Authorization": `Bearer ${SUPABASE_ANON_KEY}`,
-        "Content-Type": file.type || "application/octet-stream"
+        "Content-Type": file.type || "application/octet-stream",
+        "cache-control": "max-age=31536000"
       },
       body: blob
     });

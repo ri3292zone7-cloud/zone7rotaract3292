@@ -34,6 +34,7 @@ def upload(path, jpeg_bytes):
         headers={'apikey': SUPABASE_KEY,
                  'Authorization': 'Bearer ' + SUPABASE_KEY,
                  'Content-Type': 'image/jpeg',
+                 'cache-control': 'max-age=31536000',
                  'x-upsert': 'true'})
     with urllib.request.urlopen(req, timeout=60) as r:
         r.read()
