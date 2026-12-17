@@ -4741,67 +4741,121 @@ document.getElementById("mmSaveBtn").addEventListener("click", async () => {
   }
 });
 
+/* Load a club logo as a white-backed JPEG data URL for the PDF letterhead. */
+function mmLogoDataUrl(src){
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => {
+      try{
+        const c = document.createElement("canvas");
+        c.width = img.naturalWidth; c.height = img.naturalHeight;
+        const g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height);
+        g.drawImage(img, 0, 0);
+        resolve({ url: c.toDataURL("image/jpeg", 0.92), w: img.naturalWidth, h: img.naturalHeight });
+      }catch(e){ reject(e); }
+    };
+    img.onerror = reject;
+    img.src = src;
+  });
+}
+
 document.getElementById("mmPdfBtn").addEventListener("click", async () => {
   const m = collectMM();
-  const clubName = CLUB_DIRECTORY[currentClub].name.toUpperCase();
+  const club = CLUB_DIRECTORY[currentClub] || { name: currentClub };
+  const clubShort = (club.name || currentClub).replace(/^Rotaract Club of /i, "");
   try { await ensureJsPDF(); } catch { showToast("PDF library couldn't load, check your connection."); return; }
+  let logo = null;
+  try { logo = await mmLogoDataUrl(club.logo); } catch(e){ /* letterhead without logo still works */ }
   const { jsPDF } = window.jspdf;
-  const doc = new jsPDF();
-  const W = 182; let y = 16;
+  const doc = new jsPDF({ unit: "mm", format: "a4" });
+  const PW = 210, PH = 297, M = 16, W = PW - 2*M;
+  const INK = [28, 25, 48], BODY = [55, 52, 72], MUTED = [120, 116, 134],
+        LINE = [208, 204, 218], ACCENT = [164, 22, 76], SHADE = [247, 245, 249];
+  let y = M + 2;
 
-  function h(t,s=11){ if(y>278){doc.addPage();y=16;} doc.setFontSize(s); doc.setFont(undefined,"bold"); doc.text(t,14,y); y+=s*0.65; }
-  function p(t,s=9.7,bold=false){ if(!t) return; doc.setFontSize(s); doc.setFont(undefined,bold?"bold":"normal");
-    doc.splitTextToSize(t,W).forEach(l=>{ if(y>280){doc.addPage();y=16;} doc.text(l,14,y); y+=s*0.55; }); y+=2; }
-  function letterList(items){
-    items.forEach((it,i)=>{
-      doc.setFontSize(9.7); doc.setFont(undefined,"normal");
-      const letter = String.fromCharCode(97+i) + ". ";
-      const lines = doc.splitTextToSize(letter+it, W-4);
-      lines.forEach((l,li)=>{ if(y>280){doc.addPage();y=16;} doc.text(l, li===0?14:19, y); y+=5.3; });
-    });
-    y+=1.5;
+  /* jsPDF's core fonts are WinAnsi: strip emoji / exotic glyphs so pasted
+     text never turns into garbage characters. */
+  const CP1252 = "€‚ƒ„…†‡ˆ‰Š‹ŒŽ‘’“”•–—˜™š›œžŸ";
+  const clean = s => Array.from(String(s ?? "")).map(ch => {
+    const c = ch.codePointAt(0);
+    if (ch === "\t") return " ";
+    if ((c >= 0x20 && c <= 0xFF) || CP1252.includes(ch)) return ch;
+    return "";
+  }).join("");
+  const ensure = need => { if (y + need > PH - 20){ doc.addPage(); y = 20; } };
+
+  /* Section heading: accent bar + bold title. */
+  function heading(t){
+    ensure(16); y += 3.5;
+    doc.setFillColor(...ACCENT); doc.rect(M, y - 3.1, 1.3, 4.1, "F");
+    doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(...INK);
+    doc.text(clean(t), M + 4, y + 0.2);
+    y += 6.4;
+    doc.setTextColor(...BODY);
   }
-  function bulletList(items, sym="\u2794"){
-    items.forEach(it=>{
-      const lines = doc.splitTextToSize(sym+" "+it, W-4);
-      lines.forEach((l,li)=>{ if(y>280){doc.addPage();y=16;} doc.text(l, li===0?14:19, y); y+=5.3; });
+  function para(t, indent = 0, opts = {}){
+    if(!t) return;
+    const { size = 9.3, bold = false } = opts;
+    doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size);
+    doc.setTextColor(...(bold ? INK : BODY));
+    doc.splitTextToSize(clean(t), W - indent).forEach(ln => {
+      ensure(5); doc.text(ln, M + indent, y); y += 4.5;
     });
-    y+=1.5;
+    y += 1.4;
+    doc.setTextColor(...BODY);
   }
-  function numList(items){
-    items.forEach((it,i)=>{
-      const lines = doc.splitTextToSize((i+1)+". "+it, W-4);
-      lines.forEach((l,li)=>{ if(y>280){doc.addPage();y=16;} doc.text(l, li===0?14:19, y); y+=5.3; });
+  /* Hanging-indent list: marker on the first line, wrapped lines aligned. */
+  function hang(items, marker, indent = 2){
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9.3);
+    items.forEach((it, i) => {
+      doc.splitTextToSize(clean(it), W - indent - 6.5).forEach((ln, li) => {
+        ensure(5);
+        if (li === 0) doc.text(marker(i), M + indent, y);
+        doc.text(ln, M + indent + 6.5, y);
+        y += 4.5;
+      });
     });
-    y+=1.5;
-  }
-  function label(k,v){
-    if(!v) return;
-    if(y>278){doc.addPage();y=16;}
-    doc.setFontSize(9.7); doc.setFont(undefined,"bold"); doc.text(k,20,y);
-    doc.setFont(undefined,"normal");
-    const lines = doc.splitTextToSize(v,140);
-    doc.text(lines,55,y); y += Math.max(5.3,lines.length*5.3);
+    y += 1.4;
   }
 
-  // ---- Letterhead ----
-  doc.setFontSize(10); doc.setFont(undefined,"bolditalic");
-  doc.text(m.motto ? `"${m.motto}"` : "", 105, y, {align:"center"}); y += 5.5;
-  doc.setFontSize(12.5); doc.setFont(undefined,"bold");
-  doc.text("ROTARACT CLUB OF " + clubName.replace(/^ROTARACT CLUB OF /i,""), 105, y, {align:"center"}); y += 6.5;
-  doc.setFontSize(9.5); doc.setFont(undefined,"normal");
-  if(m.sponsor){ doc.text("Sponsored by: "+m.sponsor, 105, y, {align:"center"}); y+=5; }
-  if(m.chartered){ doc.text("Chartered on "+m.chartered, 105, y, {align:"center"}); y+=5; }
-  doc.text("RI District: "+(m.district||"3292 Nepal and Bhutan"), 105, y, {align:"center"}); y+=6;
-  doc.setLineWidth(0.6); doc.line(14,y,196,y); y+=9;
+  // ---- Club letterhead: logo, club identity, double rule ----
+  if (logo){
+    let lh = 14, lw = lh * (logo.w / logo.h);
+    if (lw > 40){ lw = 40; lh = lw * (logo.h / logo.w); }
+    doc.addImage(logo.url, "JPEG", (PW - lw)/2, y, lw, lh);
+    y += lh + 2.8;
+  }
+  doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(...INK);
+  doc.text(clean(club.name.toUpperCase()), PW/2, y + 2.4, { align: "center" });
+  y += 6.8;
+  if (m.motto){
+    doc.setFont("helvetica", "italic"); doc.setFontSize(9.2); doc.setTextColor(...MUTED);
+    doc.text(clean(`"${m.motto}"`), PW/2, y, { align: "center" }); y += 4.8;
+  }
+  doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(...MUTED);
+  doc.text(clean([
+    m.sponsor ? `Sponsored by ${m.sponsor}` : "",
+    m.chartered ? `Chartered ${m.chartered}` : "",
+    `RI District ${m.district || "3292 Nepal and Bhutan"}`
+  ].filter(Boolean).join("   ·   ")), PW/2, y, { align: "center" });
+  y += 3.4;
+  doc.setDrawColor(...ACCENT); doc.setLineWidth(0.9); doc.line(M, y, PW - M, y);
+  doc.setDrawColor(...INK); doc.setLineWidth(0.25); doc.line(M, y + 1.5, PW - M, y + 1.5);
+  y += 8.5;
 
-  // ---- Header table (same shape as a submitted minutes sheet) ----
+  // ---- Meeting details table ----
   const nn = v => Number(v) || 0;
-  const total = nn(m.aGen)+nn(m.aVisRac)+nn(m.aVisRot);
+  const total = nn(m.aGen) + nn(m.aVisRac) + nn(m.aVisRot);
+  const fmtDate = d => {
+    const dt = new Date((d || "") + "T00:00:00");
+    return isNaN(dt) ? (d || "-") : dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  };
+  const labelW = 42, pad = 2.5;
   [
     ["Meeting", m.title || "-"],
-    ["Date", (m.date||"-") + (m.day ? " ("+m.day+")" : "")],
-    ["Time", (m.start||"-") + " to " + (m.end||"-")],
+    ["Date", fmtDate(m.date) + (m.day ? ` (${m.day})` : "")],
+    ["Time", `${m.start || "-"} to ${m.end || "-"}`],
     ["Venue", m.venue || "-"],
     ["Members Present", String(nn(m.aGen))],
     ["Visiting Rotaractors", String(nn(m.aVisRac))],
@@ -4810,73 +4864,108 @@ document.getElementById("mmPdfBtn").addEventListener("click", async () => {
     ["Sunshine Collected", m.sTotal || "-"],
     ["Late Fines", m.lateFines || "-"],
     ["Apologies", m.apologies || "-"]
-  ].forEach(([k,v]) => {
-    const lines = doc.splitTextToSize(String(v), 120);
-    const rh = Math.max(6.2, lines.length*4.6 + 1.4);
-    if(y + rh > 280){ doc.addPage(); y = 20; }
-    doc.setLineWidth(0.2); doc.rect(14, y, 182, rh);
-    doc.setFontSize(9.7); doc.setFont(undefined,"bold"); doc.text(k, 17, y+4.4);
-    doc.setFont(undefined,"normal"); doc.text(lines, 62, y+4.4);
+  ].forEach(([k, v]) => {
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
+    const lines = doc.splitTextToSize(clean(v), W - labelW - pad*2);
+    const rh = Math.max(6.6, lines.length * 4.3 + 2.6);
+    ensure(rh + 2);
+    doc.setFillColor(...SHADE); doc.rect(M, y, labelW, rh, "F");
+    doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.rect(M, y, W, rh);
+    doc.line(M + labelW, y, M + labelW, y + rh);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(...INK);
+    doc.text(clean(k), M + pad, y + 4.4);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BODY);
+    doc.text(lines, M + labelW + pad, y + 4.4);
     y += rh;
   });
   y += 5;
 
-  label("Meeting called by", m.chair || "the President");
-  y += 2;
-  if(m.open.length) letterList(m.open);
+  doc.setFont("helvetica", "bold"); doc.setFontSize(9.3); doc.setTextColor(...INK);
+  doc.text("Meeting called by:", M, y);
+  doc.setFont("helvetica", "normal"); doc.setTextColor(...BODY);
+  doc.text(clean(m.chair || "the President"), M + 31, y);
+  y += 6.5;
 
-  if(m.agenda.length){ h("Agenda:"); numList(m.agenda); }
-  if(m.prevApproval){ h("Previous meeting minutes approval:"); p(m.prevApproval); }
+  if (m.open.length) hang(m.open, i => String.fromCharCode(97 + i) + ".");
 
-  if(m.disc.length){
-    h("Discussions and Decisions:");
-    m.disc.forEach((d,i)=>{ p((i+1)+". "+(d.t||""), 9.7, true); p(d.d||""); });
+  if (m.agenda.length){ heading("Agenda"); hang(m.agenda, i => (i + 1) + "."); }
+  if (m.prevApproval){ heading("Previous meeting minutes approval"); para(m.prevApproval); }
+
+  if (m.disc.length){
+    heading("Discussions and Decisions");
+    m.disc.forEach((d, i) => {
+      para(`${i + 1}. ${d.t || "Discussion"}`, 0, { bold: true });
+      para(d.d || "", 5);
+    });
   }
-  if(m.conclusion){ h("Conclusion:"); p(m.conclusion); }
+  if (m.conclusion){ heading("Conclusion"); para(m.conclusion); }
 
   // ---- Optional extras: printed only when they were filled ----
-  if(m.happy.length){ h("Happy moments sharing:"); bulletList(m.happy); }
-  if(m.remarks.length){
-    h("Remarks:");
-    m.remarks.forEach(r=>{ p(r.who||"", 9.7, true); p(r.text||""); });
+  if (m.happy.length){ heading("Happy moments sharing"); hang(m.happy, () => "•"); }
+  if (m.remarks.length){
+    heading("Remarks");
+    m.remarks.forEach(r => { para(r.who || "", 0, { bold: true }); para(r.text || "", 4); });
   }
-  if(m.info.length){ h("Information Sharing:"); bulletList(m.info, "\u2756"); }
-  if(m.thanks){ h("Vote of thanks:"); p(m.thanks); }
-  if(m.saa){ h("Sergeant-at-arms announcement:"); p(m.saa); }
-  if(m.next){ h("Secretary announcement:"); p(m.next); }
-  p(`The meeting was formally adjourned at ${m.adjourn||"-"}.`);
+  if (m.info.length){ heading("Information Sharing"); hang(m.info, () => "•"); }
+  if (m.thanks){ heading("Vote of thanks"); para(m.thanks); }
+  if (m.saa){ heading("Sergeant-at-arms announcement"); para(m.saa); }
+  if (m.next){ heading("Secretary announcement"); para(m.next); }
+  para(`The meeting was formally adjourned at ${m.adjourn || "-"}.`);
 
   // ---- Attendance sheet (Name | Position) ----
   const sheet = mmLinesToArr(m.sheet);
-  if(sheet.length){
-    y += 4;
-    h("Attendance Sheet:");
-    const colX = 100;
-    const sheetRow = (a, b, bold) => {
-      doc.setFontSize(9); doc.setFont(undefined, bold ? "bold" : "normal");
-      const aL = doc.splitTextToSize(String(a||""), 78);
-      const bL = doc.splitTextToSize(String(b||""), 86);
-      const rh = Math.max(6.2, Math.max(aL.length, bL.length) * 4.4 + 1.8);
-      if(y + rh > 280){ doc.addPage(); y = 20; }
-      doc.setLineWidth(0.2); doc.rect(14, y, 182, rh); doc.line(colX, y, colX, y + rh);
-      doc.text(aL, 17, y + 4.2); doc.text(bL, colX + 3, y + 4.2);
+  if (sheet.length){
+    heading("Attendance Sheet");
+    const nameW = 62;
+    const row = (a, b, head) => {
+      doc.setFont("helvetica", head ? "bold" : "normal"); doc.setFontSize(8.8);
+      const aL = doc.splitTextToSize(clean(a), nameW - pad*2);
+      const bL = doc.splitTextToSize(clean(b), W - nameW - pad*2);
+      const rh = Math.max(6.4, Math.max(aL.length, bL.length) * 4.2 + 2.4);
+      ensure(rh + 2);
+      if (head){ doc.setFillColor(...SHADE); doc.rect(M, y, W, rh, "F"); }
+      doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.rect(M, y, W, rh);
+      doc.line(M + nameW, y, M + nameW, y + rh);
+      doc.setTextColor(...(head ? INK : BODY));
+      doc.text(aL, M + pad, y + 4.3);
+      doc.text(bL, M + nameW + pad, y + 4.3);
       y += rh;
     };
-    sheetRow("Name", "Position", true);
+    row("Name", "Position", true);
     sheet.forEach(line => {
       const cut = line.indexOf(" - ");
-      sheetRow(cut < 0 ? line : line.slice(0, cut), cut < 0 ? "" : line.slice(cut + 3));
+      row(cut < 0 ? line : line.slice(0, cut), cut < 0 ? "" : line.slice(cut + 3));
     });
+    y += 4;
   }
 
   // ---- Prepared by / Approved by ----
-  y+=16; if(y>250){doc.addPage(); y=30;}
-  doc.setFont(undefined,"normal"); doc.setFontSize(9.5);
-  doc.text("_____________________",20,y); doc.text("_____________________",120,y); y+=6;
-  doc.setFont(undefined,"bold");
-  doc.text(m.secretary||"Secretary",20,y); doc.text(m.chair||"President",120,y); y+=5;
-  doc.setFont(undefined,"normal");
-  doc.text("Secretary, RY "+(m.ry||""),20,y); doc.text("President, RY "+(m.ry||""),120,y);
+  ensure(34);
+  y += 10;
+  const colW = W / 2;
+  [["Prepared by", m.secretary || "Secretary", "Secretary"],
+   ["Approved by", m.chair || "President", "President"]].forEach(([lab, name, role], i) => {
+    const x = M + i * colW;
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...MUTED);
+    doc.text(lab, x, y);
+    doc.setDrawColor(...INK); doc.setLineWidth(0.3); doc.line(x, y + 2.5, x + colW - 18, y + 2.5);
+    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...INK);
+    doc.text(clean(name), x, y + 7.5);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(...MUTED);
+    doc.text(clean(`${role}, RY ${m.ry || ""}`), x, y + 11.8);
+    doc.text(clean(`RAC ${clubShort}`), x, y + 15.8);
+  });
+
+  // ---- Footer on every page ----
+  const pages = doc.internal.getNumberOfPages();
+  for (let i = 1; i <= pages; i++){
+    doc.setPage(i);
+    doc.setDrawColor(...LINE); doc.setLineWidth(0.2);
+    doc.line(M, PH - 13, PW - M, PH - 13);
+    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(...MUTED);
+    doc.text(clean(`${club.name} · Meeting Minutes`), M, PH - 8.5);
+    doc.text(`Page ${i} of ${pages}`, PW - M, PH - 8.5, { align: "right" });
+  }
 
   doc.save(`${currentClub}-minutes-${m.date||'draft'}.pdf`);
 });
