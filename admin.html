@@ -1303,7 +1303,7 @@
 
     <div class="view" id="view-minutes">
     <div class="panel">
-      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(fill top to bottom, then download the PDF) &middot; <button type="button" class="mm-inline-link" id="mmExampleBtn">See a filled example</button></span></h3>
+      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(fill top to bottom, then download the PDF) &middot; <button type="button" class="mm-inline-link" id="mmExampleBtn">Preview sample minutes (PDF)</button></span></h3>
 
       <div class="mm-sec mm-flat" data-mmsec data-mmflat>
         <div class="mm-sec-head"><span>1 &middot; Meeting</span><span class="mm-sub">title, when, where, who</span></div>
@@ -4710,11 +4710,24 @@ const MM_EXAMPLE = {
   next:"Meeting #683 will be held on 26 December 2026, 12:00, at the same venue.",
   adjourn:"13:30"
 };
-document.getElementById("mmExampleBtn").addEventListener("click", () => {
-  const letterhead = { sponsor:mmSponsor.value, chartered:mmChartered.value,
-    district:mmDistrict.value, motto:mmMotto.value, ry:mmRY.value };
-  fillMM(null, { ...MM_EXAMPLE, ...letterhead });
-  showToast("Example loaded — clear the form to start your own");
+document.getElementById("mmExampleBtn").addEventListener("click", async () => {
+  // Open the tab synchronously: the awaits below would lose the click gesture
+  // and the browser would block the pop-up.
+  const win = window.open("", "_blank");
+  const m = { ...MM_EXAMPLE,
+    sponsor:mmSponsor.value || (CLUB_LETTERHEAD[currentClub] || {}).sponsor || "",
+    chartered:mmChartered.value || (CLUB_LETTERHEAD[currentClub] || {}).chartered || "",
+    district:mmDistrict.value || "3292 Nepal and Bhutan",
+    motto:mmMotto.value, ry:mmRY.value || "2026-27" };
+  try {
+    const doc = await buildMinutesPdf(m);
+    if (win) win.location.href = doc.output("bloburl");
+    else showToast("Allow pop-ups to preview the sample minutes.");
+  } catch(e){
+    console.error(e);
+    if (win) win.close();
+    showToast("PDF library couldn't load, check your connection.");
+  }
 });
 
 document.getElementById("mmClearBtn").addEventListener("click", () => {
@@ -4760,19 +4773,17 @@ function mmLogoDataUrl(src){
   });
 }
 
-document.getElementById("mmPdfBtn").addEventListener("click", async () => {
-  const m = collectMM();
+/* Build the minutes PDF: Times New Roman, APA-style black-and-white layout. */
+async function buildMinutesPdf(m){
   const club = CLUB_DIRECTORY[currentClub] || { name: currentClub };
   const clubShort = (club.name || currentClub).replace(/^Rotaract Club of /i, "");
-  try { await ensureJsPDF(); } catch { showToast("PDF library couldn't load, check your connection."); return; }
+  await ensureJsPDF();
   let logo = null;
   try { logo = await mmLogoDataUrl(club.logo); } catch(e){ /* letterhead without logo still works */ }
   const { jsPDF } = window.jspdf;
   const doc = new jsPDF({ unit: "mm", format: "a4" });
-  const PW = 210, PH = 297, M = 16, W = PW - 2*M;
-  const INK = [28, 25, 48], BODY = [55, 52, 72], MUTED = [120, 116, 134],
-        LINE = [208, 204, 218], ACCENT = [164, 22, 76], SHADE = [247, 245, 249];
-  let y = M + 2;
+  const PW = 210, PH = 297, M = 24, W = PW - 2*M;
+  let y = M;
 
   /* jsPDF's core fonts are WinAnsi: strip emoji / exotic glyphs so pasted
      text never turns into garbage characters. */
@@ -4783,75 +4794,73 @@ document.getElementById("mmPdfBtn").addEventListener("click", async () => {
     if ((c >= 0x20 && c <= 0xFF) || CP1252.includes(ch)) return ch;
     return "";
   }).join("");
-  const ensure = need => { if (y + need > PH - 20){ doc.addPage(); y = 20; } };
+  const ensure = need => { if (y + need > PH - 22){ doc.addPage(); y = M; } };
+  const font = (style, size) => { doc.setFont("times", style); doc.setFontSize(size); };
 
-  /* Section heading: accent bar + bold title. */
+  /* APA-style heading: bold, left aligned, title case. */
   function heading(t){
-    ensure(16); y += 3.5;
-    doc.setFillColor(...ACCENT); doc.rect(M, y - 3.1, 1.3, 4.1, "F");
-    doc.setFont("helvetica", "bold"); doc.setFontSize(10.2); doc.setTextColor(...INK);
-    doc.text(clean(t), M + 4, y + 0.2);
-    y += 6.4;
-    doc.setTextColor(...BODY);
+    ensure(14); y += 3.5;
+    font("bold", 11.5); doc.setTextColor(0);
+    doc.text(clean(t), M, y);
+    y += 6;
   }
   function para(t, indent = 0, opts = {}){
     if(!t) return;
-    const { size = 9.3, bold = false } = opts;
-    doc.setFont("helvetica", bold ? "bold" : "normal"); doc.setFontSize(size);
-    doc.setTextColor(...(bold ? INK : BODY));
+    const { size = 10.5, bold = false, italic = false } = opts;
+    font(bold ? "bold" : italic ? "italic" : "normal", size);
+    doc.setTextColor(0);
     doc.splitTextToSize(clean(t), W - indent).forEach(ln => {
-      ensure(5); doc.text(ln, M + indent, y); y += 4.5;
+      ensure(5); doc.text(ln, M + indent, y); y += 4.8;
     });
-    y += 1.4;
-    doc.setTextColor(...BODY);
+    y += 1.2;
   }
   /* Hanging-indent list: marker on the first line, wrapped lines aligned. */
-  function hang(items, marker, indent = 2){
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9.3);
+  function hang(items, marker){
+    font("normal", 10.5); doc.setTextColor(0);
     items.forEach((it, i) => {
-      doc.splitTextToSize(clean(it), W - indent - 6.5).forEach((ln, li) => {
+      doc.splitTextToSize(clean(it), W - 7).forEach((ln, li) => {
         ensure(5);
-        if (li === 0) doc.text(marker(i), M + indent, y);
-        doc.text(ln, M + indent + 6.5, y);
-        y += 4.5;
+        if (li === 0) doc.text(marker(i), M, y);
+        doc.text(ln, M + 7, y);
+        y += 4.8;
       });
     });
-    y += 1.4;
+    y += 1.2;
   }
 
-  // ---- Club letterhead: logo, club identity, double rule ----
+  // ---- Club letterhead: logo, club identity, rule ----
   if (logo){
-    let lh = 14, lw = lh * (logo.w / logo.h);
-    if (lw > 40){ lw = 40; lh = lw * (logo.h / logo.w); }
+    let lh = 15, lw = lh * (logo.w / logo.h);
+    if (lw > 42){ lw = 42; lh = lw * (logo.h / logo.w); }
     doc.addImage(logo.url, "JPEG", (PW - lw)/2, y, lw, lh);
-    y += lh + 2.8;
+    y += lh + 3;
   }
-  doc.setFont("helvetica", "bold"); doc.setFontSize(14); doc.setTextColor(...INK);
-  doc.text(clean(club.name.toUpperCase()), PW/2, y + 2.4, { align: "center" });
-  y += 6.8;
+  font("bold", 15); doc.setTextColor(0);
+  doc.text(clean(club.name.toUpperCase()), PW/2, y + 2, { align: "center" });
+  y += 7;
   if (m.motto){
-    doc.setFont("helvetica", "italic"); doc.setFontSize(9.2); doc.setTextColor(...MUTED);
-    doc.text(clean(`"${m.motto}"`), PW/2, y, { align: "center" }); y += 4.8;
+    font("italic", 9.6); doc.setTextColor(70);
+    doc.text(clean(`"${m.motto}"`), PW/2, y, { align: "center" }); y += 4.6;
   }
-  doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(...MUTED);
+  font("normal", 8.6); doc.setTextColor(70);
   doc.text(clean([
     m.sponsor ? `Sponsored by ${m.sponsor}` : "",
     m.chartered ? `Chartered ${m.chartered}` : "",
     `RI District ${m.district || "3292 Nepal and Bhutan"}`
   ].filter(Boolean).join("   ·   ")), PW/2, y, { align: "center" });
-  y += 3.4;
-  doc.setDrawColor(...ACCENT); doc.setLineWidth(0.9); doc.line(M, y, PW - M, y);
-  doc.setDrawColor(...INK); doc.setLineWidth(0.25); doc.line(M, y + 1.5, PW - M, y + 1.5);
-  y += 8.5;
+  y += 4;
+  doc.setDrawColor(0); doc.setLineWidth(0.5); doc.line(M, y, PW - M, y);
+  y += 8;
 
-  // ---- Meeting details table ----
+  // ---- Meeting details (booktabs-style table: horizontal rules only) ----
   const nn = v => Number(v) || 0;
   const total = nn(m.aGen) + nn(m.aVisRac) + nn(m.aVisRot);
   const fmtDate = d => {
     const dt = new Date((d || "") + "T00:00:00");
     return isNaN(dt) ? (d || "-") : dt.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
   };
-  const labelW = 42, pad = 2.5;
+  const labelW = 40;
+  doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(M, y, PW - M, y);
   [
     ["Meeting", m.title || "-"],
     ["Date", fmtDate(m.date) + (m.day ? ` (${m.day})` : "")],
@@ -4865,109 +4874,109 @@ document.getElementById("mmPdfBtn").addEventListener("click", async () => {
     ["Late Fines", m.lateFines || "-"],
     ["Apologies", m.apologies || "-"]
   ].forEach(([k, v]) => {
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9);
-    const lines = doc.splitTextToSize(clean(v), W - labelW - pad*2);
-    const rh = Math.max(6.6, lines.length * 4.3 + 2.6);
-    ensure(rh + 2);
-    doc.setFillColor(...SHADE); doc.rect(M, y, labelW, rh, "F");
-    doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.rect(M, y, W, rh);
-    doc.line(M + labelW, y, M + labelW, y + rh);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(8.6); doc.setTextColor(...INK);
-    doc.text(clean(k), M + pad, y + 4.4);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(9); doc.setTextColor(...BODY);
-    doc.text(lines, M + labelW + pad, y + 4.4);
+    font("normal", 9.8); doc.setTextColor(0);
+    const lines = doc.splitTextToSize(clean(v), W - labelW);
+    const rh = Math.max(6.4, lines.length * 4.4 + 2);
+    ensure(rh + 1);
+    font("bold", 9.8); doc.text(clean(k), M, y + 4.5);
+    font("normal", 9.8); doc.text(lines, M + labelW, y + 4.5);
     y += rh;
+    doc.setDrawColor(180); doc.setLineWidth(0.12); doc.line(M, y, PW - M, y);
   });
-  y += 5;
+  doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(M, y, PW - M, y);
+  y += 7;
 
-  doc.setFont("helvetica", "bold"); doc.setFontSize(9.3); doc.setTextColor(...INK);
+  font("bold", 10.5); doc.setTextColor(0);
   doc.text("Meeting called by:", M, y);
-  doc.setFont("helvetica", "normal"); doc.setTextColor(...BODY);
-  doc.text(clean(m.chair || "the President"), M + 31, y);
+  font("normal", 10.5);
+  doc.text(clean(m.chair || "the President"), M + 34, y);
   y += 6.5;
 
   if (m.open.length) hang(m.open, i => String.fromCharCode(97 + i) + ".");
 
   if (m.agenda.length){ heading("Agenda"); hang(m.agenda, i => (i + 1) + "."); }
-  if (m.prevApproval){ heading("Previous meeting minutes approval"); para(m.prevApproval); }
+  if (m.prevApproval){ heading("Previous Meeting Minutes Approval"); para(m.prevApproval); }
 
   if (m.disc.length){
     heading("Discussions and Decisions");
     m.disc.forEach((d, i) => {
       para(`${i + 1}. ${d.t || "Discussion"}`, 0, { bold: true });
-      para(d.d || "", 5);
+      para(d.d || "", 6);
     });
   }
   if (m.conclusion){ heading("Conclusion"); para(m.conclusion); }
 
   // ---- Optional extras: printed only when they were filled ----
-  if (m.happy.length){ heading("Happy moments sharing"); hang(m.happy, () => "•"); }
+  if (m.happy.length){ heading("Happy Moments Sharing"); hang(m.happy, () => "•"); }
   if (m.remarks.length){
     heading("Remarks");
-    m.remarks.forEach(r => { para(r.who || "", 0, { bold: true }); para(r.text || "", 4); });
+    m.remarks.forEach(r => { para(r.who || "", 0, { bold: true }); para(r.text || "", 6); });
   }
   if (m.info.length){ heading("Information Sharing"); hang(m.info, () => "•"); }
-  if (m.thanks){ heading("Vote of thanks"); para(m.thanks); }
-  if (m.saa){ heading("Sergeant-at-arms announcement"); para(m.saa); }
-  if (m.next){ heading("Secretary announcement"); para(m.next); }
+  if (m.thanks){ heading("Vote of Thanks"); para(m.thanks); }
+  if (m.saa){ heading("Sergeant-at-Arms Announcement"); para(m.saa); }
+  if (m.next){ heading("Secretary Announcement"); para(m.next); }
   para(`The meeting was formally adjourned at ${m.adjourn || "-"}.`);
 
-  // ---- Attendance sheet (Name | Position) ----
+  // ---- Attendance sheet ----
   const sheet = mmLinesToArr(m.sheet);
   if (sheet.length){
     heading("Attendance Sheet");
-    const nameW = 62;
+    const nameW = 55;
+    doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(M, y, PW - M, y);
     const row = (a, b, head) => {
-      doc.setFont("helvetica", head ? "bold" : "normal"); doc.setFontSize(8.8);
-      const aL = doc.splitTextToSize(clean(a), nameW - pad*2);
-      const bL = doc.splitTextToSize(clean(b), W - nameW - pad*2);
-      const rh = Math.max(6.4, Math.max(aL.length, bL.length) * 4.2 + 2.4);
-      ensure(rh + 2);
-      if (head){ doc.setFillColor(...SHADE); doc.rect(M, y, W, rh, "F"); }
-      doc.setDrawColor(...LINE); doc.setLineWidth(0.2); doc.rect(M, y, W, rh);
-      doc.line(M + nameW, y, M + nameW, y + rh);
-      doc.setTextColor(...(head ? INK : BODY));
-      doc.text(aL, M + pad, y + 4.3);
-      doc.text(bL, M + nameW + pad, y + 4.3);
+      font(head ? "bold" : "normal", 9.8); doc.setTextColor(0);
+      const aL = doc.splitTextToSize(clean(a), nameW - 2);
+      const bL = doc.splitTextToSize(clean(b), W - nameW - 2);
+      const rh = Math.max(6.2, Math.max(aL.length, bL.length) * 4.3 + 1.8);
+      ensure(rh + 1);
+      doc.text(aL, M, y + 4.4);
+      doc.text(bL, M + nameW, y + 4.4);
       y += rh;
     };
     row("Name", "Position", true);
+    doc.setDrawColor(0); doc.setLineWidth(0.2); doc.line(M, y, PW - M, y);
     sheet.forEach(line => {
       const cut = line.indexOf(" - ");
       row(cut < 0 ? line : line.slice(0, cut), cut < 0 ? "" : line.slice(cut + 3));
     });
-    y += 4;
+    doc.setDrawColor(0); doc.setLineWidth(0.4); doc.line(M, y, PW - M, y);
+    y += 6;
   }
 
   // ---- Prepared by / Approved by ----
-  ensure(34);
-  y += 10;
+  ensure(32);
+  y += 12;
   const colW = W / 2;
   [["Prepared by", m.secretary || "Secretary", "Secretary"],
    ["Approved by", m.chair || "President", "President"]].forEach(([lab, name, role], i) => {
     const x = M + i * colW;
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.8); doc.setTextColor(...MUTED);
-    doc.text(lab, x, y);
-    doc.setDrawColor(...INK); doc.setLineWidth(0.3); doc.line(x, y + 2.5, x + colW - 18, y + 2.5);
-    doc.setFont("helvetica", "bold"); doc.setFontSize(9); doc.setTextColor(...INK);
-    doc.text(clean(name), x, y + 7.5);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(8.2); doc.setTextColor(...MUTED);
-    doc.text(clean(`${role}, RY ${m.ry || ""}`), x, y + 11.8);
-    doc.text(clean(`RAC ${clubShort}`), x, y + 15.8);
+    font("normal", 8.5); doc.setTextColor(90); doc.text(lab, x, y);
+    doc.setDrawColor(0); doc.setLineWidth(0.25); doc.line(x, y + 2.5, x + colW - 20, y + 2.5);
+    font("bold", 10); doc.setTextColor(0); doc.text(clean(name), x, y + 7.6);
+    font("italic", 8.8); doc.setTextColor(90); doc.text(clean(`${role}, RY ${m.ry || ""}`), x, y + 11.4);
+    font("normal", 8.8); doc.text(clean(`RAC ${clubShort}`), x, y + 15.2);
   });
 
-  // ---- Footer on every page ----
+  // ---- Page numbers (APA: top right on every page) ----
   const pages = doc.internal.getNumberOfPages();
   for (let i = 1; i <= pages; i++){
     doc.setPage(i);
-    doc.setDrawColor(...LINE); doc.setLineWidth(0.2);
-    doc.line(M, PH - 13, PW - M, PH - 13);
-    doc.setFont("helvetica", "normal"); doc.setFontSize(7.4); doc.setTextColor(...MUTED);
-    doc.text(clean(`${club.name} · Meeting Minutes`), M, PH - 8.5);
-    doc.text(`Page ${i} of ${pages}`, PW - M, PH - 8.5, { align: "right" });
+    font("normal", 9.5); doc.setTextColor(0);
+    doc.text(String(i), PW - M, 14, { align: "right" });
   }
+  return doc;
+}
 
-  doc.save(`${currentClub}-minutes-${m.date||'draft'}.pdf`);
+document.getElementById("mmPdfBtn").addEventListener("click", async () => {
+  const m = collectMM();
+  try {
+    const doc = await buildMinutesPdf(m);
+    doc.save(`${currentClub}-minutes-${m.date || "draft"}.pdf`);
+  } catch(e){
+    console.error(e);
+    showToast("PDF library couldn't load, check your connection.");
+  }
 });
 
 /* ---- Treasury ---- */
