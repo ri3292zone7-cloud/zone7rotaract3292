@@ -64,9 +64,13 @@ jobs:
           DISTRICT_PASSWORD: ${{ secrets.DISTRICT_PASSWORD }}
         run: python3 sync_clubs.py
 
+      - name: Sync district info (theme, team, vision)
+        continue-on-error: true
+        run: python3 sync_district_info.py
+
       - name: Commit watermark back
         run: |
           git config user.name "zone7-sync"
           git config user.email "zone7-sync@users.noreply.github.com"
-          git add district-sync-state.json ../data/members-zone7.json
-          git diff --cached --quiet || (git commit -m "District sync watermark + members directory $(date -u +%F)" && git pull --rebase origin main && git push)
+          git add district-sync-state.json ../data/members-zone7.json ../data/district-info.json
+          git diff --cached --quiet || (git commit -m "District sync watermark + members directory + district info $(date -u +%F)" && git pull --rebase origin main && git push)

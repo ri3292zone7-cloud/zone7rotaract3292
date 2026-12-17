@@ -1,0 +1,594 @@
+{
+ "ry": "2026-27",
+ "fetched_at": "2026-12-17T03:25:45Z",
+ "source": {
+  "home": "https://rotaract3292.org/",
+  "leaders": "https://rotaract3292.org/leaders.html",
+  "resources": "https://rotaract3292.org/resources.html"
+ },
+ "theme": {
+  "label": "Integrity | Vision | Leadership",
+  "ri_president": "Olayinka Hakeem Babalola",
+  "quote": "Being a Rotaractor means showing up for your community, again and again, until showing up becomes who you are."
+ },
+ "leaders": [
+  {
+   "name": "PHF Rtr. Prakash Sharma Gaire",
+   "role": "District Rotaract Representative (DRR)",
+   "short": "DRR",
+   "club": "Rotaract Club of Bhairahawa rtrprakash3292@gmail.com +977 9851201196 -->"
+  },
+  {
+   "name": "Rtr. Dinesh Gaire",
+   "role": "Immediate Past District Rotaract Representative (IPDRR)",
+   "short": "IPDRR",
+   "club": "Rotaract Club of Tinau City dinesh.gaire@rotaract3292.org +977 9857034688 -->"
+  },
+  {
+   "name": "Rtr. Gaurav Subedi",
+   "role": "District Rotaract Representative - Elect (DRR-E)",
+   "short": "DRRE",
+   "club": "Rotaract Club of Pokhara rtrgaurav3292@gmail.com +977 9867709630 -->"
+  },
+  {
+   "name": "Rtr. Nirajan Aryal",
+   "role": "Assistant District Rotaract Representative (ADRR)",
+   "short": "ADRR",
+   "club": "Rotaract Club of Manigram nirajanaryal977@gmail.com +977 9857058035 -->"
+  },
+  {
+   "name": "PHF Rtr. Bappa Shah",
+   "role": "Assistant District Rotaract Representative (ADRR)",
+   "short": "ADRR",
+   "club": "Rotaract Club of Birtamode rtrbappa3292@gmail.com +977 9852623666 -->"
+  },
+  {
+   "name": "Rtr. Sheikh Dilnawaz Ali",
+   "role": "Assistant District Rotaract Representative (ADRR)",
+   "short": "ADRR",
+   "club": "Rotaract Club of Charumati nawaz.sheikh0427@gmail.com +977 9843592926 -->"
+  },
+  {
+   "name": "Rtr. Amit Sharma",
+   "role": "Assistant District Rotaract Representative (ADRR)",
+   "short": "ADRR",
+   "club": "Rotaract Club of Birgunj Metropolis amitsolvent1@gmail.com +977 9866366800 -->"
+  },
+  {
+   "name": "Rtr. Sabin Raut",
+   "role": "Assistant District Rotaract Representative (ADRR)",
+   "short": "ADRR",
+   "club": "Rotaract Club of Biratnagar sabinraut.gr11@gmail.com +977 9702615426 -->"
+  },
+  {
+   "name": "Rtr. Suraj Bhandari",
+   "role": "District Secretary (DS)",
+   "short": "DS",
+   "club": "Rotaract Club of Bharatpur Height rtrsurajbhandari@gmail.com +977 9845081730 -->"
+  },
+  {
+   "name": "Rtr. Baburam Khanal (Atit)",
+   "role": "District Finance Chair (DFC)",
+   "short": "DFC",
+   "club": "Rotaract Club of Central Lumbini atitkhanal24@gmail.com +977 9844730013 -->"
+  },
+  {
+   "name": "Rtr. Ruchin Khadka",
+   "role": "District Leadership Development Director (DLDD)",
+   "short": "DLDD",
+   "club": "Rotaract Club of Kathmandu Metro khadkaruschin@gmail.com +977 9864463316 -->"
+  },
+  {
+   "name": "Rtr. Aakriti Pandey",
+   "role": "District Membership Development Director (DMDD)",
+   "short": "DMDD",
+   "club": "Rotaract Club of Bhairahawa aakritipandey0129@gmail.com +977 9864457754 -->"
+  },
+  {
+   "name": "Rtr. Binayak Dahal",
+   "role": "District Administration Officer (DAO)",
+   "short": "DAO",
+   "club": "Rotaract Club of Bhadgaon dahalbinayak4@gmail.com +977 9861343117 -->"
+  },
+  {
+   "name": "Rtr. Sunil Giri",
+   "role": "District Administration Officer (DAO)",
+   "short": "DAO",
+   "club": "Rotaract Club of Tilottama Devdaha girisamrat.567@gmail.com +977 9847062911 -->"
+  },
+  {
+   "name": "Rtr. Piyush Agrawal",
+   "role": "District Finance Officer (DFO)",
+   "short": "DFO",
+   "club": "Rotaract Club of Shankaracharya navshakti63@gmail.com +977 9802930949 -->"
+  },
+  {
+   "name": "Rtr. Ram Krishna Baral",
+   "role": "District Finance Officer (DFO)",
+   "short": "DFO",
+   "club": "Rotaract Club of Central Rohini baralrk659@gmail.com +977 9762731221 -->"
+  },
+  {
+   "name": "Rtr. Rajveer Jaiswal",
+   "role": "District Finance Officer (DFO)",
+   "short": "DFO",
+   "club": "Rotaract Club of Central Rupendehi rajveerjaiswal72@gmail.com +977 9857025230 -->"
+  },
+  {
+   "name": "Rtr. Rajib Ghimire",
+   "role": "District Training Development Officer (DTDO)",
+   "short": "DTDO",
+   "club": "Rotaract Club of Narayani Mid Town rajibghimire78@gmail.com +977 9845921582 -->"
+  },
+  {
+   "name": "Rtr. Roshani Bhattarai",
+   "role": "District Training Development Officer (DTDO)",
+   "short": "DTDO",
+   "club": "Rotaract Club of United Birgunj roshanibhattarai2023@gmail.com +977 9843702909 -->"
+  },
+  {
+   "name": "Rtr. Pratik Jung Karki",
+   "role": "District Training Development Officer (DTDO)",
+   "short": "DTDO",
+   "club": "Rotaract Club of Kantipur pratikjung044@gmail.com +977 9843455666 -->"
+  },
+  {
+   "name": "Rtr. Adit Acharya",
+   "role": "District Training Development Officer (DTDO)",
+   "short": "DTDO",
+   "club": "Rotaract Club of Pokhara Gandaki Medical College rtraditacharya@gmail.com +977 9866064462 -->"
+  },
+  {
+   "name": "Rtr. Sudeep Prasai Thakuri",
+   "role": "District Corporate Partnership Chair (DCPC)",
+   "short": "DCPC",
+   "club": "Rotaract Club of Parbat Pokhara sudeeppthakuri@gmail.com +977 9856059276 -->"
+  },
+  {
+   "name": "Rtr. Himal Acharya",
+   "role": "District Corporate Partnership Chair (DCPC)",
+   "short": "DCPC",
+   "club": "Rotaract Club of Central Valley Kasthamandap thehimalacharya@gmail.com +977 9847025013 -->"
+  },
+  {
+   "name": "Rtr. Adv. Surakshya Niraula",
+   "role": "District Governance and Compliance Officer (DGCO)",
+   "short": "DGCO",
+   "club": "Rotaract Club of Patan South surakshyaniraulaa@gmail.com +977 9869721597 -->"
+  },
+  {
+   "name": "Rtr. Adv. Pravin Bhatta",
+   "role": "District Governance and Compliance Officer (DGCO)",
+   "short": "DGCO",
+   "club": "Rotaract Club of Pashupati Nepal Law Campus pravin.pnlc@gmail.com +977 9865605985 -->"
+  },
+  {
+   "name": "Rtr. Nabin Rajaure",
+   "role": "District Grant Management Chair (DGMC)",
+   "short": "DGMC",
+   "club": "Rotaract Club of Pokhara University rtrnabin296@gmail.com +977 9860819491 -->"
+  },
+  {
+   "name": "Rtr. Rohit Dahal",
+   "role": "District Grant Management Chair (DGMC)",
+   "short": "DGMC",
+   "club": "Rotaract Club of Pokhara Lakeside rohit.dahal1997@gmail.com +977 9864889106 -->"
+  },
+  {
+   "name": "Rtr. Ramesh Lamsal",
+   "role": "District CSR Projects Coordinator",
+   "short": "DCPC",
+   "club": "Rotaract Club of Rammani Multiple Campus rameshlamsal89@gmail.com +977 9867372753 -->"
+  },
+  {
+   "name": "Rtr. Roman Karmacharya",
+   "role": "District CSR Projects Coordinator",
+   "short": "DCPC",
+   "club": "Rotaract Club of Banepa rtr.romankarmacharya@gmail.com +977 9843828283 -->"
+  },
+  {
+   "name": "Rtr. Prasiddha Sharma",
+   "role": "District Service Project Chair (DSPC)",
+   "short": "DSPC",
+   "club": "Rotaract Club of Chitwan Medical College prasiddha.sharma@rotaract3292.org +977 9804251083 -->"
+  },
+  {
+   "name": "Rtr. Suruchi Chhetri",
+   "role": "District Service Project Chair (DSPC)",
+   "short": "DSPC",
+   "club": "Rotaract Club of Pokhara Fishtail suruchhetri09@gmail.com +977 9863420080 -->"
+  },
+  {
+   "name": "Rtr. Adv. Sushmita Ghimire",
+   "role": "District International Relation Chair (DIRC)",
+   "short": "DIRC",
+   "club": "Rotaract Club of Kathmandu Metropolis ghimiresushmita51@gmail.com +977 9869666358 -->"
+  },
+  {
+   "name": "Rtr. Shreeya Dangol",
+   "role": "District International Relation Chair (DIRC)",
+   "short": "DIRC",
+   "club": "Rotaract Club of Kathmandu Mid-Town rtrshreeyadangol@gmail.com +977 9818460871 -->"
+  },
+  {
+   "name": "Rtr. Saksham Pokhrel",
+   "role": "District International Relation Chair (DIRC)",
+   "short": "DIRC",
+   "club": "Rotaract Club of Kathmandu North East saksham251@gmail.com +977 9860451237 -->"
+  },
+  {
+   "name": "Rtr. Rushina Upreti",
+   "role": "District Women Empowerment Chair (DWEC)",
+   "short": "DWEC",
+   "club": "Rotaract Club of Purbi Chitwan rushinaupreti83@gmail.com +977 9742523325 -->"
+  },
+  {
+   "name": "Rtr. Pramila Karki",
+   "role": "District Women Empowerment Chair (DWEC)",
+   "short": "DWEC",
+   "club": "Rotaract Club of Pashupati Kathmandu pramilakarki1122@gmail.com +977 9844253779 -->"
+  },
+  {
+   "name": "PHF Rtr. Yugal Kumar Shrestha",
+   "role": "District IT and Data Management Chair",
+   "short": "DIADMC",
+   "club": "Rotaract Club of Chitwan yugalshrestha0@gmail.com +977 9865248313 -->"
+  },
+  {
+   "name": "Rtr. Kabina G.C.",
+   "role": "District IT and Data Management Chair",
+   "short": "DIADMC",
+   "club": "Rotaract Club of Balaju g.c.kabina@gmail.com +977 9847344014 -->"
+  },
+  {
+   "name": "Rtr. Sabin Parajuli",
+   "role": "District Publication Chair (DPC)",
+   "short": "DPC",
+   "club": "Rotaract Club of People's Campus sabin.parajuli@rotaract3292.org +977 9840208655 -->"
+  },
+  {
+   "name": "Rtr. Puja Shrestha",
+   "role": "District Publication Chair (DPC)",
+   "short": "DPC",
+   "club": "Rotaract Club of Kawasoti poojashrestha267@gmail.com +977 9857048789 -->"
+  },
+  {
+   "name": "Rtr. Naveen Poddar",
+   "role": "Chief Protocol and Ceremonial Officer (CPCO)",
+   "short": "CPCO",
+   "club": "Rotaract Club of Narayangarh nabinpoddar1@gmail.com +977 9814238779 -->"
+  },
+  {
+   "name": "Rtr. Sushila Bhandari",
+   "role": "Chief Protocol and Ceremonial Officer (CPCO)",
+   "short": "CPCO",
+   "club": "Rotaract Club of Tinau Butwal bhandarisushila99@gmail.com +977 9864450384 -->"
+  },
+  {
+   "name": "Rtr. Dr. Satish Dahal",
+   "role": "Chief Protocol and Ceremonial Officer (CPCO)",
+   "short": "CPCO",
+   "club": "Rotaract Club of KIST Medical College rtrsatish.dahal@gmail.com +977 9843755825 --> Regional Rotaract Representatives 5 members"
+  },
+  {
+   "name": "Rtr. Chandan Kumar Mahato",
+   "role": "Regional Rotaract Coordinator (RRC)",
+   "short": "RRC",
+   "club": "Rotaract Club of Bhadrapur chandanlucky70@gmail.com +977 9817088284 -->"
+  },
+  {
+   "name": "Rtr. Anuj Giri",
+   "role": "Regional Rotaract Coordinator (RRC)",
+   "short": "RRC",
+   "club": "Rotaract Club of Rajdhani rtr.anuj77@gmail.com +977 9849561691 -->"
+  },
+  {
+   "name": "Rtr. Sandip Chhetri",
+   "role": "Regional Rotaract Coordinator (RRC)",
+   "short": "RRC",
+   "club": "Rotaract Club of Patan chettrysandeep123@gmail.com +977 9843192338 -->"
+  },
+  {
+   "name": "Rtr. Kushal Baral",
+   "role": "Regional Rotaract Coordinator (RRC)",
+   "short": "RRC",
+   "club": "Rotaract Club of New Road Pokhara jkkushal73@gmail.com +977 9846590695 -->"
+  },
+  {
+   "name": "Rtr. Sunisha Dhungana",
+   "role": "Regional Rotaract Coordinator (RRC)",
+   "short": "RRC",
+   "club": "Rotaract Club of Kasthamandap sunishadhungana10@gmail.com +977 9840251978 --> Zonal Rotaract Representatives 20 members"
+  },
+  {
+   "name": "Rtr. Raj Agarwal",
+   "role": "Zonal Rotaract Representative (ZRR), Zone I",
+   "short": "ZRR",
+   "club": "Rotaract Club of Mechinagar rajagarwal1221@gmail.com +977 9815052368 -->"
+  },
+  {
+   "name": "Rtr. Prem Parakh",
+   "role": "Zonal Rotaract Representative (ZRR), Zone II",
+   "short": "ZRR",
+   "club": "Rotaract Club of Biratnagar premparakhbth@gmail.com +977 9862298711 -->"
+  },
+  {
+   "name": "Rtr. Amit Kumar Singh",
+   "role": "Zonal Rotaract Representative (ZRR), Zone III",
+   "short": "ZRR",
+   "club": "Rotaract Club of Makawanpur xettriameet96@gmail.com +977 9866366800 -->"
+  },
+  {
+   "name": "Rtr. Karina Timalsina",
+   "role": "Zonal Rotaract Representative (ZRR), Zone IV",
+   "short": "ZRR",
+   "club": "Rotaract Club of Panauti karinatimalsina0@gmail.com +977 9818835509 -->"
+  },
+  {
+   "name": "Rtr. Dr. Priyansu Joshi",
+   "role": "Zonal Rotaract Representative (ZRR), Zone V",
+   "short": "ZRR",
+   "club": "Rotaract Club of Kathmandu Medical College-Duwakot priyansujoshi5@gmail.com +977 9843935411 -->"
+  },
+  {
+   "name": "Rtr. Suman Dangol",
+   "role": "Zonal Rotaract Representative (ZRR), Zone VI",
+   "short": "ZRR",
+   "club": "Rotaract Club of Kathmandu rtrsumandangol@gmail.com +977 9860164239 -->"
+  },
+  {
+   "name": "Rtr. Rajay Bajracharya",
+   "role": "Zonal Rotaract Representative (ZRR), Zone VII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Sukedhara rajay.bajracharya@rotaract3292.org +977 9861283557 -->"
+  },
+  {
+   "name": "Rtr. Saakshi Baheti",
+   "role": "Zonal Rotaract Representative (ZRR), Zone VIII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Dillibazar Kathmandu rtrsaakshi@gmail.com +977 9818856320 -->"
+  },
+  {
+   "name": "Rtr. Rashmi Neupane",
+   "role": "Zonal Rotaract Representative (ZRR), Zone IX",
+   "short": "ZRR",
+   "club": "Rotaract Club of Kathmandu North East rtrrashmineupane@gmail.com +977 9843843051 -->"
+  },
+  {
+   "name": "Rtr. Prapti Bhujel",
+   "role": "Zonal Rotaract Representative (ZRR), Zone X",
+   "short": "ZRR",
+   "club": "Rotaract Club of Swoyambhu rtr.prapti0@gmail.com +977 9828899398 -->"
+  },
+  {
+   "name": "Rtr. Deepa Acharya",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XI",
+   "short": "ZRR",
+   "club": "Rotaract Club of Tribhuvan University acharyadeepa55@gmail.com +977 9866969077 -->"
+  },
+  {
+   "name": "Rtr. Niva Raj Bajracharya",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Patan West rtr.nivarajbajracharya@gmail.com +977 9860305349 -->"
+  },
+  {
+   "name": "Rtr. Adv. Sabina Khanal",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XIII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Kathmandu Metropolis khanalsabina72@gmail.com +977 9840033985 -->"
+  },
+  {
+   "name": "Rtr. Bipin Parajuli",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XIV",
+   "short": "ZRR",
+   "club": "Rotaract Club of Narayangarh rtr.bipinparajuli2025@gmail.com +977 9846868882 -->"
+  },
+  {
+   "name": "Rtr. Govinda Timalsena",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XV",
+   "short": "ZRR",
+   "club": "Rotaract Club of Damauli govindatimalsena7@gmail.com +977 9826183104 -->"
+  },
+  {
+   "name": "Rtr. Saurav KC",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XVI",
+   "short": "ZRR",
+   "club": "Rotaract Club of Baglung sauravcandy@gmail.com +977 9847728395 -->"
+  },
+  {
+   "name": "Rtr. Mina Parajuli",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XVII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Central Lumbini meenaparajuli1@gmail.com +977 9843205089 -->"
+  },
+  {
+   "name": "Rtr. Ganesh Bhusal",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XVIII",
+   "short": "ZRR",
+   "club": "Rotaract Club of Manigram bhusalganesh1999@gmail.com +977 9857018126 -->"
+  },
+  {
+   "name": "Rtr. Deepak Adhikari",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XIX",
+   "short": "ZRR",
+   "club": "Rotaract Club of Lumbini Banijya Campus acquesticraymon62@gmail.com +977 9857039882 -->"
+  },
+  {
+   "name": "Rtr. Rupak Khanal",
+   "role": "Zonal Rotaract Representative (ZRR), Zone XX",
+   "short": "ZRR",
+   "club": "Rotaract Club of Lamahi rupakkhanal9@gmail.com +977 9868049883 --> Want to Take On a Leadership Role? Club and district leadership positions open every Rotary year — start by joining a club near you. Get Involved"
+  },
+  {
+   "name": "Rtn. Vishnu B. Karkee",
+   "role": "District Governor",
+   "short": "DG",
+   "club": ""
+  },
+  {
+   "name": "Rtr. Prakash Sharma",
+   "role": "District Rotaract Representative",
+   "short": "DRR",
+   "club": ""
+  },
+  {
+   "name": "Rtr. Gaurav Subedi",
+   "role": "District Rotaract Representative Elect",
+   "short": "DRRE",
+   "club": ""
+  }
+ ],
+ "drr": "PHF Rtr. Prakash Sharma Gaire",
+ "drr_elect": "Rtr. Gaurav Subedi",
+ "ipdrr": "Rtr. Dinesh Gaire",
+ "dg": "Rtn. Vishnu B. Karkee",
+ "zrrs": [
+  {
+   "zone": "Zone I",
+   "name": "Rtr. Raj Agarwal",
+   "club": "Rotaract Club of Mechinagar rajagarwal1221@gmail.com +977 9815052368 -->"
+  },
+  {
+   "zone": "Zone II",
+   "name": "Rtr. Prem Parakh",
+   "club": "Rotaract Club of Biratnagar premparakhbth@gmail.com +977 9862298711 -->"
+  },
+  {
+   "zone": "Zone III",
+   "name": "Rtr. Amit Kumar Singh",
+   "club": "Rotaract Club of Makawanpur xettriameet96@gmail.com +977 9866366800 -->"
+  },
+  {
+   "zone": "Zone IV",
+   "name": "Rtr. Karina Timalsina",
+   "club": "Rotaract Club of Panauti karinatimalsina0@gmail.com +977 9818835509 -->"
+  },
+  {
+   "zone": "Zone V",
+   "name": "Rtr. Dr. Priyansu Joshi",
+   "club": "Rotaract Club of Kathmandu Medical College-Duwakot priyansujoshi5@gmail.com +977 9843935411 -->"
+  },
+  {
+   "zone": "Zone VI",
+   "name": "Rtr. Suman Dangol",
+   "club": "Rotaract Club of Kathmandu rtrsumandangol@gmail.com +977 9860164239 -->"
+  },
+  {
+   "zone": "Zone VII",
+   "name": "Rtr. Rajay Bajracharya",
+   "club": "Rotaract Club of Sukedhara rajay.bajracharya@rotaract3292.org +977 9861283557 -->"
+  },
+  {
+   "zone": "Zone VIII",
+   "name": "Rtr. Saakshi Baheti",
+   "club": "Rotaract Club of Dillibazar Kathmandu rtrsaakshi@gmail.com +977 9818856320 -->"
+  },
+  {
+   "zone": "Zone IX",
+   "name": "Rtr. Rashmi Neupane",
+   "club": "Rotaract Club of Kathmandu North East rtrrashmineupane@gmail.com +977 9843843051 -->"
+  },
+  {
+   "zone": "Zone X",
+   "name": "Rtr. Prapti Bhujel",
+   "club": "Rotaract Club of Swoyambhu rtr.prapti0@gmail.com +977 9828899398 -->"
+  },
+  {
+   "zone": "Zone XI",
+   "name": "Rtr. Deepa Acharya",
+   "club": "Rotaract Club of Tribhuvan University acharyadeepa55@gmail.com +977 9866969077 -->"
+  },
+  {
+   "zone": "Zone XII",
+   "name": "Rtr. Niva Raj Bajracharya",
+   "club": "Rotaract Club of Patan West rtr.nivarajbajracharya@gmail.com +977 9860305349 -->"
+  },
+  {
+   "zone": "Zone XIII",
+   "name": "Rtr. Adv. Sabina Khanal",
+   "club": "Rotaract Club of Kathmandu Metropolis khanalsabina72@gmail.com +977 9840033985 -->"
+  },
+  {
+   "zone": "Zone XIV",
+   "name": "Rtr. Bipin Parajuli",
+   "club": "Rotaract Club of Narayangarh rtr.bipinparajuli2025@gmail.com +977 9846868882 -->"
+  },
+  {
+   "zone": "Zone XV",
+   "name": "Rtr. Govinda Timalsena",
+   "club": "Rotaract Club of Damauli govindatimalsena7@gmail.com +977 9826183104 -->"
+  },
+  {
+   "zone": "Zone XVI",
+   "name": "Rtr. Saurav KC",
+   "club": "Rotaract Club of Baglung sauravcandy@gmail.com +977 9847728395 -->"
+  },
+  {
+   "zone": "Zone XVII",
+   "name": "Rtr. Mina Parajuli",
+   "club": "Rotaract Club of Central Lumbini meenaparajuli1@gmail.com +977 9843205089 -->"
+  },
+  {
+   "zone": "Zone XVIII",
+   "name": "Rtr. Ganesh Bhusal",
+   "club": "Rotaract Club of Manigram bhusalganesh1999@gmail.com +977 9857018126 -->"
+  },
+  {
+   "zone": "Zone XIX",
+   "name": "Rtr. Deepak Adhikari",
+   "club": "Rotaract Club of Lumbini Banijya Campus acquesticraymon62@gmail.com +977 9857039882 -->"
+  },
+  {
+   "zone": "Zone XX",
+   "name": "Rtr. Rupak Khanal",
+   "club": "Rotaract Club of Lamahi rupakkhanal9@gmail.com +977 9868049883 --> Want to Take On a Leadership Role? Club and district leadership positions open every Rotary year — start by joining a club near you. Get Involved"
+  }
+ ],
+ "documents": [
+  {
+   "title": "Rotaract Calendar",
+   "url": "https://rotaract3292.org/assets/docs/calendar.pdf"
+  },
+  {
+   "title": "Vision, Mission, and Goals",
+   "url": "https://rotaract3292.org/assets/docs/Rotaract District Vision_Mission_Goals RY 2026-27.pdf"
+  },
+  {
+   "title": "University Based Clubs Barometer",
+   "url": "https://rotaract3292.org/assets/docs/University Based Clubs Barometer.pdf"
+  },
+  {
+   "title": "Strategic Planning Guide",
+   "url": "https://rotaract3292.org/assets/docs/strategic_planning_guide_en.pdf"
+  },
+  {
+   "title": "Financial Guidelines",
+   "url": "https://rotaract3292.org/assets/docs/Rotaract_District_Committee_Financial_Guidelines.pdf"
+  },
+  {
+   "title": "Communication Channel",
+   "url": "https://rotaract3292.org/assets/docs/Communication Channel.pdf"
+  },
+  {
+   "title": "Community Based Clubs Barometer",
+   "url": "https://rotaract3292.org/assets/docs/Community Based Clubs Barometer.pdf"
+  }
+ ],
+ "vision": {
+  "goals": [
+   "Strengthen Transparency & Accountability",
+   "Adopt Club-Centric Governance",
+   "Simplify Systems & Reporting",
+   "Reform Training Models & Build Capacity",
+   "Promote Ethical Leadership & Standards",
+   "Drive Membership Growth & Inclusion",
+   "Develop Certified Trainers & Quality Events",
+   "Build Reliable Partnerships & Member Benefits",
+   "Expand International Exposure & Global Linkages",
+   "Ensure Club Stability & District Grant Support"
+  ],
+  "source_pdf": "https://rotaract3292.org/assets/docs/Rotaract District Vision_Mission_Goals RY 2026-27.pdf",
+  "text": "R O T A R A C T  D I S T R I C T  3 2 9 2\nNepal & Bhutan\nVISION\nMISSION\nGOALS\nRotary Year 2026-27\n\nV I S I O N\nOur Vision\nTo build a Rotaract District, where every club thrives on a foundation\nof integrity, moves forward with a shared vision and is led by\nRotaractors who foster fellowship through meaningful service.\nIntegrity Vision Leadership\n\nM I S S I O N\nV I S I O N\nTo build a Rotaract District, where every club thrives on \na foundation of integrity, moves forward with a shared \nvision and is led by Rotaractors who foster fellowship \nthrough meaningful service.\nO U R  M I S S I O N\nTo strengthen Rotaract clubs across Rotaract District 3292 \nthrough transparent governance, ethical leadership, practical \nand need-based training, trusted partnerships and district \nprograms designed for lasting impact.\nTogether, these guides every decision, program and initiative across Rotaract District 3292.\nTransparent Governance Ethical Leadership Practical Training Trusted Partnerships\n\nG O A L S  O V E R V I E W\n10 Strategic Goals for Rotary Year 2026-27\n01\n 02\n 03\n 04\n 05\n06\n 07\n 08\n 09\n 10\nStrengthen \nTransparency & \nAccountability\nAdopt Club-Centric \nGovernance\nSimplify Systems & \nReporting\nReform Training Models \n& Build Capacity\nPromote Ethical \nLeadership & Standards\nDrive Membership \nGrowth & Inclusion\nDevelop Certified \nTrainers & Quality \nEvents\nBuild Reliable \nPartnerships & Member \nBenefits\nExpand International \nExposure & Global \nLinkages\nEnsure Club Stability & \nDistrict Grant Support\n\n1 Goal 1: Strengthen Transparency & Accountability\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\nPublish monthly financial summaries and quarterly activity reports for all clubs to access.\nMaintain transparent records of district decisions, expenditures, and meeting minutes.\nHold quarterly review meetings where progress, challenges, and next steps are discussed openly.\nSet up clear feedback channels for clubs to raise concerns and share suggestions, will respond within 7 working days.\n\n2 Goal 2: Adopt Club-Centric Governance\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nBuild district decisions around what clubs genuinely need, not what looks good on paper.\nRespect club autonomy, the district guides but does not dictate.\nDesign programs so even newer clubs can take part meaningfully.\nLead with a service-first mindset across every level of the district team.\n3 Goal 3: Simplify Systems & Reporting\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nReduce reporting paperwork to what genuinely supports club growth.\nWrite policies in both English and Nepali languages so any new member can follow them easily.\nTrack club performance through a few clear metrics, not dozens of overlapping forms.\nUse digital tools for routine submissions, approvals and follow-ups.\n4 Goal 4: Reform Training Models & Build Capacity\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nMove from one-off sessions to structured, multi-stage training tracks for each leadership role.\nCustomize modules around what clubs actually need, not a one-size-fits-all curriculum.\nPair experienced Rotaractors with new leaders through a formal mentorship program.\nBuild feedback loops so every training round improves the next one.\n\n5 Goal 5: Promote Ethical Leadership & Standards\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\nFamiliarize members with Rotaract’s constitutional guidelines and the Four-Way Test.\nHold every leader to the same standards expected of every member, without exception.\nCreate safe spaces where ethical concerns can be raised and resolved.\nPromote core values and standard of Rotary International practice and procedures.\n\n6 Goal 6: Drive Membership Growth & Inclusion\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\nLaunch district-wide membership drives targeting young professionals and college networks.\nStrengthen retention through structured onboarding and mentorship for new members.\nSupport clubs in re-engaging inactive members and reconnecting with alumni.\nPromote diversity across gender, region and professional background in every club.\n\n7 Goal 7: Develop Certified Trainers & Quality Events\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nBuild and certify a core pool of district trainers to bring consistency across sessions.\nFocus on effective events that build real skills over large showcase gatherings.\nMake events accessible across geography and economic background.\nEncourage trainers to bring fresh formats: case studies, simulations and peer-led sessions.\n\n8 Goal 8: Build Reliable Partnerships & Member Benefits\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nCollaborate long-term partnerships with corporates, NGOs and CSR initiatives.\nConnect with youth-focused organizations for skill-development programs.\nReintroduce the Rotaract Privilege Card initiative through partnerships that deliver meaningful value and advantages to \nRotaractors.\nCreate and execute collaborative projects that elevate Rotaract’s profile across the district.\n\n9 Goal 9: Expand International Exposure & Global Linkages\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nPromote participation in IDYEP and other international youth exchange programs.\nEncourage Rotaractors to attend the International events.\nFacilitate and support cross-district service projects with International Rotary/Rotaract partners\nHost virtual exchanges with international clubs for shared learning and dialogue.\n\n10 Goal 10: Ensure Club Stability & District Grant Support\nG O A L S\nK E Y  P O I N T S\n1\n2\n3\n4\n5\nEncourage clubs to follow the updated documents and policies to align them with club’s documents.\nFacilitate clubs for their smooth functioning.\nInvite clubs to participate in District initiatives.\nIntroduce a Rotaract District 3292 Club Grant Program to Support Club Projects.\n\n\"The Vision is Clear.\nThe Mission is Ours.\nThe Future is Together.\"\nROTARACT DISTRICT 3292\nNepal & Bhutan\nRotary Year 2026-27\n"
+ }
+}

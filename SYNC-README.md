@@ -79,6 +79,32 @@ unit-tested in `test_sync_clubs.py`. Note: local api-anything sessions
 expire within hours; GitHub Actions re-logs-in with env credentials
 every run, so the schedule is unaffected.
 
+## District Overview: theme / team / vision (`sync_district_info.py`)
+
+```powershell
+python3 sync_district_info.py --dry-run   # report only, writes nothing
+python3 sync_district_info.py             # apply
+```
+
+Runs nightly after the club-profile sync and keeps the District Overview
+page year-proof. Source is the official district site
+`rotaract3292.org` (public, no login): the homepage (theme, RI president,
+DRR / DRR-E / IPDRR / DG cards), `leaders.html` (the full committee,
+ZRRs by zone) and `resources.html` (document links; the Vision/Mission/
+Goals PDF is discovered **by title**, never by a year-stamped filename).
+Output is `data/district-info.json`, committed back by the workflow and
+rendered by `district-overview.html` at runtime (the page's embedded
+snapshot is the fallback when the file is missing).
+
+Fully-automatic safety: a run writes only when the theme parses, a DRR is
+found and at least 20 leader cards were read; within the same Rotary year
+a field that fails to parse keeps its last good value; on a new year,
+year-scoped fields are replaced only by successful parses (a failed one
+is omitted so the page says "not published yet" rather than showing last
+year's data) while documents carry over. The budget is not on the
+district site: the embedded RY 2026-27 budget renders only for that year,
+and a newer year shows the district financial documents instead.
+
 ## Audit: compare the portal with Supabase (read-only)
 
 `.github/workflows/district-audit.yml` walks every Zone VII page and reports,

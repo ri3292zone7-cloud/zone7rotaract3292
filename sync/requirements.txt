@@ -1,3 +1,4 @@
 # District sync dependencies (stdlib covers the rest).
 Pillow>=10
 pillow-heif>=0.13
+pypdf>=4

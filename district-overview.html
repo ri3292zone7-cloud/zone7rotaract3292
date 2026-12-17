@@ -130,31 +130,37 @@
 </div></nav>
 
 <header class="hero wrap" id="districtHero">
-  <div class="eyebrow">Rotaract District 3292 · RY 2026&ndash;27</div>
+  <div class="eyebrow" id="districtEyebrow">Rotaract District 3292 · RY 2026&ndash;27</div>
   <h1>Vision, Goals &amp; Budget at a Glance.</h1>
-  <p>A visual snapshot of the district's income &amp; expense plan, strategic goals, and leadership structure for the year, sourced directly from the official district documents.</p>
+  <p>A visual snapshot of the district's strategic goals, leadership structure and financial plan, synced from the official district site.</p>
 </header>
 
 <div class="wrap">
+  <div class="card" id="themeBanner" style="margin:14px 0 0;"></div>
+
   <div class="quote">
-    <p>"The Vision is Clear. The Mission is Ours. The Future is Together."</p>
-    <span>Rotaract District 3292 · Nepal &amp; Bhutan</span>
+    <p id="quoteText">"The Vision is Clear. The Mission is Ours. The Future is Together."</p>
+    <span id="quoteBy">Rotaract District 3292 · Nepal &amp; Bhutan</span>
   </div>
 
-  <div class="grid g4" id="statRow"></div>
+  <div id="budgetBlock">
+    <div class="grid g4" id="statRow"></div>
 
-  <div class="grid g2">
-    <div class="card"><h3>Income Sources (NPR)</h3><canvas id="incomeChart"></canvas></div>
-    <div class="card"><h3>Expense Breakdown (NPR)</h3><canvas id="expenseChart"></canvas></div>
+    <div class="grid g2">
+      <div class="card"><h3 id="incomeHead">Income Sources (NPR)</h3><canvas id="incomeChart"></canvas></div>
+      <div class="card"><h3 id="expenseHead">Expense Breakdown (NPR)</h3><canvas id="expenseChart"></canvas></div>
+    </div>
+
+    <div class="grid" style="grid-template-columns:1fr;">
+      <div class="card"><h3>Income vs Expenses by Category</h3><canvas id="compareChart" style="max-height:320px;"></canvas></div>
+    </div>
   </div>
 
-  <div class="grid" style="grid-template-columns:1fr;">
-    <div class="card"><h3>Income vs Expenses by Category</h3><canvas id="compareChart" style="max-height:320px;"></canvas></div>
-  </div>
+  <div class="card" id="docsBlock" hidden style="margin:18px 0;"></div>
 
   <div class="grid" style="grid-template-columns:1fr;">
     <div class="card">
-      <h3>10 Strategic Goals, RY 2026&ndash;27</h3>
+      <h3 id="goalsHead">10 Strategic Goals, RY 2026&ndash;27</h3>
       <div class="grid g2" id="goalsGrid" style="margin:6px 0 0;"></div>
     </div>
   </div>
@@ -164,12 +170,16 @@
   </div>
 
   <div class="grid g2">
-    <div class="card"><h3>ADRR Zone Assignments</h3><div id="adrrList"></div></div>
-    <div class="card"><h3>RRC Zone Assignments</h3><div id="rrcList"></div></div>
+    <div class="card"><h3>ADRR</h3><div id="adrrList"></div></div>
+    <div class="card"><h3>RRC</h3><div id="rrcList"></div></div>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr;">
+    <div class="card"><h3>Zonal Rotaract Representatives</h3><div id="zrrList"></div></div>
   </div>
 </div>
 
-<footer>© 2026 Zone 7, Rotaract District 3292 Nepal-Bhutan. Data sourced from official district RY 2026-27 documents.</footer>
+<footer id="pageFooter">© 2026 Zone 7, Rotaract District 3292 Nepal-Bhutan.</footer>
 
 <script>
 const COLORS = ["#E11A6E","#A80F52","#F2A900","#1B1836","#8a6300","#1c8a4d","#3a3170","#c2185b"];
@@ -196,60 +206,123 @@ if(new URLSearchParams(location.search).get("embed") === "1"){
   setTimeout(reportHeight, 2500);
 }
 
-// ---- Budget data (from District Budget Plan RY 2026-27) ----
-const income = {
-  "Membership Dues":1600000,"Multi District Dues":100000,"District Team Contribution":340000,
-  "Corporate Sponsorships":500000,"Merchandise Sales":280000,"Rotary District Support":200000,
-  "Partner/Sponsorship Funds":3000000,"Team Training Seminar":50000,"Rotaract Sahayatra Fundraiser":1800000
+// ---- Shared helpers ----
+function esc(s){
+  return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function initials(name){
+  return String(name || "").replace(/^(PHF\s+)?Rtr\.\s*/i, "").trim().split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase() || "–";
+}
+function pick(short){
+  const l = (INFO && INFO.leaders || []).find(x => x.short === short);
+  return l ? l.name : null;
+}
+function withName(label, short){
+  const n = pick(short);
+  return label + (n ? ` · <b style="color:var(--magenta-deep);">${esc(n)}</b>` : "");
+}
+function personCard(name, role, zone, colorIdx){
+  return `<div class="zoneperson">
+    <div class="zp-avatar" style="background:${COLORS[(colorIdx || 0) % COLORS.length]};">${esc(initials(name))}</div>
+    <div class="zp-info">
+      <div class="zp-name">${esc(name || "–")}</div>
+      <div class="zp-role">${esc(role || "")}</div>
+    </div>
+    ${zone ? `<span class="zp-zone">${esc(zone)}</span>` : ""}
+  </div>`;
+}
+function personList(entries){
+  return `<div class="zoneperson-list">${entries.join("") || '<p class="org-note" style="text-align:left;margin:0;">Not published yet.</p>'}</div>`;
+}
+
+// ---- Budget (District Budget Plan RY 2026-27): shown only for its own year ----
+const BUDGET_RY = "2026-27";
+const BUDGET = {
+  income: {
+    "Membership Dues":1600000,"Multi District Dues":100000,"District Team Contribution":340000,
+    "Corporate Sponsorships":500000,"Merchandise Sales":280000,"Rotary District Support":200000,
+    "Partner/Sponsorship Funds":3000000,"Team Training Seminar":50000,"Rotaract Sahayatra Fundraiser":1800000
+  },
+  expense: {
+    "Administration":484000,"Publication/Merchandise":3110000,"Programs & Events":1895000,
+    "Training":1150000,"Other Costs":1576000,"Contingency":255000
+  }
 };
-const expense = {
-  "Administration":484000,"Publication/Merchandise":3110000,"Programs & Events":1895000,
-  "Training":1150000,"Other Costs":1576000,"Contingency":255000
-};
-const totalIncome = Object.values(income).reduce((a,b)=>a+b,0);
-const totalExpense = Object.values(expense).reduce((a,b)=>a+b,0);
 
-document.getElementById("statRow").innerHTML = `
-  <div class="stat"><b>NPR ${(totalIncome/1e6).toFixed(2)}M</b><span>Total Projected Income</span></div>
-  <div class="stat"><b>NPR ${(totalExpense/1e6).toFixed(2)}M</b><span>Total Projected Expenses</span></div>
-  <div class="stat"><b>180+</b><span>Clubs Districtwide</span></div>
-  <div class="stat"><b>5,500+</b><span>Rotaractors, D3292</span></div>
-`;
+function renderBudget(info){
+  const ry = info.ry || BUDGET_RY;
+  const show = ry === BUDGET_RY;
+  document.getElementById("budgetBlock").hidden = !show;
+  const docs = (info.documents || []).filter(d => d && d.url);
+  const docsBlock = document.getElementById("docsBlock");
+  docsBlock.hidden = show || !docs.length;
+  if(!show){
+    const sorted = docs.slice().sort((a, b) =>
+      (b.title || "").toLowerCase().includes("financial") - (a.title || "").toLowerCase().includes("financial"));
+    docsBlock.innerHTML = `<h3>District Documents</h3>
+      <p class="org-note" style="text-align:left;margin:6px 0 14px;">No district budget is published for RY ${esc(ry)} yet. The official documents from rotaract3292.org:</p>
+      ${personList(sorted.map((d, i) => `<a class="zoneperson" style="text-decoration:none;" href="${esc(d.url)}" target="_blank" rel="noopener">
+        <div class="zp-avatar" style="background:${COLORS[i % COLORS.length]};">PDF</div>
+        <div class="zp-info"><div class="zp-name">${esc(d.title)}</div><div class="zp-role">Rotaract District 3292 document</div></div>
+        <span class="zp-zone">Open ↗</span></a>`))}`;
+    return;
+  }
+  const totalIncome = Object.values(BUDGET.income).reduce((a, b) => a + b, 0);
+  const totalExpense = Object.values(BUDGET.expense).reduce((a, b) => a + b, 0);
+  document.getElementById("incomeHead").textContent = `Income Sources (NPR) · RY ${BUDGET_RY}`;
+  document.getElementById("expenseHead").textContent = `Expense Breakdown (NPR) · RY ${BUDGET_RY}`;
+  document.getElementById("statRow").innerHTML = `
+    <div class="stat"><b>NPR ${(totalIncome / 1e6).toFixed(2)}M</b><span>Total Projected Income</span></div>
+    <div class="stat"><b>NPR ${(totalExpense / 1e6).toFixed(2)}M</b><span>Total Projected Expenses</span></div>
+    <div class="stat"><b>180+</b><span>Clubs Districtwide</span></div>
+    <div class="stat"><b>5,500+</b><span>Rotaractors, D3292</span></div>`;
+  if(typeof Chart === "undefined") return;  // offline / CDN blocked: stats still render
+  new Chart(document.getElementById("incomeChart"),{type:"doughnut",data:{
+    labels:Object.keys(BUDGET.income),datasets:[{data:Object.values(BUDGET.income),backgroundColor:COLORS}]
+  },options:{plugins:{legend:{position:"bottom",labels:{font:{size:9}}}}}});
+  new Chart(document.getElementById("expenseChart"),{type:"doughnut",data:{
+    labels:Object.keys(BUDGET.expense),datasets:[{data:Object.values(BUDGET.expense),backgroundColor:COLORS}]
+  },options:{plugins:{legend:{position:"bottom",labels:{font:{size:9}}}}}});
+  new Chart(document.getElementById("compareChart"),{type:"bar",data:{
+    labels:["Income","Expenses"],
+    datasets:[{label:"NPR",data:[totalIncome,totalExpense],backgroundColor:["#E11A6E","#1B1836"],borderRadius:8}]
+  },options:{indexAxis:"y",plugins:{legend:{display:false}}}});
+}
 
-new Chart(document.getElementById("incomeChart"),{type:"doughnut",data:{
-  labels:Object.keys(income),datasets:[{data:Object.values(income),backgroundColor:COLORS}]
-},options:{plugins:{legend:{position:"bottom",labels:{font:{size:9}}}}}});
-
-new Chart(document.getElementById("expenseChart"),{type:"doughnut",data:{
-  labels:Object.keys(expense),datasets:[{data:Object.values(expense),backgroundColor:COLORS}]
-},options:{plugins:{legend:{position:"bottom",labels:{font:{size:9}}}}}});
-
-new Chart(document.getElementById("compareChart"),{type:"bar",data:{
-  labels:["Income","Expenses"],
-  datasets:[{label:"NPR",data:[totalIncome,totalExpense],backgroundColor:["#E11A6E","#1B1836"],borderRadius:8}]
-},options:{indexAxis:"y",plugins:{legend:{display:false}}}});
-
-// ---- Goals (from Vision/Mission/Goals RY 2026-27) ----
-const GOALS = [
+// ---- Goals: from the synced vision PDF, fallback to the RY 2026-27 list ----
+const FALLBACK_GOALS = [
   "Strengthen Transparency & Accountability","Adopt Club-Centric Governance","Simplify Systems & Reporting",
   "Reform Training Models & Build Capacity","Promote Ethical Leadership & Standards","Drive Membership Growth & Inclusion",
   "Develop Certified Trainers & Quality Events","Build Reliable Partnerships & Member Benefits",
   "Expand International Exposure & Global Linkages","Ensure Club Stability & District Grant Support"
 ];
-document.getElementById("goalsGrid").innerHTML = GOALS.map((g,i)=>`
+function renderGoals(info){
+  const live = !!INFO;
+  const goals = (info.vision && info.vision.goals && info.vision.goals.length) ? info.vision.goals
+              : (live ? [] : FALLBACK_GOALS);
+  document.getElementById("goalsHead").textContent =
+    `${goals.length || ""} Strategic Goals, RY ${info.ry || BUDGET_RY}`.trim();
+  const grid = document.getElementById("goalsGrid");
+  if(!goals.length){
+    const pdf = (info.documents || []).find(d => (d.title || "").toLowerCase().includes("vision"));
+    grid.innerHTML = `<p class="org-note" style="text-align:left;margin:0;">Goals not published yet${pdf ? ` — read the <a href="${esc(pdf.url)}" target="_blank" rel="noopener" style="color:var(--magenta-deep);font-weight:700;">district Vision document</a>` : ""}.</p>`;
+    return;
+  }
+  grid.innerHTML = goals.map((g, i) => `
   <div style="display:flex;gap:12px;align-items:center;background:var(--cream);border:1px solid var(--line);border-radius:12px;padding:12px 16px;">
-    <div style="font-family:'Poppins';font-weight:800;color:${COLORS[i%COLORS.length]};font-size:1.1rem;min-width:26px;">${String(i+1).padStart(2,'0')}</div>
-    <div style="font-size:.87rem;font-weight:600;">${g}</div>
-  </div>
-`).join("");
+    <div style="font-family:'Poppins';font-weight:800;color:${COLORS[i % COLORS.length]};font-size:1.1rem;min-width:26px;">${String(i + 1).padStart(2, "0")}</div>
+    <div style="font-size:.87rem;font-weight:600;">${esc(g)}</div>
+  </div>`).join("");
+}
 
 // ---- Communication channel (org chain) ----
+function renderChain(info){
 document.getElementById("orgChain").innerHTML = `
   <div class="org-chart">
     <div class="org-top-row">
-      <div class="org-node flank">IPDRR</div>
-      <div class="org-node drr"><b>DRR</b><span>District Rotaract Representative</span></div>
-      <div class="org-node flank">DRR Elect</div>
+      <div class="org-node flank">IPDRR · ${esc(info.ipdrr || "TBD")}</div>
+      <div class="org-node drr"><b>${esc(info.drr || "DRR")}</b><span>District Rotaract Representative</span></div>
+      <div class="org-node flank">DRR Elect · ${esc(info.drr_elect || "TBD")}</div>
     </div>
     <div class="org-stem"></div>
     <div class="org-branches">
@@ -327,44 +400,89 @@ document.getElementById("orgChain").innerHTML = `
 
     </div>
   </div>
-  <p class="org-note">IPDRR and DRR Elect flank the DRR; each branch runs district-wide committees down to Zone Rotaract Representatives and clubs. Source: Rotaract District 3292 Communication Channel, RY 2026&ndash;27.</p>
+  <p class="org-note">IPDRR and DRR Elect flank the DRR; each branch runs district-wide committees down to Zone Rotaract Representatives and clubs. Structure from the Rotaract District 3292 Communication Channel.</p>
 `;
+}
 
-const initials = name => name.replace(/^Rtr\.\s*/,"").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
-
-const ADRR = [
+// ---- ADRR / RRC / ZRR: rendered from the synced district team ----
+// Zone coverage is only claimed when the source gives it; the fallback
+// (pre-sync) keeps the hand-entered RY 2026-27 assignments.
+const FALLBACK_ADRR = [
   ["Zone I,II,VII,VIII","Rtr. Bappa Shah","Corporate Partnership Chair"],
   ["Zone III,XIII,XIV,XV","Rtr. Amit Sharma","IT & Data Management Chair"],
   ["Zone IV,V,IX,X","Rtr. Sheikh Dilnawaz Ali","CSR Projects Coordinator"],
   ["Zone VI,XI,XII,XVI","Rtr. Sabin Raut","Grant Management Chair"],
   ["Zone XVII-XX","Rtr. Nirajan Aryal","Regional Rotaract Coordinator"]
 ];
-document.getElementById("adrrList").innerHTML = `<div class="zoneperson-list">${ADRR.map(([z,n,r],i)=>`
-  <div class="zoneperson">
-    <div class="zp-avatar" style="background:${COLORS[i%COLORS.length]};">${initials(n)}</div>
-    <div class="zp-info">
-      <div class="zp-name">${n}</div>
-      <div class="zp-role">${r}</div>
-    </div>
-    <span class="zp-zone">${z}</span>
-  </div>`).join("")}</div>`;
-
-const RRC = [
+const FALLBACK_RRC = [
   ["Zone I, II","Rtr. Chandan Kumar Mahato"],
   ["Zone IV, V, VI","Rtr. Anuj Giri"],
   ["Zone VII, VIII, IX","Rtr. Sunisha Dhungana"],
   ["Zone X, XI, XII, XIII","Rtr. Sandip Chhetri"],
   ["Zone XV, XVI, XX","Rtr. Kushal Baral"]
 ];
-document.getElementById("rrcList").innerHTML = `<div class="zoneperson-list">${RRC.map(([z,n],i)=>`
-  <div class="zoneperson">
-    <div class="zp-avatar" style="background:${COLORS[(i+3)%COLORS.length]};">${initials(n)}</div>
-    <div class="zp-info">
-      <div class="zp-name">${n}</div>
-      <div class="zp-role">Regional Rotaract Coordinator (RRC)</div>
+function renderTeam(info){
+  const live = !!INFO;
+  const byShort = s => (info.leaders || []).filter(l => l.short === s);
+  const adrr = byShort("ADRR"), rrc = byShort("RRC");
+  document.getElementById("adrrList").innerHTML = personList(
+    adrr.length ? adrr.map((l, i) => personCard(l.name, l.role, "", i))
+    : (live ? [] : FALLBACK_ADRR.map(([z, n, r], i) => personCard(n, r, z, i))));
+  document.getElementById("rrcList").innerHTML = personList(
+    rrc.length ? rrc.map((l, i) => personCard(l.name, l.role, "", i + 3))
+    : (live ? [] : FALLBACK_RRC.map(([z, n], i) => personCard(n, "Regional Rotaract Coordinator (RRC)", z, i + 3))));
+}
+function renderZrr(info){
+  document.getElementById("zrrList").innerHTML = personList(
+    (info.zrrs || []).map((x, i) => personCard(x.name, x.club || "Zonal Rotaract Representative", x.zone, i)));
+}
+function renderHero(info){
+  document.getElementById("districtEyebrow").textContent =
+    `Rotaract District 3292 · RY ${info.ry || BUDGET_RY}`;
+  const q = document.getElementById("quoteText");
+  if(info.theme && info.theme.quote) q.textContent = `"${info.theme.quote}"`;
+}
+function renderTheme(info){
+  const b = document.getElementById("themeBanner"), t = info.theme || {};
+  if(!t.label && !t.ri_president){ b.hidden = true; return; }
+  b.hidden = false;
+  b.innerHTML = `<div style="display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;">
+    <div>
+      <div style="font-size:.7rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--magenta-deep);">Rotaract Theme ${esc(info.ry || "")}</div>
+      <div style="font-family:'Poppins';font-weight:800;font-size:1.25rem;margin-top:4px;">${esc(t.label || "")}</div>
     </div>
-    <span class="zp-zone">${z}</span>
-  </div>`).join("")}</div>`;
+    ${t.ri_president ? `<div style="text-align:right;">
+      <div style="font-size:.7rem;font-weight:800;text-transform:uppercase;color:rgba(27,24,54,.45);">RI President</div>
+      <div style="font-weight:700;font-size:.95rem;">${esc(t.ri_president)}</div></div>` : ""}
+  </div>`;
+}
+function renderFooter(info){
+  const date = (info.fetched_at || "").slice(0, 10);
+  document.getElementById("pageFooter").innerHTML =
+    `© ${new Date().getFullYear()} Zone 7, Rotaract District 3292 Nepal-Bhutan.` +
+    (INFO ? ` · Synced from <a href="https://rotaract3292.org/" target="_blank" rel="noopener" style="text-decoration:underline;">rotaract3292.org</a>${date ? " on " + esc(date) : ""}.`
+          : " Data from official district RY 2026-27 documents.");
+}
+
+const SNAPSHOT = { ry: BUDGET_RY, theme: {}, leaders: [], zrrs: [], documents: [], vision: null };
+let INFO = null;
+function renderAll(info){
+  renderHero(info);
+  renderTheme(info);
+  renderBudget(info);
+  renderGoals(info);
+  renderChain(info);
+  renderTeam(info);
+  renderZrr(info);
+  renderFooter(info);
+}
+(async function boot(){
+  try{
+    const r = await fetch("data/district-info.json", { cache: "no-cache" });
+    if(r.ok) INFO = await r.json();
+  }catch(e){ console.warn("district-info unavailable, using snapshot:", e); }
+  renderAll(INFO || SNAPSHOT);
+})();
 </script>
 <script src="site-transition.js" defer></script>
 <style>/* Zone 7 night-mode pass */
