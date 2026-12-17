@@ -1,0 +1,1572 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rotaract District 3292 | Nepal &amp; Bhutan</title>
+  <meta name="description"
+    content="Rotaract District 3292 unites young leaders across Nepal and Bhutan in service, fellowship, and leadership development." />
+  <link rel="icon" href="assets/images/web logo.png" type="image/svg+xml" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="css/style.css" rel="stylesheet" />
+  <style>
+    /* ===== Theme Section Wrapper ===== */
+    .theme-section-wrapper {
+      background: linear-gradient(135deg, #f8f4f0 0%, #fef6f0 100%);
+      padding: 36px 0;
+    }
+
+    /* ===== Theme Card - POP EFFECT with Shadow ===== */
+    .theme-card {
+      background: #e70f47;
+      border-radius: 24px;
+      padding: 32px 28px 28px;
+      max-width: 900px;
+      margin: 0 auto;
+      box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.22),
+        0 10px 35px rgba(0, 0, 0, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      position: relative;
+    }
+
+    /* ===== Theme Title ===== */
+    .theme-title {
+      color: #ffffff;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.12);
+      margin-bottom: 0;
+    }
+
+    /* ===== Theme Pillars ===== */
+    .theme-pillars {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pillar {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 4px;
+    }
+
+    .theme-pillar i {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .theme-divider {
+      color: rgba(255, 255, 255, 0.3);
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+
+    /* ===== Video Wrapper ===== */
+    .theme-video-wrapper {
+      max-width: 750px;
+      margin: 0 auto;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: none !important;
+    }
+
+    .theme-video-wrapper video {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      box-shadow: none !important;
+    }
+
+    /* ===== Featured Mini Hero Image ===== */
+    .mini-hero-image-card {
+      width: min(100%, 760px);
+      margin: 0 auto 32px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .mini-hero-image-card img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 16px;
+      object-fit: contain;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 992px) {
+      .theme-card {
+        padding: 28px 24px 24px;
+        max-width: 100%;
+        border-radius: 20px;
+      }
+
+      .theme-video-wrapper {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .theme-section-wrapper {
+        padding: 28px 0;
+      }
+
+      .mini-hero-image-card {
+        margin-bottom: 24px;
+        width: min(100%, 640px);
+      }
+
+      .mini-hero-image-card img {
+        border-radius: 14px;
+      }
+
+      .theme-card {
+        padding: 22px 18px 18px;
+        border-radius: 18px;
+      }
+
+      .theme-title {
+        font-size: 1.5rem;
+      }
+
+      .theme-pillar {
+        font-size: 0.95rem;
+      }
+
+      .theme-pillar i {
+        font-size: 1.05rem;
+      }
+
+      .theme-pillars {
+        gap: 10px;
+      }
+
+      .theme-divider {
+        font-size: 1.1rem;
+      }
+
+      .theme-video-wrapper {
+        max-width: 100%;
+        border-radius: 14px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .mini-hero-image-card {
+        margin-bottom: 18px;
+        width: min(100%, 100%);
+      }
+
+      .mini-hero-image-card img {
+        border-radius: 12px;
+      }
+
+      .theme-card {
+        padding: 18px 14px 14px;
+        border-radius: 14px;
+      }
+
+      .theme-title {
+        font-size: 1.2rem;
+      }
+
+      .theme-pillar {
+        font-size: 0.8rem;
+      }
+
+      .theme-pillar i {
+        font-size: 0.9rem;
+      }
+
+      .theme-pillars {
+        gap: 6px;
+      }
+
+      .theme-divider {
+        font-size: 0.95rem;
+      }
+
+      .theme-video-wrapper {
+        border-radius: 10px;
+      }
+    }
+
+    /* ===== Events Glimpse Section ===== */
+    .events-glimpse-section {
+      background: linear-gradient(160deg, #fef6f0 0%, #f8f2f5 40%, #f0eaf4 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .events-glimpse-section::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: rgba(231, 15, 71, 0.04);
+      pointer-events: none;
+    }
+
+    .events-glimpse-section::after {
+      content: '';
+      position: absolute;
+      bottom: -60px;
+      left: -60px;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: rgba(242, 169, 0, 0.05);
+      pointer-events: none;
+    }
+
+    .events-glimpse-divider {
+      width: 64px;
+      height: 4px;
+      background: var(--rotary-gold, #f2a900);
+      border-radius: 4px;
+      margin: 0 auto;
+    }
+
+    .events-glimpse-card {
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow:
+        0 12px 40px rgba(18, 34, 54, 0.08),
+        0 4px 12px rgba(18, 34, 54, 0.04);
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+        box-shadow 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .events-glimpse-card:hover {
+      transform: translateY(-8px);
+      box-shadow:
+        0 24px 56px rgba(18, 34, 54, 0.14),
+        0 8px 20px rgba(18, 34, 54, 0.06);
+    }
+
+    .events-glimpse-card-img-wrapper {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .events-glimpse-card-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .events-glimpse-card:hover .events-glimpse-card-img {
+      transform: scale(1.04);
+    }
+
+    .events-glimpse-card-badge-group {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .events-glimpse-badge {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(6px);
+    }
+
+    .events-glimpse-badge--red {
+      background: rgba(231, 15, 71, 0.9);
+      color: #fff;
+    }
+
+    .events-glimpse-badge--gold {
+      background: rgba(242, 169, 0, 0.92);
+      color: #1f2937;
+    }
+
+    .events-glimpse-card-body {
+      padding: 24px 24px 28px;
+    }
+
+    .events-glimpse-card-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: #122236;
+      margin-bottom: 8px;
+    }
+
+    .events-glimpse-card-text {
+      color: #4b5563;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .events-glimpse-meta {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .events-glimpse-meta li {
+      padding: 5px 0;
+      font-size: 0.88rem;
+      color: #374151;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .events-glimpse-meta li i {
+      margin-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .events-glimpse-cta {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 6px 20px rgba(231, 15, 71, 0.25);
+    }
+
+    .events-glimpse-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 28px rgba(231, 15, 71, 0.35);
+    }
+
+    /* ===== Events Glimpse Responsive ===== */
+    @media (max-width: 768px) {
+      .events-glimpse-card-body {
+        padding: 18px 18px 22px;
+      }
+
+      .events-glimpse-card-title {
+        font-size: 1.15rem;
+      }
+
+      .events-glimpse-card-text {
+        font-size: 0.88rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .events-glimpse-card-body {
+        padding: 14px 14px 18px;
+      }
+
+      .events-glimpse-badge {
+        padding: 4px 10px;
+        font-size: 0.65rem;
+      }
+    }
+
+    /* ===== Events Card Tags ===== */
+    .events-glimpse-card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    /* ===== Past Events Carousel ===== */
+    .past-events-carousel .carousel-inner {
+      padding: 8px 0;
+      /* room for the image shadow, which overflow:hidden would clip */
+    }
+
+    .past-event-img {
+      display: block;
+      width: auto;
+      max-width: 100%;
+      max-height: 440px;
+      /* normalises slide heights so controls don't jump */
+      margin: 0 auto;
+    }
+
+    .past-events-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 32px;
+    }
+
+    .past-events-nav {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #122236;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(18, 34, 54, 0.12);
+      transition: background-color 0.2s, color 0.2s, transform 0.2s;
+    }
+
+    .past-events-nav:hover {
+      background: #e70f47;
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .past-events-nav:focus-visible {
+      outline: 2px solid #e70f47;
+      outline-offset: 2px;
+    }
+
+    .past-events-indicators {
+      position: static;
+      /* Bootstrap default is absolute */
+      margin: 0;
+      gap: 8px;
+    }
+
+    .past-events-indicators [data-bs-target] {
+      width: 10px;
+      height: 10px;
+      margin: 0;
+      border: 0;
+      border-radius: 50%;
+      background-color: #122236;
+      opacity: 0.25;
+    }
+
+    .past-events-indicators .active {
+      background-color: #e70f47;
+      opacity: 1;
+    }
+
+    @media (max-width: 768px) {
+      .past-event-img {
+        max-height: 320px;
+      }
+
+      .past-events-controls {
+        margin-top: 24px;
+      }
+    }
+
+    /* ===== Promo Modal Overlay ===== */
+    .promo-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(18, 34, 54, 0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .promo-modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .promo-modal-card {
+      background: #ffffff;
+      width: 90%;
+      max-width: 860px;
+      /* slightly narrower for a vertical look */
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow:
+        0 24px 70px rgba(0, 0, 0, 0.3),
+        0 8px 24px rgba(0, 0, 0, 0.15);
+      transform: scale(0.9) translateY(20px);
+      transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      max-height: 90vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .promo-modal-overlay.active .promo-modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .promo-modal-close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.9);
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: #122236;
+      font-size: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+      transition: background-color 0.2s, transform 0.2s, color 0.2s;
+    }
+
+    .promo-modal-close-btn:hover {
+      background: #e70f47;
+      color: #ffffff;
+      transform: scale(1.08);
+    }
+
+    /* ===== Promo Modal Image Wrapper (landscape-friendly) ===== */
+    .promo-modal-image-wrapper {
+      width: 100%;
+      position: relative;
+      background: transparent;
+      /* was a cream gradient — remove letterbox fill */
+      display: block;
+      /* was flex-center — not needed now */
+      overflow: hidden;
+      flex-shrink: 0;
+      line-height: 0;
+      /* kill inline-image baseline gap */
+    }
+
+    /* ✅ REMOVE this entire @media block — or replace it with: */
+    @media (max-width: 576px) {
+      .promo-modal-image-wrapper {
+        aspect-ratio: auto;
+        /* let the image define height */
+      }
+    }
+
+    .promo-modal-placeholder {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: #e70f47;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .promo-modal-placeholder i {
+      font-size: 3rem;
+      margin-bottom: 8px;
+      opacity: 0.85;
+      animation: pulse 2s infinite ease-in-out;
+    }
+
+    .promo-modal-placeholder p {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin: 0;
+      color: #122236;
+      opacity: 0.8;
+    }
+
+    .promo-modal-image {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 70vh;
+      /* keeps image and text both visible on short screens */
+      object-fit: contain;
+    }
+
+    .promo-modal-body {
+      padding: 28px 24px;
+      text-align: center;
+      overflow-y: auto;
+      flex-grow: 1;
+    }
+
+    .promo-modal-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #122236;
+      margin-bottom: 12px;
+    }
+
+    .promo-modal-text {
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 24px;
+    }
+
+    .promo-modal-action-btn {
+      background: #e70f47;
+      color: #ffffff;
+      border: none;
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(231, 15, 71, 0.25);
+      transition: transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .promo-modal-action-btn:hover {
+      background: #c50b3a;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(231, 15, 71, 0.35);
+      color: #ffffff;
+    }
+
+    /* ===== Promo Modal Responsive ===== */
+    @media (max-width: 576px) {
+      .promo-modal-close-btn {
+        top: 6px;
+        right: 6px;
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+      }
+
+      .promo-modal-body {
+        padding: 20px 16px;
+      }
+
+      .promo-modal-title {
+        font-size: 1.25rem;
+        margin-bottom: 8px;
+      }
+
+      .promo-modal-text {
+        font-size: 0.9rem;
+      }
+
+      .promo-modal-card {
+        max-height: 94vh;
+        /* use more of the viewport */
+        border-radius: 18px;
+        /* slightly tighter corners */
+      }
+
+      .promo-modal-image-wrapper {
+        aspect-ratio: auto;
+        /* safeguard: never letterbox on mobile */
+      }
+    }
+
+    /* ===== Portrait Modal Variant (4:5 banners, e.g. festival greetings) ===== */
+    .promo-modal-card--portrait {
+      width: min(90%, 440px, calc(88vh * 4 / 5));
+      /* width follows viewport height so the banner never gets cut off */
+      overflow: visible;
+      /* lets the close button sit outside the banner */
+    }
+
+    .promo-modal-card--portrait .promo-modal-image-wrapper {
+      border-radius: inherit;
+    }
+
+    .promo-modal-card--portrait .promo-modal-image {
+      max-height: none;
+      /* the card width already guarantees it fits */
+    }
+
+    .promo-modal-card--portrait .promo-modal-close-btn {
+      top: -12px;
+      right: -12px;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+
+      50% {
+        transform: scale(1.05);
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="navbar-container"></div>
+
+  <main>
+    <!-- Hero with Video Background (unchanged) -->
+    <section class="hero-section hero-video">
+      <video class="hero-video-bg" autoplay muted loop playsinline poster="assets/images/hero.jpg">
+        <source src="assets/video_hero.mp4" type="video/mp4" />
+        <source src="assets/videos/hero-video.webm" type="video/webm" />
+        Your browser does not support the video tag.
+      </video>
+      <div class="hero-overlay"></div>
+      <div class="container py-5">
+        <div class="row justify-content-center text-center">
+          <div class="col-lg-9">
+            <h1 class="display-2 fw-bold mb-3">Rotaract District 3292</h1>
+            <p class="lead fs-4 mb-4 opacity-90">
+              Nepal &bull; Bhutan &mdash; young leaders turning ideas into
+              action, one service project at a time.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="contact.html#join" class="btn btn-secondary btn-lg px-4 rounded-pill fw-semibold">Join Us</a>
+              <a href="projects.html" class="btn btn-outline-light btn-lg px-4 rounded-pill">Our Projects</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats (unchanged) -->
+    <section class="py-5 bg-rotary-red text-white stats-counter-section">
+      <div class="container">
+        <div class="row text-center g-4">
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-white" data-target="188" data-suffix="+">
+              0
+            </div>
+            <p class="small text-uppercase mb-0" style="letter-spacing: 0.06em">
+              Clubs
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-white" data-target="6000" data-suffix="+">
+              0
+            </div>
+            <p class="small text-uppercase mb-0" style="letter-spacing: 0.06em">
+              Members
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-white" data-target="5000" data-suffix="+">
+              0
+            </div>
+            <p class="small text-uppercase mb-0" style="letter-spacing: 0.06em">
+              Social Projects
+            </p>
+          </div>
+          <div class="col-6 col-md-3">
+            <div class="stat-number text-white" data-target="2">0</div>
+            <p class="small text-uppercase mb-0" style="letter-spacing: 0.06em">
+              Countries
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== EVENTS GLIMPSE SECTION ========== -->
+    <section class="events-glimpse-section py-5">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="row justify-content-center text-center mb-5">
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2">Don't Miss Out</p>
+            <h2 class="display-5 mb-3">Upcoming Events</h2>
+            <div class="events-glimpse-divider"></div>
+            <p class="text-muted mt-3">Mark your calendar for the most anticipated gatherings of the Rotary Year
+              2026–27.</p>
+          </div>
+        </div>
+
+        <!-- Two-Column: Banner Card + Details -->
+        <div class="row align-items-center g-5">
+          <!-- Left: Event Card -->
+          <div class="col-lg-7">
+            <div class="events-glimpse-card">
+              <div class="events-glimpse-card-img-wrapper">
+                <img src="assets/images/upcoming events/ps-meet-pokhara-2026.jpeg" class="events-glimpse-card-img"
+                  alt="1st PS Meet, Pokhara – Rotaract District 3292 Nepal-Bhutan, 28 November 2026" width="1600"
+                  height="835" loading="lazy" />
+              </div>
+              <div class="events-glimpse-card-body">
+                <div class="events-glimpse-card-tags">
+                  <span class="events-glimpse-badge events-glimpse-badge--red">DISTRICT EVENT</span>
+                  <span class="events-glimpse-badge events-glimpse-badge--gold">NOV</span>
+                </div>
+                <h3 class="events-glimpse-card-title">1st PS Meet, Pokhara</h3>
+                <p class="events-glimpse-card-text">The first PS Meet of Rotaract District 3292 Nepal-Bhutan,
+                  hosted in Pokhara.</p>
+                <ul class="events-glimpse-meta">
+                  <li><i class="bi bi-calendar3 text-rotary-red me-2"></i>28 November 2026</li>
+                  <li><i class="bi bi-geo-alt text-rotary-red me-2"></i>White House Party Palace, Pokhara</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <!-- Right: Text Content -->
+          <div class="col-lg-5">
+            <p class="eyebrow mb-2">Featured Event</p>
+            <h3 class="display-6 fw-bold mb-3">1st PS Meet, Pokhara</h3>
+            <p class="lead text-muted mb-4">
+              Rotaract District 3292 Nepal-Bhutan comes to Pokhara for the first PS Meet,
+              hosted by Rotaract Club of Parbat Pokhara.
+            </p>
+            <ul class="list-unstyled mb-4">
+              <li class="d-flex align-items-start mb-2">
+                <i class="bi bi-calendar3 text-rotary-red fs-5 me-3 flex-shrink-0"></i>
+                <span><strong>Date:</strong> 28 November 2026</span>
+              </li>
+              <li class="d-flex align-items-start mb-2">
+                <i class="bi bi-geo-alt text-rotary-red fs-5 me-3 flex-shrink-0"></i>
+                <span><strong>Venue:</strong> White House Party Palace, Pokhara</span>
+              </li>
+              <li class="d-flex align-items-start mb-2">
+                <i class="bi bi-diagram-3 text-rotary-red fs-5 me-3 flex-shrink-0"></i>
+                <span><strong>Organized by:</strong> Rotaract District 3292 Nepal-Bhutan</span>
+              </li>
+              <li class="d-flex align-items-start">
+                <i class="bi bi-house-heart text-rotary-red fs-5 me-3 flex-shrink-0"></i>
+                <span><strong>Hosted by:</strong> Rotaract Club of Parbat Pokhara</span>
+              </li>
+            </ul>
+            <a href="events.html" class="btn btn-primary btn-lg rounded-pill px-5 fw-semibold">
+              View All Events <i class="bi bi-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== THEME VIDEO SECTION ========== -->
+    <section class="theme-section-wrapper">
+      <div class="container">
+        <div class="theme-card">
+          <!-- Header -->
+          <div class="text-center mb-3">
+            <h2 class="theme-title">Rotaract Theme 2026-27</h2>
+          </div>
+
+          <!-- Theme Pillars - Horizontal -->
+          <div class="theme-pillars text-center mb-3">
+            <span class="theme-pillar">
+              <i class="bi bi-shield-check me-2"></i>Integrity
+            </span>
+            <span class="theme-divider">|</span>
+            <span class="theme-pillar">
+              <i class="bi bi-eye me-2"></i>Vision
+            </span>
+            <span class="theme-divider">|</span>
+            <span class="theme-pillar">
+              <i class="bi bi-people me-2"></i>Leadership
+            </span>
+          </div>
+
+          <!-- Video - Centered, Compact -->
+          <div class="theme-video-wrapper">
+            <video autoplay muted loop playsinline poster="assets/Rotaract theme.mp4">
+              <source src="assets/Rotaract theme.mp4" type="video/mp4" />
+              <source src="assets/Rotaract theme.mp4" type="video/webm" />
+              Your browser does not support the video tag.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quote (unchanged) -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8 text-center">
+            <p class="quote-block text-start d-inline-block">
+              "Being a Rotaractor means showing up for your community, again
+              and again, until showing up becomes who you are."
+            </p>
+            <p class="fw-semibold mt-3 mb-0">Rtn. Francesco Arezzo</p>
+            <p class="small text-uppercase text-rotary-gold" style="letter-spacing: 0.08em">
+              #PeopleOfAction
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RI President Highlight (unchanged) -->
+    <section class="py-5 bg-rotary-red text-white">
+      <div class="container">
+        <div class="row align-items-center g-5">
+          <div class="col-lg-4 text-center">
+            <img src="assets/images/Bobolola.jpeg" alt="Olayinka Hakeem Babalola"
+              class="img-fluid rounded-circle shadow-lg border border-4 border-white"
+              style="max-width: 250px; aspect-ratio: 1; object-fit: cover" loading="lazy" />
+          </div>
+          <div class="col-lg-8">
+            <p class="eyebrow mb-2 text-white-50">
+              2026&ndash;27 Rotary International President
+            </p>
+            <h2 class="display-5 text-white mb-3">
+              Olayinka Hakeem Babalola
+            </h2>
+            <p class="lead opacity-90 mb-4">
+              A member of the Rotary Club of Trans Amadi, Nigeria, he is the
+              second African to lead our global organization. Throughout his
+              term, his focus is on strengthening Rotary's contributions to
+              peacebuilding and supporting sustainable, community-led
+              solutions to address global challenges.
+            </p>
+            <a href="https://www.rotary.org/en/articles/2026/06/nigerian-takes-office-as-president-of-rotary-international"
+              target="_blank" rel="noopener" class="btn btn-outline-light rounded-pill px-4 fw-semibold">Read Full
+              Announcement
+              <i class="bi bi-box-arrow-up-right ms-2"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Leadership Preview (unchanged) -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2">2026&ndash;27 District Committee</p>
+            <h2 class="display-5">Meet Our Team</h2>
+          </div>
+          <div class="col-lg-5 d-flex align-items-end justify-content-lg-end">
+            <a href="leaders.html" class="link-primary fw-semibold text-decoration-none">Meet the full team <i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-4 g-4">
+          <div class="col">
+            <div class="card leader-card border-0 shadow-sm h-100">
+              <img src="assets/images/Karki.jpeg" class="card-img-top" alt="Bishnu Bahadur Karki" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6 mb-1">Rtn. Vishnu B. Karkee</h3>
+                <p class="card-subtitle small text-muted mb-0">
+                  District Governor
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card leader-card border-0 shadow-sm h-100">
+              <img src="assets/images/Sharma.jpeg" class="card-img-top" alt="Prakash Sharma" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6 mb-1">Rtr. Prakash Sharma</h3>
+                <p class="card-subtitle small text-muted mb-0">
+                  District Rotaract Representative
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card leader-card border-0 shadow-sm h-100">
+              <img src="assets/images/rdc/IPDRR Photo.jpg" class="card-img-top" alt="Dinesh Gaire" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6 mb-1">Rtr. Dinesh Gaire</h3>
+                <p class="card-subtitle small text-muted mb-0">
+                  Immediate Past District Rotaract Representative (IPDRR)
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="col">
+            <div class="card leader-card border-0 shadow-sm h-100">
+              <img src="assets/images/Un.jpeg" class="card-img-top" alt="Kushal Thapa" loading="lazy" />
+              <div class="card-body">
+                <h3 class="card-title h6 mb-1">Rtr. Gaurav Subedi</h3>
+                <p class="card-subtitle small text-muted mb-0">
+                  District Rotaract Representative Elect
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Recent Highlight: President's Night 2026 ===== -->
+    <section class="py-5 bg-rotary-cream">
+      <div class="container">
+        <div class="row justify-content-center text-center mb-4">
+          <div class="col-lg-8">
+            <span class="eyebrow">Recent Highlight</span>
+            <h2 class="display-5 fw-bold mb-3">President's Night 2026</h2>
+            <div class="events-glimpse-divider"></div>
+            <p class="text-muted mt-3 mb-0">
+              Rotaract District 3292 came together for an unforgettable evening of
+              fellowship, celebration, and Service Above Self.
+            </p>
+          </div>
+        </div>
+
+        <figure class="highlight-figure">
+          <img src="assets/images/president's_night.jpeg"
+            alt="Rotaractors gathered at President's Night 2026, Fortune Resort & Wellness Spa, Bhaktapur"
+            class="highlight-img" loading="lazy" />
+          <figcaption class="highlight-caption">
+            <span class="highlight-meta">
+              <span><i class="bi bi-calendar3"></i> 25–26 September 2026</span>
+              <span class="highlight-dot">·</span>
+              <span><i class="bi bi-geo-alt"></i> Fortune Resort &amp; Wellness Spa, Sanga, Bhaktapur</span>
+            </span>
+            <a href="events.html" class="highlight-cta">
+              See Upcoming Events <i class="bi bi-arrow-right"></i>
+            </a>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Focus Area -->
+    <section class="py-5 bg-white text-center">
+      <div class="container">
+        <div class="mb-4">
+          <p class="eyebrow mb-2">Service Impact</p>
+          <h2 class="display-5 mb-0">Focus Area</h2>
+        </div>
+
+        <div class="focus-area-table">
+          <div class="flex-table">
+            <div class="focus-grid focus-header">
+              <div class="table-cell focus-col-area">Focus Areas</div>
+              <div class="table-cell focus-col-projects">Total Projects</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-person-plus" aria-hidden="true"></i>
+                <span class="focus-area-name">Membership Development</span>
+              </div>
+              <div class="table-cell focus-col-projects">20</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-building" aria-hidden="true"></i>
+                <span class="focus-area-name">Club Administration</span>
+              </div>
+              <div class="table-cell focus-col-projects">18</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-tools" aria-hidden="true"></i>
+                <span class="focus-area-name">Service Project</span>
+              </div>
+              <div class="table-cell focus-col-projects">23</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-globe-americas" aria-hidden="true"></i>
+                <span class="focus-area-name">International Service</span>
+              </div>
+              <div class="table-cell focus-col-projects">5</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-graph-up-arrow" aria-hidden="true"></i>
+                <span class="focus-area-name">Professional Development</span>
+              </div>
+              <div class="table-cell focus-col-projects">9</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-wallet2" aria-hidden="true"></i>
+                <span class="focus-area-name">Finance</span>
+              </div>
+              <div class="table-cell focus-col-projects">7</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-gem" aria-hidden="true"></i>
+                <span class="focus-area-name">The Rotary Foundation</span>
+              </div>
+              <div class="table-cell focus-col-projects">12</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-megaphone" aria-hidden="true"></i>
+                <span class="focus-area-name">Public Image</span>
+              </div>
+              <div class="table-cell focus-col-projects">10</div>
+            </div>
+
+            <div class="focus-grid focus-row">
+              <div class="table-cell focus-col-area">
+                <i class="bi bi-people" aria-hidden="true"></i>
+                <span class="focus-area-name">Young Leaders Contact</span>
+              </div>
+              <div class="table-cell focus-col-projects">11</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-4">
+          <a href="projects.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold">
+            View more <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resources Preview (unchanged) -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2">Knowledge &amp; Documents</p>
+            <h2 class="display-5">Featured Resources</h2>
+          </div>
+          <div class="col-lg-5 d-flex align-items-end justify-content-lg-end">
+            <a href="resources.html" class="link-primary fw-semibold text-decoration-none">View all resources <i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+          <div class="col">
+            <a href="assets/docs/calendar.pdf" class="resource-preview-card" download>
+              <img src="assets/images/calendar.jpg" class="card-img-top" alt="Rotaract Calendar Preview"
+                loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">Rotaract Calendar</h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  An essential calendar mapping out major district events,
+                  deadlines, and key dates for the Rotary year.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="assets/docs/Rotaract District Vision_Mission_Goals RY 2026-27.pdf" class="resource-preview-card"
+              download>
+              <img src="assets/images/Goals.png" class="card-img-top" alt="Vision, Mission, and Goals Preview"
+                loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">Vision, Mission, and Goals</h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  The foundational document outlining the strategic vision,
+                  core mission, and primary goals for District 3292.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="assets/docs/University Based Clubs Barometer.pdf" class="resource-preview-card" download>
+              <img src="assets/images/University Based.png" class="card-img-top"
+                alt="University Based Clubs Barometer Preview" loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">
+                  University Based Clubs Barometer
+                </h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  A comprehensive evaluation tool to measure the performance,
+                  health, and impact of university-based Rotaract clubs.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+
+          <!-- Strategic Planning Guide (hidden: link not working)
+          <div class="col">
+            <a href="assets/docs/strategic_planning_guide_en.pdf" class="resource-preview-card" download>
+              <img src="assets/images/Planning.png" class="card-img-top" alt="Strategic Planning Guide Preview"
+                loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">Strategic Planning Guide</h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  A detailed guide providing frameworks and actionable steps
+                  for clubs to develop effective long-term strategic plans.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+          -->
+
+          <!-- Financial Guidelines -->
+          <div class="col">
+            <a href="assets/docs/Rotaract_District_Committee_Financial_Guidelines.pdf" class="resource-preview-card"
+              download>
+              <img src="assets/images/financial_guidelines.jpg" class="card-img-top" alt="Financial Guidelines Preview"
+                loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">Financial Guidelines</h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  Official financial guidelines for District 3292 covering
+                  budgeting, signatory authority, procurement, reporting, and
+                  audit.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="assets/docs/Communication Channel.pdf" class="resource-preview-card" download>
+              <img src="assets/images/Channel.png" class="card-img-top" alt="Communication Channel Preview"
+                loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">Communication Channel</h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  Guidelines and directories for official district
+                  communication channels to ensure smooth information flow
+                  among clubs.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+          <div class="col">
+            <a href="assets/docs/Community Based Clubs Barometer.pdf" class="resource-preview-card" download>
+              <img src="assets/images/Community Based.png" class="card-img-top"
+                alt="Community Based Clubs Barometer Preview" loading="lazy" />
+              <div class="card-body d-flex flex-column">
+                <h3 class="card-title h5 mb-2">
+                  Community Based Clubs Barometer
+                </h3>
+                <p class="card-text text-muted small mb-3 flex-grow-1">
+                  An evaluation tool and barometer designed specifically to
+                  assess the health and success of community-based Rotaract
+                  clubs.
+                </p>
+                <span class="resource-preview-cta mt-auto">
+                  <span>Download PDF</span>
+                  <i class="bi bi-download" aria-hidden="true"></i>
+                </span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Preview (unchanged) -->
+    <section class="py-5 bg-rotary-cream">
+      <div class="container">
+        <div class="row mb-4">
+          <div class="col-lg-7">
+            <p class="eyebrow mb-2">Moments</p>
+            <h2 class="display-5">From Our Gallery</h2>
+          </div>
+          <div class="col-lg-5 d-flex align-items-end justify-content-lg-end">
+            <a href="gallery.html" class="link-primary fw-semibold text-decoration-none">View full gallery <i
+                class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="row row-cols-2 row-cols-md-3 g-3 gallery-grid">
+          <div class="col">
+            <img src="assets/images/Gallery (1).jpeg" alt="Rotaract community event" loading="lazy" />
+          </div>
+          <div class="col">
+            <img src="assets/images/Gallery (2).jpeg" alt="Community service volunteering" loading="lazy" />
+          </div>
+          <div class="col">
+            <img src="assets/images/Gallery (3).jpeg" alt="Tree planting and environmental action" loading="lazy" />
+          </div>
+          <div class="col">
+            <img src="assets/images/Gallery (4).jpeg" alt="Leadership workshop and teamwork" loading="lazy" />
+          </div>
+          <div class="col">
+            <img src="assets/images/Gallery (5).jpeg" alt="Health camp and community care" loading="lazy" />
+          </div>
+          <div class="col">
+            <img src="assets/images/Gallery (6).jpeg" alt="Education support and school outreach" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PAST EVENTS CAROUSEL ========== -->
+    <section class="py-5 bg-rotary-cream">
+      <div class="container">
+        <div id="pastEventsCarousel" class="carousel slide past-events-carousel" data-bs-ride="carousel"
+          data-bs-interval="6000" aria-label="Past events">
+
+          <div class="carousel-inner">
+            <!-- Slide 1: President's Night 2026 -->
+            <div class="carousel-item active">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                  <img src="assets/images/upcoming events/1.png" alt="President's Night 2026 – Rotaract District 3292"
+                    class="past-event-img rounded-4 shadow-sm" loading="lazy" />
+                </div>
+                <div class="col-lg-6">
+                  <p class="eyebrow mb-2">Past Event</p>
+                  <h2 class="display-5 mb-3">President's Night 2026</h2>
+                  <p class="lead text-secondary-emphasis">25 &amp; 26 September 2026</p>
+                  <p class="text-muted">
+                    Rotaractors from across the district gathered at Fortune Resort &amp; Wellness Spa,
+                    Sanga, Bhaktapur to celebrate leadership, service, and fellowship at one of the most
+                    anticipated events of the Rotary Year.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2: 19th DRR Installation Ceremony -->
+            <div class="carousel-item">
+              <div class="row align-items-center g-4">
+                <div class="col-lg-6">
+                  <img src="assets/images/landing page/4.png" alt="19th DRR Installation Ceremony"
+                    class="past-event-img rounded-4 shadow-sm" loading="lazy" />
+                </div>
+                <div class="col-lg-6">
+                  <p class="eyebrow mb-2">Past Event</p>
+                  <h2 class="display-5 mb-3">19th DRR Installation Ceremony, Bhairahawa</h2>
+                  <p class="lead text-secondary-emphasis">11th July 2026</p>
+                  <p class="text-muted">
+                    Club and district leaders from across Nepal and Bhutan
+                    gathered to install the incoming District Rotaract
+                    Representative set the goals, plans, and projects that
+                    will carry the district through the year ahead.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="past-events-controls">
+            <button class="past-events-nav" type="button" data-bs-target="#pastEventsCarousel" data-bs-slide="prev"
+              aria-label="Previous past event">
+              <i class="bi bi-chevron-left"></i>
+            </button>
+            <div class="carousel-indicators past-events-indicators">
+              <button type="button" data-bs-target="#pastEventsCarousel" data-bs-slide-to="0" class="active"
+                aria-current="true" aria-label="President's Night 2026"></button>
+              <button type="button" data-bs-target="#pastEventsCarousel" data-bs-slide-to="1"
+                aria-label="19th DRR Installation Ceremony"></button>
+            </div>
+            <button class="past-events-nav" type="button" data-bs-target="#pastEventsCarousel" data-bs-slide="next"
+              aria-label="Next past event">
+              <i class="bi bi-chevron-right"></i>
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FAQ SECTION (UPDATED WITH 4 QUESTIONS + VIEW MORE BUTTON) ========== -->
+    <section class="py-5">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-8">
+            <!-- Header with View More button -->
+            <div class="d-flex align-items-center justify-content-between mb-4">
+              <div>
+                <p class="eyebrow mb-0">Good to Know</p>
+                <h2 class="display-5 mb-0">Frequently Asked Questions</h2>
+              </div>
+              <a href="FAQs.html" class="btn btn-outline-primary rounded-pill px-4 fw-semibold"
+                style="white-space: nowrap">
+                View All FAQs <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+
+            <div class="accordion" id="homeFaq">
+              <!-- 1 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                    What is Rotaract District 3292?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#homeFaq">
+                  <div class="accordion-body">
+                    Rotaract District 3292 is the district that brings
+                    together all Rotaract Clubs across Nepal and Bhutan. It
+                    focuses on leadership development, community service,
+                    professional growth, international understanding, and
+                    fellowship among young leaders.
+                  </div>
+                </div>
+              </div>
+              <!-- 2 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq2">
+                    Who can join a Rotaract Club?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
+                  <div class="accordion-body">
+                    Anyone aged <strong>18 years or above</strong> with a
+                    passion for service, leadership, and personal development
+                    can join a Rotaract Club, subject to the membership
+                    process of the local club.
+                  </div>
+                </div>
+              </div>
+              <!-- 3 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq3">
+                    How can I become a member of Rotaract District 3292?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
+                  <div class="accordion-body">
+                    You can join by contacting the nearest Rotaract Club in
+                    Nepal or Bhutan. After completing the club's membership
+                    process, you become part of both the club and Rotaract
+                    District 3292.
+                  </div>
+                </div>
+              </div>
+              <!-- 4 -->
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#faq4">
+                    What benefits do Rotaract members receive?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#homeFaq">
+                  <div class="accordion-body">
+                    Members gain leadership opportunities, public speaking and
+                    communication skills, event and project management
+                    experience, professional networking, national and
+                    international friendships, and personal and career
+                    development opportunities.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA (unchanged) -->
+    <section class="py-5 bg-rotary-dark text-white text-center">
+      <div class="container">
+        <h2 class="display-5 mb-3">Ready to Become a Rotaractor?</h2>
+        <p class="lead opacity-75 mb-4">
+          Find a club, start a project, and join thousands of young leaders
+          across Nepal and Bhutan.
+        </p>
+        <a href="contact.html#join" class="btn btn-secondary btn-lg px-5 rounded-pill fw-semibold">Find a Club</a>
+      </div>
+    </section>
+
+    <div class="container text-center py-5">
+      <img src="assets/images/mini hero images/new 2.png" alt="18-35 years" class="img-fluid rounded-4 shadow-sm"
+        loading="lazy" />
+    </div>
+  </main>
+
+  <div id="footer-container"></div>
+
+  <!-- Promo Modal Overlay -->
+  <div id="promoModal" class="promo-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="promoModalTitle"
+    aria-hidden="true">
+    <div class="promo-modal-card">
+      <button class="promo-modal-close-btn" id="closePromoModal" aria-label="Close modal">
+        <i class="bi bi-x-lg"></i>
+      </button>
+      <div class="promo-modal-image-wrapper">
+        <img src="assets/images/upcoming events/ps-meet-pokhara-2026.jpeg"
+          alt="1st PS Meet, Pokhara – 28 November 2026, White House Party Palace, Pokhara" class="promo-modal-image"
+          width="1600" height="835" />
+      </div>
+      <div class="promo-modal-body">
+        <h3 class="promo-modal-title" id="promoModalTitle">1st PS Meet, Pokhara</h3>
+        <!-- Remove "mb-0" below if you re-enable the action button -->
+        <p class="promo-modal-text mb-0">
+          Join Rotaract District 3292 Nepal-Bhutan on 28 November 2026 at White House Party Palace, Pokhara.
+          Hosted by Rotaract Club of Parbat Pokhara.
+        </p>
+        <!-- <a href="https://forms.gle/HCrquKUYLe5hDPx87" class="promo-modal-action-btn" id="promoActionBtn" target="_blank"
+          rel="noopener noreferrer">Register
+          Now</a> -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Popups are shown one after another, in page order (close one to see the next)
+      const queue = Array.from(document.querySelectorAll('.promo-modal-overlay'));
+
+      function show(modal) {
+        modal.classList.add('active');
+        modal.setAttribute('aria-hidden', 'false');
+      }
+
+      function close(modal) {
+        modal.classList.remove('active');
+        modal.setAttribute('aria-hidden', 'true');
+        const next = queue[queue.indexOf(modal) + 1];
+        if (next) setTimeout(() => show(next), 400); // wait for the fade-out
+      }
+
+      queue.forEach(function (modal) {
+        modal.addEventListener('click', function (e) {
+          // Backdrop click, close button, or action button
+          if (e.target === modal || e.target.closest('.promo-modal-close-btn, .promo-modal-action-btn')) close(modal);
+        });
+      });
+
+      document.addEventListener('keydown', function (e) {
+        const open = queue.find(function (m) { return m.classList.contains('active'); });
+        if (e.key === 'Escape' && open) close(open);
+      });
+
+      if (queue.length) setTimeout(() => show(queue[0]), 300);
+    });
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
