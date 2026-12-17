@@ -62,6 +62,16 @@ class ParseTests(unittest.TestCase):
     def test_parse_goals(self):
         self.assertEqual(sdi.parse_goals("1. First goal\n2. Second goal\nnoise"),
                          ["First goal", "Second goal"])
+        # The district vision PDF titles goals as "N Goal N: Title"
+        pdf_text = ("1 Goal 1: Strengthen Transparency & Accountability\nK E Y  P O I N T S\n1\n2\n"
+                    "2 Goal 2: Adopt Club-Centric Governance\n3 Goal 3: Simplify Systems & Reporting")
+        self.assertEqual(sdi.parse_goals(pdf_text),
+                         ["Strengthen Transparency & Accountability", "Adopt Club-Centric Governance",
+                          "Simplify Systems & Reporting"])
+
+    def test_quote_url_encodes_spaces_without_double_encoding(self):
+        self.assertEqual(sdi.quote_url("https://x.org/a b.pdf"), "https://x.org/a%20b.pdf")
+        self.assertEqual(sdi.quote_url("https://x.org/a%20b.pdf"), "https://x.org/a%20b.pdf")
 
 
 class BuildTests(unittest.TestCase):

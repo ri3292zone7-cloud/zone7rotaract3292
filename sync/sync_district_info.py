@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+import urllib.parse
 import urllib.request
 
 BASE = "https://rotaract3292.org"
@@ -150,18 +151,22 @@ def vision_pdf_url(documents):
     return None
 
 
-_GOAL_LINE = re.compile(r"^\s*(?:\d+[.)]|[-•*])\s*(.+)$")
+_GOAL_LINE = re.compile(r"^\s*(?:(?:\d+[.)]|[-•*])\s*(.+)|(?:\d+\s+)?Goal\s+\d+\s*:\s*(.+))$")
 
 
 def parse_goals(text):
-    """Numbered/bulleted lines from the vision PDF text; noise dropped."""
+    """Goal titles from the vision PDF text; noise dropped.
+
+    Handles both numbered/bulleted lines and the district PDF's
+    'N Goal N: Title' headings.
+    """
     goals = []
     for line in (text or "").splitlines():
         m = _GOAL_LINE.match(line.strip())
         if not m:
             continue
-        g = re.sub(r"\s+", " ", m.group(1)).strip(" .;")
-        if len(g) >= 4:
+        g = re.sub(r"\s+", " ", m.group(1) or m.group(2)).strip(" .;")
+        if len(g) >= 4 and g not in goals:
             goals.append(g)
     return goals
 
@@ -279,8 +284,13 @@ def write_info(info, path=INFO_JSON_PATH):
 # Network
 # --------------------------------------------------------------------------
 
+def quote_url(url):
+    """Percent-encode unsafe characters (district PDF filenames contain spaces)."""
+    return urllib.parse.quote(url, safe=":/?#[]@!$&'()*+,;=%")
+
+
 def _get(url):
-    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    req = urllib.request.Request(quote_url(url), headers={"User-Agent": UA})
     with urllib.request.urlopen(req, timeout=60) as r:
         return r.read()
 
