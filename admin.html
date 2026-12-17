@@ -4558,6 +4558,8 @@ function mmInitSections(){
       first.querySelector(".mm-sec-head")?.setAttribute("aria-expanded", "true");
     }
   }
+  renderMMDisc();
+  renderMMRemarks();
   mmUpdateTotal();
 }
 
@@ -4915,15 +4917,16 @@ function txSetCat(cat){
   chips.forEach(c => c.classList.remove("active"));
   const chip = cat ? chips.find(c => c.dataset.cat === cat) : null;
   if(!cat){ input.value = ""; input.style.display = "none"; return; }
-  if(chip){
+  if(chip && cat !== "Other"){
     chip.classList.add("active");
     input.value = cat;
     input.style.display = "none";
     return;
   }
+  /* "Other…" (or a legacy free-text category) reveals the input to type in. */
   const other = chips.find(c => c.dataset.cat === "Other");
   if(other) other.classList.add("active");
-  input.value = cat;
+  if(cat !== "Other") input.value = cat;
   input.style.display = "";
 }
 let txPrefsClub = null;

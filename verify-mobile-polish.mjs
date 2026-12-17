@@ -123,10 +123,14 @@ async function checkAdmin(browser) {
       return r.top >= 0 && r.bottom <= innerHeight + 1;
     })()
   }));
-  for (const label of ["Reports", "Club Members", "Zone Events", "Dues", "Meeting Minutes", "Treasury"]) {
+  for (const label of ["Reports", "Club Members", "Dues", "Meeting Minutes", "Treasury"]) {
     assert.ok(sheet.labels.some(item => item.includes(label)),
       `More sheet should hold "${label}", got ${JSON.stringify(sheet.labels)}`);
   }
+  /* Zone Events edits a zone-wide feed, so club logins no longer get it
+     (zonal-team only, admin.html switchView zonalOnly). */
+  assert.ok(!sheet.labels.some(item => item.includes("Zone Events")),
+    `Zone Events is zonal-team only and should not show for a club login: ${JSON.stringify(sheet.labels)}`);
   for (const label of ["New Project", "Barometer", "Requests", "Dashboard"]) {
     assert.ok(!sheet.labels.some(item => item === label),
       `"${label}" already has a bar slot and should not repeat in More: ${JSON.stringify(sheet.labels)}`);
@@ -171,14 +175,14 @@ async function checkAdmin(browser) {
   await page.waitForFunction(() => document.querySelector("#view-minutes")?.classList.contains("active"));
   const minutesGrid = await page.$eval("#view-minutes .mm-att", el => getComputedStyle(el).gridTemplateColumns);
   assert.ok(/repeat\(2/.test(minutesGrid) || minutesGrid.trim().split(/\s+/).length === 2,
-    `Minutes attendance steppers should be two columns on mobile, got ${minutesGrid}`);
+    `Minutes attendance fields should be two columns on mobile, got ${minutesGrid}`);
   await page.evaluate(() => switchView("finance"));
-  const financeTable = await page.$eval("#txList", el => {
+  const financeTable = await page.$eval(".tx-book", el => {
     const r = el.getBoundingClientRect();
     return { left: r.left, right: r.right, viewport: innerWidth };
   });
   assert.ok(financeTable.left >= 0 && financeTable.right <= financeTable.viewport + 1,
-    `Treasury card ledger escapes the mobile viewport: ${JSON.stringify(financeTable)}`);
+    `Treasury cash book escapes the mobile viewport: ${JSON.stringify(financeTable)}`);
 
   const amountField = await page.$eval("#txAmount", el => {
     const style = getComputedStyle(el);
@@ -211,9 +215,10 @@ async function checkAdmin(browser) {
   assert.ok(an1.options >= 1 && an1.selectedOptions === 1 && an1.buttonYear && an1.menuHidden && an1.stats === 4 && an1.shareShown && an1.lifeTotal && an1.overflowX <= 1,
     `Analytics should render a club year view (dropdown, 4 stats, share strip, lifetime): ${JSON.stringify(an1)}`);
   if (an1.options > 1) {
-    await page.click("#anYearSelect");
+    /* click in-page: the analytics panel can re-render while a puppeteer handle waits */
+    await page.evaluate(() => document.getElementById("anYearSelect").click());
     await page.waitForFunction(() => !document.getElementById("anYearMenu").hidden, { timeout: 5000 });
-    await page.click("#anYears .an-year-option:last-child");
+    await page.evaluate(() => document.querySelector("#anYears .an-year-option:last-child").click());
     await new Promise(r => setTimeout(r, 500));
     const an2 = await page.evaluate(() => ({
       buttonYear: document.getElementById("anYearSelect")?.dataset.ry,
@@ -224,7 +229,7 @@ async function checkAdmin(browser) {
     }));
     assert.ok(an2.buttonYear && an2.buttonYear === an2.selectedYear && an2.buttonYear === an2.lifeYear && an2.menuHidden && an2.overflowX <= 1,
       `Switching the analytics year should sync dropdown, stats and lifetime highlight: ${JSON.stringify(an2)}`);
-    await page.click("#anLife .an-life-row:first-child");
+    await page.evaluate(() => document.querySelector("#anLife .an-life-row:first-child").click());
     await new Promise(r => setTimeout(r, 500));
     const an3 = await page.evaluate(() => ({
       buttonYear: document.getElementById("anYearSelect")?.dataset.ry,
@@ -245,43 +250,61 @@ async function checkAdmin(browser) {
     cat: document.getElementById("txCategory").value,
     catVisible: getComputedStyle(document.getElementById("txCategory")).display !== "none",
     date: document.getElementById("txDate").value,
-    rows: document.querySelectorAll("#txList .tx-row").length,
-    tableGone: !document.getElementById("txTbody")
+    tableGone: !document.getElementById("txTbody"),
+    bookColumns: document.querySelectorAll(".tx-book .tx-col").length
   }));
-  assert.ok(tx1.type === "expense" && tx1.cat === "Dues" && !tx1.catVisible && tx1.date && tx1.tableGone,
-    `Treasury chips should set type/category and the ledger should be cards: ${JSON.stringify(tx1)}`);
+  assert.ok(tx1.type === "expense" && tx1.cat === "Dues" && !tx1.catVisible && tx1.date && tx1.tableGone && tx1.bookColumns >= 2,
+    `Treasury chips should set type/category and the ledger should be a two-column cash book: ${JSON.stringify(tx1)}`);
   await page.click('.tx-cat[data-cat="Other"]');
   const tx2 = await page.evaluate(() => getComputedStyle(document.getElementById("txCategory")).display !== "none");
   assert.ok(tx2, "Treasury Other chip should reveal the free-text category input");
 
-  // Minutes: collapsible sections, steppers, sticky actions
+  // Minutes: collapsible sections, button-free typing flow, sticky actions
   await page.evaluate(() => switchView("minutes"));
-  await page.waitForFunction(() => document.querySelector("[data-mmsec] .mm-sec-head")?.dataset.bound === "1", { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelector("[data-mmsec]:not([data-mmflat]) .mm-sec-head")?.dataset.bound === "1", { timeout: 20000 });
   const mm1 = await page.evaluate(() => ({
     sections: document.querySelectorAll("[data-mmsec]").length,
     openSections: document.querySelectorAll("[data-mmsec].open").length,
     stickyDisplay: getComputedStyle(document.querySelector(".mm-sticky")).display,
     overflowX: document.documentElement.scrollWidth - innerWidth
   }));
-  assert.ok(mm1.sections >= 8 && mm1.openSections >= 1 && mm1.stickyDisplay === "flex" && mm1.overflowX <= 1,
-    `Minutes should render collapsible sections with a mobile sticky bar: ${JSON.stringify(mm1)}`);
-  await page.evaluate(() => document.querySelectorAll("[data-mmsec]")[2].querySelector(".mm-sec-head").click());
-  await new Promise(r => setTimeout(r, 300));
-  const mm2 = await page.evaluate(() => document.querySelectorAll("[data-mmsec]")[2].classList.contains("open"));
-  assert.ok(mm2, "Minutes section head should toggle the section open");
+  assert.ok(mm1.sections >= 7 && mm1.openSections >= 1 && mm1.stickyDisplay === "flex" && mm1.overflowX <= 1,
+    `Minutes should render its sections with a mobile sticky bar: ${JSON.stringify(mm1)}`);
+  /* Collapsible sections (letterhead) toggle open; the main steps stay flat. */
   await page.evaluate(() => {
-    const sec = document.querySelectorAll("[data-mmsec]")[8];
-    if (!sec.classList.contains("open")) sec.querySelector(".mm-sec-head").click();
+    const sec = document.getElementById("mmLetterheadSec");
+    if (sec.classList.contains("open")) sec.querySelector(".mm-sec-head").click();
+    sec.querySelector(".mm-sec-head").click();
     sec.scrollIntoView({ block: "center" });
   });
+  await new Promise(r => setTimeout(r, 300));
+  const mm2 = await page.evaluate(() => {
+    const sec = document.getElementById("mmLetterheadSec");
+    return { open: sec.classList.contains("open"), expanded: sec.querySelector(".mm-sec-head").getAttribute("aria-expanded") };
+  });
+  assert.ok(mm2.open && mm2.expanded === "true", `Minutes section head should toggle the section open: ${JSON.stringify(mm2)}`);
+  await page.evaluate(() => document.getElementById("mmDiscList").scrollIntoView({ block: "center" }));
   await new Promise(r => setTimeout(r, 350));
-  await page.click('.mm-step-btn[data-step="mmAGen"][data-d="1"]');
-  await page.click('.mm-step-btn[data-step="mmAGen"][data-d="1"]');
-  const mm3 = await page.evaluate(() => ({
-    hidden: document.getElementById("mmAGen").value,
-    shown: document.getElementById("mmAGenVal").textContent
-  }));
-  assert.ok(mm3.hidden === "2" && mm3.shown === "2", `Attendance steppers should update hidden input + display: ${JSON.stringify(mm3)}`);
+  const mm3 = await page.evaluate(() => {
+    const gen = document.getElementById("mmAGen");
+    gen.value = "2";
+    gen.dispatchEvent(new Event("input", { bubbles: true }));
+    const before = document.querySelectorAll("#mmDiscList .dyn-row").length;
+    const topic = document.querySelector("#mmDiscList .mm-disc-inp[data-f='t']");
+    topic.value = "Charter's Day";
+    topic.dispatchEvent(new Event("input", { bubbles: true }));
+    return {
+      type: gen.type,
+      total: document.getElementById("mmTotalVal").textContent,
+      addButtons: document.querySelectorAll("#view-minutes [data-mmadd], #view-minutes .mm-step-btn").length,
+      discBefore: before,
+      discAfter: document.querySelectorAll("#mmDiscList .dyn-row").length
+    };
+  });
+  assert.ok(mm3.type === "number" && mm3.total === "2" && mm3.addButtons === 0,
+    `Attendance should be typed number inputs with an auto total and no add/step buttons: ${JSON.stringify(mm3)}`);
+  assert.ok(mm3.discAfter === mm3.discBefore + 1,
+    `Typing in the last discussion row should grow a fresh row: ${JSON.stringify(mm3)}`);
 
   for (const view of ["projects", "projects-list", "clubpage", "barometer", "dues", "events", "analytics", "minutes", "finance", "district", "distevents"]) {
     await page.evaluate(name => switchView(name), view);
@@ -455,6 +478,7 @@ async function checkLearnOverview(browser) {
       } catch (error) {
         failures.push({ name, error });
         console.error(`FAIL ${name}: ${error.message}`);
+        if (process.env.Z7_VERBOSE) console.error(error.stack);
       }
     }
   } finally {
