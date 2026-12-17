@@ -1329,19 +1329,15 @@
         <div class="mm-sec-body">
           <div class="mm-att">
             <div><label>Members Present</label><input type="number" min="0" inputmode="numeric" id="mmAGen" value="0"></div>
-            <div><label>Board Members</label><input type="number" min="0" inputmode="numeric" id="mmABoard" value="0"></div>
-            <div><label>Guests</label><input type="number" min="0" inputmode="numeric" id="mmAGuest" value="0"></div>
             <div><label>Visiting Rotaractors</label><input type="number" min="0" inputmode="numeric" id="mmAVisRac" value="0"></div>
             <div><label>Visiting Rotarians</label><input type="number" min="0" inputmode="numeric" id="mmAVisRot" value="0"></div>
-            <div><label>District Officials</label><input type="number" min="0" inputmode="numeric" id="mmADist" value="0"></div>
-            <div><label>Special Sunshine</label><input type="text" id="mmSpecial" placeholder="Rs. 3000/- (name)"></div>
-            <div><label>Total Sunshine Collected</label><input type="text" id="mmTotalSunshine" placeholder="Rs. 3300/-"></div>
+            <div><label>Sunshine Collected</label><input type="text" id="mmTotalSunshine" placeholder="Rs. 3300/-"></div>
             <div><label>Late Fines</label><input type="text" id="mmLateFines" placeholder="Rs. 0/-"></div>
           </div>
           <div class="mm-total" aria-live="polite">Total attendance <b id="mmTotalVal">0</b></div>
           <div class="row2">
             <div><label>Apologies</label><textarea id="mmApologies" rows="2" placeholder="Apologies received from ... due to ..."></textarea></div>
-            <div><label>Attendance Sheet <span class="mm-sub">optional · one person per line: Name - Position</span></label><textarea id="mmSheet" rows="2" placeholder="Prakriti Maharjan - President"></textarea></div>
+            <div><label>Attendance Sheet <span class="mm-sub">optional · one person per line: Name - Position</span></label><textarea id="mmSheet" rows="2" placeholder="Full name - Position"></textarea></div>
           </div>
         </div>
       </div>
@@ -4473,7 +4469,7 @@ function renderMMDisc(){
 }
 function mmRemarkRow(r, i){
   return `<div class="dyn-row"><div style="flex:1;">
-      <input type="text" placeholder="Name & role (e.g. ZRR Rtr. Sunil Shahi)" value="${zone7Esc(r.who||'')}" data-i="${i}" data-f="who" class="mm-rem-inp" style="margin-bottom:6px;">
+      <input type="text" placeholder="Name & role (e.g. Chief Guest)" value="${zone7Esc(r.who||'')}" data-i="${i}" data-f="who" class="mm-rem-inp" style="margin-bottom:6px;">
       <textarea placeholder="What they said" data-i="${i}" data-f="text" class="mm-rem-inp" rows="2">${zone7Esc(r.text||'')}</textarea>
     </div></div>`;
 }
@@ -4502,7 +4498,7 @@ document.getElementById("mmRemarkList").addEventListener("input", e => {
   }
 });
 
-const MM_COUNTS = ["mmAGen","mmABoard","mmAGuest","mmAVisRac","mmAVisRot","mmADist"];
+const MM_COUNTS = ["mmAGen","mmAVisRac","mmAVisRot"];
 function mmUpdateTotal(){
   const total = MM_COUNTS.reduce((s,id) => s + (parseInt(document.getElementById(id).value, 10) || 0), 0);
   const el = document.getElementById("mmTotalVal");
@@ -4662,8 +4658,8 @@ function collectMM(){
     apologies:mmApologies.value, prevApproval:mmPrevApproval.value, conclusion:mmConclusion.value,
     disc:mmDiscItems.filter(d => d.t||d.d), remarks:mmRemarks.filter(r => r.who||r.text), info:mmLinesToArr(mmInfo.value),
     thanks:mmThanks.value, saa:mmSaa.value,
-    aGen:mmAGen.value, aBoard:mmABoard.value, aGuest:mmAGuest.value, aVisRac:mmAVisRac.value, aVisRot:mmAVisRot.value, aDist:mmADist.value,
-    sSpecial:mmSpecial.value, sTotal:mmTotalSunshine.value, lateFines:mmLateFines.value, sheet:mmSheet.value, next:mmNext.value, adjourn:mmAdjourn.value
+    aGen:mmAGen.value, aVisRac:mmAVisRac.value, aVisRot:mmAVisRot.value,
+    sTotal:mmTotalSunshine.value, lateFines:mmLateFines.value, sheet:mmSheet.value, next:mmNext.value, adjourn:mmAdjourn.value
   };
 }
 function fillMM(id, m){
@@ -4679,8 +4675,11 @@ function fillMM(id, m){
   mmRemarks=(m.remarks||[]).map(r => ({who:r.who||"", text:r.text||""}));
   renderMMDisc(); renderMMRemarks();
   mmThanks.value=m.thanks||""; mmSaa.value=m.saa||"";
-  mmAGen.value=m.aGen||0; mmABoard.value=m.aBoard||0; mmAGuest.value=m.aGuest||0; mmAVisRac.value=m.aVisRac||0; mmAVisRot.value=m.aVisRot||0; mmADist.value=m.aDist||0;
-  mmSpecial.value=m.sSpecial||""; mmTotalSunshine.value=m.sTotal||""; mmLateFines.value=m.lateFines||""; mmSheet.value=m.sheet||"";
+  /* old drafts carried board/guests/officials counters: board members are
+     members present too, so they merge here; the rest lived in the sheet */
+  mmAGen.value=(Number(m.aGen)||0)+(Number(m.aBoard)||0);
+  mmAVisRac.value=m.aVisRac||0; mmAVisRot.value=m.aVisRot||0;
+  mmTotalSunshine.value=m.sTotal||m.sSpecial||""; mmLateFines.value=m.lateFines||""; mmSheet.value=m.sheet||"";
   mmNext.value=m.next||""; mmAdjourn.value=m.adjourn||"";
   mmUpdateTotal();
 }
@@ -4764,19 +4763,17 @@ document.getElementById("mmPdfBtn").addEventListener("click", async () => {
 
   // ---- Header table (same shape as a submitted minutes sheet) ----
   const nn = v => Number(v) || 0;
-  const total = nn(m.aGen)+nn(m.aBoard)+nn(m.aGuest)+nn(m.aVisRac)+nn(m.aVisRot)+nn(m.aDist);
+  const total = nn(m.aGen)+nn(m.aVisRac)+nn(m.aVisRot);
   [
     ["Meeting", m.title || "-"],
     ["Date", (m.date||"-") + (m.day ? " ("+m.day+")" : "")],
     ["Time", (m.start||"-") + " to " + (m.end||"-")],
     ["Venue", m.venue || "-"],
-    ["Members Present", String(nn(m.aGen) + nn(m.aBoard))],
-    ["Guests", String(nn(m.aGuest))],
+    ["Members Present", String(nn(m.aGen))],
     ["Visiting Rotaractors", String(nn(m.aVisRac))],
     ["Visiting Rotarians", String(nn(m.aVisRot))],
-    ["District Officials", String(nn(m.aDist))],
     ["Total Attendance", String(total)],
-    ["Sunshine Collected", [m.sTotal, m.sSpecial && "Special: "+m.sSpecial].filter(Boolean).join(" \u00b7 ") || "-"],
+    ["Sunshine Collected", m.sTotal || "-"],
     ["Late Fines", m.lateFines || "-"],
     ["Apologies", m.apologies || "-"]
   ].forEach(([k,v]) => {
