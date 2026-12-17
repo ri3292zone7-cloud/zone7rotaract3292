@@ -1,14 +1,16 @@
 """Sync district club profiles (vision/goals/BOD) -> Zone 7 club_profiles.
 
-Fill-missing-only policy (agreed 2026-12-14): anything a club already has on
-the website — about, vision, goals, board names/roles/photos — is NEVER
-overwritten. The district portal (my.rotaract3292.org) only fills blanks:
+Policies:
+  * vision / goals: fill-missing-only (agreed 2026-12-14) — a club's own
+    website text is never overwritten; the portal only fills blanks.
+  * board: portal-derived nightly (agreed 2026-12-17) — derive_board renders
+    the board from the portal roster, so a new president/officer on the
+    portal reaches the website without manual edits. Entries for people not
+    on the portal roster are kept; an empty fetch or zero officers leaves
+    the board untouched.
 
   * no club_profiles row        -> create from portal data
   * empty vision / goals        -> fill from the portal club profile page
-  * empty board                 -> fill from portal members (designation != plain member)
-  * board entry without photo   -> fill photo when the portal has one for
-                                   the same (normalized) person
 
 Portal data sources (verified live 2026-12-14):
   * GET /software/api/clubsList          roster: id, name ("RAC …"), zone ("Zone VII")
@@ -460,16 +462,16 @@ def merge_profile(existing, portal, slug):
     """
     changes = []
     if existing is None:
+        board, board_changes = derive_board([], portal.get("members") or [])
         row = {
             "club_slug": slug,
-            "board": portal["bod"],
+            "board": board,
             "about": "",
             "vision": (portal["vision"] or "").strip(),
             "goals": portal["goals"],
             "members": portal.get("members") or [],
         }
-        if portal["bod"]:
-            changes.append(f"board: +{len(portal['bod'])} entries from portal")
+        changes.extend(board_changes)
         if row["vision"]:
             changes.append("vision: filled from portal")
         if row["goals"]:
@@ -498,22 +500,10 @@ def merge_profile(existing, portal, slug):
     if _blank(row["goals"]) and portal["goals"]:
         row["goals"] = portal["goals"]
         changes.append(f"goals: +{len(portal['goals'])} from portal")
-    if _blank(row["board"]):
-        if portal["bod"]:
-            row["board"] = portal["bod"]
-            changes.append(f"board: +{len(portal['bod'])} entries from portal")
-    else:
-        # Never touch names/roles/photos that exist; only fill missing photos.
-        new_board = []
-        for entry in row["board"]:
-            entry = dict(entry)
-            if not (entry.get("photo") or "").strip():
-                p = find_portal_person(entry.get("name"), portal["bod"])
-                if p and (p.get("photo") or "").strip():
-                    entry["photo"] = p["photo"]
-                    changes.append(f"board photo: filled for {entry.get('name')}")
-            new_board.append(entry)
-        row["board"] = new_board
+    # Board is portal-derived nightly (see derive_board); vision/goals above
+    # stay fill-missing-only.
+    row["board"], board_changes = derive_board(row["board"], portal_members)
+    changes.extend(board_changes)
     return (row if changes else None), changes
 
 

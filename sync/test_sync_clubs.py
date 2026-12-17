@@ -30,28 +30,32 @@ class MergeTests(unittest.TestCase):
     def test_new_row_created_from_portal(self):
         p = portal(vision="To serve",
                    goals=[{"t": "G1", "s": "inprogress"}],
-                   bod=[{"name": "Asha", "role": "President", "photo": "http://x/a.jpg"}])
+                   members=[{"name": "Asha", "role": "President", "photo": "http://x/a.jpg", "status": "Active"}])
         row, changes = sc.merge_profile(None, p, "sankhu")
         self.assertIsNotNone(row)
         self.assertEqual(row["vision"], "To serve")
         self.assertEqual(len(row["board"]), 1)
         self.assertTrue(any("board" in c for c in changes))
 
-    def test_never_overwrites_existing_fields(self):
+    def test_board_follows_portal_vision_goals_kept(self):
         existing = {"board": [{"name": "Asha", "role": "President", "photo": "team/asha.jpg"}],
                     "about": "Website about", "vision": "Website vision",
                     "goals": [{"t": "Mine", "s": "completed"}]}
         p = portal(vision="Portal vision",
                    goals=[{"t": "Theirs", "s": "inprogress"}],
-                   bod=[{"name": "Asha", "role": "Secretary", "photo": "http://portal/new.jpg"}])
+                   members=[{"name": "Asha", "role": "Secretary", "photo": "http://portal/new.jpg", "status": "Active"}])
         row, changes = sc.merge_profile(existing, p, "sankhu")
-        self.assertIsNone(row)
-        self.assertEqual(changes, [])
+        self.assertIsNotNone(row)  # board changed -> row written
+        self.assertEqual(row["vision"], "Website vision")            # never overwritten
+        self.assertEqual(row["goals"], [{"t": "Mine", "s": "completed"}])
+        self.assertEqual(row["about"], "Website about")
+        self.assertEqual(row["board"][0]["role"], "Secretary")       # portal wins
+        self.assertEqual(row["board"][0]["photo"], "http://portal/new.jpg")
 
     def test_fills_blanks_only(self):
         existing = {"board": [], "about": "", "vision": "", "goals": []}
         p = portal(vision="V", goals=[{"t": "G", "s": "inprogress"}],
-                   bod=[{"name": "B", "role": "Secretary", "photo": ""}])
+                   members=[{"name": "B", "role": "Secretary", "photo": "", "status": "Active"}])
         row, changes = sc.merge_profile(existing, p, "sankhu")
         self.assertIsNotNone(row)
         self.assertEqual(row["vision"], "V")
@@ -60,18 +64,21 @@ class MergeTests(unittest.TestCase):
     def test_photo_fill_by_normalized_name(self):
         existing = {"board": [{"name": "rtr. Asha  Sharma", "role": "President", "photo": ""}],
                     "about": "x", "vision": "y", "goals": [{"t": "g", "s": "inprogress"}]}
-        p = portal(bod=[{"name": "Asha Sharma", "role": "President", "photo": "http://p/a.jpg"}])
+        p = portal(members=[{"name": "Asha Sharma", "role": "Secretary", "photo": "http://p/a.jpg", "status": "Active"}])
         row, changes = sc.merge_profile(existing, p, "sankhu")
         self.assertIsNotNone(row)
         self.assertEqual(row["board"][0]["photo"], "http://p/a.jpg")
-        self.assertEqual(row["board"][0]["role"], "President")  # untouched
+        self.assertEqual(row["board"][0]["name"], "Asha Sharma")     # portal spelling
+        self.assertEqual(row["board"][0]["role"], "Secretary")       # role follows portal
 
-    def test_photo_never_overwritten(self):
+    def test_existing_photo_kept_when_portal_blank(self):
+        member = {"name": "Asha", "role": "President", "photo": "", "status": "Active"}
         existing = {"board": [{"name": "Asha", "role": "President", "photo": "team/a.jpg"}],
-                    "about": "x", "vision": "y", "goals": [{"t": "g", "s": "inprogress"}]}
-        p = portal(bod=[{"name": "Asha", "role": "President", "photo": "http://p/other.jpg"}])
+                    "about": "x", "vision": "y", "goals": [{"t": "g", "s": "inprogress"}],
+                    "members": [member]}
+        p = portal(members=[{"name": "Asha", "role": "President", "photo": "", "status": "Active"}])
         row, _ = sc.merge_profile(existing, p, "sankhu")
-        self.assertIsNone(row)
+        self.assertIsNone(row)  # identical board -> nothing to write
 
 
 PROFILE_FIXTURE = """
