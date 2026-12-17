@@ -451,5 +451,29 @@ class DeriveBoardTests(unittest.TestCase):
         self.assertEqual(len(board), 2)  # officer + kept manual extra (known outcome)
 
 
+class MembersDirectoryTests(unittest.TestCase):
+    def rows(self):
+        return {"sankhu": {"members": [
+            {"name": "Bina", "role": "President", "status": "Active",
+             "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-bina-ab12.jpg",
+             "joined": "15th Sep, 2013", "email": "b@x.com", "blood_group": "O+"},
+            {"name": "Asha", "role": "N/A", "status": "Active",
+             "photo": "https://my.rotaract3292.org/img/a.jpg", "joined": "someday"},
+            {"name": "Gone", "role": "Secretary", "status": "Inactive", "photo": "", "joined": ""},
+        ]}}
+
+    def test_privacy_fields_and_photo_rules(self):
+        out = sc.build_members_directory(self.rows(), {"sankhu": "Rotaract Club of Sankhu"})
+        self.assertEqual([e["name"] for e in out], ["Asha", "Bina"])  # sorted, Active only
+        bina = out[1]
+        self.assertNotIn("email", bina); self.assertNotIn("blood_group", bina)
+        self.assertTrue(bina["photo"].startswith("https://"))
+        self.assertEqual(bina["club"], "RAC Sankhu")
+        self.assertEqual(bina["club_slug"], "sankhu")
+        self.assertEqual(bina["join_year"], 2013)
+        self.assertEqual(out[0]["photo"], "")       # portal URL never published
+        self.assertNotIn("join_year", out[0])       # unparsable -> omitted
+
+
 if __name__ == "__main__":
     unittest.main()

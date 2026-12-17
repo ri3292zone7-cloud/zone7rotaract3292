@@ -39,6 +39,7 @@ SUPABASE_URL = "https://pdlolyghlgztjrpxwytl.supabase.co"
 ANON_KEY = "sb_publishable_MNRC6w2H8lZ9OANmmntZaQ__OBFwqCj"
 PROFILES_URL = SUPABASE_URL + "/rest/v1/club_profiles"
 DIRECTORY_JS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "zone7-data.js")
+MEMBERS_JSON_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "members-zone7.json")
 
 CLUBS_LIST = "/software/api/clubsList"
 MEMBERS_LIST = "/software/api/membersList"
@@ -665,6 +666,52 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None, _exists=None):
     return new_row, total
 
 
+def build_members_directory(final_rows, directory):
+    """Privacy-safe /members directory entries from rehosted final rows.
+
+    Only name/club/role/photo/joined/year ever leave the DB here — never
+    email/phone/blood group/profession. Photos are published only when they
+    are rehosted storage URLs; portal-hosted URLs are blanked (consumers
+    fall back to initials).
+    """
+    storage_prefix = public_storage_url("")  # .../object/public/project-images/
+    out = []
+    for slug in sorted(final_rows or {}):
+        row = final_rows[slug] or {}
+        club_name = (directory or {}).get(slug, "")
+        club = "RAC " + (club_name[len("Rotaract Club of "):] if club_name.startswith("Rotaract Club of ") else club_name or slug)
+        for m in row.get("members") or []:
+            if not isinstance(m, dict):
+                continue
+            if str(m.get("status") or "Active").strip().lower() != "active":
+                continue
+            name = (m.get("name") or "").strip()
+            if not name:
+                continue
+            photo = (m.get("photo") or "").strip()
+            if not photo.startswith(storage_prefix):
+                photo = ""
+            joined = str(m.get("joined") or "")
+            entry = {"name": name, "club": club, "club_slug": slug,
+                     "role": (m.get("role") or "").strip() or "N/A",
+                     "photo": photo, "joined": joined}
+            year = re.search(r"(?:19|20)\d{2}", joined)
+            if year:
+                entry["join_year"] = int(year.group(0))
+            out.append(entry)
+    out.sort(key=lambda e: (e["club_slug"], e["name"].lower()))
+    return out
+
+
+def write_members_directory(entries, path=MEMBERS_JSON_PATH):
+    """Write the directory JSON atomically (temp file + replace)."""
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(entries, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    os.replace(tmp, path)
+
+
 def _download(opener, url):
     req = urllib.request.Request(url, headers=da.UA)
     try:
@@ -876,6 +923,7 @@ def main(argv=None):
     for u in updates:
         final[u["club_slug"]] = u
     to_upsert = []
+    rehosted_rows = {}
     for slug, row in sorted(final.items()):
         if dry:
             n_portal = sum(1 for b in row.get("board") or [] if is_portal_photo(b.get("photo")))
@@ -886,6 +934,7 @@ def main(argv=None):
                 report.append(f"{slug}: {n_portal} portal photo(s) would be rehosted")
         else:
             new_row, n = rehost_board_photos(row, opener)
+            rehosted_rows[slug] = new_row
             if n:
                 report.append(f"{slug}: rehosted {n} board photo(s) to storage")
             if slug not in existing or _row_sig(new_row) != _row_sig(existing[slug]):
@@ -898,6 +947,18 @@ def main(argv=None):
     for row in to_upsert:
         upsert_profile(row)
         print(f"upserted {row['club_slug']}", flush=True)
+    # Regenerate the public members directory from the rehosted roster. A
+    # write failure is reported but never fails the sync (next night retries);
+    # an empty result (portal fetch failed zone-wide) leaves the file alone.
+    try:
+        entries = build_members_directory(rehosted_rows, directory)
+        if entries:
+            write_members_directory(entries)
+            print(f"members directory: {len(entries)} entries written", flush=True)
+        else:
+            print("members directory: skipped (no members fetched)", flush=True)
+    except Exception as e:
+        print(f"members directory: write failed ({e}) — will retry next run", flush=True)
     print(f"done: {len(to_upsert)} row(s) updated", flush=True)
     return 0
 
