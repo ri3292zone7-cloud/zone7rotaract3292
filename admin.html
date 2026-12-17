@@ -334,17 +334,23 @@
   .an-tip-learn{display:inline-flex; align-items:center; padding:8px 14px; border-radius:100px; background:var(--magenta-deep); color:#fff; font-size:.82rem; font-weight:700; text-decoration:none;}
   .an-tip-cal{padding:8px 14px; border-radius:100px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-size:.82rem; font-weight:700; cursor:pointer;}
   .an-tip-x{flex-shrink:0; width:32px; height:32px; border-radius:10px; border:1px solid var(--line); background:var(--paper); color:var(--magenta-deep); font-weight:800; cursor:pointer;}
-  .an-cal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;}
-  .an-cal-nav{display:flex; gap:6px; margin-bottom:14px;}
-  .an-cal-nav button{min-width:36px; height:36px; padding:0 12px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-size:.85rem; font-weight:800; cursor:pointer;}
-  .an-cal-body{display:grid; grid-template-columns:1.25fr 1fr; gap:22px; align-items:start;}
-  .an-cal-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px;}
-  .an-cal-dow{text-align:center; font-size:.68rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:color-mix(in srgb,var(--ink) 55%,transparent); padding:2px 0 4px;}
-  .an-cal-day{min-height:52px; border:1px solid var(--line); border-radius:10px; padding:6px 7px; display:flex; flex-direction:column; align-items:flex-start; gap:2px; font-size:.85rem;}
+  .an-cal-head{display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:16px;}
+  .an-cal-head .a-subhead{margin:0; font-size:1.2rem;}
+  .an-cal-nav{display:flex; gap:6px;}
+  .an-cal-nav button{min-width:38px; height:38px; padding:0 14px; border-radius:10px; border:1.5px solid var(--line); background:var(--paper); color:var(--ink); font-family:'Inter'; font-size:.85rem; font-weight:800; cursor:pointer;}
+  .an-cal-nav button:hover{border-color:var(--magenta); color:var(--magenta-deep);}
+  .an-cal-body{display:grid; grid-template-columns:minmax(0,2.15fr) minmax(260px,1fr); gap:30px; align-items:start;}
+  .an-cal-grid{display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:8px;}
+  .an-cal-dow{text-align:center; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:color-mix(in srgb,var(--ink) 55%,transparent); padding:0 0 8px;}
+  .an-cal-day{min-height:96px; border:1px solid var(--line); border-radius:12px; padding:8px 9px; display:flex; flex-direction:column; align-items:flex-start; gap:4px; font-size:.9rem; overflow:hidden;}
   .an-cal-day.dim{opacity:.38;}
-  .an-cal-day.has-ev{background:color-mix(in srgb,var(--magenta) 12%,transparent); border-color:color-mix(in srgb,var(--magenta) 45%,transparent); font-weight:700;}
+  .an-cal-day.has-ev{background:color-mix(in srgb,var(--magenta) 9%,transparent); border-color:color-mix(in srgb,var(--magenta) 40%,transparent);}
   .an-cal-day.today{outline:2px solid var(--magenta-deep); outline-offset:-2px;}
-  .an-cal-dot{font-size:.68rem; font-weight:800; color:#fff; background:var(--magenta-deep); border-radius:100px; min-width:18px; height:18px; padding:0 5px; display:inline-flex; align-items:center; justify-content:center;}
+  .an-cal-dnum{font-weight:700;}
+  .an-cal-evs{display:flex; flex-direction:column; gap:4px; width:100%; min-width:0;}
+  .an-cal-chip{font-size:.7rem; font-weight:600; line-height:1.35; padding:3px 7px; border-radius:7px; background:var(--magenta-deep); color:#fff; overflow:hidden; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow-wrap:anywhere;}
+  .an-cal-more{font-size:.66rem; font-weight:800; color:var(--magenta-deep);}
+  .an-cal-dot{display:none; font-size:.68rem; font-weight:800; color:#fff; background:var(--magenta-deep); border-radius:100px; min-width:18px; height:18px; padding:0 5px; align-items:center; justify-content:center;}
   .an-cal-uph{font-size:.78rem; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--magenta-deep); margin-bottom:10px;}
   .an-up-row{width:100%; display:flex; gap:12px; align-items:center; text-align:left; background:none; border:0; border-bottom:1px solid var(--line); padding:10px 4px; cursor:pointer; font-family:'Inter'; color:var(--ink);}
   .an-up-row:hover{background:rgba(225,26,110,.06);}
@@ -357,7 +363,12 @@
   .an-cal-tbd{font-size:.78rem; color:color-mix(in srgb,var(--ink) 55%,transparent); margin-top:10px; line-height:1.5;}
   .an-cal-nav button:focus-visible,.an-up-row:focus-visible,.an-tip-cal:focus-visible,.an-tip-x:focus-visible,.an-tip-learn:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
   html.dark .an-up-row:hover{background:rgba(225,26,110,.12);}
-  @media (max-width:860px){ .an-cal-body{grid-template-columns:1fr;} .an-cal-day{min-height:44px;} }
+  @media (max-width:860px){
+    .an-cal-body{grid-template-columns:1fr; gap:22px;}
+    .an-cal-day{min-height:44px; padding:6px 7px;}
+    .an-cal-evs{display:none;}
+    .an-cal-dot{display:inline-flex;}
+  }
   @media (max-width:1020px){ #view-analytics .analytics-stats{grid-template-columns:repeat(2,1fr);} }
   @media (max-width:860px){ .an-grid2{grid-template-columns:1fr;} .an-grid2 .an-card{margin-bottom:18px;} .an-grid2 .an-card:last-child{margin-bottom:0;} }
   /* Treasury: chips + card ledger */
@@ -3448,7 +3459,11 @@ function anRenderCalendar(){
   for(let d = 1; d <= daysIn; d++){
     const evs = byDay[`${y}-${mo}-${d}`] || [];
     const isToday = today.y === y && today.mo === mo && today.d === d;
-    html += `<span class="an-cal-day${isToday ? " today" : ""}${evs.length ? " has-ev" : ""}"${isToday ? ' aria-current="date"' : ""}><span class="an-cal-dnum">${d}</span>${evs.length ? `<span class="an-cal-dot" title="${zone7Esc(evs.map(e => e.title).join(", "))}">${evs.length > 1 ? evs.length : "●"}</span>` : ""}</span>`;
+    /* desktop shows the event titles inside the day; phones keep the compact dot */
+    const evHtml = evs.length
+      ? `<span class="an-cal-dot" title="${zone7Esc(evs.map(e => e.title).join(", "))}">${evs.length > 1 ? evs.length : "●"}</span><span class="an-cal-evs">${evs.slice(0, 2).map(e => `<span class="an-cal-chip" title="${zone7Esc(e.title || "")}">${zone7Esc(e.title || "")}</span>`).join("")}${evs.length > 2 ? `<span class="an-cal-more">+${evs.length - 2} more</span>` : ""}</span>`
+      : "";
+    html += `<span class="an-cal-day${isToday ? " today" : ""}${evs.length ? " has-ev" : ""}"${isToday ? ' aria-current="date"' : ""}><span class="an-cal-dnum">${d}</span>${evHtml}</span>`;
   }
   const tail = (7 - ((lead + daysIn) % 7)) % 7;
   for(let d = 1; d <= tail; d++) html += `<span class="an-cal-day dim" aria-hidden="true"><span>${d}</span></span>`;
