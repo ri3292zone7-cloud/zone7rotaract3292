@@ -68,10 +68,16 @@ def heuristic(title, category):
     return 'Service Project'
 
 
-def portal_avenue_map(perpage=100, delay=1.0, max_pages=500):
-    """{report_id_str: avenue} for every Zone VII report on the portal."""
+def portal_avenue_map(perpage=10, delay=1.0, max_pages=600):
+    """{report_id_str: avenue} for every Zone VII report on the portal.
+
+    The portal caps pages at 10 rows regardless of the requested perpage,
+    so paging runs until an empty (or short) page rather than trusting
+    the requested page size.
+    """
     out = {}
     page = 1
+    actual_size = None
     while page <= max_pages:
         d = district_auth.call_page(page, perpage=perpage)
         rows = d.get('data') or []
@@ -82,13 +88,15 @@ def portal_avenue_map(perpage=100, delay=1.0, max_pages=500):
                       flush=True)
         if not rows:
             break
+        if actual_size is None:
+            actual_size = len(rows)
         for r in rows:
             avenue = (r.get('avenue') or '').strip()
             if r.get('id') is not None and avenue and avenue != 'N/A':
                 out[str(r['id'])] = avenue
         print(f'portal page {page}: rows={len(rows)} mapped={len(out)}',
               flush=True)
-        if len(rows) < perpage:
+        if len(rows) < actual_size:
             break
         page += 1
         time.sleep(delay)
@@ -185,7 +193,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument('--apply', action='store_true',
                     help='write the PATCHes (default: dry-run plan only)')
-    ap.add_argument('--perpage', type=int, default=100)
+    ap.add_argument('--perpage', type=int, default=10)
     args = ap.parse_args(argv)
 
     try:
