@@ -120,7 +120,7 @@
   }
 
   function load(slug) {
-    fetch("/data/members-zone7.json", { cache: "force-cache" }).then(function (r) {
+    fetch("/data/members-zone7.json", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("http " + r.status);
       return r.json();
     }).then(function (all) {

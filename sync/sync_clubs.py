@@ -166,6 +166,34 @@ def find_portal_person(name, bod):
     return None
 
 
+def best_portal_person(name, people):
+    """Best match for `name`, preferring an exact normalized key.
+
+    person_matches is deliberately loose (honorifics, middle names, typos), so
+    a first-match can pick the wrong person among similar names ('Oshan' vs
+    'Joshan Shrestha'). Exact normalized keys always win; fuzzy candidates are
+    ranked by edit distance and an ambiguous tie returns None (never guess a
+    face).
+    """
+    people = [p for p in (people or []) if isinstance(p, dict)]
+    key = norm_person(name)
+    if key:
+        for p in people:
+            if norm_person(p.get("name")) == key:
+                return p
+    joined = "".join(_person_tokens(name))
+
+    def score(p):
+        return _edit_distance(joined, "".join(_person_tokens(p.get("name"))))
+
+    cands = sorted((p for p in people if person_matches(name, p.get("name"))), key=score)
+    if not cands:
+        return None
+    if len(cands) > 1 and score(cands[0]) == score(cands[1]):
+        return None
+    return cands[0]
+
+
 def slug_for_portal_name(portal_name, directory):
     """Best slug for a portal club name, or None (exact key, then contains)."""
     key = norm_key(portal_name)
@@ -424,7 +452,7 @@ def derive_board(existing_board, portal_members):
     for m in officers_src:
         photo = (m.get("photo") or "").strip()
         if not photo:
-            prev = find_portal_person(m.get("name"), existing)
+            prev = best_portal_person(m.get("name"), existing)
             if prev:
                 photo = (prev.get("photo") or "").strip()
         officers.append({"name": (m.get("name") or "").strip(),
@@ -437,9 +465,9 @@ def derive_board(existing_board, portal_members):
         if not name:
             dropped.append("(empty entry)")
             continue
-        if find_portal_person(name, officers_src):
+        if best_portal_person(name, officers_src):
             continue  # consumed: the portal version is already in officers
-        if find_portal_person(name, members):
+        if best_portal_person(name, members):
             dropped.append(name)  # on the roster but no longer an officer
             continue
         extras.append(entry)
@@ -657,7 +685,7 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None, _exists=None):
     remapped = []
     for entry in row.get("board") or []:
         entry = dict(entry)
-        person = find_portal_person(entry.get("name"), new_row.get("members") or [])
+        person = best_portal_person(entry.get("name"), new_row.get("members") or [])
         if person and (person.get("photo") or "").strip() \
                 and not is_portal_photo(person.get("photo")):
             entry["photo"] = person["photo"]
@@ -666,15 +694,21 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None, _exists=None):
     return new_row, total
 
 
-def build_members_directory(final_rows, directory):
+def build_members_directory(final_rows, directory, previous=None):
     """Privacy-safe /members directory entries from rehosted final rows.
 
     Only name/club/role/photo/joined/year ever leave the DB here — never
     email/phone/blood group/profession. Photos are published only when they
     are rehosted storage URLs; portal-hosted URLs are blanked (consumers
-    fall back to initials).
+    fall back to initials). The portal membersList carries no join dates, so
+    `previous` (the existing directory entries) supplies `joined`/`join_year`
+    for the same person + club when the fresh row has none.
     """
     storage_prefix = public_storage_url("")  # .../object/public/project-images/
+    prior = {}
+    for e in previous or []:
+        if isinstance(e, dict) and e.get("club_slug"):
+            prior[(e["club_slug"], norm_person(e.get("name")))] = e
     out = []
     for slug in sorted(final_rows or {}):
         row = final_rows[slug] or {}
@@ -692,12 +726,17 @@ def build_members_directory(final_rows, directory):
             if not photo.startswith(storage_prefix):
                 photo = ""
             joined = str(m.get("joined") or "")
+            old = prior.get((slug, norm_person(name))) or {}
+            if not joined:
+                joined = str(old.get("joined") or "")
             entry = {"name": name, "club": club, "club_slug": slug,
                      "role": (m.get("role") or "").strip() or "N/A",
                      "photo": photo, "joined": joined}
             year = re.search(r"(?:19|20)\d{2}", joined)
             if year:
                 entry["join_year"] = int(year.group(0))
+            elif old.get("join_year"):
+                entry["join_year"] = old["join_year"]
             out.append(entry)
     out.sort(key=lambda e: (e["club_slug"], e["name"].lower()))
     return out
@@ -951,7 +990,13 @@ def main(argv=None):
     # write failure is reported but never fails the sync (next night retries);
     # an empty result (portal fetch failed zone-wide) leaves the file alone.
     try:
-        entries = build_members_directory(rehosted_rows, directory)
+        previous = []
+        try:
+            with open(MEMBERS_JSON_PATH, encoding="utf-8") as f:
+                previous = json.load(f)
+        except Exception:
+            previous = []
+        entries = build_members_directory(rehosted_rows, directory, previous)
         if entries:
             write_members_directory(entries)
             print(f"members directory: {len(entries)} entries written", flush=True)

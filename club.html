@@ -1327,7 +1327,7 @@ if(club){(async () => {
   /* Full roster — privacy-safe static JSON (name, photo, role, club, join
      year only; no phones or emails). Generated from district software. */
   try{
-    const mr = await fetch("/data/members-zone7.json", { cache: "force-cache" });
+    const mr = await fetch("/data/members-zone7.json", { cache: "no-cache" });
     if(mr.ok){
       const all = await mr.json();
       const list = all.filter(m => m.club_slug === clubSlug);

@@ -120,7 +120,7 @@ document.getElementById("q").addEventListener("input", e => { q = e.target.value
   if(p.get("club") && typeof CLUB_DIRECTORY !== "undefined" && CLUB_DIRECTORY[p.get("club")]) activeClub = p.get("club");
   renderChips();
   try{
-    const r = await fetch("/data/members-zone7.json", { cache: "force-cache" });
+    const r = await fetch("/data/members-zone7.json", { cache: "no-cache" });
     ALL = r.ok ? await r.json() : [];
   }catch(e){ ALL = []; }
   render();

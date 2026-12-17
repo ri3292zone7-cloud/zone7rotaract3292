@@ -230,6 +230,18 @@ class RehostTests(unittest.TestCase):
         self.assertIn("/board/sankhu-extraperson-", new_row["board"][1]["photo"])
         self.assertEqual(fetched.count("https://my.rotaract3292.org/a.jpg"), 1)    # downloaded once
 
+    def test_ambiguous_fuzzy_names_do_not_swap_photos(self):
+        row = {"club_slug": "kathmanduheight",
+               "board": [{"name": "Rtr. Oshan Shrestha", "role": "President Elect",
+                          "photo": "https://my.rotaract3292.org/o.jpg"}],
+               "members": [{"name": "Rtr. Joshan Shrestha", "photo": "https://my.rotaract3292.org/j.jpg"},
+                           {"name": "Rtr. Oshan Shrestha", "photo": "https://my.rotaract3292.org/o.jpg"}]}
+        new_row, n = sc.rehost_board_photos(
+            row, None, _fetch=lambda u: (u.encode(), "image/jpeg"),
+            _upload=lambda p, d, c: None, _exists=lambda p: False)
+        # own face (Oshan's member URL), never Joshan's first-match URL
+        self.assertEqual(new_row["board"][0]["photo"], new_row["members"][1]["photo"])
+
     def test_failed_download_keeps_portal_url(self):
         row = {"club_slug": "sankhu", "board": [],
                "members": [{"name": "Asha", "photo": "https://my.rotaract3292.org/a.jpg"}]}
@@ -473,6 +485,16 @@ class MembersDirectoryTests(unittest.TestCase):
         self.assertEqual(bina["join_year"], 2013)
         self.assertEqual(out[0]["photo"], "")       # portal URL never published
         self.assertNotIn("join_year", out[0])       # unparsable -> omitted
+
+    def test_join_dates_carried_forward_when_portal_lacks_them(self):
+        rows = {"sankhu": {"members": [
+            {"name": "Bina", "role": "President", "status": "Active", "photo": "", "joined": ""}]}}
+        previous = [{"name": "Bina", "club_slug": "sankhu",
+                     "joined": "15th Sep, 2013", "join_year": 2013}]
+        out = sc.build_members_directory(rows, {"sankhu": "Rotaract Club of Sankhu"},
+                                         previous=previous)
+        self.assertEqual(out[0]["joined"], "15th Sep, 2013")
+        self.assertEqual(out[0]["join_year"], 2013)
 
 
 if __name__ == "__main__":
