@@ -106,7 +106,7 @@ function render(){
   document.getElementById("mCount").textContent = view.length ? `${view.length} member${view.length===1?"":"s"}${activeClub==="All"?" across Zone 7":" in " + shortClub(activeClub)}.` : "";
   grid.innerHTML = view.length ? view.map(m => `
     <div class="m-card">
-      <div class="m-photo">${m.photo ? `<img loading="lazy" decoding="async" src="/${esc(m.photo)}" alt="${esc(m.name)}" onerror="this.remove()">` : esc(initials(m.name))}</div>
+      <div class="m-photo">${m.photo ? `<img loading="lazy" decoding="async" src="${/^https?:\/\//.test(m.photo) ? esc(m.photo) : "/" + esc(m.photo)}" alt="${esc(m.name)}" onerror="this.remove()">` : esc(initials(m.name))}</div>
       <div class="m-info"><h5>${esc(m.name)}</h5><span>${esc(roleLabel(m.role))}</span><div class="m-meta">${m.join_year ? "Joined " + esc(String(m.join_year)) : esc(m.joined || "")}</div><div class="m-club"><a href="${clubLink(m.club_slug)}">${esc(shortClub(m.club_slug))}</a></div></div>
     </div>`).join("") : `<div class="empty">No members match. Try another club or search.</div>`;
 }

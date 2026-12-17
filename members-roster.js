@@ -97,7 +97,7 @@
     var cards = list.slice().sort(function (a, b) {
       return String(a.name).localeCompare(String(b.name));
     }).map(function (m) {
-      var photo = m.photo ? '<img loading="lazy" decoding="async" src="/' + esc(m.photo) + '" alt="' + esc(m.name) + '" onerror="this.remove()">' : esc(initials(m.name));
+      var photo = m.photo ? '<img loading="lazy" decoding="async" src="' + (/^https?:\/\//.test(m.photo) ? esc(m.photo) : "/" + esc(m.photo)) + '" alt="' + esc(m.name) + '" onerror="this.remove()">' : esc(initials(m.name));
       var joined = m.join_year ? "Joined " + esc(String(m.join_year)) : esc(m.joined || "");
       return '<div class="z7m-card"><div class="z7m-ph">' + photo + '</div>' +
         '<div class="z7m-info"><h5>' + esc(m.name) + '</h5>' +
