@@ -366,6 +366,92 @@ def complete_board(existing, portal_bod):
     return board, changes, notes
 
 
+BOARD_HONORARY_DESIGNATIONS = {"past president", "club advisor", "charter member"}
+
+
+def _board_role_rank(role):
+    """Sort bucket for a designation: President first, then the core offices."""
+    r = (role or "").strip().lower()
+    if "president elect" in r or "president-elect" in r:
+        return 1
+    if "immediate past" in r or r == "ipp" or "past president" in r:
+        return 4
+    if "vice president" in r or r == "vp":
+        return 1
+    if r in ("president", "club president", "charter president") or r.startswith("president"):
+        return 0
+    if "secretary" in r:
+        return 2
+    if "treasurer" in r:
+        return 3
+    return 5
+
+
+def _board_sig(board):
+    return json.dumps(
+        [{"name": b.get("name") or "", "role": b.get("role") or "", "photo": b.get("photo") or ""}
+         for b in (board or [])], sort_keys=True)
+
+
+def derive_board(existing_board, portal_members):
+    """Render the public board from the portal roster (portal wins).
+
+    Officers are Active members with a real designation (not plain-member and
+    not honorary). Same-person name/role/photo come from the portal, except a
+    blank portal photo keeps the existing board photo. Existing entries for
+    people absent from the portal roster are manual extras and are kept after
+    the officers; entries for people now plain members drop off. Guards: an
+    empty member fetch, or zero officers while a board exists, leaves the
+    board untouched so a portal outage can never blank it.
+    Returns (board, changes[]); changes is empty when nothing would change.
+    """
+    existing = [dict(b) for b in (existing_board or []) if isinstance(b, dict)]
+    members = [m for m in (portal_members or []) if isinstance(m, dict) and (m.get("name") or "").strip()]
+    if not members:
+        return existing, (["board: kept (no portal members fetched)"] if existing else [])
+    officers_src = [
+        m for m in members
+        if str(m.get("status") or "Active").strip().lower() == "active"
+        and (m.get("role") or "").strip().lower() not in PLAIN_MEMBER
+        and (m.get("role") or "").strip().lower() not in BOARD_HONORARY_DESIGNATIONS
+    ]
+    if not officers_src and existing:
+        return existing, ["board: kept (no officers on portal)"]
+    officers = []
+    for m in officers_src:
+        photo = (m.get("photo") or "").strip()
+        if not photo:
+            prev = find_portal_person(m.get("name"), existing)
+            if prev:
+                photo = (prev.get("photo") or "").strip()
+        officers.append({"name": (m.get("name") or "").strip(),
+                         "role": (m.get("role") or "").strip(),
+                         "photo": photo})
+    officers.sort(key=lambda e: (_board_role_rank(e["role"]), e["role"].lower(), e["name"].lower()))
+    extras, dropped = [], []
+    for entry in existing:
+        name = (entry.get("name") or "").strip()
+        if not name:
+            dropped.append("(empty entry)")
+            continue
+        if find_portal_person(name, officers_src):
+            continue  # consumed: the portal version is already in officers
+        if find_portal_person(name, members):
+            dropped.append(name)  # on the roster but no longer an officer
+            continue
+        extras.append(entry)
+    board = officers + extras
+    if _board_sig(board) == _board_sig(existing):
+        return existing, []
+    changes = [f"board: derived {len(officers)} officer(s) from portal"]
+    if extras:
+        changes.append(f"board: kept {len(extras)} manual entr{'y' if len(extras) == 1 else 'ies'} "
+                       f"({', '.join(e.get('name') or '' for e in extras)})")
+    if dropped:
+        changes.append(f"board: dropped {len(dropped)} ({', '.join(dropped)})")
+    return board, changes
+
+
 def merge_profile(existing, portal, slug):
     """Return (row_or_None, changes[]). None row = nothing to write.
 

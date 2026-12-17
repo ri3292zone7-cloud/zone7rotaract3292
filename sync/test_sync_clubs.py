@@ -353,5 +353,72 @@ class MembersMergeTests(unittest.TestCase):
 
 
 
+class DeriveBoardTests(unittest.TestCase):
+    def member(self, name, role, photo="", status="Active"):
+        return {"name": name, "role": role, "photo": photo, "status": status}
+
+    def test_president_replaced_and_role_follows_portal(self):
+        existing = [{"name": "Old Prez", "role": "President", "photo": "team/old.jpg"},
+                    {"name": "Asha Sharma", "role": "Secretary", "photo": ""}]
+        members = [self.member("New Prez", "President", "http://p/new.jpg"),
+                   self.member("Asha Sharma", "President Elect", "http://p/asha.jpg")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual(board[0]["name"], "New Prez")          # president first
+        self.assertEqual(board[1]["role"], "President Elect")   # portal role wins
+        self.assertEqual(board[1]["photo"], "http://p/asha.jpg")
+
+    def test_officer_demoted_to_plain_member_drops_off(self):
+        existing = [{"name": "Asha Sharma", "role": "Secretary", "photo": "x.jpg"}]
+        members = [self.member("Asha Sharma", "Club Member"),
+                   self.member("Ben", "President")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual([b["name"] for b in board], ["Ben"])
+
+    def test_manual_extra_kept_after_officers(self):
+        existing = [{"name": "Mentor Person", "role": "Club Advisor", "photo": "team/m.jpg"}]
+        members = [self.member("Ben", "President")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual(board[-1]["name"], "Mentor Person")
+
+    def test_honorary_excluded_ipp_and_charter_president_kept(self):
+        members = [self.member("A", "Past President"), self.member("B", "Club Advisor"),
+                   self.member("C", "Charter Member"), self.member("D", "Immediate Past President"),
+                   self.member("Ema", "Charter President")]
+        board, _ = sc.derive_board([], members)
+        names = [b["name"] for b in board]
+        self.assertEqual(names[0], "Ema")
+        self.assertIn("D", names)
+        self.assertTrue({"A", "B", "C"}.isdisjoint(names))
+
+    def test_blank_portal_photo_keeps_existing_photo(self):
+        existing = [{"name": "rtr. Asha Sharma", "role": "Secretary", "photo": "team/asha.jpg"}]
+        members = [self.member("Asha Sharma", "Secretary", photo="")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual(board[0]["photo"], "team/asha.jpg")
+
+    def test_new_designation_included_and_sorted_last_bucket(self):
+        members = [self.member("Zed", "Events Coordinator"), self.member("Ben", "President"),
+                   self.member("Sue", "Treasurer")]
+        board, _ = sc.derive_board([], members)
+        self.assertEqual([b["name"] for b in board], ["Ben", "Sue", "Zed"])
+
+    def test_empty_members_guard_keeps_board(self):
+        existing = [{"name": "Asha", "role": "President", "photo": "x.jpg"}]
+        board, changes = sc.derive_board(existing, [])
+        self.assertEqual(board, existing)
+
+    def test_zero_officers_guard_keeps_board(self):
+        existing = [{"name": "Asha", "role": "President", "photo": "x.jpg"}]
+        members = [self.member("Asha", "N/A"), self.member("Ben", "Club Member")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual(board, existing)
+
+    def test_drastic_rename_treated_as_extra_plus_officer(self):
+        existing = [{"name": "Asha Sharma", "role": "Secretary", "photo": "team/a.jpg"}]
+        members = [self.member("Asha Karki", "Secretary")]
+        board, _ = sc.derive_board(existing, members)
+        self.assertEqual(len(board), 2)  # officer + kept manual extra (known outcome)
+
+
 if __name__ == "__main__":
     unittest.main()
