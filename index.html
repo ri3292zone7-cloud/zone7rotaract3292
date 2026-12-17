@@ -1780,6 +1780,7 @@
     "Young Leaders Contact":["interact","young leader","youth leader"]
   };
   function avenueFor(p){
+    if(AVENUES.includes(p.c)) return p.c; /* category already IS the district avenue */
     const text=(p.c+" "+p.t).toLowerCase();
     for(const av in AVENUE_KW) if(AVENUE_KW[av].some(k=>text.includes(k))) return av;
     return "Service Project";
@@ -2475,7 +2476,7 @@
     /* the mosaic row carries short keys (t/c/d), the full record long ones */
     const title=svTitleOf(f)||svTitleOf(p)||"Untitled project";
     const clubName="Rotaract Club of "+(p.cn||p.club||"");
-    const eyebrow=[f.c||f.category||p.c, p.av].filter(Boolean).join(" · ");
+    const eyebrow=[...new Set([f.c||f.category||p.c, p.av].filter(Boolean))].join(" · ");
     svEls.eyebrow.textContent=eyebrow;
     svEls.barEyebrow.textContent=clubName;
     svEls.title.textContent=title;
@@ -2487,7 +2488,7 @@
       ["Avenue", p.av],
       ["Date", svDate(f.d||f.date)],
       ["Location", f.loc||f.location],
-      ["Category", f.c||f.category],
+      ["Category", (f.c||f.category) && (f.c||f.category)!==p.av ? (f.c||f.category) : ""],
       ["Attendees", f.attendees? f.attendees+" people" : ""],
       ["Volunteer hours", f.volunteer_hours? f.volunteer_hours+" hrs" : ""],
       ["Duration", f.duration],

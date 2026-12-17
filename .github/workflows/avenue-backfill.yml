@@ -1,0 +1,45 @@
+# One-off backfill: rewrite projects.category to the district portal's
+# canonical Avenue (the sync used to store the detailed Project Category).
+# Run manually from the Actions tab ("Avenue backfill"):
+#   apply = false -> dry-run, prints the plan and writes nothing
+#   apply = true  -> PATCHes every report to its portal avenue, then
+#                    re-audits the category counts from the log
+# Uses the same DISTRICT_EMAIL / DISTRICT_PASSWORD secrets as District sync.
+name: Avenue backfill
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Write changes (false = dry-run plan only)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: sync
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run avenue backfill
+        env:
+          DISTRICT_EMAIL: ${{ secrets.DISTRICT_EMAIL }}
+          DISTRICT_PASSWORD: ${{ secrets.DISTRICT_PASSWORD }}
+          APPLY: ${{ inputs.apply }}
+        run: |
+          if [ "$APPLY" = "true" ]; then
+            python3 backfill_avenues.py --apply
+          else
+            python3 backfill_avenues.py
+          fi

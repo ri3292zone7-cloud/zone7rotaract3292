@@ -12,6 +12,23 @@ def slugify(title):
     return slug.strip('-') or 'project'
 
 
+def _avenue_of(parsed):
+    """Canonical district Avenue for a parsed report.
+
+    Portal detail pages carry both `Avenue:` (one of the 9 canonical
+    avenues) and `Project Category:` (a detailed sub-type such as
+    "Blood Donation"). Our `category` column stores the AVENUE — see
+    backfill_avenues.py. Fall back to the list-row avenue, then to the
+    detailed category only when a report has no avenue at all.
+    """
+    for cand in (parsed.get('avenue'),
+                 (parsed.get('_list') or {}).get('avenue')):
+        v = (cand or '').strip()
+        if v and v != 'N/A':
+            return v
+    return (parsed.get('category') or '').strip()
+
+
 def _int_or_none(value):
     try:
         return int(str(value).replace(',', '').strip())
@@ -55,7 +72,7 @@ def to_project(parsed, strict_ry=True):
         'id': f'{slugify(title)}-d3292-{parsed["id"]}',
         'club_slug': parsed['_slug'],
         'title': title,
-        'category': parsed.get('category') or parsed.get('avenue') or '',
+        'category': _avenue_of(parsed),
         'date': day.isoformat(),
         'location': parsed.get('venue') or '',
         'summary': parsed.get('benefit_note') or '',
