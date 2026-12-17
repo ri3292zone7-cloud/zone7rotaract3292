@@ -3522,7 +3522,9 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 // logout handled below
 
 let projPage = 0, projPageSize = 25, projSearchTerm = "", projTotal = 0;
-let projRYFilter = "all", projCatFilter = "all";
+/* Reports start on the CURRENT Rota Year (the avenue filter stays All): the
+   current year is the working set, older years are one dropdown pick away. */
+let projRYFilter = String(anCurrentRY()), projRYTouched = false, projCatFilter = "all";
 let _projAllRows = null, _projAllAt = 0, _projFiltersClub = null;
 
 const REP_EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
@@ -3610,6 +3612,12 @@ async function renderProjectList(){
   try {
     if(filtering){
       const all = await projFetchAll();
+      // Nothing filed for the current RY yet: fall back to All once, so the
+      // section never opens on an empty table (only until the user picks a year).
+      if(!projRYTouched && projRYFilter === String(anCurrentRY()) &&
+         !all.some(p => String(anRYStart(p.date)) === projRYFilter)){
+        projRYFilter = "all";
+      }
       projPopulateFilters(all);
       const filtered = all.filter(p => {
         if(projRYFilter !== "all" && String(anRYStart(p.date)) !== projRYFilter) return false;
@@ -3689,6 +3697,7 @@ document.getElementById("projSearch").addEventListener("input", (e) => {
 });
 document.getElementById("projRY").addEventListener("change", (e) => {
   projRYFilter = e.target.value;
+  projRYTouched = true;
   projPage = 0;
   renderProjectList();
 });
@@ -4350,6 +4359,8 @@ function doLogout(){
   ZONE7_DB.logout();
   ZONE7_DB.logoutZonal();
   currentClub = null;
+  // next login starts fresh on the current Rota Year, All avenues
+  projRYFilter = String(anCurrentRY()); projRYTouched = false; projCatFilter = "all";
   document.getElementById("dashboard").style.display = "none";
   document.body.classList.remove("has-sidebar");
   document.body.classList.remove("mm-on");
