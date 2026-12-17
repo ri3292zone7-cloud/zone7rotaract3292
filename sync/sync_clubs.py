@@ -648,9 +648,20 @@ def rehost_board_photos(row, opener, _fetch=None, _upload=None, _exists=None):
             out.append(entry)
         return out
 
-    new_row["board"] = _rehost(row.get("board"), board_photo_path)
+    # Members first: board officers then reuse the same storage objects
+    # (matched by person) instead of a second download to board/. Board
+    # entries with no member match (manual extras) rehost as before.
     if "members" in row:
         new_row["members"] = _rehost(row.get("members"), member_photo_path)
+    remapped = []
+    for entry in row.get("board") or []:
+        entry = dict(entry)
+        person = find_portal_person(entry.get("name"), new_row.get("members") or [])
+        if person and (person.get("photo") or "").strip() \
+                and not is_portal_photo(person.get("photo")):
+            entry["photo"] = person["photo"]
+        remapped.append(entry)
+    new_row["board"] = _rehost(remapped, board_photo_path)
     return new_row, total
 
 

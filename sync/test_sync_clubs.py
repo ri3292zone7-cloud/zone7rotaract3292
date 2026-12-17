@@ -214,6 +214,30 @@ class RehostTests(unittest.TestCase):
         self.assertFalse(sc.is_portal_photo("https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/board/x.jpg"))
         self.assertFalse(sc.is_portal_photo("team/x.jpg"))
 
+    def test_board_officer_reuses_member_storage_url(self):
+        row = {"club_slug": "sankhu",
+               "board": [{"name": "Asha Sharma", "role": "President", "photo": "https://my.rotaract3292.org/a.jpg"},
+                         {"name": "Extra Person", "role": "Mentor", "photo": "https://my.rotaract3292.org/e.jpg"}],
+               "members": [{"name": "Asha Sharma", "photo": "https://my.rotaract3292.org/a.jpg"}]}
+        fetched = []
+        def fake_fetch(u):
+            fetched.append(u); return b"imgbytes", "image/jpeg"
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=fake_fetch,
+                                            _upload=lambda p, d, c: None, _exists=lambda p: False)
+        member_url = new_row["members"][0]["photo"]
+        self.assertIn("/members/sankhu-ashasharma-", member_url)
+        self.assertEqual(new_row["board"][0]["photo"], member_url)   # reused, not re-downloaded
+        self.assertIn("/board/sankhu-extraperson-", new_row["board"][1]["photo"])
+        self.assertEqual(fetched.count("https://my.rotaract3292.org/a.jpg"), 1)    # downloaded once
+
+    def test_failed_download_keeps_portal_url(self):
+        row = {"club_slug": "sankhu", "board": [],
+               "members": [{"name": "Asha", "photo": "https://my.rotaract3292.org/a.jpg"}]}
+        def boom(u): raise OSError("503")
+        new_row, n = sc.rehost_board_photos(row, None, _fetch=boom,
+                                            _upload=lambda p, d, c: None, _exists=lambda p: False)
+        self.assertEqual(new_row["members"][0]["photo"], "https://my.rotaract3292.org/a.jpg")
+
 
 class CompleteBoardTests(unittest.TestCase):
     def test_appends_missing_and_fills_blanks(self):
