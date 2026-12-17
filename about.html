@@ -67,11 +67,8 @@
   .hero-photo{position:relative; margin:52px auto 0; max-width:1180px; padding:0 28px; z-index:1;}
   .hero-photo .frame{position:relative; border-radius:26px; overflow:hidden; aspect-ratio:21/8; box-shadow:0 30px 60px rgba(27,24,54,0.18);}
   .hero-photo img{width:100%; height:100%; object-fit:cover; display:block;}
-  .hero-slide{position:absolute; inset:0; opacity:0; transition:opacity .8s ease;}
-  .hero-slide.is-active{opacity:1;}
-  .hero-photo .frame::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(27,24,54,0.4), transparent 62%); z-index:1; pointer-events:none;}
-  .hp-chip{position:absolute; bottom:18px; background:rgba(255,255,255,0.94); color:var(--ink); font-size:0.8rem; font-weight:700; padding:8px 16px; border-radius:100px; box-shadow:0 10px 24px rgba(0,0,0,0.22); z-index:2;}
-  @media (prefers-reduced-motion: reduce){ .hero-slide{transition:none;} }
+  .hero-photo .frame::after{content:""; position:absolute; inset:0; background:linear-gradient(0deg, rgba(27,24,54,0.4), transparent 62%);}
+  .hp-chip{position:absolute; bottom:18px; background:rgba(255,255,255,0.94); color:var(--ink); font-size:0.8rem; font-weight:700; padding:8px 16px; border-radius:100px; box-shadow:0 10px 24px rgba(0,0,0,0.22); z-index:1;}
   .hp1{left:20px;} .hp2{left:165px;} .hp3{right:20px;}
   @media (max-width:700px){ .hero-photo .frame{aspect-ratio:4/3;} .hp2{display:none;} .hp1{left:12px;} .hp3{right:12px;} }
 
@@ -405,10 +402,8 @@
 </header>
 
 <div class="hero-photo">
-  <div class="frame" id="heroFrame">
-    <img class="hero-slide is-active" src="media/liberty/zonal/zonal-meeting-2.jpg" alt="The Zone 7 zonal team with Rotaractors at the 2nd Zonal Meeting, Liberty College" width="1180" height="560" fetchpriority="high">
-    <img class="hero-slide" src="media/liberty/zonal/prev-district-conference-18.jpg" alt="A large gathering of Rotaractors at the 18th Rotaract District Conference" width="1180" height="560" loading="lazy">
-    <img class="hero-slide" src="media/tripureswor/blood-donors.jpg" alt="Blood donors at a Rotaract club blood drive" width="1180" height="560" loading="lazy">
+  <div class="frame">
+    <picture><source srcset="zone7_cover.webp" type="image/webp"><img src="zone7_cover.jpg" alt="Rotaractors from Zone 7 clubs out in the Kathmandu Valley" width="1180" height="560" fetchpriority="high"></picture>
     <span class="hp-chip hp1">🩸 Blood drives</span>
     <span class="hp-chip hp2">🌳 Plantations</span>
     <span class="hp-chip hp3">🤝 Fellowship</span>
@@ -654,35 +649,6 @@ function initials(name){
 
 
 <script defer src="/z7-lazy.js"></script>
-<script>
-/* About hero: crossfade through the club's work. Static first frame, then
-   rotation unless the user prefers reduced motion or the tab is hidden. */
-(function(){
-  const frame = document.getElementById("heroFrame");
-  if(!frame) return;
-  const slides = [...frame.querySelectorAll(".hero-slide")];
-  if(slides.length < 2) return;
-  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  let idx = 0, timer = null;
-  const show = i => {
-    slides[idx].classList.remove("is-active");
-    idx = (i + slides.length) % slides.length;
-    slides[idx].classList.add("is-active");
-  };
-  const start = () => {
-    if(timer || reduce.matches) return;
-    timer = setInterval(() => { if(!document.hidden) show(idx + 1); }, 4500);
-  };
-  const stop = () => { clearInterval(timer); timer = null; };
-  reduce.addEventListener ? reduce.addEventListener("change", () => { stop(); if(!reduce.matches) start(); }) : null;
-  document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); });
-  // Preload the rest after the first paint so the fade never shows a blank.
-  window.addEventListener("load", () => {
-    slides.forEach(s => { if(!s.complete){ const im = new Image(); im.src = s.src; } });
-    start();
-  });
-})();
-</script>
 </body>
 </html>
 
