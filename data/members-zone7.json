@@ -1,1595 +1,1474 @@
 [
  {
-  "name": "Rtr. Shobhika Khadka",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-shobhika-khadka.jpg",
-  "joined": "1st Jul, 2012",
-  "join_year": 2012
- },
- {
-  "name": "Rtr. Aadarsh Shrestha",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-aadarsh-shrestha.jpg",
-  "joined": "1st Jul, 2012",
-  "join_year": 2012
- },
- {
-  "name": "Rtr. Dipesh Acharya",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-dipesh-acharya.jpg",
-  "joined": "15th Sep, 2013",
-  "join_year": 2013
- },
- {
-  "name": "Rtr. Binaya Maharjan",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-binaya-maharjan.jpg",
-  "joined": "1st Jul, 2016",
-  "join_year": 2016
- },
- {
-  "name": "Rtr. Aayusha Shrestha",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-aayusha-shrestha.jpg",
-  "joined": "2nd Sep, 2017",
-  "join_year": 2017
- },
- {
-  "name": "Rtr. Ujjwal Manandhar",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "International Service Chair",
-  "photo": "media/members/newroadcity-ujjwal-manandhar.jpg",
-  "joined": "22nd Jul, 2017",
-  "join_year": 2017
- },
- {
-  "name": "Rtr. Sujana Shakya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-sujana-shakya.jpg",
-  "joined": "21st Jul, 2018",
-  "join_year": 2018
- },
- {
-  "name": "Rtr. Aarju Gaihre",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-aarju-gaihre.jpg",
-  "joined": "28th Jul, 2017",
-  "join_year": 2017
- },
- {
-  "name": "Rtr. Ankush Adhikari",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-ankush-adhikari.jpg",
-  "joined": "11th Nov, 2015",
-  "join_year": 2015
- },
- {
-  "name": "Rtr. Ronit Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Past President",
-  "photo": "media/members/kathmanduwest-ronit-shrestha.jpg",
-  "joined": "24th Oct, 2018",
-  "join_year": 2018
- },
- {
-  "name": "Rtr. Lijaa Manandhar",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-lijaa-manandhar.jpg",
-  "joined": "29th Sep, 2018",
-  "join_year": 2018
- },
- {
-  "name": "Rtr. Joshan Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter President",
-  "photo": "media/members/kathmanduheight-joshan-shrestha.jpg",
-  "joined": "19th Jul, 2019",
-  "join_year": 2019
- },
- {
-  "name": "Rtr Chandra Bhakta Adhikari",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Advisor",
-  "photo": "media/members/sukedhara-chandra-bhakta-adhikari.jpg",
-  "joined": "1st Jul, 2019",
-  "join_year": 2019
- },
- {
-  "name": "Rtr. Rajay Bajracharya",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Past President",
-  "photo": "media/members/sukedhara-rajay-bajracharya.jpg",
-  "joined": "1st Jul, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Madhushriya Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "The Rotary Foundation Chair",
-  "photo": "media/members/kathmanduwest-madhushriya-shrestha.jpg",
-  "joined": "1st Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Shristi Shakya",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Past President",
-  "photo": "media/members/kathmanduwest-shristi-shakya.jpg",
-  "joined": "25th Jul, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Palistha Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Young Leaders Contact",
-  "photo": "media/members/sankhu-palistha-shrestha.jpg",
-  "joined": "6th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Saurav Singh",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-saurav-singh.jpg",
-  "joined": "15th Aug, 2019",
-  "join_year": 2019
- },
- {
-  "name": "Rtr. Raksha Pandey",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-raksha-pandey.jpg",
-  "joined": "15th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Prajesh Sagar",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "President",
-  "photo": "media/members/tripureswor-prajesh-sagar.jpg",
-  "joined": "15th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "DHARMA BHAKTA MALLA",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Club Advisor",
-  "photo": "media/members/sankhu-dharma-bhakta-malla.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "SUBINA KUICKEL",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "The Rotary Foundation Chair",
-  "photo": "media/members/sankhu-subina-kuickel.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "SURAJ SHRESTHA",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Club Advisor",
-  "photo": "media/members/sankhu-suraj-shrestha.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "SUBIN KUICKEL",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Learning Facilitator",
-  "photo": "media/members/sankhu-subin-kuickel.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "AMIT K.C.",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "International Service Chair",
-  "photo": "media/members/sankhu-amit-k-c.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "PRASANNA SHRESTHA",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Immediate Past President",
-  "photo": "media/members/sankhu-prasanna-shrestha.jpg",
-  "joined": "4th Aug, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Nabin Khadayat",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-nabin-khadayat.jpg",
-  "joined": "1st Jul, 2019",
-  "join_year": 2019
- },
- {
-  "name": "Bijay Subedi",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "N/A",
-  "photo": "media/members/baneshwor-bijay-subedi.jpg",
-  "joined": "16th Oct, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Samrat Upadhaya",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "The Rotary Foundation Chair",
-  "photo": "media/members/tripureswor-samrat-upadhaya.jpg",
-  "joined": "24th Nov, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Budhdha Prakash Kharel",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Immediate Past President",
-  "photo": "media/members/tripureswor-budhdha-prakash-kharel.jpg",
-  "joined": "24th Nov, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Rtr. Sunil Rajbanshi",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-sunil-rajbanshi.jpg",
-  "joined": "24th Nov, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Anil Dhakal",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Member",
-  "photo": "media/members/sukedhara-anil-dhakal.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Ramesh Baral",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Past President",
-  "photo": "media/members/sukedhara-ramesh-baral.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rtr. Niyati Baral",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Club Advisor",
-  "photo": "media/members/liberty-niyati-baral.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rtr. Dipisa Ale",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-dipisa-ale.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rtr. Urgen Wosel Tamang",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Learning Facilitator",
-  "photo": "media/members/liberty-urgen-wosel-tamang.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rtr. Anushka Shrestha",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Young Leaders Contact",
-  "photo": "media/members/liberty-anushka-shrestha.jpg",
-  "joined": "1st Jul, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Pranish Shakya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-pranish-shakya.jpg",
-  "joined": "18th Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "shreesti bajracharya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Secretary",
-  "photo": "media/members/newroadcity-shreesti-bajracharya.jpg",
-  "joined": "19th Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "smarika amatya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "President",
-  "photo": "media/members/newroadcity-smarika-amatya.jpg",
-  "joined": "19th Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Sujan shakya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Immediate Past President",
-  "photo": "media/members/newroadcity-sujan-shakya.jpg",
-  "joined": "19th Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Ayush Manandhar",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-ayush-manandhar.jpg",
-  "joined": "19th Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Gopal Shah",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "The Rotary Foundation Chair",
-  "photo": "media/members/baneshwor-gopal-shah.jpg",
-  "joined": "1st Nov, 2020",
-  "join_year": 2020
- },
- {
-  "name": "Sajana Thapa Magar",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-sajana-thapa-magar.jpg",
-  "joined": "20th Dec, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Saurab Neupane",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Past President",
-  "photo": "media/members/baneshwor-saurab-neupane.jpg",
-  "joined": "22nd Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rashmi Timalsina",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Immediate Past President",
-  "photo": "media/members/baneshwor-rashmi-timalsina.jpg",
-  "joined": "22nd Aug, 2021",
-  "join_year": 2021
- },
- {
-  "name": "Rtr. Avash Palikhe",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "N/A",
-  "photo": "media/members/kathmanduwest-avash-palikhe.jpg",
-  "joined": "12th Mar, 2022",
-  "join_year": 2022
- },
- {
-  "name": "Rtr. Peshal Basnet",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Immediate Past President",
-  "photo": "media/members/liberty-peshal-basnet.jpg",
-  "joined": "30th Jun, 2022",
-  "join_year": 2022
- },
- {
-  "name": "Rtr.Anamika Sharma",
+  "name": "Rtr. Ashri Dahal",
   "club": "RAC Balkumari",
   "club_slug": "balkumari",
-  "role": "Club Advisor",
-  "photo": "media/members/balkumari-anamika-sharma.jpg",
-  "joined": "11th May, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Rojita Pyakurel",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Secretary",
-  "photo": "media/members/tripureswor-rojita-pyakurel.jpg",
-  "joined": "30th Jul, 2022",
-  "join_year": 2022
- },
- {
-  "name": "Rtr.Kritika Subedi",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Immediate Past President",
-  "photo": "media/members/kathmanduwest-kritika-subedi.jpg",
-  "joined": "5th Nov, 2022",
-  "join_year": 2022
- },
- {
-  "name": "Vipasana Karkee",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "N/A",
-  "photo": "media/members/baneshwor-vipasana-karkee.jpg",
-  "joined": "1st Feb, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Nirvana Singh Karkee",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "N/A",
-  "photo": "media/members/baneshwor-nirvana-singh-karkee.jpg",
-  "joined": "1st Feb, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Dipesh Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Secretary",
-  "photo": "media/members/sankhu-dipesh-shrestha.jpg",
-  "joined": "1st Jul, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Amit Maharjan",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Secretary",
-  "photo": "media/members/baneshwor-amit-maharjan.jpg",
-  "joined": "14th Jul, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Prashanna Gautam",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "President",
-  "photo": "media/members/baneshwor-prashanna-gautam.jpg",
-  "joined": "15th Jul, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Nabin Bhusal",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Vice President",
-  "photo": "media/members/baneshwor-nabin-bhusal.jpg",
-  "joined": "18th Jul, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr. Rahul Shah",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Vice President",
-  "photo": "media/members/liberty-rahul-shah.jpg",
-  "joined": "15th Jul, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr. Sanjeev Shrestha",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-sanjeev-shrestha.jpg",
-  "joined": "15th Jul, 2023",
-  "join_year": 2023
+  "role": "Joint Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-ashridahal-17c5ef57.jpg",
+  "joined": ""
  },
  {
   "name": "Rtr. Er. Nitesh Thakur",
   "club": "RAC Balkumari",
   "club_slug": "balkumari",
   "role": "Club Advisor",
-  "photo": "media/members/balkumari-er-nitesh-thakur.jpg",
-  "joined": "18th Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr. Susan Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Joint Secretary",
-  "photo": "media/members/kathmanduwest-susan-shrestha.jpg",
-  "joined": "1st Sep, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr.Neewa Bajracharya",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Club Member",
-  "photo": "media/members/balkumari-neewa-bajracharya.jpg",
-  "joined": "17th Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr.Utsab Pathak",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Immediate Past President",
-  "photo": "media/members/balkumari-utsab-pathak.jpg",
-  "joined": "30th Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr.Gagan Pradhan",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Vice President",
-  "photo": "media/members/balkumari-gagan-pradhan.jpg",
-  "joined": "29th Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr.Pratikshya Kharel",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Club Member",
-  "photo": "media/members/balkumari-pratikshya-kharel.jpg",
-  "joined": "18th Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Sushovan Shakya",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Immediate Past President",
-  "photo": "media/members/sukedhara-sushovan-shakya.jpg",
-  "joined": "1st Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr. Manoj Khati",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "President",
-  "photo": "media/members/balkumari-manoj-khati.jpg",
-  "joined": "2nd Jan, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr.Siddhartha Shrestha",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Club Member",
-  "photo": "media/members/balkumari-siddhartha-shrestha.jpg",
-  "joined": "29th Nov, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Rtr. Dilusha Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Secretary",
-  "photo": "media/members/kathmanduwest-dilusha-shrestha.jpg",
-  "joined": "27th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Siddhartha joshi",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Vice President",
-  "photo": "media/members/kathmanduwest-siddhartha-joshi.jpg",
-  "joined": "1st May, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Mohit Muni Bajracharya",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "President",
-  "photo": "media/members/sukedhara-mohit-muni-bajracharya.jpg",
-  "joined": "1st Oct, 2023",
-  "join_year": 2023
- },
- {
-  "name": "Sejeena Pradhan",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Service Project Chair",
-  "photo": "media/members/sukedhara-sejeena-pradhan.jpg",
-  "joined": "1st Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Lipee Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Vice President",
-  "photo": "media/members/sankhu-lipee-shrestha.jpg",
-  "joined": "28th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Binisha Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "President",
-  "photo": "media/members/sankhu-binisha-shrestha.jpg",
-  "joined": "28th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Swornima KC",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Treasurer",
-  "photo": "media/members/sankhu-swornima-kc.jpg",
-  "joined": "30th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Prasansha Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Membership Chair",
-  "photo": "media/members/sankhu-prasansha-shrestha.jpg",
-  "joined": "30th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Bhupen Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Professional Development Chair",
-  "photo": "media/members/sankhu-bhupen-shrestha.jpg",
-  "joined": "28th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Anika Shrestha",
-  "club": "RAC Sankhu",
-  "club_slug": "sankhu",
-  "role": "Public Image Chair",
-  "photo": "media/members/sankhu-anika-shrestha.jpg",
-  "joined": "30th Jun, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Prashamsa Adhikari",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "International Service Chair",
-  "photo": "media/members/baneshwor-prashamsa-adhikari.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Laxmi Adhikari",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-laxmi-adhikari.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Pramisha Silwal",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-pramisha-silwal.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Pushkal Rijal",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Administration Chair",
-  "photo": "media/members/baneshwor-pushkal-rijal.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr.Satyam Chaudhary",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Vice President",
-  "photo": "media/members/balkumari-satyam-chaudhary.jpg",
-  "joined": "2nd Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Hemant Rawal",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Public Image Chair",
-  "photo": "media/members/baneshwor-hemant-rawal.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Ningsang Jabegu",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "IT Officer",
-  "photo": "media/members/baneshwor-ningsang-jabegu.jpg",
-  "joined": "13th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Rahul Khatiwada",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "President",
-  "photo": "media/members/liberty-rahul-khatiwada.jpg",
-  "joined": "27th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Ranjit Kumar Ray",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-ranjit-kumar-ray.jpg",
-  "joined": "27th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Bhawana Kumari Bhatta",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Treasurer",
-  "photo": "media/members/liberty-bhawana-kumari-bhatta.jpg",
-  "joined": "27th Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Binda Dahal",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-binda-dahal.jpg",
-  "joined": "31st Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr.Sangharsha Khatri",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Secretary",
-  "photo": "media/members/balkumari-sangharsha-khatri.jpg",
-  "joined": "29th Aug, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Prasanna Shakya",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Secretary",
-  "photo": "media/members/sukedhara-prasanna-shakya.jpg",
-  "joined": "1st Jul, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Dibash Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "International Service Chair",
-  "photo": "media/members/kathmanduwest-dibash-shrestha.jpg",
-  "joined": "7th Dec, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Vintuna Maharjan",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Treasurer",
-  "photo": "media/members/kathmanduwest-vintuna-maharjan.jpg",
-  "joined": "7th Dec, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Rtr. Nahush Chapagain",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Treasurer",
-  "photo": "media/members/tripureswor-nahush-chapagain.jpg",
-  "joined": "12th Nov, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Krish Maharjan",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Vice President",
-  "photo": "media/members/sukedhara-krish-maharjan.jpg",
-  "joined": "3rd Sep, 2024",
-  "join_year": 2024
- },
- {
-  "name": "Diya Ghimire",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Member",
-  "photo": "media/members/sukedhara-diya-ghimire.jpg",
-  "joined": "8th Jan, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Apekshya Shakya",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Member",
-  "photo": "media/members/sukedhara-apekshya-shakya.jpg",
-  "joined": "8th Jan, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Aaryashree Pokharel",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Joint Treasurer",
-  "photo": "media/members/kathmanduwest-aaryashree-pokharel.jpg",
-  "joined": "28th Jun, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Prakriti Maharjan",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "President",
-  "photo": "media/members/kathmanduwest-prakriti-maharjan.jpg",
-  "joined": "28th Jun, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Nikhil Karna",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Professional Development Chair",
-  "photo": "media/members/tripureswor-nikhil-karna.jpg",
-  "joined": "5th Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Prashna Rai",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Service Project Chair",
-  "photo": "media/members/baneshwor-prashna-rai.jpg",
-  "joined": "1st Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Avinav Baral",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Membership Chair",
-  "photo": "media/members/baneshwor-avinav-baral.jpg",
-  "joined": "1st Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Piyush Bala Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Professional Development Chair",
-  "photo": "media/members/kathmanduwest-piyush-bala-shrestha.jpg",
-  "joined": "26th Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Roger Joshi",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-roger-joshi.jpg",
-  "joined": "1st Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Kushal Pandey",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "N/A",
-  "photo": "media/members/liberty-kushal-pandey.jpg",
-  "joined": "1st Aug, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Samjhana Sherchan",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Secretary",
-  "photo": "media/members/liberty-samjhana-sherchan.jpg",
-  "joined": "1st Aug, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Anjalli Shrestha",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Service Project Chair",
-  "photo": "media/members/liberty-anjalli-shrestha.jpg",
-  "joined": "1st Aug, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Grishma Tandukar",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "N/A",
-  "photo": "media/members/kathmanduwest-grishma-tandukar.jpg",
-  "joined": "30th Aug, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Anushka Rajbhandari",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-anushka-rajbhandari.jpg",
-  "joined": "1st Jul, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Sathyam shakya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Professional Development Chair",
-  "photo": "media/members/newroadcity-sathyam-shakya.jpg",
-  "joined": "15th Jun, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Prachi Sulpya",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Service Project Chair",
-  "photo": "media/members/newroadcity-prachi-sulpya.jpg",
-  "joined": "15th Jun, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Sushmita Karki",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "N/A",
-  "photo": "media/members/tripureswor-sushmita-karki.jpg",
-  "joined": "24th Nov, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Pratik Raj Bhatt",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Special Area Project (SAP)",
-  "photo": "media/members/balkumari-pratik-raj-bhatt.jpg",
-  "joined": "1st Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Basanta Shrestha",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "International Service Chair",
-  "photo": "media/members/tripureswor-basanta-shrestha.jpg",
-  "joined": "14th Mar, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Bibash Gongba",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Public Image Chair",
-  "photo": "media/members/tripureswor-bibash-gongba.jpg",
-  "joined": "14th Mar, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Diya Sadashankar",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Service Project Chair",
-  "photo": "media/members/tripureswor-diya-sadashankar.jpg",
-  "joined": "14th Mar, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Neela Manandhar",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "N/A",
-  "photo": "media/members/newroadcity-neela-manandhar.jpg",
-  "joined": "3rd Mar, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Swikrit Nepal",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Joint Secretary",
-  "photo": "media/members/sukedhara-swikrit-nepal.jpg",
-  "joined": "5th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Alisha Ghimire",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Membership Chair",
-  "photo": "media/members/sukedhara-alisha-ghimire.jpg",
-  "joined": "10th Nov, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Manila Magar",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Administration Chair",
-  "photo": "media/members/sukedhara-manila-magar.jpg",
-  "joined": "26th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Jenisha Joshi",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Public Image Chair",
-  "photo": "media/members/sukedhara-jenisha-joshi.jpg",
-  "joined": "12th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Sailendra Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Secretary",
-  "photo": "media/members/kathmanduheight-sailendra-shrestha.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Pamisha Bhattarai",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Joint Secretary",
-  "photo": "media/members/kathmanduheight-pamisha-bhattarai.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Puskar Ghimire",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "The Rotary Foundation Chair",
-  "photo": "media/members/kathmanduheight-puskar-ghimire.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Oshan Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "President Elect",
-  "photo": "media/members/kathmanduheight-oshan-shrestha.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Kritagya Maharjan",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Treasurer",
-  "photo": "media/members/newroadcity-kritagya-maharjan.jpg",
-  "joined": "8th Jan, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Sujal Khadka",
-  "club": "RAC New Road City Kathmandu",
-  "club_slug": "newroadcity",
-  "role": "Public Image Chair",
-  "photo": "media/members/newroadcity-sujal-khadka.jpg",
-  "joined": "5th Jun, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Sarah Shreil Manandhar",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Club Administration Chair",
-  "photo": "media/members/kathmanduheight-sarah-shreil-manandhar.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Rishav Thapa",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Vice President",
-  "photo": "media/members/kathmanduheight-rishav-thapa.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Binisha Basnet",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "International Service Chair",
-  "photo": "media/members/kathmanduheight-binisha-basnet.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Abhipsa Sharma",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Service Project Chair",
-  "photo": "media/members/kathmanduheight-abhipsa-sharma.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Swarnim Dahal",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Treasurer",
-  "photo": "media/members/kathmanduheight-swarnim-dahal.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Parash Bista",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Membership Chair",
-  "photo": "media/members/kathmanduheight-parash-bista.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Mandip Chaudhary",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Public Image Chair",
-  "photo": "media/members/kathmanduheight-mandip-chaudhary.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Sachita Bhandari",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Sergeant At Arms",
-  "photo": "media/members/kathmanduheight-sachita-bhandari.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Sabu Shree Devkota",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-sabu-shree-devkota.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Reshma Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-reshma-shrestha.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Sadhana Mainali",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Professional Development Chair",
-  "photo": "media/members/kathmanduheight-sadhana-mainali.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Komal Gautam",
-  "club": "RAC Tripureswor",
-  "club_slug": "tripureswor",
-  "role": "Club Administration Chair",
-  "photo": "media/members/tripureswor-komal-gautam.jpg",
-  "joined": "2nd Jun, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Prithak Shah",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Service Project Chair",
-  "photo": "media/members/kathmanduwest-prithak-shah.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Suyog Khatiwada",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "N/A",
-  "photo": "media/members/kathmanduwest-suyog-khatiwada.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Ojaswee Thapa",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Public Image Chair",
-  "photo": "media/members/kathmanduwest-ojaswee-thapa.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Nirakar Suwal",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "IT Officer",
-  "photo": "media/members/kathmanduwest-nirakar-suwal.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Luniva Shrestha",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Sergeant At Arms",
-  "photo": "media/members/kathmanduwest-luniva-shrestha.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Kritesh Bhujel",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "IT Officer",
-  "photo": "media/members/kathmanduwest-kritesh-bhujel.jpg",
-  "joined": "18th Apr, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Zoya Nepal",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-zoya-nepal.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rakshika Adhikari",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-rakshika-adhikari.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Shreesti Chaulagain",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-shreesti-chaulagain.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Nilima Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-nilima-shrestha.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Muna Gautam",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "International Service Chair",
-  "photo": "media/members/sukedhara-muna-gautam.jpg",
-  "joined": "26th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Garima Shrestha",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
-  "role": "Charter Member",
-  "photo": "media/members/kathmanduheight-garima-shrestha.jpg",
-  "joined": "6th Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Ansu Chaulagain",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Member",
-  "photo": "media/members/sukedhara-ansu-chaulagain.jpg",
-  "joined": "26th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Sobika Shrestha",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Treasurer",
-  "photo": "media/members/sukedhara-sobika-shrestha.jpg",
-  "joined": "26th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Bimala Dahal",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Club Member",
-  "photo": "media/members/sukedhara-bimala-dahal.jpg",
-  "joined": "26th Feb, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Sujan Pradhan",
-  "club": "RAC Sukedhara",
-  "club_slug": "sukedhara",
-  "role": "Sergeant At Arms",
-  "photo": "media/members/sukedhara-sujan-pradhan.jpg",
-  "joined": "25th Dec, 2025",
-  "join_year": 2025
- },
- {
-  "name": "Rtr. Barsha Neupane",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Club Member",
-  "photo": "media/members/kathmanduwest-barsha-neupane.jpg",
-  "joined": "11th Jul, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Upashana Shakya",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Club Member",
-  "photo": "media/members/kathmanduwest-upashana-shakya.jpg",
-  "joined": "11th Jul, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Prakriti Gautam",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Club Member",
-  "photo": "media/members/kathmanduwest-prakriti-gautam.jpg",
-  "joined": "18th Jul, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Karisha Pradhananaga",
-  "club": "RAC Kathmandu West",
-  "club_slug": "kathmanduwest",
-  "role": "Club Administration Chair",
-  "photo": "media/members/kathmanduwest-karisha-pradhananaga.jpg",
-  "joined": "20th Jun, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Sapana Bhatta",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Treasurer",
-  "photo": "media/members/balkumari-sapana-bhatta.jpg",
-  "joined": "1st Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Ashri Dahal",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Joint Secretary",
-  "photo": "media/members/balkumari-ashri-dahal.jpg",
-  "joined": "1st Jan, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-erniteshthakur-4887320b.jpg",
+  "joined": ""
  },
  {
   "name": "Rtr. Luza Baral",
   "club": "RAC Balkumari",
   "club_slug": "balkumari",
   "role": "Professional Development Chair",
-  "photo": "media/members/balkumari-luza-baral.jpg",
-  "joined": "1st Jan, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-luzabaral-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Manoj Khati",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-manojkhati-7b146c90.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Pratik Raj Bhatt",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Special Area Project (SAP)",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-pratikrajbhatt-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sapana Bhatta",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-sapanabhatta-17c5ef57.jpg",
+  "joined": ""
  },
  {
   "name": "Rtr. Saurav Kandel",
   "club": "RAC Balkumari",
   "club_slug": "balkumari",
   "role": "Public Image Chair",
-  "photo": "media/members/balkumari-saurav-kandel.jpg",
-  "joined": "1st Jan, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Rtr. Susmita Pokhrel",
-  "club": "RAC Balkumari",
-  "club_slug": "balkumari",
-  "role": "Club Member",
-  "photo": "media/members/balkumari-susmita-pokhrel.jpg",
-  "joined": "1st Jul, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-sauravkandel-17c5ef57.jpg",
+  "joined": ""
  },
  {
   "name": "Rtr. Sima Sah",
   "club": "RAC Balkumari",
   "club_slug": "balkumari",
   "role": "Club Member",
-  "photo": "media/members/balkumari-sima-sah.jpg",
-  "joined": "1st Jul, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-simasah-17c5ef57.jpg",
+  "joined": ""
  },
  {
-  "name": "Rtr. Chandan Thapa",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
+  "name": "Rtr. Susmita Pokhrel",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
   "role": "Club Member",
-  "photo": "media/members/kathmanduheight-chandan-thapa.jpg",
-  "joined": "25th Aug, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-susmitapokhrel-17c5ef57.jpg",
+  "joined": ""
  },
  {
-  "name": "Rtr. Aditee Dhakal",
-  "club": "RAC Kathmandu Height",
-  "club_slug": "kathmanduheight",
+  "name": "Rtr.Anamika Sharma",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Club Advisor",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-anamikasharma-69140380.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr.Gagan Pradhan",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-gaganpradhan-73f28ed3.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr.Neewa Bajracharya",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
   "role": "Club Member",
-  "photo": "media/members/kathmanduheight-aditee-dhakal.jpg",
-  "joined": "25th Aug, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-neewabajracharya-2e487863.jpg",
+  "joined": ""
  },
  {
-  "name": "Ranjit Kumar",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
+  "name": "Rtr.Pratikshya Kharel",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
   "role": "Club Member",
-  "photo": "media/members/liberty-ranjit-kumar.jpg",
-  "joined": "27th Aug, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-pratikshyakharel-c4c06c43.jpg",
+  "joined": ""
  },
  {
-  "name": "Nishant  Chaudhary",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
+  "name": "Rtr.Sangharsha Khatri",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-sangharshakhatri-f2e7db5f.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr.Satyam Chaudhary",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-satyamchaudhary-3780fcb0.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr.Siddhartha Shrestha",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
   "role": "Club Member",
-  "photo": "media/members/liberty-nishant-chaudhary.jpg",
-  "joined": "27th Aug, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-siddharthashrestha-f97667fa.jpg",
+  "joined": ""
  },
  {
-  "name": "Ayushma Rana Magar",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Club Member",
-  "photo": "media/members/liberty-ayushma-rana-magar.jpg",
-  "joined": "27th Aug, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Brijesh Sah",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Club Member",
-  "photo": "media/members/liberty-brijesh-sah.jpg",
-  "joined": "27th Aug, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Prabin Bhattarai",
-  "club": "RAC Liberty College",
-  "club_slug": "liberty",
-  "role": "Professional Development Chair",
-  "photo": "media/members/liberty-prabin-bhattarai.jpg",
-  "joined": "27th Aug, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Manasvi Sharma",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-manasvi-sharma.jpg",
-  "joined": "1st Jul, 2026",
-  "join_year": 2026
- },
- {
-  "name": "Sumit Sthapit",
-  "club": "RAC Baneshwor",
-  "club_slug": "baneshwor",
-  "role": "Club Member",
-  "photo": "media/members/baneshwor-sumit-sthapit.jpg",
-  "joined": "1st Aug, 2026",
-  "join_year": 2026
+  "name": "Rtr.Utsab Pathak",
+  "club": "RAC Balkumari",
+  "club_slug": "balkumari",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/balkumari-utsabpathak-50bbe390.jpg",
+  "joined": ""
  },
  {
   "name": "Aakriti Sharma",
   "club": "RAC Baneshwor",
   "club_slug": "baneshwor",
   "role": "Club Member",
-  "photo": "media/members/baneshwor-aakriti-sharma.jpg",
-  "joined": "1st Aug, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-aakritisharma-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Amit Maharjan",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-amitmaharjan-327c69d6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Avinav Baral",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Membership Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-avinavbaral-36370a1a.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Bijay Subedi",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-bijaysubedi-30afb1f8.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Gopal Shah",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "The Rotary Foundation Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-gopalshah-580fe9fb.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Hemant Rawal",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-hemantrawal-ade6cf4d.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Laxmi Adhikari",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-laxmiadhikari-85efd646.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Manasvi Sharma",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-manasvisharma-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Nabin Bhusal",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-nabinbhusal-7686e5f8.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Nirvana Singh Karkee",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-nirvanasinghkarkee-eed04ab3.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Pramisha Silwal",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-pramishasilwal-9b3c8519.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prashamsa Adhikari",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-prashamsaadhikari-aae21703.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prashanna Gautam",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-prashannagautam-d538b498.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prashna Rai",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-prashnarai-4a1c7069.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Pushkal Rijal",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Administration Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-pushkalrijal-6987b193.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rashmi Timalsina",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-rashmitimalsina-53364124.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Roger Joshi",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-rogerjoshi-2151aa56.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Ningsang Jabegu",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "IT Officer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-ningsangjabegu-65422a74.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sajana Thapa Magar",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-sajanathapamagar-f9d9c210.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Saurab Neupane",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-saurabneupane-0f644cda.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sumit Sthapit",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-sumitsthapit-d232ee3b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Vipasana Karkee",
+  "club": "RAC Baneshwor",
+  "club_slug": "baneshwor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/baneshwor-vipasanakarkee-ff919a8c.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Abhipsa Sharma",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-abhipsasharma-dd5507bf.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Binisha Basnet",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-binishabasnet-4b276ce1.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Garima Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-garimashrestha-d5fe74fb.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Nilima Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-nilimashrestha-bb549241.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Parash Bista",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Membership Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-parashbista-d80314d5.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rakshika Adhikari",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-rakshikaadhikari-603731c6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Reshma Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-reshmashrestha-562674fa.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Aditee Dhakal",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-aditeedhakal-a7c2827e.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Chandan Thapa",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-chandanthapa-b51f22a6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Joshan Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-joshanshrestha-00a20b61.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Mandip Chaudhary",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-mandipchaudhary-c096c0f3.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Oshan Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "President Elect",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-oshanshrestha-9913d2e7.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Pamisha Bhattarai",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Joint Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-pamishabhattarai-2d6d0eab.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Puskar Ghimire",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "The Rotary Foundation Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-puskarghimire-677fe314.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Rishav Thapa",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-rishavthapa-4cd06e36.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sadhana Mainali",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-sadhanamainali-b2df198f.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sailendra Shrestha",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-sailendrashrestha-82cadb19.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sarah Shreil Manandhar",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Club Administration Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-sarahshreilmanandhar-464c30df.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Swarnim Dahal",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-swarnimdahal-b8f0a6f4.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sabu Shree Devkota",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-sabushreedevkota-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sachita Bhandari",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Sergeant At Arms",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-sachitabhandari-cdb18c04.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Shreesti Chaulagain",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-shreestichaulagain-99039c09.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Zoya Nepal",
+  "club": "RAC Kathmandu Height",
+  "club_slug": "kathmanduheight",
+  "role": "Charter Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduheight-zoyanepal-93987b1b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Aaryashree Pokharel",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Joint Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-aaryashreepokharel-7effa9b3.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Aayushma Maharjan",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-aayushmamaharjan-e8774bf6.jpg",
+  "joined": ""
  },
  {
   "name": "Apoorva Ranjit",
   "club": "RAC Kathmandu West",
   "club_slug": "kathmanduwest",
+  "role": "Membership Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-apoorvaranjit-9fd71377.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Kritesh Bhujel",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "IT Officer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-kriteshbhujel-5a2a8f6b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Luniva Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Sergeant At Arms",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-lunivashrestha-36ef8159.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Nirakar Suwal",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "IT Officer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-nirakarsuwal-23835aed.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ojaswee Thapa",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-ojasweethapa-5ed5412a.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Piyush Bala Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-piyushbalashrestha-cab7663b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prithak Shah",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-prithakshah-36be8068.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Avash Palikhe",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-avashpalikhe-4fb940e6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Barsha Neupane",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Club Administration Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-barshaneupane-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Dibash Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-dibashshrestha-dba1247e.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Dilusha Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-dilushashrestha-80084114.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Karisha Pradhananaga",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
   "role": "Club Member",
-  "photo": "media/members/kathmanduwest-apoorva-ranjit.jpg",
-  "joined": "5th Sep, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-karishapradhananaga-2498607e.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Madhushriya Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "The Rotary Foundation Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-madhushriyashrestha-d4835c81.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Prakriti Gautam",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-prakritigautam-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Prakriti Maharjan",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-prakritimaharjan-f003f3de.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Ronit Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-ronitshrestha-a7a43c6d.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Shristi Shakya",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-shristishakya-1cc6d6a0.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Siddhartha joshi",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-siddharthajoshi-2ae40e9f.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Susan Shrestha",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Joint Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-susanshrestha-789657da.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Upashana Shakya",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-upashanashakya-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Vintuna Maharjan",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-vintunamaharjan-7c9e292b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr.Kritika Subedi",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-kritikasubedi-ea491d08.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sneha Acharya",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-snehaacharya-e899da77.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Suyog Khatiwada",
+  "club": "RAC Kathmandu West",
+  "club_slug": "kathmanduwest",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-suyogkhatiwada-17c5ef57.jpg",
+  "joined": ""
  },
  {
   "name": "Ukran Tandukar",
   "club": "RAC Kathmandu West",
   "club_slug": "kathmanduwest",
   "role": "Club Member",
-  "photo": "media/members/kathmanduwest-ukran-tandukar.jpg",
-  "joined": "5th Sep, 2026",
-  "join_year": 2026
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/kathmanduwest-ukrantandukar-afe6296a.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Anjalli Shrestha",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-anjallishrestha-8d2e9701.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ayushma Rana Magar",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-ayushmaranamagar-b0ceb38c.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Brijesh Sah",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-brijeshsah-9f39b010.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Nishant  Chaudhary",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-nishantchaudhary-2bc4de66.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prabin Bhattarai",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-prabinbhattarai-019f3bee.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ranjit Kumar",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-ranjitkumar-5b85a07a.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Anushka Shrestha",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Young Leaders Contact",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-anushkashrestha-cf4ade16.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Bhawana Kumari Bhatta",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-bhawanakumaribhatta-a981e102.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Binaya Maharjan",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-binayamaharjan-2803131f.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Dipisa Ale",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-dipisaale-64665881.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Hemanti Kumari Chand",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-hemantikumarichand-50f94a8d.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Kushal Pandey",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-kushalpandey-917e0488.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Nabin Khadayat",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-nabinkhadayat-3a13d7b1.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Niyati Baral",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Club Advisor",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-niyatibaral-3d94b922.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Peshal Basnet",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-peshalbasnet-0912862b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Rahul Khatiwada",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-rahulkhatiwada-99f37339.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Rahul Shah",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-rahulshah-586c8629.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Ranjit Kumar Ray",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-ranjitkumarray-f2c6f870.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Samjhana Sherchan",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-samjhanasherchan-c6dd1ec4.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Urgen Wosel Tamang",
+  "club": "RAC Liberty College",
+  "club_slug": "liberty",
+  "role": "Learning Facilitator",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/liberty-urgenwoseltamang-231ffd4b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Anushka Rajbhandari",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-anushkarajbhandari-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ayush Manandhar",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-ayushmanandhar-99d355bd.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Kritagya Maharjan",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-kritagyamaharjan-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Neela Manandhar",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-neelamanandhar-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prachi Sulpya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-prachisulpya-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Pranish Shakya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-pranishshakya-0c20bd62.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Aayusha Shrestha",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-aayushashrestha-11c8d4f9.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Lijaa Manandhar",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-lijaamanandhar-199ddec9.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sujana Shakya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-sujanashakya-43434e23.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Ujjwal Manandhar",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-ujjwalmanandhar-be390b99.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sathyam shakya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-sathyamshakya-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "shreesti bajracharya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-shreestibajracharya-805c1576.jpg",
+  "joined": ""
+ },
+ {
+  "name": "smarika amatya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-smarikaamatya-614c1a61.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sujal Khadka",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-sujalkhadka-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sujan shakya",
+  "club": "RAC New Road City Kathmandu",
+  "club_slug": "newroadcity",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/newroadcity-sujanshakya-1442e567.jpg",
+  "joined": ""
+ },
+ {
+  "name": "AMIT K.C.",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-amitkc-f70343a8.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Anika Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-anikashrestha-c54ddf51.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Bhupen Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-bhupenshrestha-c62b0470.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Binisha Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-binishashrestha-3c7ea488.jpg",
+  "joined": ""
+ },
+ {
+  "name": "DHARMA BHAKTA MALLA",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Club Advisor",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-dharmabhaktamalla-4a62b5a8.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Dipesh Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-dipeshshrestha-9c09aaa2.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Lipee Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-lipeeshrestha-88e61d68.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Palistha Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Young Leaders Contact",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-palisthashrestha-49fadb50.jpg",
+  "joined": ""
+ },
+ {
+  "name": "PRASANNA SHRESTHA",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-prasannashrestha-59fe3086.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prasansha Shrestha",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Membership Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-prasanshashrestha-aec402c3.jpg",
+  "joined": ""
+ },
+ {
+  "name": "SUBIN KUICKEL",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Learning Facilitator",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-subinkuickel-f827b2af.jpg",
+  "joined": ""
+ },
+ {
+  "name": "SUBINA KUICKEL",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "The Rotary Foundation Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-subinakuickel-482dd8e2.jpg",
+  "joined": ""
+ },
+ {
+  "name": "SURAJ SHRESTHA",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Club Advisor",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-surajshrestha-b7bad9cb.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Swornima KC",
+  "club": "RAC Sankhu",
+  "club_slug": "sankhu",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sankhu-swornimakc-ef155bc6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Alisha Ghimire",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Membership Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-alishaghimire-6e248a3c.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Anil Dhakal",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-anildhakal-f6f63313.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ansu Chaulagain",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-ansuchaulagain-54aa727e.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Apekshya Shakya",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-apekshyashakya-cff80255.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Bimala Dahal",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-bimaladahal-7ddf2036.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Diya Ghimire",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-diyaghimire-e86c4128.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Jenisha Joshi",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-jenishajoshi-2baa0670.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Krish Maharjan",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Vice President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-krishmaharjan-74c82364.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Manila Magar",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Administration Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-manilamagar-372bf692.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Mohit Muni Bajracharya",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-mohitmunibajracharya-f755cacd.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Muna Gautam",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-munagautam-a2c5ed7d.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Prasanna Shakya",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-prasannashakya-59d61241.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Ramesh Baral",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-rameshbaral-2e0ac891.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr Chandra Bhakta Adhikari",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Club Advisor",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-chandrabhaktaadhikari-52f01c1b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Rajay Bajracharya",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-rajaybajracharya-5dacb3a6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sejeena Pradhan",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-sejeenapradhan-3ebd7da4.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sobika Shrestha",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-sobikashrestha-b92069a9.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sujan Pradhan",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Sergeant At Arms",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-sujanpradhan-9c9b8503.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sushovan Shakya",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-sushovanshakya-00874de4.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Swikrit Nepal",
+  "club": "RAC Sukedhara",
+  "club_slug": "sukedhara",
+  "role": "Joint Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/sukedhara-swikritnepal-12ebe26a.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Aadarsh Shrestha",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-aadarshshrestha-b9d85675.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Aarju Gaihre",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-aarjugaihre-e26293da.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Aayush Karki",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-aayushkarki-f4ca6edf.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Ankush Adhikari",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-ankushadhikari-50413dbb.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Basanta Shrestha",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "International Service Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-basantashrestha-09141f55.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Bibash Gongba",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Public Image Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-bibashgongba-67c13624.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Budhdha Prakash Kharel",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Immediate Past President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-budhdhaprakashkharel-dc93a3b0.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Dipesh Acharya",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-dipeshacharya-2c1b9c94.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Diya Sadashankar",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Service Project Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-diyasadashankar-6598d540.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Hemraj Pandeya",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-hemrajpandeya-17c5ef57.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Kapil Bhandari",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-kapilbhandari-a0059ff4.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Komal Gautam",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Administration Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-komalgautam-0a61c516.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Manju Neupane",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-manjuneupane-d930fea0.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Nahush Chapagain",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Treasurer",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-nahushchapagain-0d72dec2.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Nikhil Karna",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Professional Development Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-nikhilkarna-d5dca3dc.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Prajesh Sagar",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "President",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-prajeshsagar-8af3a784.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Pramisha Khatiwada",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-pramishakhatiwada-b7013d9e.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Raksha Pandey",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-rakshapandey-81c91364.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Rojita Pyakurel",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Secretary",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-rojitapyakurel-537365ed.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Samrat Upadhaya",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "The Rotary Foundation Chair",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-samratupadhaya-87277d51.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sanjeev Shrestha",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-sanjeevshrestha-bbd45e17.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Saurav Singh",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-sauravsingh-1410ba7c.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Shankar Bhandari",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "Club Member",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-shankarbhandari-6e2f661b.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Shobhika Khadka",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-shobhikakhadka-93c79a3c.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Rtr. Sunil Rajbanshi",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-sunilrajbanshi-fb90feb6.jpg",
+  "joined": ""
+ },
+ {
+  "name": "Sushmita Karki",
+  "club": "RAC Tripureswor",
+  "club_slug": "tripureswor",
+  "role": "N/A",
+  "photo": "https://pdlolyghlgztjrpxwytl.supabase.co/storage/v1/object/public/project-images/members/tripureswor-sushmitakarki-d7ec2d1c.jpg",
+  "joined": ""
  }
 ]
