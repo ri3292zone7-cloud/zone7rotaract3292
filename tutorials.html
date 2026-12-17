@@ -94,7 +94,10 @@ a{color:var(--brand-deep);text-decoration:none}a:hover{text-decoration:underline
 @media(min-width:1536px){.right-rail{display:block;position:sticky;top:72px;height:calc(100vh - 72px);padding:40px 32px 40px 0;overflow-y:auto}}
 @media(min-width:801px){html.has-subnav .sidebar-wrap{top:120px;height:calc(100vh - 120px)}}
 @media(min-width:1536px){html.has-subnav .right-rail{top:120px;height:calc(100vh - 120px)}}
-@media(min-width:801px){html.has-subnav [data-spy]{scroll-margin-top:132px}}
+/* Reserve the sticky header on every width: the chapter title used to land
+   underneath the mobile subnav, so opening a chapter looked like it started
+   midway at the project card. 140px = 131px header + clearance. */
+html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:140px}
 
 /* ── overview ── */
 .overview-hero{margin-bottom:36px}
