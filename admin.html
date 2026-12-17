@@ -412,6 +412,7 @@
   .mm-total{margin-top:12px; font-size:.82rem; font-weight:600; color:rgba(27,24,54,.6);}
   .mm-total b{font-size:1rem; color:var(--ink); margin-left:6px;}
   .mm-clear-link{margin-top:14px; background:none; border:none; padding:0; font-family:'Inter'; font-size:.8rem; font-weight:700; color:var(--magenta-deep); cursor:pointer; text-decoration:underline;}
+  .mm-inline-link{background:none; border:none; padding:0; font:inherit; font-weight:700; font-size:.78rem; color:var(--magenta-deep); cursor:pointer; text-decoration:underline;}
   #view-minutes textarea{width:100%; resize:vertical;}
   .mm-sticky{display:none;}
   @media (max-width:1020px){ .mm-grid2{grid-template-columns:1fr;} }
@@ -1302,7 +1303,7 @@
 
     <div class="view" id="view-minutes">
     <div class="panel">
-      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(fill top to bottom, then download the PDF)</span></h3>
+      <h3>Meeting Minutes <span style="font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5);">(fill top to bottom, then download the PDF) &middot; <button type="button" class="mm-inline-link" id="mmExampleBtn">See a filled example</button></span></h3>
 
       <div class="mm-sec mm-flat" data-mmsec data-mmflat>
         <div class="mm-sec-head"><span>1 &middot; Meeting</span><span class="mm-sub">title, when, where, who</span></div>
@@ -4683,6 +4684,39 @@ function fillMM(id, m){
   mmNext.value=m.next||""; mmAdjourn.value=m.adjourn||"";
   mmUpdateTotal();
 }
+/* A complete, fictional sample so anyone can see what a finished minutes
+   looks like (and export it as the PDF). The club letterhead is kept. */
+const MM_EXAMPLE = {
+  title:"General Meeting #682", date:"2026-12-12", day:"Saturday",
+  venue:"Kathmandu National School, Baneshwor", start:"12:00", end:"13:30",
+  chair:"President Rtr. Sita Rai", secretary:"Rtr. Ram Thapa",
+  aGen:"18", aVisRac:"3", aVisRot:"2", sTotal:"Rs. 3,300/-", lateFines:"Rs. 200/-",
+  apologies:"Apologies were received from Rtr. Nisha Tamang (out of the valley) and Rtr. Kiran Gurung (ill health).",
+  sheet:"Sita Rai - President\nRam Thapa - Secretary\nAnita Karki - Treasurer\nBikash Shrestha - Board Member\nPuja Adhikari - General Member",
+  agenda:["Review of the blood donation camp","Charter Day planning","Membership drive update"],
+  prevApproval:"Minutes of meeting #681 were circulated and approved by the members present.",
+  disc:[
+    {t:"Blood donation camp (5 Dec)", d:"62 pints were collected at the camp held at the club venue. The club thanked Nepal Red Cross Society for the medical team and decided to submit the report to the district portal this week."},
+    {t:"Charter Day celebration", d:"The club will celebrate its 7th Charter Day on 18 January 2027. A three-member committee was formed to prepare the programme with a budget of NRs 25,000."},
+    {t:"Membership drive", d:"Two proposed members were introduced. The board will interview them next week and place the decision in the following board meeting."}
+  ],
+  conclusion:"All agenda items were concluded. The president thanked the members for their active participation and adjourned the meeting.",
+  open:["The meeting began with the National Anthem."],
+  happy:["Rtr. Anita Karki shared news of her new job at a local bank."],
+  remarks:[{who:"Rtr. Bikram Shrestha, ZRR", text:"Appreciated the club's reporting discipline and encouraged uploading reports to the portal on time."}],
+  info:["District Assembly registration closes on 20 December."],
+  thanks:"The Joint Secretary acknowledged the presence of all members and guests.",
+  saa:"Announcements were made by SAA Rtr. Puja Adhikari.",
+  next:"Meeting #683 will be held on 26 December 2026, 12:00, at the same venue.",
+  adjourn:"13:30"
+};
+document.getElementById("mmExampleBtn").addEventListener("click", () => {
+  const letterhead = { sponsor:mmSponsor.value, chartered:mmChartered.value,
+    district:mmDistrict.value, motto:mmMotto.value, ry:mmRY.value };
+  fillMM(null, { ...MM_EXAMPLE, ...letterhead });
+  showToast("Example loaded — clear the form to start your own");
+});
+
 document.getElementById("mmClearBtn").addEventListener("click", () => {
   if(!confirm("Clear the form and the autosaved draft? Saved drafts stay in the list.")) return;
   localStorage.removeItem(mmDraftKey());

@@ -215,9 +215,19 @@ async function checkAdmin(browser) {
   assert.ok(an1.options >= 1 && an1.selectedOptions === 1 && an1.buttonYear && an1.menuHidden && an1.stats === 4 && an1.shareShown && an1.lifeTotal && an1.overflowX <= 1,
     `Analytics should render a club year view (dropdown, 4 stats, share strip, lifetime): ${JSON.stringify(an1)}`);
   if (an1.options > 1) {
-    /* click in-page: the analytics panel can re-render while a puppeteer handle waits */
-    await page.evaluate(() => document.getElementById("anYearSelect").click());
-    await page.waitForFunction(() => !document.getElementById("anYearMenu").hidden, { timeout: 5000 });
+    /* click in-page and retry: the analytics panel can re-render (closing the
+       menu) right after a click, so a single click sometimes loses the race */
+    let yearMenuOpen = false;
+    for (let attempt = 0; attempt < 6 && !yearMenuOpen; attempt++) {
+      await page.evaluate(() => {
+        if (document.getElementById("anYearMenu").hidden) {
+          document.getElementById("anYearSelect").click();
+        }
+      });
+      yearMenuOpen = await page.evaluate(() => !document.getElementById("anYearMenu").hidden);
+      if (!yearMenuOpen) await new Promise(r => setTimeout(r, 300));
+    }
+    assert.ok(yearMenuOpen, "Analytics year menu should open on click");
     await page.evaluate(() => document.querySelector("#anYears .an-year-option:last-child").click());
     await new Promise(r => setTimeout(r, 500));
     const an2 = await page.evaluate(() => ({
