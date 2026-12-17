@@ -789,7 +789,14 @@ function renderContent(){
 
     wireTabs(area,g);wireFlow(area);wireRules(area,g,doneArr);
     area.querySelectorAll(".rel-card").forEach(c=>c.addEventListener("click",e=>{e.preventDefault();currentGuide=c.dataset.guide;currentView="guide";history.replaceState(null,"","#"+c.dataset.guide);renderAll();closeSidebar()}));
-    setTimeout(()=>{const ids=location.hash.slice(1);if(ids&&area.querySelector("[id='"+ids+"']"))area.querySelector("[id='"+ids+"']").scrollIntoView({behavior:"smooth",block:"start"})},30);
+    /* Opening a chapter (hash = guide id) starts at the absolute top of the
+       page; only a section deep-link scrolls to its anchor. */
+    setTimeout(()=>{
+      const ids=location.hash.slice(1);
+      const el=ids?area.querySelector("[id='"+ids+"']"):null;
+      if(el&&ids!==currentGuide){ el.scrollIntoView({behavior:"smooth",block:"start"}); }
+      else { window.scrollTo({top:0,behavior:"auto"}); area.scrollTo({top:0,behavior:"auto"}); }
+    },30);
   } else { renderOverview(); }
 }
 
@@ -973,7 +980,13 @@ function injectMobileToggle(){
 if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",()=>setTimeout(injectMobileToggle,200))}else{setTimeout(injectMobileToggle,200)}
 
 renderAll();
-if(location.hash){const id=location.hash.slice(1);if(GUIDES.some(g=>g.id===id)){currentGuide=id;currentView="guide";renderAll()}}
+if(location.hash){const id=location.hash.slice(1);if(GUIDES.some(g=>g.id===id)){
+  /* Strip the fragment while rendering: with it present Chrome re-anchors
+     after our scroll-to-top and skips past the chapter start. Chapter switches
+     set the hash again (replaceState), so sharing still carries #guide. */
+  history.replaceState(null,"",location.pathname+location.search);
+  currentGuide=id;currentView="guide";renderAll();
+}}
 </script>
 
 <script defer src="/z7-lazy.js"></script>

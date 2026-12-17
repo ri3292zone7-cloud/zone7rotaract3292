@@ -1493,7 +1493,14 @@ function renderContent(){
     wireTabs(area,g);wireFlow(area);wireRules(area,g);
     const mc=document.getElementById("makeupCard");if(mc)mc.classList.toggle("show",!!g.printable);
     area.querySelectorAll(".rel-card").forEach(c=>c.addEventListener("click",e=>{e.preventDefault();currentGuide=c.dataset.guide;currentView="guide";history.replaceState(null,"","#"+c.dataset.guide);renderAll();closeSidebar()}));
-    setTimeout(()=>{const ids=location.hash.slice(1);if(ids&&area.querySelector("[id='"+ids+"']"))area.querySelector("[id='"+ids+"']").scrollIntoView({behavior:"smooth",block:"start"})},30);
+    /* Opening a chapter (hash = guide id) starts at the absolute top of the
+       page; only a section deep-link scrolls to its anchor. */
+    setTimeout(()=>{
+      const ids=location.hash.slice(1);
+      const el=ids?area.querySelector("[id='"+ids+"']"):null;
+      if(el&&ids!==currentGuide){ el.scrollIntoView({behavior:"smooth",block:"start"}); }
+      else { window.scrollTo({top:0,behavior:"auto"}); area.scrollTo({top:0,behavior:"auto"}); }
+    },30);
   } else { renderOverview(); }
 }
 
@@ -1619,7 +1626,13 @@ window.addEventListener("hashchange",()=>{
 /* mobile sidebar toggle: site-nav.js renders a Chapters pill next to the subnav, so no extra button is injected here */
 
 renderAll();
-if(location.hash){const id=location.hash.slice(1);if(GUIDES.some(g=>g.id===id)){currentGuide=id;currentView="guide";renderAll()}}
+if(location.hash){const id=location.hash.slice(1);if(GUIDES.some(g=>g.id===id)){
+  /* Strip the fragment while rendering: with it present Chrome re-anchors
+     after our scroll-to-top and skips past the chapter start. Chapter switches
+     set the hash again (replaceState), so sharing still carries #guide. */
+  history.replaceState(null,"",location.pathname+location.search);
+  currentGuide=id;currentView="guide";renderAll();
+}}
 </script>
 
 <script defer src="/z7-lazy.js"></script>
