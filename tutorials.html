@@ -191,6 +191,16 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .doc-sec tr:last-child td{border-bottom:none}
 .doc-sec tbody tr:nth-child(even){background:var(--ink-line4)}
 
+/* per-section share link: copies a deep link to this exact part */
+.doc-head{display:flex;align-items:flex-start;gap:14px;justify-content:space-between}
+.doc-head h3{flex:1;min-width:0}
+.doc-share{flex-shrink:0;display:inline-flex;align-items:center;gap:5px;height:30px;margin-top:2px;padding:0 10px;border-radius:8px;border:1px solid var(--ink-line);background:var(--paper);color:var(--ink-soft);font-family:'Inter',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:.02em;cursor:pointer;transition:border-color .15s,color .15s,background .15s,transform .15s}
+.doc-share:hover{border-color:var(--brand-line);color:var(--brand-deep);background:var(--brand-bg)}
+.doc-share:active{transform:scale(.97)}
+.doc-share.copied{border-color:var(--brand-line);color:var(--brand-deep);background:var(--brand-bg)}
+.doc-share svg{width:13px;height:13px;flex-shrink:0}
+@media(max-width:640px){.doc-share{height:26px;padding:0 8px;font-size:10.5px;gap:4px}.doc-share svg{width:11px;height:11px}}
+
 /* ── spec (api) tables ── */
 .spec{background:var(--paper);border:1px solid var(--ink-line);border-radius:12px;overflow:hidden;margin-bottom:16px}
 .spec-head{display:flex;align-items:center;gap:8px;padding:11px 14px;background:var(--accent);border-bottom:1px solid var(--ink-line)}
@@ -1540,12 +1550,15 @@ function groupOf(id){return GROUPS.find(x=>x.guides.includes(id))}
 
 /* ── block renderers ── */
 const blockAnchor=(gid,kind,idx)=>`sec-${gid}-${kind}-${idx}`;
+const SHARE_BASE="https://zone7rotaract3292.vercel.app/tutorials#";
+const shareURL=frag=>SHARE_BASE+frag;
+const SHARE_ICON=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/><path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/></svg>`;
 const COI={info:"ℹ️",tip:"💡",warning:"⚠️",danger:"🚫"};
 const COT={info:"Note",tip:"Tip",warning:"Watch out",danger:"Hard rule"};
 const VID_ICON={};
 
 function renderCallouts(g){if(!g.callouts)return "";return `<div class="callouts" id="${blockAnchor(g.id,'notes',0)}" data-spy="notes">${g.callouts.map((c,i)=>`<div class="callout callout--${c.type}" data-spy-node="${i}"><div class="co-head"><span class="co-ic">${c.icon||COI[c.type]}</span><b>${c.title||COT[c.type]}</b></div><p>${c.body}</p></div>`).join("")}</div>`}
-function renderDocs(g){if(!g.docs)return "";return `<div class="doc" id="${blockAnchor(g.id,'docs',0)}" data-spy="docs">${g.docs.map(d=>`<div class="doc-sec" data-spy-node=""><h3>${d.h}</h3>${d.p}</div>`).join("")}</div>`}
+function renderDocs(g){if(!g.docs)return "";return `<div class="doc" id="${blockAnchor(g.id,'docs',0)}" data-spy="docs">${g.docs.map((d,i)=>{const s=`${g.id}-${i+1}`;return `<div class="doc-sec" id="${s}" data-spy-node=""><div class="doc-head"><h3>${d.h}</h3><button class="doc-share" type="button" data-share="${s}" title="Copy a link to this section" aria-label="Copy a link to this section">${SHARE_ICON}<span aria-live="polite">Share</span></button></div>${d.p}</div>`}).join("")}</div>`}
 function renderSpec(g,s,key,idx){if(!s)return "";return `<div class="spec" id="${blockAnchor(g.id,key,idx)}" data-spy="${key}"><div class="spec-head"><span class="spec-cap">${s.caption}</span><span class="spec-note">${s.note||""}</span>${s.tot?`<span class="spec-tot">${s.tot}</span>`:""}</div><div class="spec-scroll"><table><thead><tr>${s.headers.map(h=>`<th class="${h==="Pts"?"pts":h==="Rule"?"mono":""}">${h}</th>`).join("")}</tr></thead><tbody>${s.rows.map(r=>`<tr>${r.map((cell,j)=>`<td class="${s.headers[j]==="Pts"?"pts":""}">${cell}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`}
 function renderTabs(g){if(!g.tabs)return "";return `<div class="tabs" id="${blockAnchor(g.id,'tabs',0)}" data-spy="tabs"><div class="tab-bar" role="tablist" aria-label="${esc(g.tabs.label||"Variants")}">${g.tabs.panels.map((p,i)=>`<button role="tab" id="tabb-${g.id}-${i}" aria-controls="tabp-${g.id}-${i}" aria-selected="${i===0}" data-tab-i="${i}" class="tab${i===0?" active":""}">${esc(p.label)}</button>`).join("")}</div><div class="tab-panel">${g.tabs.panels.map((p,i)=>`<div class="tab-pane${i===0?" active":""}" id="tabp-${g.id}-${i}" role="tabpanel" data-tab-i="${i}">${p.body}</div>`).join("")}</div></div>`}
 function renderFlow(g){if(!g.flow)return "";const st=g.flow.steps;return `<div class="flow" id="${blockAnchor(g.id,'flow',0)}" data-spy="flow"><div class="flow-head"><span class="f-title">Process · ${g.flow.title}</span><span class="f-count" data-flow-count>step 1 / ${st.length}</span></div><div class="flow-track" role="tablist" aria-label="${esc(g.flow.title)}">${st.map((s,i)=>`<button class="f-node${i===0?" active":""}" role="tab" data-flow-node="${i}" aria-selected="${i===0}"><span class="f-dot">${i+1}</span><span class="f-lab">${esc(s.title)}</span></button>`).join("")}</div><div class="flow-body">${st.map((s,i)=>`<div class="flow-step${i===0?" active":""}" data-flow-step="${i}"><h4>${s.title}</h4><p>${s.body}</p></div>`).join("")}</div><div class="flow-nav"><button class="f-prev" data-flow-prev type="button" disabled>‹ Prev</button><button class="f-next" data-flow-next type="button">Next ›</button><span class="flow-progress">${st.map((s,i)=>`<button class="f-dot-s${i===0?" active":""}" data-flow-prog="${i}" aria-label="Step ${i+1}" type="button"></button>`).join("")}</span></div></div>`}
@@ -1645,7 +1658,7 @@ function renderContent(){
 
     area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
 
-    wireTabs(area,g);wireFlow(area);wireRules(area,g);
+    wireTabs(area,g);wireFlow(area);wireRules(area,g);wireDocShare(area);
     const mc=document.getElementById("makeupCard");if(mc)mc.classList.toggle("show",!!g.printable);
     area.querySelectorAll(".rel-card").forEach(c=>c.addEventListener("click",e=>{e.preventDefault();currentGuide=c.dataset.guide;currentView="guide";history.replaceState(null,"","#"+c.dataset.guide);renderAll();closeSidebar()}));
     /* Opening a chapter (hash = guide id) starts at the absolute top of the
@@ -1679,8 +1692,32 @@ function renderOverview(){
 
 function renderAll(){renderSidebar();renderContent();renderRightRail();wireToolbar();setupScrollSpy(currentGuide?GUIDES.find(x=>x.id===currentGuide):null);}
 
+function copyText(t){
+  const fallback=()=>new Promise((ok,bad)=>{
+    const ta=document.createElement("textarea");ta.value=t;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+    document.body.appendChild(ta);ta.select();
+    let done=false;try{done=document.execCommand("copy")}catch(e){}
+    ta.remove();done?ok():bad(new Error("copy failed"));
+  });
+  if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(fallback);
+  return fallback();
+}
 function wireToolbar(){const tb=document.querySelector("#contentArea .page-toolbar");if(!tb)return;
-  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{try{navigator.clipboard.writeText("https://zone7rotaract3292.vercel.app/tutorials#"+currentGuide).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗",1400)},()=>{cl.textContent="copy failed";setTimeout(()=>cl.textContent="🔗",1400)})}catch(err){cl.textContent="copy failed";setTimeout(()=>cl.textContent="🔗",1400)}});
+  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{copyText(shareURL(currentGuide)).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗",1400)},()=>{cl.textContent="copy failed";setTimeout(()=>cl.textContent="🔗",1400)})});
+}
+function wireDocShare(root){
+  root.querySelectorAll(".doc-share").forEach(btn=>{
+    const label=btn.querySelector("span");
+    btn.addEventListener("click",()=>{
+      copyText(shareURL(btn.dataset.share)).then(()=>{
+        btn.classList.add("copied");label.textContent="Copied";
+        setTimeout(()=>{btn.classList.remove("copied");label.textContent="Share"},1600);
+      },()=>{
+        label.textContent="Copy failed";
+        setTimeout(()=>label.textContent="Share",1600);
+      });
+    });
+  });
 }
 
 /* ── sidebar ── */
@@ -1773,20 +1810,28 @@ document.getElementById("sbSearch").addEventListener("keydown",e=>{
 document.getElementById("sbReset").addEventListener("click",()=>{
   if(!confirm("Reset progress? This clears all rule checklists."))return;GUIDES.forEach(g=>localStorage.removeItem(doneKey(g.id)));renderAll();
 });
+/* A hash may name a guide (#zrr) or one of its sections (#zrr-4). Longest
+   matching guide id wins, so a section link still opens its chapter first. */
+function guideForHash(id){
+  let best=null;
+  GUIDES.forEach(g=>{if((id===g.id||id.startsWith(g.id+"-"))&&(!best||g.id.length>best.length))best=g.id});
+  return best;
+}
 window.addEventListener("hashchange",()=>{
-  const id=location.hash.slice(1);
-  if(GUIDES.some(g=>g.id===id)){currentGuide=id;currentView="guide";renderAll()}
+  const id=location.hash.slice(1);const gid=guideForHash(id);
+  if(gid){currentGuide=gid;currentView="guide";renderAll()}
 });
 
 /* mobile sidebar toggle: site-nav.js renders a Chapters pill next to the subnav, so no extra button is injected here */
 
 renderAll();
-if(location.hash){const id=location.hash.slice(1);if(GUIDES.some(g=>g.id===id)){
-  /* Strip the fragment while rendering: with it present Chrome re-anchors
-     after our scroll-to-top and skips past the chapter start. Chapter switches
-     set the hash again (replaceState), so sharing still carries #guide. */
-  history.replaceState(null,"",location.pathname+location.search);
-  currentGuide=id;currentView="guide";renderAll();
+if(location.hash){const id=location.hash.slice(1);const gid=guideForHash(id);if(gid){
+  /* Strip the fragment only when it names the chapter itself: with it present
+     Chrome re-anchors after our scroll-to-top and skips past the chapter start.
+     A section link (#zrr-4) keeps its anchor so renderContent scrolls to it.
+     Chapter switches set the hash again (replaceState), so sharing carries #guide. */
+  if(id===gid)history.replaceState(null,"",location.pathname+location.search);
+  currentGuide=gid;currentView="guide";renderAll();
 }}
 </script>
 
