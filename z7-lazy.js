@@ -166,3 +166,18 @@
     warm(a.getAttribute("href") || "");
   }, true);
 })();
+
+/* Offline support: register the service worker once the page is quiet.
+   It caches visited pages and same-origin assets so they reopen without a
+   connection (see sw.js for the caching rules). */
+(function () {
+  "use strict";
+  if (!("serviceWorker" in navigator)) return;
+  var src = (document.currentScript && document.currentScript.src) || "";
+  var base = src.replace(/z7-lazy\.js[?#].*$/, "").replace(/z7-lazy\.js$/, "");
+  window.addEventListener("load", function () {
+    try {
+      navigator.serviceWorker.register(base + "sw.js").catch(function () {});
+    } catch (e) {}
+  });
+})();

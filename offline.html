@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offline - Zone 7 Rotaract</title>
+<meta name="robots" content="noindex">
+<script>try{if(localStorage.getItem("z7-theme")==="dark")document.documentElement.classList.add("dark")}catch(e){}</script>
+<style>
+  :root{
+    --paper:#FFF8EF;--card:#FFFDF9;--ink:#1B1836;--body:rgba(27,24,54,.72);
+    --line:rgba(27,24,54,.12);--brand:#E11A6E;--brand-deep:#A80F52;
+  }
+  :root.dark{
+    --paper:#0E0C1A;--card:#151327;--ink:#E9E7F7;--body:rgba(233,231,247,.75);
+    --line:rgba(233,231,247,.14);--brand:#E11A6E;--brand-deep:#f0488f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;display:grid;place-items:center;padding:28px;
+    background:var(--paper);color:var(--ink);
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  }
+  .card{
+    width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);
+    border-radius:20px;padding:clamp(26px,6vw,42px);text-align:center;
+    box-shadow:0 18px 50px rgba(27,24,54,.10);
+  }
+  .mark{
+    width:52px;height:52px;border-radius:15px;margin:0 auto 18px;
+    background:var(--brand);color:#fff;font-family:'Poppins',sans-serif;
+    font-weight:800;font-size:1.5rem;display:grid;place-items:center;
+  }
+  h1{font-family:'Poppins',sans-serif;font-size:clamp(1.35rem,4.6vw,1.7rem);font-weight:800;letter-spacing:-.02em;margin-bottom:10px}
+  h1 em{font-style:normal;color:var(--brand)}
+  p{color:var(--body);font-size:.95rem;line-height:1.7;margin-bottom:8px}
+  p.small{font-size:.8rem;margin-top:14px}
+  .actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+  a.btn,button.btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;
+    padding:0 20px;border-radius:100px;font:inherit;font-weight:700;font-size:.88rem;
+    text-decoration:none;cursor:pointer;border:1.5px solid var(--line);
+    color:var(--ink);background:transparent;transition:transform .15s,border-color .15s;
+  }
+  a.btn:hover,button.btn:hover{transform:translateY(-1px);border-color:var(--brand);text-decoration:none}
+  .primary{background:var(--brand);border-color:var(--brand);color:#fff}
+  .primary:hover{background:var(--brand-deep);border-color:var(--brand-deep)}
+  .links{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;margin-top:20px;padding-top:18px;border-top:1px solid var(--line)}
+  .links a{color:var(--brand-deep);font-weight:700;font-size:.82rem;text-decoration:none}
+  .links a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="mark" aria-hidden="true">7</div>
+    <h1>You are <em>offline</em>.</h1>
+    <p>The connection dropped, so this page could not be loaded fresh.</p>
+    <p>Pages you already opened on this device still work offline - try the back button, or one of the links below.</p>
+    <div class="actions">
+      <button class="btn primary" type="button" onclick="location.reload()">Try again</button>
+      <a class="btn" href="/">Home</a>
+    </div>
+    <div class="links">
+      <a href="/tutorials">Learn hub</a>
+      <a href="/guides">Resources</a>
+      <a href="/gallery">Gallery</a>
+      <a href="/about">About</a>
+      <a href="/join">Join</a>
+    </div>
+    <p class="small">Zone 7 Rotaract - District 3292 Nepal-Bhutan</p>
+  </main>
+</body>
+</html>
