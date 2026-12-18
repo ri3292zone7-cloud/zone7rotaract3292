@@ -273,10 +273,24 @@ function Product3D({ product }) {
   );
 }
 
-function ProductCard({ product, stylesCount, onOpen }) {
+function ProductCard({ products, product, onSelect, onOpen, onAdd }) {
+  const [added, setAdded] = useState(false);
+  const timer = useRef(null);
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const needsSize = product.kind === 'tee' || product.kind === 'cap';
+
+  const primary = () => {
+    if (needsSize) { onOpen(); return; }
+    onAdd(product);
+    setAdded(true);
+    clearTimeout(timer.current);
+    timer.current = setTimeout(() => setAdded(false), 1400);
+  };
+
   return (
     <Reveal className="st-card">
-      <button type="button" className="st-card-open" aria-label={`Open ${product.name} options`} onClick={onOpen}>
+      <button type="button" className="st-card-open" aria-label={`Preview ${product.name}`} onClick={onOpen}>
         <div className="st-card-media">
           <span className="st-card-glow" style={{ '--glow': product.color }}></span>
           <Product3D product={product} />
@@ -285,22 +299,40 @@ function ProductCard({ product, stylesCount, onOpen }) {
         </div>
       </button>
 
-      <div className="st-card-body" onClick={onOpen} role="button" tabIndex={0}
-        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(); } }}>
+      <div className="st-card-body">
         <h4>{product.name}</h4>
         <p className="st-card-tagline">{product.tagline}</p>
 
+        {products.length > 1 && (
+          <div className="st-card-dots" role="group" aria-label="Choose style">
+            {products.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`st-card-dot ${p.id === product.id ? 'on' : ''}`}
+                style={{ background: p.color }}
+                aria-label={p.name}
+                aria-pressed={p.id === product.id}
+                title={p.colorName || p.name}
+                onClick={() => onSelect(p.id)}
+              />
+            ))}
+            <span className="st-card-styles">
+              {products.length} styles <i aria-hidden="true">✦</i>
+            </span>
+          </div>
+        )}
+
         <div className="st-card-row">
-          <span className="st-card-styles">
-            {stylesCount} {stylesCount === 1 ? 'style' : 'styles'}{' '}
-            <i aria-hidden="true">✦</i>
-          </span>
-          <span className="st-card-price">from {money(product.price)}</span>
+          <span className="st-card-price">{money(product.price)}</span>
+          <button type="button" className="st-card-more" onClick={onOpen}>
+            Details →
+          </button>
         </div>
 
         <div className="st-card-foot">
-          <button type="button" className="btn btn-primary st-add" onClick={onOpen}>
-            Choose style →
+          <button type="button" className="btn btn-primary st-add" onClick={primary}>
+            {added ? '✓ Added to cart' : needsSize ? 'Choose size →' : `Add to cart · ${money(product.price)}`}
           </button>
         </div>
       </div>
@@ -402,6 +434,7 @@ function VariantModal({ kindLabel, products, selectedId, onSelect, onClose }) {
 
 export default function ProductSections() {
   const sectionsRef = useRef(null);
+  const cart = useStoreCart();
   const [filter, setFilter] = useState('all');
   const [openKind, setOpenKind] = useState(null);
   const [selected, setSelected] = useState(() => {
@@ -503,16 +536,18 @@ export default function ProductSections() {
           </div>
 
           <div className={`st-grid ${filter !== 'all' ? 'anim' : ''}`} key={filter}>
-            {visibleKinds.map(({ kind, label }) => {
+            {visibleKinds.map(({ kind }) => {
               const products = productsForKind(kind);
               const sel = selected[kind];
               const product = products.find((p) => p.id === sel) || products[0];
               return (
                 <ProductCard
                   key={kind}
+                  products={products}
                   product={product}
-                  stylesCount={products.length}
+                  onSelect={(id) => selectVariant(kind, id)}
                   onOpen={() => openCard(kind)}
+                  onAdd={(p) => { cart.add(p.id); cart.setOpen(true); }}
                 />
               );
             })}

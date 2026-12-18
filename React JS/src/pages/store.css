@@ -613,16 +613,39 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.7rem;
+  font-size: 0.66rem;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(27, 24, 54, 0.5);
-  background: rgba(27, 24, 54, 0.06);
-  border-radius: 100px;
-  padding: 6px 11px;
+  color: rgba(27, 24, 54, 0.45);
 }
 .st-card-styles i { color: var(--magenta); font-style: normal; font-size: 0.6rem; }
+.st-card-dots { display: flex; align-items: center; gap: 9px; margin: 0 0 12px; flex-wrap: wrap; }
+.st-card-dot {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1.4px rgba(27, 24, 54, 0.18);
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.st-card-dot:hover { transform: scale(1.12); }
+.st-card-dot.on { box-shadow: 0 0 0 2px var(--magenta); transform: scale(1.08); }
+@media (pointer: coarse) { .st-card-dot { width: 30px; height: 30px; } }
+.st-card-more {
+  background: none;
+  border: 0;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: rgba(27, 24, 54, 0.5);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.st-card-more:hover { color: var(--magenta-deep); }
 .st-card-price {
   font-family: 'Poppins', sans-serif;
   font-weight: 800;
