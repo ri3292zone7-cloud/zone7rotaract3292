@@ -320,19 +320,32 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
    Only prose keeps a (generous) measure; tables, cards and lists stretch full width. */
 .content-inner{max-width:1040px}
 .doc-sec p,.gd-intro,.overview-hero .page-desc{max-width:95ch}
-/* ZRR checklist: a quiet ruled index - tabular checkpoint numbers on the left,
-   bold checkpoint title, then the preparation note. No boxes or chips. */
-.doc-sec ul.chk-list{display:block;margin:8px 0 14px;padding:0;border-top:1px solid var(--ink-line2)}
-.doc-sec ul.chk-list>li.chk-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:baseline;position:static;padding:15px 2px 16px;border-bottom:1px solid var(--ink-line);font-size:14.5px;line-height:1.68;color:var(--ink-body)}
+/* ZRR checklist: grouped index panels - a brand tick and uppercase area heading
+   above each rounded list; brand-coloured tabular numbers, bold title, prep note. */
+.doc-sec p.chk-area{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin:26px 0 10px;font-family:'Poppins',sans-serif;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:var(--ink);max-width:none}
+.doc-sec p.chk-area::before{content:"";flex-shrink:0;width:16px;height:3px;border-radius:3px;background:var(--brand)}
+.doc-sec p.chk-area b{font-weight:inherit}
+.chk-area .chk-count{font-family:'Inter',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.02em;text-transform:none;color:var(--ink-mid);margin-left:2px}
+.doc-sec ul.chk-list{display:block;margin:0 0 16px;padding:4px 18px;border:1px solid var(--ink-line);border-radius:14px;background:var(--cream);overflow:hidden}
+.doc-sec ul.chk-list>li.chk-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:baseline;position:static;padding:14px 2px;border-bottom:1px solid var(--ink-line);font-size:14.5px;line-height:1.66;color:var(--ink-body)}
+.doc-sec ul.chk-list>li.chk-item:last-child{border-bottom:0}
 .doc-sec ul.chk-list>li.chk-item::before{content:none}
-.chk-no{font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;line-height:1.95;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink-mid);text-align:right;white-space:nowrap;min-width:4.4em}
-.chk-body{min-width:0;font-size:14.5px;line-height:1.68;color:var(--ink-body)}
+.chk-no{font-family:'Inter',sans-serif;font-weight:700;font-size:12px;line-height:2;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--brand-deep);text-align:right;white-space:nowrap;min-width:4.5em}
+.chk-body{min-width:0;font-size:14.5px;line-height:1.66;color:var(--ink-body)}
 .chk-body b{display:block;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.005em;color:var(--ink);margin-bottom:3px}
+@media(min-width:801px){
+  .doc-sec ul.chk-list>li.chk-item{transition:background .15s}
+  .doc-sec ul.chk-list>li.chk-item:hover{margin:0 -18px;padding-left:18px;padding-right:18px;background:var(--brand-bg)}
+}
 @media(max-width:640px){
-  .doc-sec ul.chk-list>li.chk-item{column-gap:12px;padding:12px 0 13px;font-size:14px;line-height:1.62}
-  .chk-no{font-size:11px;letter-spacing:.015em}
-  .chk-body{font-size:14px;line-height:1.62}
-  .chk-body b{font-size:14.5px}
+  .doc-sec p.chk-area{margin:22px 0 9px;font-size:12px;letter-spacing:.055em;gap:4px 8px}
+  .doc-sec p.chk-area::before{width:13px;height:3px}
+  .chk-area .chk-count{font-size:11px}
+  .doc-sec ul.chk-list{padding:2px 12px;border-radius:12px;margin-bottom:14px}
+  .doc-sec ul.chk-list>li.chk-item{column-gap:11px;padding:12px 0;font-size:13.8px;line-height:1.62}
+  .chk-no{font-size:10.5px;letter-spacing:.01em;min-width:4.4em}
+  .chk-body{font-size:13.8px;line-height:1.62}
+  .chk-body b{font-size:14.5px;line-height:1.42}
 }
 
 /* ── tutorial body prose: lede, step lists, type tables ── */
@@ -684,7 +697,7 @@ const GUIDES=[
         <li><span class="num">4</span><h5>Brief the members</h5><p>Tell members a visit is happening, what it means, and invite them to attend and speak freely.</p></li>
         <li><span class="num">5</span><h5>Plan the logistics</h5><p>Venue, timing, transport, tea: the small courtesies that make a visitor feel valued.</p></li>
       </ol><div class="callout callout--tip"><div class="co-head"><span class="co-ic">💡</span><b>Key insight</b></div><p>Clubs that <span>send the one-page status report before the visit</span> get double the advice; the ZRR reads it and comes ready to help, not to discover.</p></div><p><b>Key points</b></p><ul><li>Book the visit at least three weeks ahead</li><li>Send the status report 48 hours before the visit</li><li>Warn members: visits are friendly, not inspections; honesty is the point</li><li>Confirm the venue and timing with the ZRR the day before</li></ul><p class="doc-src-label">Source documents</p><div class="gd-sources"><a href="media/guides/Sample-Agenda-Paper.doc" target="_blank" rel="noopener">↗ Sample Agenda Paper (guides folder)</a></div>`}, {h:`The ZRR Visit Checklist, Decoded`,p:`<p><em>Exactly what the ZRR scores, and how to prepare for each item</em></p><p class="intro">District 3292's ZRR Club Visit Checklist (RY 2026-27, 1st Phase) has 52 checkpoints in three areas: Membership &amp; Organization (19), Club Participation &amp; Engagement (13) and Documentation &amp; Reporting (20). For each one the ZRR records a Status (Yes / No / Pending / N/A), the evidence or remarks, a follow-up action and a priority, and the summary sheet turns that into a completion percentage per area. Walk through this list before the visit and almost nothing will surprise you.</p>
-      <p><b>Membership &amp; Organization</b> · 19 checks</p>
+      <p class="chk-area"><b>Membership &amp; Organization</b><span class="chk-count">· 19 checks</span></p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">1, 2, 3</span><div class="chk-body"><b>Meeting venue, time and date.</b> Fix one regular, bookable venue and slot for the year, and make sure the same details appear on rotaract3292.org and My Rotary - the ZRR records exactly what you publish.</div></li>
         <li class="chk-item"><span class="chk-no">4, 5, 6, 7</span><div class="chk-body"><b>Total, male, female and other members.</b> Know your roster cold: the count must match the district software and your own records. Reconcile discrepancies before the visit, not during it.</div></li>
@@ -701,7 +714,7 @@ const GUIDES=[
       <li class="chk-item"><span class="chk-no">18</span><div class="chk-body"><b>Members receive official district communications.</b> President and Secretary forward every district notice to members through a mailing list or group.</div></li>
         <li class="chk-item"><span class="chk-no">19</span><div class="chk-body"><b>Members included in district groups.</b> President, Secretary, Treasurer and committee chairs should each be in their official district group; keep a list of the ones you have joined.</div></li>
       </ul>
-      <p><b>Club Participation &amp; Engagement</b> · 13 checks</p>
+      <p class="chk-area"><b>Club Participation &amp; Engagement</b><span class="chk-count">· 13 checks</span></p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">20</span><div class="chk-body"><b>Installation completed within August.</b> Hold it in August, report it, and keep the program and photos.</div></li>
         <li class="chk-item"><span class="chk-no">21</span><div class="chk-body"><b>Club Assembly conducted.</b> Hold one per term and file the minutes.</div></li>
@@ -714,7 +727,7 @@ const GUIDES=[
         <li class="chk-item"><span class="chk-no">29, 30</span><div class="chk-body"><b>Joint meetings with sister club(s) and with the sponsoring Rotary Club documented.</b> Photos, minutes and a one-line note per meeting.</div></li>
         <li class="chk-item"><span class="chk-no">31, 32</span><div class="chk-body"><b>Zonal COTS attended; Club COTS conducted.</b> Send officers to the zonal COTS and run your own club COTS before the year gets busy.</div></li>
       </ul>
-      <p><b>Documentation &amp; Reporting</b> · 20 checks</p>
+      <p class="chk-area"><b>Documentation &amp; Reporting</b><span class="chk-count">· 20 checks</span></p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">33</span><div class="chk-body"><b>Club Assembly minutes available and maintained.</b></div></li>
         <li class="chk-item"><span class="chk-no">34</span><div class="chk-body"><b>Strategic plan with vision, mission and aligned yearly goals submitted in the district software.</b> The planning team writes it, the club approves it, and the Secretary uploads it - it cannot stay in a drawer.</div></li>
