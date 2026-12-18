@@ -39,7 +39,7 @@ const SCENES = [
     title: <>Pin the <span>badge.</span></>,
     sub: 'Gold-rimmed enamel with the Zone 7 crest — for blazers, bags and bragging rights.',
     spec: 'Gold-rimmed enamel · Clutch back',
-    price: money(250),
+    price: money(150),
     cta: 'Shop badges & pins',
     href: '#shop',
     accent: '#F2A900'

@@ -56,7 +56,7 @@ export const CATALOG = [
     kind: "badge",
     name: "Zone 7 Enamel Badge",
     tagline: "Gold-rimmed enamel disc. The Zone 7 mark, pin-ready.",
-    price: 250,
+    price: 150,
     color: "#E11A6E",
     colorName: "Magenta",
     sizes: [],

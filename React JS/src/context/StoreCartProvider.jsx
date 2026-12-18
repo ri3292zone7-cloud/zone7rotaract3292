@@ -80,7 +80,7 @@ export default function StoreCartProvider({ children }) {
   }, [lines]);
 
   const checkout = useCallback(() => {
-    if (count === 0) return;
+    if (count === 0) return { ok: false, url: null };
     const linesMsg = lines
       .map((l) => {
         const p = CATALOG.find((x) => x.id === l.id);
@@ -95,7 +95,10 @@ export default function StoreCartProvider({ children }) {
       '\nTotal: ' +
       money(total) +
       '\nPlease confirm availability, size and pickup.';
-    window.open('https://wa.me/' + STORE.whatsapp + '?text=' + encodeURIComponent(msg), '_blank');
+    const url = 'https://wa.me/' + STORE.whatsapp + '?text=' + encodeURIComponent(msg);
+    const win = window.open(url, '_blank');
+    if (win) win.opener = null;
+    return { ok: !!win, url };
   }, [lines, total, count]);
 
   const value = useMemo(

@@ -180,6 +180,19 @@ function BottleVideo({ controls = false }) {
   );
 }
 
+/* real product shot — the photographed enamel badge replaces the 3D mockup */
+function BadgeShot({ large = false }) {
+  return (
+    <img
+      className="st-badge-shot"
+      src={large ? '/media/badges/zone7-badge-front-back-detail.jpg' : '/media/badges/zone7-badge-front-card.jpg'}
+      alt={large ? 'Zone 7 enamel badge — front and back' : 'Zone 7 enamel badge with gold rim and the Zone 7 mark'}
+      loading={large ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  );
+}
+
 function ModelContent({ product }) {
   const frame = KIND_FRAME[product.kind] || KIND_FRAME.tee;
   return (
@@ -239,21 +252,23 @@ function Product3D({ product }) {
         ? live
           ? <TeeVideo />
           : <ProductVisual product={product} />
-        : product.kind === 'pin' || product.kind === 'badge'
-          ? live
-            ? <PinVideo />
-            : <ProductVisual product={product} />
-          : product.kind === 'cap'
+        : product.kind === 'badge'
+          ? <BadgeShot />
+          : product.kind === 'pin'
             ? live
-              ? <CapVideo />
+              ? <PinVideo />
               : <ProductVisual product={product} />
-            : product.kind === 'bottle' && product.id === 'bottle-steel'
+            : product.kind === 'cap'
               ? live
-                ? <BottleVideo />
+                ? <CapVideo />
                 : <ProductVisual product={product} />
-              : live
-                ? <ModelCanvas product={product} />
-                : <ProductVisual product={product} />}
+              : product.kind === 'bottle' && product.id === 'bottle-steel'
+                ? live
+                  ? <BottleVideo />
+                  : <ProductVisual product={product} />
+                : live
+                  ? <ModelCanvas product={product} />
+                  : <ProductVisual product={product} />}
     </div>
   );
 }
@@ -335,7 +350,7 @@ function VariantModal({ kindLabel, products, selectedId, onSelect, onClose }) {
         <button type="button" className="st-modal-x" aria-label="Close" onClick={onClose}>✕</button>
 
         <div className="st-modal-media">
-          {product.kind === 'tee' ? <TeeVideo controls /> : (product.kind === 'pin' || product.kind === 'badge') ? <PinVideo controls /> : product.kind === 'cap' ? <CapVideo controls /> : product.kind === 'bottle' && product.id === 'bottle-steel' ? <BottleVideo controls /> : <ModelCanvas product={product} />}
+          {product.kind === 'tee' ? <TeeVideo controls /> : product.kind === 'badge' ? <BadgeShot large /> : product.kind === 'pin' ? <PinVideo controls /> : product.kind === 'cap' ? <CapVideo controls /> : product.kind === 'bottle' && product.id === 'bottle-steel' ? <BottleVideo controls /> : <ModelCanvas product={product} />}
         </div>
 
         <div className="st-modal-body">
