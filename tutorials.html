@@ -348,6 +348,59 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
   .chk-body b{font-size:14.5px;line-height:1.42}
 }
 
+/* ZRR checklist opener: short lead + at-a-glance card. Left = the three areas and
+   their checkpoint counts; right = what the ZRR records per check; foot = summary %. */
+.doc-sec p.intro strong{font-weight:700;color:var(--ink)}
+.chk-glance{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);margin:0 0 6px;border:1px solid var(--ink-line);border-radius:14px;background:var(--cream);overflow:hidden}
+.chk-gcol{min-width:0;padding:15px 20px 12px}
+.chk-gcol+.chk-gcol{border-left:1px solid var(--ink-line)}
+.doc-sec p.chk-glabel{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 8px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.085em;text-transform:uppercase;line-height:1.4;color:var(--ink-soft);max-width:none}
+.chk-glabel .chk-gtotal{font-weight:700;letter-spacing:.04em;color:var(--brand-deep);font-variant-numeric:tabular-nums;white-space:nowrap}
+.doc-sec ul.chk-areas{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.doc-sec ul.chk-areas>li{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:11px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ink-line4);font-size:13.5px;line-height:1.45;color:var(--ink)}
+.doc-sec ul.chk-areas>li:first-child{padding-top:3px}
+.doc-sec ul.chk-areas>li:last-child{border-bottom:0;padding-bottom:1px}
+.doc-sec ul.chk-areas>li::before{content:none}
+.chk-gnum{font-family:'Poppins',sans-serif;font-weight:800;font-size:21px;line-height:1;letter-spacing:-.01em;color:var(--brand-deep);font-variant-numeric:tabular-nums}
+.chk-garea{min-width:0}
+.chk-garea b{display:block;font-size:13.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.chk-gbar{display:block;height:3px;max-width:420px;margin-top:6px;border-radius:99px;background:var(--ink-line);overflow:hidden}
+.chk-gbar i{display:block;height:100%;border-radius:inherit;background:var(--brand)}
+.chk-fields{margin:0;display:flex;flex-direction:column}
+.chk-field{display:grid;grid-template-columns:136px minmax(0,1fr);column-gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--ink-line4)}
+.chk-field:first-child{padding-top:3px}
+.chk-field:last-child{border-bottom:0;padding-bottom:1px}
+.chk-field dt{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.6;color:var(--ink-soft)}
+.chk-field dd{margin:0;min-width:0;font-size:13.5px;line-height:1.5;color:var(--ink-body)}
+.chk-status{display:flex;flex-wrap:wrap;gap:4px}
+.chk-status span{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:6px;background:var(--paper);border:1px solid var(--ink-line);font-size:11px;font-weight:700;letter-spacing:.02em;color:var(--ink-strong)}
+.doc-sec p.chk-gfoot{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0;padding:10px 20px;border-top:1px solid var(--ink-line);background:var(--paper);font-size:12.5px;line-height:1.5;color:var(--ink-soft);max-width:none}
+.doc-sec p.chk-gfoot b{color:var(--ink);font-weight:700}
+.chk-garrow{color:var(--brand);font-weight:800;line-height:1}
+@media(max-width:1260px){
+  .chk-glance{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)}
+  .chk-gcol{padding:15px 16px 12px}
+  .chk-field{grid-template-columns:minmax(0,1fr);row-gap:3px}
+}
+@media(max-width:1000px){
+  .chk-glance{grid-template-columns:minmax(0,1fr)}
+  .chk-gcol{padding:14px 20px 12px}
+  .chk-gcol+.chk-gcol{border-left:0;border-top:1px solid var(--ink-line)}
+  .chk-field{grid-template-columns:136px minmax(0,1fr);row-gap:0}
+}
+@media(max-width:640px){
+  .chk-glance{grid-template-columns:minmax(0,1fr)}
+  .chk-gcol{padding:13px 14px 11px}
+  .chk-gcol+.chk-gcol{border-left:0;border-top:1px solid var(--ink-line)}
+  .doc-sec p.chk-glabel{margin-bottom:6px;font-size:10px}
+  .chk-garea b,.doc-sec ul.chk-areas>li{font-size:13px}
+  .chk-gnum{font-size:19px}
+  .chk-field{grid-template-columns:minmax(0,1fr);row-gap:3px;padding:7px 0}
+  .chk-field dt{font-size:10px}
+  .chk-field dd{font-size:13px}
+  .doc-sec p.chk-gfoot{padding:9px 14px;font-size:12px}
+}
+
 /* ── tutorial body prose: lede, step lists, type tables ── */
 /* lede styling lives with the prose block above */
 .doc-sec ol.steps{list-style:none;margin:14px 0 6px;padding-left:0;display:flex;flex-direction:column}
@@ -696,7 +749,27 @@ const GUIDES=[
         <li><span class="num">3</span><h5>Prepare the documents</h5><p>Have the constitution, recent minutes, attendance records and financial summary ready; the ZRR may ask to see them.</p></li>
         <li><span class="num">4</span><h5>Brief the members</h5><p>Tell members a visit is happening, what it means, and invite them to attend and speak freely.</p></li>
         <li><span class="num">5</span><h5>Plan the logistics</h5><p>Venue, timing, transport, tea: the small courtesies that make a visitor feel valued.</p></li>
-      </ol><div class="callout callout--tip"><div class="co-head"><span class="co-ic">💡</span><b>Key insight</b></div><p>Clubs that <span>send the one-page status report before the visit</span> get double the advice; the ZRR reads it and comes ready to help, not to discover.</p></div><p><b>Key points</b></p><ul><li>Book the visit at least three weeks ahead</li><li>Send the status report 48 hours before the visit</li><li>Warn members: visits are friendly, not inspections; honesty is the point</li><li>Confirm the venue and timing with the ZRR the day before</li></ul><p class="doc-src-label">Source documents</p><div class="gd-sources"><a href="media/guides/Sample-Agenda-Paper.doc" target="_blank" rel="noopener">↗ Sample Agenda Paper (guides folder)</a></div>`}, {h:`The ZRR Visit Checklist, Decoded`,p:`<p><em>Exactly what the ZRR scores, and how to prepare for each item</em></p><p class="intro">District 3292's ZRR Club Visit Checklist (RY 2026-27, 1st Phase) has 52 checkpoints in three areas: Membership &amp; Organization (19), Club Participation &amp; Engagement (13) and Documentation &amp; Reporting (20). For each one the ZRR records a Status (Yes / No / Pending / N/A), the evidence or remarks, a follow-up action and a priority, and the summary sheet turns that into a completion percentage per area. Walk through this list before the visit and almost nothing will surprise you.</p>
+      </ol><div class="callout callout--tip"><div class="co-head"><span class="co-ic">💡</span><b>Key insight</b></div><p>Clubs that <span>send the one-page status report before the visit</span> get double the advice; the ZRR reads it and comes ready to help, not to discover.</p></div><p><b>Key points</b></p><ul><li>Book the visit at least three weeks ahead</li><li>Send the status report 48 hours before the visit</li><li>Warn members: visits are friendly, not inspections; honesty is the point</li><li>Confirm the venue and timing with the ZRR the day before</li></ul><p class="doc-src-label">Source documents</p><div class="gd-sources"><a href="media/guides/Sample-Agenda-Paper.doc" target="_blank" rel="noopener">↗ Sample Agenda Paper (guides folder)</a></div>`}, {h:`The ZRR Visit Checklist, Decoded`,p:`<p><em>Exactly what the ZRR scores, and how to prepare for each item</em></p><p class="intro">District 3292's ZRR Club Visit Checklist (RY 2026-27, 1st Phase) has <strong>52 checkpoints across three areas</strong>. Walk through this list before the visit and almost nothing will surprise you.</p>
+      <div class="chk-glance">
+        <div class="chk-gcol">
+          <p class="chk-glabel">Three areas<span class="chk-gtotal">52 checks</span></p>
+          <ul class="chk-areas">
+            <li><span class="chk-gnum">19</span><div class="chk-garea"><b>Membership &amp; Organization</b><span class="chk-gbar" aria-hidden="true"><i style="width:36.5%"></i></span></div></li>
+            <li><span class="chk-gnum">13</span><div class="chk-garea"><b>Club Participation &amp; Engagement</b><span class="chk-gbar" aria-hidden="true"><i style="width:25%"></i></span></div></li>
+            <li><span class="chk-gnum">20</span><div class="chk-garea"><b>Documentation &amp; Reporting</b><span class="chk-gbar" aria-hidden="true"><i style="width:38.5%"></i></span></div></li>
+          </ul>
+        </div>
+        <div class="chk-gcol">
+          <p class="chk-glabel">Recorded for each check</p>
+          <dl class="chk-fields">
+            <div class="chk-field"><dt>Status</dt><dd class="chk-status"><span>Yes</span><span>No</span><span>Pending</span><span>N/A</span></dd></div>
+            <div class="chk-field"><dt>Evidence / remarks</dt><dd>Dates, counts, links or documents</dd></div>
+            <div class="chk-field"><dt>Follow-up / action</dt><dd>Agreed action, owner and timeline</dd></div>
+            <div class="chk-field"><dt>Priority</dt><dd>Where attention is needed</dd></div>
+          </dl>
+        </div>
+        <p class="chk-gfoot"><span class="chk-garrow" aria-hidden="true">&rarr;</span><span>The visit summary sheet turns each area into a <b>completion percentage</b>.</span></p>
+      </div>
       <p class="chk-area"><b>Membership &amp; Organization</b><span class="chk-count">· 19 checks</span></p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">1, 2, 3</span><div class="chk-body"><b>Meeting venue, time and date.</b> Fix one regular, bookable venue and slot for the year, and make sure the same details appear on rotaract3292.org and My Rotary - the ZRR records exactly what you publish.</div></li>
