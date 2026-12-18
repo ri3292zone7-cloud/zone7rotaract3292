@@ -1,9 +1,14 @@
 /* ===================================================================
-   Zone 7 Rotaract service worker - keeps visited pages working offline.
+   Zone 7 Rotaract service worker - the whole site works offline.
 
    Strategy
+     - one runtime cache holds everything:
+         · a small precache (every public page, the shared JS, club
+           logos, icons - ~2.7 MB) installed once, so any page opens
+           without ever having been visited
+         · anything visited afterwards (media, bundles, data files)
      - navigations: network-first, falling back to the cached copy of
-       that page, then /offline.html
+       that page (clean URLs match their .html file), then /offline.html
      - same-origin assets (js, css, images, fonts): stale-while-revalidate
      - never cached: non-GET, range requests (video seeking), /api/*,
        /admin* (private tool), cross-origin requests - Supabase data has
@@ -11,17 +16,41 @@
 
    Bump VERSION to invalidate every cache on the next visit.
 =================================================================== */
-const VERSION = "z7-v1";
-const SHELL = VERSION + "-shell";
+const VERSION = "z7-v2";
 const RUNTIME = VERSION + "-runtime";
 const OFFLINE_URL = "/offline.html";
-const PRECACHE = ["/", OFFLINE_URL, "/favicon.ico", "/favicon-192.png", "/apple-touch-icon.png"];
-const MAX_RUNTIME = 400; // entries; oldest are dropped first
+const PRECACHE = [
+  "/", "/404.html", "/about.html", "/baneshwor.html", "/club-guides.html", "/club-tools.html", "/club.html",
+  "/contact.html", "/district-3292.html", "/district-overview.html", "/flood-help.html", "/gallery.html",
+  "/guides.html", "/handbook-grants.html", "/handbook-health.html", "/handbook-newclub.html",
+  "/handbook-projects.html", "/handbook-twinship.html", "/handbook.html", "/join.html",
+  "/meetings.html", "/members.html", "/merch.html", "/ne-about.html", "/offline.html",
+  "/pending-applications.html", "/project.html", "/rasuwa-flood-map.html", "/rkt-quiz.html", "/search.html",
+  "/selftest.html", "/tripureswor-neo.html", "/tutorial-assembly.html", "/tutorial-blood.html",
+  "/tutorial-board.html", "/tutorial-drr.html", "/tutorial-meetings.html", "/tutorial-zrr.html",
+  "/tutorials-digital.html", "/tutorials-execution.html", "/tutorials-finance.html",
+  "/tutorials-international.html", "/tutorials-leadership.html", "/tutorials-makeup.html",
+  "/tutorials-profdev.html", "/tutorials-publicimage.html", "/tutorials-recognition.html",
+  "/tutorials-sponsor.html", "/tutorials-wellbeing.html", "/tutorials.html", "/volunteers.html",
+  "/zone7-data.js", "/site-nav.js", "/site-transition.js", "/z7-lazy.js", "/members-roster.js",
+  "/site-index.js", "/learn-index.js", "/learn-search.js", "/learn-deep.js",
+  "/media/logos/balkumari.jpg", "/media/logos/baneshwor.jpg", "/media/logos/kathmanduheight.jpg",
+  "/media/logos/kathmanduwest.jpg", "/media/logos/liberty.jpg", "/media/logos/newroadcity.jpg",
+  "/media/logos/rotaract-logo.png", "/media/logos/Rotaract-Simple_CMYK-C.png",
+  "/media/logos/Rotaract-Simple_CMYK-Crop.png", "/media/logos/RotaryMoE-R_Black.png",
+  "/media/logos/RotaryMoE-R_REV.png", "/media/logos/sankhu.jpg", "/media/logos/sukedhara.jpg",
+  "/media/logos/tripureswor.jpg",
+  "/favicon.ico", "/favicon-192.png", "/apple-touch-icon.png", "/site.webmanifest"
+];
+const CORE = new Set(PRECACHE.map((u) => new URL(u, self.location.origin).pathname));
+const MAX_RUNTIME = 320; // entries; oldest non-core entries are dropped first
 
 async function trim(cache) {
   const keys = await cache.keys();
   if (keys.length <= MAX_RUNTIME) return;
-  await Promise.all(keys.slice(0, keys.length - MAX_RUNTIME).map((k) => cache.delete(k)));
+  const extra = keys.length - MAX_RUNTIME;
+  const droppable = keys.filter((k) => !CORE.has(new URL(k.url).pathname));
+  await Promise.all(droppable.slice(0, extra).map((k) => cache.delete(k)));
 }
 
 async function put(cacheName, req, res) {
@@ -31,10 +60,28 @@ async function put(cacheName, req, res) {
   if (cacheName === RUNTIME) await trim(cache);
 }
 
+/* offline navigation lookup: exact URL, clean-URL <-> .html variants, then
+   the same path ignoring the query string. */
+async function matchNav(req) {
+  const hit = await caches.match(req);
+  if (hit) return hit;
+  const url = new URL(req.url);
+  const p = url.pathname;
+  const alts = [];
+  if (p.endsWith("/")) alts.push(p + "index.html");
+  else if (p.endsWith(".html")) alts.push(p.slice(0, -5));
+  else alts.push(p + ".html");
+  for (const alt of alts) {
+    const h = await caches.match(alt);
+    if (h) return h;
+  }
+  return caches.match(req, { ignoreSearch: true });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
-      .open(SHELL)
+      .open(RUNTIME)
       .then((cache) => Promise.allSettled(PRECACHE.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
@@ -68,8 +115,7 @@ self.addEventListener("fetch", (event) => {
           return res;
         } catch (err) {
           if (priv) return caches.match(OFFLINE_URL);
-          const hit = (await caches.match(req)) || (await caches.match(req, { ignoreSearch: true }));
-          return hit || (await caches.match(OFFLINE_URL));
+          return (await matchNav(req)) || (await caches.match(OFFLINE_URL));
         }
       })()
     );
