@@ -327,10 +327,10 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .doc-sec p.chk-area b{font-weight:inherit}
 .chk-area .chk-count{font-family:'Inter',sans-serif;font-weight:500;font-size:11.5px;letter-spacing:.02em;text-transform:none;color:var(--ink-mid);margin-left:2px}
 .doc-sec ul.chk-list{display:block;margin:0 0 16px;padding:4px 18px;border:1px solid var(--ink-line);border-radius:14px;background:var(--cream);overflow:hidden}
-.doc-sec ul.chk-list>li.chk-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:18px;align-items:baseline;position:static;padding:14px 2px;border-bottom:1px solid var(--ink-line);font-size:14.5px;line-height:1.66;color:var(--ink-body)}
+.doc-sec ul.chk-list>li.chk-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start;position:static;padding:14px 2px;border-bottom:1px solid var(--ink-line);font-size:14.5px;line-height:1.66;color:var(--ink-body)}
 .doc-sec ul.chk-list>li.chk-item:last-child{border-bottom:0}
 .doc-sec ul.chk-list>li.chk-item::before{content:none}
-.chk-no{font-family:'Inter',sans-serif;font-weight:700;font-size:12px;line-height:2;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--brand-deep);text-align:right;white-space:nowrap;min-width:4.5em}
+.chk-no{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:28px;padding:0 10px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand-deep);font-family:'Poppins',sans-serif;font-weight:800;font-size:12px;line-height:1;letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:center}
 .chk-body{min-width:0;font-size:14.5px;line-height:1.66;color:var(--ink-body)}
 .chk-body b{display:block;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.005em;color:var(--ink);margin-bottom:3px}
 @media(min-width:801px){
@@ -343,7 +343,7 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
   .chk-area .chk-count{font-size:11px}
   .doc-sec ul.chk-list{padding:2px 12px;border-radius:12px;margin-bottom:14px}
   .doc-sec ul.chk-list>li.chk-item{column-gap:11px;padding:12px 0;font-size:13.8px;line-height:1.62}
-  .chk-no{font-size:10.5px;letter-spacing:.01em;min-width:4.4em}
+  .chk-no{min-width:41px;height:26px;padding:0 8px;border-radius:7px;font-size:11px}
   .chk-body{font-size:13.8px;line-height:1.62}
   .chk-body b{font-size:14.5px;line-height:1.42}
 }
