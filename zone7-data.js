@@ -310,6 +310,16 @@ function zone7CacheGet(key, ttlMs){
 function zone7CacheSet(key, val){
   try{ localStorage.setItem("z7c_" + key, JSON.stringify({ t: Date.now(), v: val })); }catch(e){}
 }
+/* Read a cached value regardless of age, without deleting it - used as the
+   offline fallback when the network fails and stale data beats nothing. */
+function zone7CachePeek(key){
+  try{
+    const raw = localStorage.getItem("z7c_" + key);
+    if(!raw) return null;
+    const hit = JSON.parse(raw);
+    return hit && hit.v !== undefined ? hit.v : null;
+  }catch(e){ return null; }
+}
 /* The only official project number is the district portal's report id,
    carried inside district-synced project ids ("<slug>-d3292-<reportId>").
    Admin-entered projects have none — there are no locally minted codes. */
@@ -526,10 +536,12 @@ const ZONE7_DB = {
   },
 
   async getProjects(clubSlug, opts = {}){
+    let stale = null;
     try{
       const limit = Math.max(1, Math.min(1000, opts.limit || 200));
       const offset = Math.max(0, opts.offset || 0);
       const cacheable = !opts.full && offset === 0 && limit <= 200;
+      stale = cacheable ? zone7CachePeek("p_" + clubSlug) : null;
       if(cacheable){
         const cached = zone7CacheGet("p_" + clubSlug, 180000);
         if(cached){ this._cache[clubSlug] = cached; return cached; }
@@ -548,7 +560,7 @@ const ZONE7_DB = {
       return projects;
     } catch(e){
       console.error("ZONE7_DB.getProjects error", e);
-      return this._cache[clubSlug] || [];
+      return this._cache[clubSlug] || stale || [];
     }
   },
 
@@ -705,16 +717,20 @@ const ZONE7_DB = {
   },
 
   async getProject(clubSlug, id){
+    const cacheKey = "proj_" + clubSlug + "_" + id;
     try{
       const res = await fetch(`${REST_URL}?club_slug=eq.${encodeURIComponent(clubSlug)}&id=eq.${encodeURIComponent(id)}`, {
         headers: REST_HEADERS
       });
       if(!res.ok) throw new Error("Fetch failed: " + res.status);
       const rows = await res.json();
-      return rows.length ? this._fromRow(rows[0]) : null;
+      const project = rows.length ? this._fromRow(rows[0]) : null;
+      if(project) zone7CacheSet(cacheKey, project);
+      return project;
     } catch(e){
       console.error("ZONE7_DB.getProject error", e);
-      return null;
+      /* offline / Supabase unreachable: reopen the last version seen here */
+      return zone7CachePeek(cacheKey);
     }
   },
 

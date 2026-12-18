@@ -101,7 +101,10 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   if (req.headers.has("range")) return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  /* Supabase public storage media (report covers, galleries) is worth keeping
+     offline too; its REST API is not. */
+  const sbMedia = url.hostname.endsWith(".supabase.co") && url.pathname.startsWith("/storage/v1/object/public/");
+  if (url.origin !== self.location.origin && !sbMedia) return;
   if (url.pathname.startsWith("/api/")) return;
   /* admin is a private tool: never cached, but still gets the offline page */
   const priv = url.pathname === "/admin" || url.pathname.startsWith("/admin/") || url.pathname.startsWith("/admin.");
@@ -122,6 +125,34 @@ self.addEventListener("fetch", (event) => {
     return;
   }
   if (priv) return;
+
+  /* Supabase media arrives as no-cors (opaque) responses, which can't be
+     stored cheaply. Refetch it in cors mode - Supabase allows it - and cache
+     that readable copy under the same URL. */
+  if (sbMedia) {
+    event.respondWith(
+      (async () => {
+        const corsReq = new Request(req.url, { mode: "cors", credentials: "omit" });
+        const hit = await caches.match(corsReq);
+        if (hit) {
+          event.waitUntil(
+            fetch(corsReq)
+              .then((res) => put(RUNTIME, corsReq, res))
+              .catch(() => {})
+          );
+          return hit;
+        }
+        try {
+          const res = await fetch(corsReq);
+          await put(RUNTIME, corsReq, res);
+          return res;
+        } catch (err) {
+          return Response.error();
+        }
+      })()
+    );
+    return;
+  }
 
   event.respondWith(
     (async () => {
