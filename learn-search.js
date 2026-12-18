@@ -94,7 +94,8 @@
         scroll: e.scroll || null,
         hayT: title.toLowerCase(),
         hayK: k.toLowerCase(),
-        hay: (title + " " + desc + " " + k).toLowerCase()
+        // titleOnly (club reports): match the title alone, never the body.
+        hay: e.titleOnly ? title.toLowerCase() : (title + " " + desc + " " + k).toLowerCase()
       });
     }
     statics().forEach(function (it) {
@@ -102,7 +103,7 @@
     });
     if (window.SITE_INDEX) {
       window.SITE_INDEX.items().forEach(function (it) {
-        push({ p: it.p, a: it.a, t: it.t, d: it.d, s: it.s, icon: it.icon, h: it.h, tag: it.tag, k: it.k });
+        push({ p: it.p, a: it.a, t: it.t, d: it.d, s: it.s, icon: it.icon, h: it.h, tag: it.tag, k: it.k, titleOnly: it.titleOnly });
       });
     }
     deeps().forEach(function (it) {
@@ -206,6 +207,9 @@
       if (!groups[g]) { groups[g] = []; order.push(g); }
       groups[g].push(it);
     });
+    // Our pages and sections first; club/user-uploaded Reports always below.
+    order = order.filter(function (g) { return g !== "Reports"; })
+                 .concat(order.filter(function (g) { return g === "Reports"; }));
     var html = "";
     order.forEach(function (sec) {
       html += '<div class="lb-group-title">' + sec + "</div>";

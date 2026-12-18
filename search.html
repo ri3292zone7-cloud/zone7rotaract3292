@@ -140,8 +140,10 @@
     });
   }
 
+  /* Reports: club/user-uploaded project reports, matched by TITLE only so
+     report bodies never pollute a section search. */
   function projectFields(p){
-    return norm([p.title, p.category, p.club_slug, (p.summary||""), (p.body||"")].join(" "));
+    return norm(p.title || "");
   }
   function guideFields(g){
     return norm([g.title, g.description, g.category, (g.file_name||""), (g.tag||"")].join(" "));
@@ -159,7 +161,7 @@
   function renderRow(what, item){
     var href = item.h, tag = item.tag || "";
     if(what === "clubs"){ tag = "Club"; href = "/" + encodeURIComponent(item.slug); }
-    else if(what === "projects"){ tag = (item.category||"Project"); href = "/project?club=" + encodeURIComponent(item.club_slug) + "&id=" + encodeURIComponent(item.id); }
+    else if(what === "projects"){ tag = "Report"; href = "/project?club=" + encodeURIComponent(item.club_slug) + "&id=" + encodeURIComponent(item.id); }
     else if(what === "guides"){ tag = (item.category||item.tag||"Guide"); href = "/guides#" + encodeURIComponent(item.id); }
     else if(what === "events"){ tag = (item.event_date ? new Date(item.event_date).toLocaleDateString("en-US",{month:"short",day:"numeric"}) : "Event"); href = item.rsvp_link || "/#events"; }
     else if(what === "pages"){ tag = "Page"; }
@@ -191,7 +193,7 @@
     var q = qEl.value;
     var termsOk = terms(q);
     if(!termsOk.length){
-      metaEl.innerHTML = "Type to search clubs, projects, guides, events and pages across Zone 7.";
+      metaEl.innerHTML = "Type to search clubs, reports, guides, events and pages across Zone 7.";
       resultsEl.innerHTML = "";
       history.replaceState(null, "", "/search");
       return;
@@ -209,11 +211,6 @@
       }).map(function(slug){ return { what:"clubs", item: { slug:slug, title:CLUB_DIRECTORY[slug].name, d:"Rotaract club in the Kathmandu Valley.", logo:CLUB_DIRECTORY[slug].logo } }; });
       if(clubs.length) out.push({ label:"Clubs", rows:clubs });
     }
-    if(cached.projects){
-      var projects = cached.projects.filter(function(p){ return termsOk.every(function(t){ return projectFields(p).indexOf(t) > -1; }); })
-        .slice(0, 20).map(function(p){ return { what:"projects", item: { title:p.title, d:(p.summary||p.category||""), club_slug:p.club_slug, category:p.category, id:p.id } }; });
-      if(projects.length) out.push({ label:"Projects", rows:projects });
-    }
     if(cached.guides){
       var guides = cached.guides.filter(function(g){ return termsOk.every(function(t){ return guideFields(g).indexOf(t) > -1; }); })
         .slice(0, 20).map(function(g){ return { what:"guides", item: { title:g.title, d:(g.description||""), category:g.category, tag:g.tag, id:g.id } }; });
@@ -226,6 +223,15 @@
     }
     var pages = inStatic(q);
     if(pages.length) out.push({ label:"Pages", rows: pages.map(function(p){ return { what:"pages", item: { title:p.t, d:p.d, h:p.h } }; }) });
+    /* Reports last: only club/user-uploaded project reports, titles only. */
+    if(cached.projects){
+      var reports = cached.projects.filter(function(p){ return termsOk.every(function(t){ return projectFields(p).indexOf(t) > -1; }); })
+        .slice(0, 20).map(function(p){
+          var c = (CLUB_DIRECTORY || {})[p.club_slug];
+          return { what:"projects", item: { title:p.title, d:(c ? c.name : (p.club_slug||"")), club_slug:p.club_slug, id:p.id } };
+        });
+      if(reports.length) out.push({ label:"Reports", rows:reports });
+    }
 
     var total = out.reduce(function(s,g){ return s + g.rows.length; }, 0);
 

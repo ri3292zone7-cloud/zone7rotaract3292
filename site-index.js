@@ -89,8 +89,12 @@ window.SITE_INDEX = (function () {
         var e = (events || []).map(function (row) {
           return { t: row.title || "Event", d: row.description || "", s: "Events", h: row.rsvp_link || "/#events", icon: "🎪", tag: "Event", k: [row.title, row.description, row.location].filter(Boolean) };
         });
+        /* Reports = only what clubs/users uploaded (project reports). They are
+           matched by TITLE only (titleOnly), so report bodies never pollute a
+           section search, and they always render as their own group last. */
         var pt = (projects || []).map(function (row) {
-          return { t: row.title || "Project", d: row.summary || row.category || "", s: "Projects", h: "/project?club=" + encodeURIComponent(row.club_slug) + "&id=" + encodeURIComponent(row.id), icon: "🚧", tag: row.category || "Project", k: [row.title, row.category, row.club_slug, row.summary, row.body].filter(Boolean) };
+          var c = (typeof CLUB_DIRECTORY !== "undefined" && CLUB_DIRECTORY[row.club_slug]) || null;
+          return { t: row.title || "Project", d: c ? c.name : (row.club_slug || ""), s: "Reports", h: "/project?club=" + encodeURIComponent(row.club_slug) + "&id=" + encodeURIComponent(row.id), icon: "🚧", tag: "Report", titleOnly: true, k: [row.title].filter(Boolean) };
         });
         live = { guides: g, events: e, projects: pt };
       } catch (err) {
