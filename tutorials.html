@@ -320,13 +320,20 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
    Only prose keeps a (generous) measure; tables, cards and lists stretch full width. */
 .content-inner{max-width:1040px}
 .doc-sec p,.gd-intro,.overview-hero .page-desc{max-width:95ch}
-/* Checklist rows: number chip + title/prep text, one scannable card per item. */
-.doc-sec ul.chk-list{gap:8px}
-.chk-item{display:flex;gap:12px;align-items:flex-start;background:var(--paper);border:1px solid var(--ink-line);border-radius:12px;padding:12px 14px}
-.chk-no{flex-shrink:0;min-width:46px;height:28px;padding:0 9px;border-radius:8px;background:var(--brand-bg);border:1px solid var(--brand-line);color:var(--brand-deep);font-family:'Poppins';font-weight:800;font-size:.78rem;display:grid;place-items:center;white-space:nowrap}
-.chk-body{font-size:15px;line-height:1.65;color:var(--ink-body);min-width:0}
-.chk-body b{color:var(--ink)}
-@media(max-width:640px){.chk-item{padding:10px 12px;gap:10px}.chk-no{min-width:40px;height:26px;font-size:.72rem}.chk-body{font-size:14px}}
+/* ZRR checklist: a quiet ruled index - tabular checkpoint numbers on the left,
+   bold checkpoint title, then the preparation note. No boxes or chips. */
+.doc-sec ul.chk-list{display:block;margin:8px 0 14px;padding:0;border-top:1px solid var(--ink-line2)}
+.doc-sec ul.chk-list>li.chk-item{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:baseline;position:static;padding:15px 2px 16px;border-bottom:1px solid var(--ink-line);font-size:14.5px;line-height:1.68;color:var(--ink-body)}
+.doc-sec ul.chk-list>li.chk-item::before{content:none}
+.chk-no{font-family:'Inter',sans-serif;font-weight:600;font-size:12.5px;line-height:1.95;letter-spacing:.02em;font-variant-numeric:tabular-nums;color:var(--ink-mid);text-align:right;white-space:nowrap;min-width:4.4em}
+.chk-body{min-width:0;font-size:14.5px;line-height:1.68;color:var(--ink-body)}
+.chk-body b{display:block;font-size:15.5px;font-weight:700;line-height:1.45;letter-spacing:-.005em;color:var(--ink);margin-bottom:3px}
+@media(max-width:640px){
+  .doc-sec ul.chk-list>li.chk-item{column-gap:12px;padding:12px 0 13px;font-size:14px;line-height:1.62}
+  .chk-no{font-size:11px;letter-spacing:.015em}
+  .chk-body{font-size:14px;line-height:1.62}
+  .chk-body b{font-size:14.5px}
+}
 
 /* ── tutorial body prose: lede, step lists, type tables ── */
 /* lede styling lives with the prose block above */
@@ -680,92 +687,52 @@ const GUIDES=[
       <p><b>Membership &amp; Organization</b> · 19 checks</p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">1, 2, 3</span><div class="chk-body"><b>Meeting venue, time and date.</b> Fix one regular, bookable venue and slot for the year, and make sure the same details appear on rotaract3292.org and My Rotary - the ZRR records exactly what you publish.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">4, 5, 6, 7</span><div class="chk-body"><b>Total, male, female and other members.</b> Know your roster cold: the count must match the district software and your own records. Reconcile discrepancies before the visit, not during it.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">8</span><div class="chk-body"><b>President and Secretary update Rotary International / My Rotary regularly.</b> Assign the updates to the President and Secretary by name, and keep screenshots or confirmation emails as evidence.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">9</span><div class="chk-body"><b>Membership updated on rotaract3292.org.</b> The Secretary keeps the club roster current - add, remove and set designations - because the ZRR can see the same page you do.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">10</span><div class="chk-body"><b>Membership and committee chairs updated on Rotary.org.</b> Enter every committee chair in My Rotary, not just the board.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">11</span><div class="chk-body"><b>My Rotary / Rotary Club Central logins verified.</b> Collect the logins, confirm active members can sign in, and record how many actually did.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">12</span><div class="chk-body"><b>At least 80% of members retained.</b> Track joiners and leavers through the year and act early on members who drift.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">13</span><div class="chk-body"><b>At least 20% new members inducted.</b> Run a membership drive, induct properly (ceremony plus record) and count the inductees.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">14</span><div class="chk-body"><b>Terminations recorded properly.</b> Document resignations and removals with dates and reasons.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">15</span><div class="chk-body"><b>New members added with mentor and committee assignment.</b> One onboarding file per member: consent, induction date, mentor, committee.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">16</span><div class="chk-body"><b>Access to Rotaract Nepal.</b> Know the platform and who in the club holds access.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">17</span><div class="chk-body"><b>Club / district dues paid.</b> Keep the receipts; the Treasurer should be able to show the last payment.</div></li>
       <li class="chk-item"><span class="chk-no">18</span><div class="chk-body"><b>Members receive official district communications.</b> President and Secretary forward every district notice to members through a mailing list or group.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">19</span><div class="chk-body"><b>Members included in district groups.</b> President, Secretary, Treasurer and committee chairs should each be in their official district group; keep a list of the ones you have joined.</div></li>
-      </li>
       </ul>
       <p><b>Club Participation &amp; Engagement</b> · 13 checks</p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">20</span><div class="chk-body"><b>Installation completed within August.</b> Hold it in August, report it, and keep the program and photos.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">21</span><div class="chk-body"><b>Club Assembly conducted.</b> Hold one per term and file the minutes.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">22</span><div class="chk-body"><b>District events attended</b> (PST Elect Learning Seminar, DTLS, GMS, President's Night and the like). Keep an attendance list per event.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">23</span><div class="chk-body"><b>New members recruited through social media, interaction programs, events or projects recorded - or state "None".</b> Log how each recruit arrived.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">24</span><div class="chk-body"><b>Regular and board meetings per the club bylaws.</b> Show the calendar, minutes and quorum.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">25</span><div class="chk-body"><b>Committees formed and appointed per bylaws; committee meetings held.</b> Publish the committee list with chairs and keep short committee minutes.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">26, 27</span><div class="chk-body"><b>Zonal and district meetings attended.</b> Same attendance log as above.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">28</span><div class="chk-body"><b>Sister club(s) documented.</b> Keep the twin / sister agreement and the contact list.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">29, 30</span><div class="chk-body"><b>Joint meetings with sister club(s) and with the sponsoring Rotary Club documented.</b> Photos, minutes and a one-line note per meeting.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">31, 32</span><div class="chk-body"><b>Zonal COTS attended; Club COTS conducted.</b> Send officers to the zonal COTS and run your own club COTS before the year gets busy.</div></li>
-      </li>
       </ul>
       <p><b>Documentation &amp; Reporting</b> · 20 checks</p>
       <ul class="chk-list">
         <li class="chk-item"><span class="chk-no">33</span><div class="chk-body"><b>Club Assembly minutes available and maintained.</b></div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">34</span><div class="chk-body"><b>Strategic plan with vision, mission and aligned yearly goals submitted in the district software.</b> The planning team writes it, the club approves it, and the Secretary uploads it - it cannot stay in a drawer.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">35</span><div class="chk-body"><b>Club assets and records maintained:</b> charter documents, collar, gong and gavel, attendance, minutes, reports, Rotaract Handbook, Statement of Policy, Constitution and Standard Constitution. Keep one physical file box and one digital folder with the same list.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">36</span><div class="chk-body"><b>Current year's Budget Plan available and approved.</b> Board-approved, signed and accessible; the Club Admin Treasury holds the running numbers.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">37</span><div class="chk-body"><b>Current year's Financial Report available and properly maintained.</b> Monthly income / expense records with receipts.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">38</span><div class="chk-body"><b>Sponsoring Rotary Club participates in club events and meetings.</b> Invite them and record their presence.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">39</span><div class="chk-body"><b>Interact members participate in meetings / events, where applicable.</b></div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">40</span><div class="chk-body"><b>Government registration valid and documented</b> (PAN / CDO / Company Registrar / SWC as applicable). Keep scans and expiry dates.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">41</span><div class="chk-body"><b>Financial guidelines followed.</b> Read the district financial guidelines and follow the signatory and procurement rules.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">42</span><div class="chk-body"><b>Goodwill visits beyond the home zone conducted, where applicable.</b></div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">43</span><div class="chk-body"><b>RI Presidential Citation status documented.</b> Track the criteria and keep the evidence.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">44</span><div class="chk-body"><b>Quarterly reporting completed through the Rotaract3292 website.</b> The Secretary files each quarter on time.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">45, 46, 47</span><div class="chk-body"><b>Twin club formations and joint events documented</b> (intra-district and inter-district).</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">48</span><div class="chk-body"><b>Club Signature Project(s) being implemented.</b></div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">49, 50</span><div class="chk-body"><b>Joint projects with other Rotaract clubs beyond the home zone, and with Rotary clubs, documented.</b></div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">51</span><div class="chk-body"><b>Project(s) supporting the DRR Theme implemented.</b> Know this year's DRR theme and align at least one project.</div></li>
-      </li>
         <li class="chk-item"><span class="chk-no">52</span><div class="chk-body"><b>Joint projects with organizations beyond Rotaract documented.</b></div></li>
-      </li>
       </ul>
       <div class="callout callout--tip"><div class="co-head"><span class="co-ic">💡</span><b>Have these on the table</b></div><p>One file the Secretary can pull out: charter certificate, Constitution and bylaws, Statement of Policy, Rotaract Handbook, collar, gong and gavel, attendance sheets, general / board / assembly minutes, budget plan and financial report, PAN / CDO / SWC registration, twin club agreements, strategic plan submission, project reports and photos.</p></div>
       <p><b>Key points</b></p><ul><li>Read the checklist a week before the visit and tick what is ready; chase the rest.</li><li>Every "No" gets a follow-up with an owner and a date - the ZRR writes it down and the next visit checks it.</li><li>Priority items are the quick wins: dues receipts, logins, registration scans.</li><li>Keep evidence short and verifiable: dates, counts, links, document names.</li></ul><p class="doc-src-label">Source documents</p><div class="gd-sources"><a href="media/guides/ZRR-Club-Visit-Checklist-RY-2026-27-1st-Phase.pdf" target="_blank" rel="noopener">↗ ZRR Club Visit Checklist, RY 2026-27 (1st Phase)</a></div>`}, {h:`Hosting the Visit`,p:`<p><em>The meeting, the project, the conversation</em></p><p class="intro">A visit usually has three parts: the meeting, the activity, and the conversation. Run the meeting in your normal format; the ZRR wants to see the club as it is, not a performance.</p>
