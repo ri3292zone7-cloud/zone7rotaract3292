@@ -159,6 +159,8 @@
       gtm.async = true;
       gtm.src = "https://www.googletagmanager.com/gtm.js?id=" + TAG_ID;
       document.head.appendChild(gtm);
+      window.gtag = window.gtag || function(){ window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
     } else {
       var ga = document.createElement("script");
       ga.async = true;
