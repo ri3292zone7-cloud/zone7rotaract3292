@@ -36,16 +36,16 @@
   button{font-family:'Inter';}
   .wrap{max-width:1060px; margin:0 auto; padding:0 28px; overflow-x:hidden;} @media (max-width: 600px){ .wrap{padding:0 20px;} }
 
-  .hero{padding-top:64px; padding-bottom:26px; position:relative; overflow:hidden;}
-  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:0.78rem; font-weight:700; letter-spacing:0.14em; text-transform:uppercase; color:var(--magenta-deep); background:rgba(225,26,110,0.09); padding:8px 16px; border-radius:100px; margin-bottom:20px;}
-  .eyebrow .dot{width:6px; height:6px; border-radius:50%; background:var(--gold);}
-  .hero h1{font-size:clamp(2rem,4.4vw,2.8rem); max-width:680px;}
-  .hero p.sub{color:rgba(27,24,54,0.65); font-size:1.02rem; max-width:680px; margin-top:16px; line-height:1.65;}
-  .hero .note{margin-top:18px; font-size:0.84rem; color:rgba(27,24,54,0.55); border-left:3px solid var(--gold); padding-left:14px; max-width:640px; line-height:1.6;}
+  .hero{padding-top:44px; padding-bottom:20px; position:relative; overflow:hidden;}
+  .eyebrow{display:inline-flex; align-items:center; gap:8px; font-size:0.72rem; font-weight:800; letter-spacing:0.1em; text-transform:uppercase; color:var(--magenta-deep); background:rgba(225,26,110,0.08); padding:6px 14px; border-radius:100px; margin-bottom:16px; border:1px solid rgba(225,26,110,0.16);}
+  .eyebrow .dot{display:none;}
+  .hero h1{font-size:clamp(1.6rem,3vw,2rem); line-height:1.12; max-width:680px;}
+  .hero p.sub{color:rgba(27,24,54,0.65); font-size:16px; max-width:600px; margin-top:12px; line-height:1.7;}
+  .hero .note{margin-top:16px; font-size:13px; color:rgba(27,24,54,0.55); border-left:3px solid var(--gold); padding:10px 14px; background:rgba(242,169,0,0.07); border-radius:0 8px 8px 0; max-width:680px; line-height:1.6;}
   .hero .note a{color:var(--magenta-deep); font-weight:700; text-decoration:underline;}
 
   /* Fig 01 — papercraft showcase video */
-  .fig-card{background:var(--paper); border:1px solid var(--line); border-radius:24px; padding:22px 22px 18px; margin:6px 0 26px; box-shadow:0 18px 50px rgba(27,24,54,.08); position:relative; overflow:hidden;}
+  .fig-card{background:var(--paper); border:1px solid var(--line); border-radius:16px; padding:22px 22px 18px; margin:6px 0 26px; box-shadow:0 10px 30px rgba(27,24,54,.06); position:relative; overflow:hidden;}
   .fig-top{display:flex; justify-content:space-between; align-items:baseline; gap:12px; margin-bottom:6px;}
   .fig-no{font-size:.72rem; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:var(--magenta-deep);}
   .fig-title{font-family:'Poppins'; font-weight:800; font-size:1rem; letter-spacing:-.01em; text-align:right;}
@@ -60,23 +60,24 @@
   @media (max-width:600px){ .fig-card{padding:16px 14px 14px;} .fig-title{font-size:.88rem;} .fig-read{margin-left:0; width:100%; justify-content:center;} .fig-vidbtns{right:8px; top:8px;} }
   @media (prefers-reduced-motion: reduce){ .fig-vidbtn{transition:none;} }
 
-  .modes{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:34px 0 60px;}
+  .modes{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:30px 0 56px;}
   @media (max-width:820px){ .modes{grid-template-columns:1fr;} }
+  /* Same anatomy as the Learn hub's role cards: flat card, headed row, quiet hover. */
   .mode-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:26px 24px; cursor:pointer;
-    text-align:left; transition:transform .2s, box-shadow .2s, border-color .2s; position:relative; overflow:hidden;
+    background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:0; cursor:pointer;
+    text-align:left; transition:border-color .15s, box-shadow .15s; position:relative; overflow:hidden;
+    display:flex; flex-direction:column;
   }
-  .mode-card::before{content:""; position:absolute; top:0; left:0; right:0; height:4px; background:linear-gradient(90deg, var(--magenta), var(--gold)); opacity:0; transition:opacity .2s;}
-  .mode-card::after{content:"\2197"; position:absolute; top:16px; right:18px; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:.95rem; font-weight:800; color:rgba(27,24,54,.42); background:rgba(27,24,54,.05); transition:background .2s, color .2s, transform .2s;}
-  .mode-card:hover{transform:translateY(-4px); box-shadow:0 18px 40px rgba(27,24,54,.1); border-color:rgba(225,26,110,.25);}
-  .mode-card:hover::before{opacity:1;}
-  .mode-card:hover::after,.mode-card:focus-visible::after{background:var(--magenta); color:#fff; transform:translateY(-2px);}
+  .mode-card:hover{border-color:rgba(27,24,54,.22); box-shadow:0 8px 24px rgba(27,24,54,.08);}
   .mode-card:focus-visible{outline:3px solid var(--magenta); outline-offset:3px;}
-  .mode-ico{width:52px; height:52px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:1.5rem; background:rgba(225,26,110,.08); margin-bottom:16px;}
-  .mode-card h3{font-size:1.12rem; margin-bottom:6px;}
-  .mode-card p{font-size:0.86rem; color:rgba(27,24,54,0.62); line-height:1.55; margin-bottom:12px;}
-  .mode-meta{display:flex; gap:8px; flex-wrap:wrap;}
-  .meta-chip{font-size:0.68rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; padding:5px 12px; border-radius:100px; background:rgba(27,24,54,0.06); color:rgba(27,24,54,0.65);}
+  .mode-head{display:flex; align-items:center; gap:10px; padding:14px 16px; border-bottom:1px solid rgba(27,24,54,.06);}
+  .mode-ico{width:32px; height:32px; border-radius:8px; display:grid; place-items:center; font-size:.95rem; background:rgba(225,26,110,.08); flex-shrink:0;}
+  .mode-card h3{font-size:1rem; margin:0;}
+  .mode-card:hover h3{color:var(--magenta-deep);}
+  .mode-body{padding:14px 16px 16px; display:flex; flex-direction:column; flex:1;}
+  .mode-card p{font-size:0.86rem; color:rgba(27,24,54,0.62); line-height:1.6; margin-bottom:12px;}
+  .mode-meta{display:flex; gap:6px; flex-wrap:wrap; margin-top:auto;}
+  .meta-chip{font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; padding:4px 10px; border-radius:100px; background:rgba(27,24,54,0.06); color:rgba(27,24,54,0.62);}
   .meta-chip.hot{background:rgba(242,169,0,0.16); color:#8a6200;}
 
   /* Focus overlay — a mode opens as a floating sheet over the blurred page,
@@ -84,22 +85,19 @@
   .panel{
     position:fixed; inset:0; z-index:300; display:none;
     padding:clamp(10px, 3vh, 30px) clamp(10px, 3vw, 30px);
-    background:rgba(21,18,42,.52);
-    -webkit-backdrop-filter:blur(16px) saturate(1.15);
-    backdrop-filter:blur(16px) saturate(1.15);
+    background:rgba(21,18,42,.45);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
   }
-  .panel.active{display:flex; align-items:center; justify-content:center; animation:panelFade .2s ease both;}
-  .panel::before,.panel::after{content:""; position:fixed; border-radius:50%; pointer-events:none;}
-  .panel::before{top:-160px; right:-120px; width:420px; height:420px; background:radial-gradient(circle, rgba(225,26,110,.32), transparent 70%);}
-  .panel::after{bottom:-180px; left:-140px; width:440px; height:440px; background:radial-gradient(circle, rgba(242,169,0,.26), transparent 70%);}
+  .panel.active{display:flex; align-items:center; justify-content:center; animation:panelFade .18s ease both;}
   .p-shell{
     position:relative; width:min(820px,100%); max-height:min(88vh,880px); max-height:min(88dvh,880px);
     display:flex; flex-direction:column; overflow:hidden;
-    background:var(--paper); border:1px solid rgba(255,255,255,.55); border-radius:26px;
-    box-shadow:0 40px 110px rgba(8,6,24,.5), 0 1px 0 rgba(255,255,255,.7) inset;
-    animation:shellIn .26s cubic-bezier(.2,.8,.25,1) both; outline:none;
+    background:var(--paper); border:1px solid var(--line); border-radius:16px;
+    box-shadow:0 24px 70px rgba(8,6,24,.35);
+    animation:shellIn .2s ease both; outline:none;
   }
-  .p-head{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); background:linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,0));}
+  .p-head{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 20px; border-bottom:1px solid var(--line); background:none;}
   .p-title{display:flex; align-items:center; gap:12px; min-width:0;}
   .p-ico{width:42px; height:42px; flex:none; border-radius:14px; display:grid; place-items:center; font-size:1.28rem; background:rgba(225,26,110,.09);}
   .p-name{font-family:'Poppins'; font-weight:800; font-size:1.05rem; letter-spacing:-.01em; line-height:1.2; display:block;}
@@ -113,7 +111,7 @@
   .p-body > .chip-row{margin-bottom:14px;}
   html.quiz-lock{overflow:hidden;}
   @keyframes panelFade{from{opacity:0} to{opacity:1}}
-  @keyframes shellIn{from{opacity:0; transform:translateY(16px) scale(.978)} to{opacity:1; transform:none}}
+  @keyframes shellIn{from{opacity:0} to{opacity:1}}
   @media (prefers-reduced-motion: reduce){ .panel.active, .p-shell{animation:none;} }
 
   .chip-row{display:flex; gap:8px; flex-wrap:wrap;}
@@ -320,22 +318,25 @@
   </section>
   <div class="modes">
     <button class="mode-card" id="modeStudy" aria-haspopup="dialog">
-      <div class="mode-ico">📚</div>
-      <h3>Study Deck</h3>
-      <p>Flip through every fact like flashcards. Filter by topic, shuffle the order, and let the answer sink in before you are ever tested on it.</p>
-      <div class="mode-meta"><span class="meta-chip" id="metaStudyCount"></span><span class="meta-chip">Tap to flip</span></div>
+      <div class="mode-head"><div class="mode-ico">📚</div><h3>Study Deck</h3></div>
+      <div class="mode-body">
+        <p>Flip through every fact like flashcards. Filter by topic, shuffle the order, and let the answer sink in before you are ever tested on it.</p>
+        <div class="mode-meta"><span class="meta-chip" id="metaStudyCount"></span><span class="meta-chip">Tap to flip</span></div>
+      </div>
     </button>
     <button class="mode-card" id="modeQuiz" aria-haspopup="dialog">
-      <div class="mode-ico">🎯</div>
-      <h3>Quiz Challenge</h3>
-      <p>Ten questions, three hearts, streak bonuses. Miss an answer and you will learn why, right there, before moving on.</p>
-      <div class="mode-meta"><span class="meta-chip hot">❤️ 3 lives</span><span class="meta-chip">🔥 Streaks</span></div>
+      <div class="mode-head"><div class="mode-ico">🎯</div><h3>Quiz Challenge</h3></div>
+      <div class="mode-body">
+        <p>Ten questions, three hearts, streak bonuses. Miss an answer and you will learn why, right there, before moving on.</p>
+        <div class="mode-meta"><span class="meta-chip hot">❤️ 3 lives</span><span class="meta-chip">🔥 Streaks</span></div>
+      </div>
     </button>
     <button class="mode-card" id="modeSprint" aria-haspopup="dialog">
-      <div class="mode-ico">⚡</div>
-      <h3>Acronym Sprint</h3>
-      <p>Rotary loves initials. Decode them fast, one after another, before the timer runs out. Pure speed round.</p>
-      <div class="mode-meta"><span class="meta-chip hot">⏱ 6s each</span><span class="meta-chip">15 rounds</span></div>
+      <div class="mode-head"><div class="mode-ico">⚡</div><h3>Acronym Sprint</h3></div>
+      <div class="mode-body">
+        <p>Rotary loves initials. Decode them fast, one after another, before the timer runs out. Pure speed round.</p>
+        <div class="mode-meta"><span class="meta-chip hot">⏱ 6s each</span><span class="meta-chip">15 rounds</span></div>
+      </div>
     </button>
   </div>
 
