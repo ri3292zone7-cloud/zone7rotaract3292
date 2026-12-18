@@ -255,7 +255,9 @@
     background:linear-gradient(100deg, var(--magenta), var(--magenta-deep));
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  @media (max-width:600px){ .about .tagline-ne .tagline-hl{display:block; margin-left:0;} }
+  /* phones: own line, capped to the viewport, and breakable so the gradient
+     (background-clip:text paints only inside the box) can never clip a word */
+  @media (max-width:600px){ .about .tagline-ne .tagline-hl{display:block; margin-left:0; font-size:min(2em, 12vw); overflow-wrap:anywhere;} }
   .about .tagline-ne::before{
     content:""; position:absolute; top:0; left:2px; width:56px; height:3px; border-radius:3px;
     background:linear-gradient(90deg, var(--magenta), var(--magenta-deep));
