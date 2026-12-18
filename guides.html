@@ -127,6 +127,24 @@ a{color:var(--brand-deep);text-decoration:none}a:hover{text-decoration:underline
 .chip:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .search-meta{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
 .result-count{font-size:.84rem;font-weight:600;color:var(--ink-mid)}
+/* compact dropdowns: desktop keeps the chips, phones swap to one-line selects */
+.filter-select{
+  display:none;flex:1;min-width:0;height:34px;padding:0 26px 0 10px;border-radius:9px;border:1.5px solid var(--ink-line);
+  background-color:var(--paper);color:var(--ink);font-family:'Inter',sans-serif;font-size:.78rem;font-weight:600;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238A849E' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:10px;
+}
+.filter-select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-bg)}
+@media(max-width:600px){
+  .filter-stack{flex-direction:row;align-items:center;gap:8px}
+  .filter-row{flex:1;min-width:0;gap:6px;flex-wrap:nowrap}
+  .filter-row .chip{display:none}
+  .filter-label{min-width:0;flex-shrink:0}
+  .filter-select{display:block}
+  #chipRow{display:none}
+}
+@media(max-width:360px){.filter-select{font-size:.72rem;padding:0 20px 0 8px;background-position:right 6px center}}
 
 /* ── cards grid ── */
 .section-label{margin:34px 0 14px;font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-dim)}
@@ -216,9 +234,18 @@ footer a{color:var(--brand-deep);font-weight:700}
     .resource-tabs{display:flex;gap:6px;padding:6px;background:var(--accent);border:1px solid var(--ink-line);border-radius:14px;margin:18px 0 14px;}
     .resource-tabs .tab{flex:1;padding:12px 16px;border-radius:10px;font-weight:700;font-size:.84rem;border:none;cursor:pointer;transition:background .15s,color .15s,transform .15s;}
     .resource-tabs .tab.active{font-weight:800;font-size:.88rem;background:var(--ink);color:#fff;}
+    :root.dark .resource-tabs .tab.active{color:var(--cream);}
     .resource-tabs .tab:not(.active){background:transparent;color:var(--ink-mid);}
     .resource-tabs .tab:not(.active):hover{background:#2563EB;color:#fff;transform:translateY(-1px);}
-    @media(max-width:600px){.resource-tabs{flex-direction:column;gap:6px;} .resource-tabs .tab{flex:none;}}
+    .t-short{display:none}
+    .resource-tabs .tab-n{opacity:.7;font-weight:600;font-variant-numeric:tabular-nums}
+    @media(max-width:600px){
+      .resource-tabs{flex-direction:row;gap:4px;padding:4px;}
+      .resource-tabs .tab{flex:1;min-width:0;padding:10px 4px;font-size:.7rem;white-space:nowrap;}
+      .resource-tabs .tab.active{font-size:.72rem;}
+      .t-full{display:none}
+      .t-short{display:inline}
+    }
     .brand-card{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--paper);border-radius:inherit;}
     .brand-card .bc-media{position:relative;padding:16px;background:#fff;border-bottom:1px solid var(--ink-line);aspect-ratio:16/9;min-height:0;overflow:hidden;flex:0 0 auto;}
     .brand-card .bc-media img{position:absolute;top:16px;right:16px;bottom:16px;left:16px;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;margin:auto;}
@@ -231,9 +258,9 @@ footer a{color:var(--brand-deep);font-weight:700}
     .brand-card .bc-foot{display:flex;align-items:center;justify-content:flex-end;margin-top:auto;}
   </style>
   <div class="resource-tabs">
-    <button id="tabDocs" class="tab active">District 3292 <span style="opacity:.7;font-weight:600;">13</span></button>
-    <button id="tabBrand" class="tab">Brand Assets <span style="opacity:.6;">22</span></button>
-    <button id="tabRsamdio" class="tab">RSAMDIO Library <span style="opacity:.6;">17</span></button>
+    <button id="tabDocs" class="tab active"><span class="t-full">District 3292</span><span class="t-short">District</span> <span class="tab-n">13</span></button>
+    <button id="tabBrand" class="tab"><span class="t-full">Brand Assets</span><span class="t-short">Brand</span> <span class="tab-n">22</span></button>
+    <button id="tabRsamdio" class="tab"><span class="t-full">RSAMDIO Library</span><span class="t-short">RSAMDIO</span> <span class="tab-n">17</span></button>
   </div>
   <div class="search-wrap">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
@@ -247,10 +274,17 @@ footer a{color:var(--brand-deep);font-weight:700}
       <span class="chip" data-r="New member">New member</span>
       <span class="chip" data-r="President">President</span>
       <span class="chip" data-r="Officer">Officer</span>
+      <select id="roleSelect" class="filter-select" aria-label="Filter by role">
+        <option value="All">All roles</option>
+        <option value="New member">New member</option>
+        <option value="President">President</option>
+        <option value="Officer">Officer</option>
+      </select>
     </div>
     <div class="filter-row" role="group" aria-label="Document type">
       <span class="filter-label">Type</span>
       <span class="chip active" data-c="All">All</span>
+      <select id="typeSelect" class="filter-select" aria-label="Filter by document type"><option value="All">All types</option></select>
     </div>
   </div>
 
@@ -388,6 +422,12 @@ function render(){
   document.getElementById("chipRow").innerHTML = chips.map(c =>
     `<span class="chip${c === activeChip ? ' active' : ''}" data-c="${zone7Esc(c)}">${zone7Esc(c)}</span>`
   ).join("");
+  // keep chips, dropdowns and the active filter in step (the dropdowns are the phone UI)
+  document.querySelectorAll(".filter-row[aria-label='Who it is for'] .chip").forEach(el => el.classList.toggle("active", el.dataset.r === activeRole));
+  const typeSel = document.getElementById("typeSelect");
+  if (typeSel) typeSel.innerHTML = chips.map(c => `<option value="${zone7Esc(c)}"${c === activeChip ? " selected" : ""}>${c === "All" ? "All types" : zone7Esc(c)}</option>`).join("");
+  const roleSel = document.getElementById("roleSelect");
+  if (roleSel) roleSel.value = activeRole;
 
   document.querySelectorAll("#chipRow .chip").forEach(el => el.addEventListener("click", () => {
     activeChip = el.dataset.c; render();
@@ -430,6 +470,8 @@ function render(){
     if(rsamdioSection) rsamdioSection.style.display = isRsamdio ? 'block' : 'none';
     const forRow2 = document.querySelector(".filter-row[aria-label='Who it is for']");
     const chipRow = document.getElementById('chipRow');
+    const filterStack = document.querySelector('.filter-stack');
+    if(filterStack) filterStack.style.display = (isBrand||isRsamdio) ? 'none' : '';
     if(isBrand||isRsamdio){
       if(forRow2) forRow2.style.display='none';
       if(chipRow) chipRow.parentElement.style.display='none';
@@ -457,6 +499,8 @@ function render(){
 }
 
 document.getElementById("searchBox").addEventListener("input", render);
+document.getElementById("roleSelect").addEventListener("change", e => { activeRole = e.target.value; render(); });
+document.getElementById("typeSelect").addEventListener("change", e => { activeChip = e.target.value; render(); });
 
 function observeReveals(){
   const els = document.querySelectorAll("[data-reveal]:not(.in)");
