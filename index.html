@@ -248,9 +248,10 @@
     font-family:'Noto Sans Devanagari','Poppins',sans-serif;
     font-weight:800; font-size:clamp(1.4rem, 2.6vw, 2rem); line-height:1.5; letter-spacing:.01em;
     margin:22px 0 0; padding-top:14px; position:relative; display:inline-block;
-    color:var(--ink);
+    color:var(--magenta);
   }
   .about .tagline-ne .tagline-hl{color:var(--magenta-deep); font-size:1.18em; margin-left:.12em;}
+  @media (max-width:600px){ .about .tagline-ne .tagline-hl{display:block; margin-left:0;} }
   .about .tagline-ne::before{
     content:""; position:absolute; top:0; left:2px; width:56px; height:3px; border-radius:3px;
     background:linear-gradient(90deg, var(--magenta), var(--magenta-deep));
