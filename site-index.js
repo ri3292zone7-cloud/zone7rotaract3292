@@ -6,6 +6,7 @@ window.SITE_INDEX = (function () {
   var PAGES = [
     { t: "About Zone 7", d: "Who we are, our nine clubs, ZRR team and how we serve the Kathmandu Valley.", h: "/about", k: ["about", "zone 7", "district", "zrr", "team", "who"] },
     { t: "Join a Club", d: "Ready to serve? See how to become a member of a Zone 7 Rotaract club.", h: "/join", k: ["join", "member", "membership", "apply", "form", "become"] },
+    { t: "Mail Us", d: "Write to Zone 7 or any of its nine clubs - twinships, exchanges, joint projects, sponsorship, media or a simple query.", h: "/mail", k: ["mail", "email", "contact", "write", "twin", "twinship", "exchange", "partnership", "sponsor", "international", "address"] },
     { t: "Gallery", d: "Photos from service projects, blood drives, plantations and events across Zone 7.", h: "/gallery", k: ["gallery", "photos", "pictures", "album"] },
     { t: "Guides & Resources", d: "Club constitutions, bylaws, templates, funding guides and quiz materials.", h: "/guides", k: ["guide", "constitution", "bylaw", "template", "funding", "quiz", "mou", "agenda", "attendance"] },
     { t: "Tutorials", d: "Step-by-step guides for meetings, board, assembly, ZRR, DRR and blood drive planning.", h: "/tutorials", k: ["tutorial", "meeting", "board", "assembly", "zrr", "drr", "blood", "training"] },

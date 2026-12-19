@@ -16,14 +16,14 @@
 
    Bump VERSION to invalidate every cache on the next visit.
 =================================================================== */
-const VERSION = "z7-v2";
+const VERSION = "z7-v3";
 const RUNTIME = VERSION + "-runtime";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [
   "/", "/404.html", "/about.html", "/baneshwor.html", "/club-guides.html", "/club-tools.html", "/club.html",
   "/contact.html", "/district-3292.html", "/district-overview.html", "/flood-help.html", "/gallery.html",
   "/guides.html", "/handbook-grants.html", "/handbook-health.html", "/handbook-newclub.html",
-  "/handbook-projects.html", "/handbook-twinship.html", "/handbook.html", "/join.html",
+  "/handbook-projects.html", "/handbook-twinship.html", "/handbook.html", "/join.html", "/mail.html",
   "/meetings.html", "/members.html", "/merch.html", "/ne-about.html", "/offline.html",
   "/pending-applications.html", "/project.html", "/rasuwa-flood-map.html", "/rkt-quiz.html", "/search.html",
   "/selftest.html", "/tripureswor-neo.html", "/tutorial-assembly.html", "/tutorial-blood.html",
@@ -39,7 +39,8 @@ const PRECACHE = [
   "/media/logos/rotaract-logo.png", "/media/logos/Rotaract-Simple_CMYK-C.png",
   "/media/logos/Rotaract-Simple_CMYK-Crop.png", "/media/logos/RotaryMoE-R_Black.png",
   "/media/logos/RotaryMoE-R_REV.png", "/media/logos/sankhu.jpg", "/media/logos/sukedhara.jpg",
-  "/media/logos/tripureswor.jpg",
+  "/media/logos/tripureswor.jpg", "/media/logos/zone7-logo.webp",
+  "/icons/zone7-icon.svg",
   "/favicon.ico", "/favicon-192.png", "/apple-touch-icon.png", "/site.webmanifest"
 ];
 const CORE = new Set(PRECACHE.map((u) => new URL(u, self.location.origin).pathname));

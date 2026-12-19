@@ -54,6 +54,7 @@ const STATIC_PAGES = [
   { path: "/about", priority: 0.8, changefreq: "monthly" },
   { path: "/search", priority: 0.4, changefreq: "monthly" },
   { path: "/join", priority: 0.9, changefreq: "monthly" },
+  { path: "/mail", priority: 0.8, changefreq: "monthly" },
   { path: "/gallery", priority: 0.7, changefreq: "weekly" },
   { path: "/guides", priority: 0.95, changefreq: "weekly" },
   { path: "/rkt-quiz", priority: 0.8, changefreq: "weekly" },
