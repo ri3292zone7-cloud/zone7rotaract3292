@@ -116,6 +116,7 @@ html.dark .share-btn.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 html.dark .choice input:checked + .choice-in::after{color:#1B1230;}
 .choice input:focus-visible + .choice-in{outline:2px solid var(--m-focus);outline-offset:2px;}
 .choice-logo{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;overflow:hidden;background:#fff;border:1px solid var(--m-line);color:var(--m-accent);}
+.choice-logo.z7-mark{background:#E11A6E;border-color:#E11A6E;color:#fff;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.15rem;line-height:1;}
 .choice-logo img{width:100%;height:100%;object-fit:contain;padding:3px;}
 .choice-logo svg{width:18px;height:18px;}
 .choice-txt{min-width:0;}
@@ -408,7 +409,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
           <label class="choice">
             <input type="radio" name="to" value="all" checked>
             <span class="choice-in">
-              <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
+              <span class="choice-logo z7-mark" aria-hidden="true">7</span>
               <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
             </span>
           </label>
