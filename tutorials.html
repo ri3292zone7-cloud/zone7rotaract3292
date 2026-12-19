@@ -132,9 +132,9 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .gd-intro{font-size:16px;color:var(--ink-strong);line-height:1.75;margin-bottom:24px}
 .gd-illus{margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--ink-line);background:var(--accent)}
 .gd-illus img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}
-.gd-illus-pair{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;margin:0 0 26px;align-items:start}
-.gd-illus-pair .gd-illus{margin:0;min-width:0}
-@media(max-width:680px){.gd-illus-pair{grid-template-columns:1fr}}
+.gd-illus--medium{max-width:720px;margin:4px 0 26px}
+.gd-illus--small{max-width:420px;margin:8px 0 30px}
+@media(max-width:680px){.gd-illus--medium,.gd-illus--small{max-width:none}}
 .case-card{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--ink-line);border-radius:18px;overflow:hidden;background:var(--paper);margin:0 0 30px}
 .case-thumb{width:100%;height:100%;min-height:210px;object-fit:cover;display:block;background:var(--accent)}
 .case-body{padding:20px 22px 18px;min-width:0}
@@ -1653,7 +1653,8 @@ function renderContent(){
 
     const statBlock=g.stat?`<div class="gd-stat"><div class="g-icon">${g.stat.icon}</div><p>${g.stat.text}</p></div>`:"";
     const illusBlock=g.img?`<div class="gd-illus"><img src="${g.img}" alt="${esc(g.alt||"")}" loading="lazy" decoding="async" width="1536" height="672"></div>`:"";
-    const illusPair=g.imgMedium?`<div class="gd-illus-pair"><div class="gd-illus"><img src="${g.imgMedium}" alt="" loading="lazy" decoding="async" width="1024" height="448"></div><div class="gd-illus"><img src="${g.imgSmall}" alt="" loading="lazy" decoding="async" width="640" height="280"></div></div>`:"";
+    const illusMedium=g.imgMedium?`<div class="gd-illus gd-illus--medium"><img src="${g.imgMedium}" alt="" loading="lazy" decoding="async" width="1024" height="448"></div>`:"";
+    const illusSmall=g.imgSmall?`<div class="gd-illus gd-illus--small"><img src="${g.imgSmall}" alt="" loading="lazy" decoding="async" width="640" height="280"></div>`:"";
     const calloutSection=renderCallouts(g)||"";
     const rulesBlock=(g.rules&&g.rules.length)?renderRules(g):"";
     const docsBlock=renderDocs(g);
@@ -1663,7 +1664,7 @@ function renderContent(){
     const flowSection=(g.flow?renderFlow(g):"");
     const videoBlock=(g.videos&&g.videos.length)?renderVideosMulti(g):"";
 
-    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${illusBlock}${illusPair}${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
+    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${illusBlock}${caseCardHTML(g.id)}${statBlock}${calloutSection}${illusMedium}${rulesBlock}${docsBlock}${illusSmall}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
 
     wireTabs(area,g);wireFlow(area);wireRules(area,g);wireDocShare(area);
     const mc=document.getElementById("makeupCard");if(mc)mc.classList.toggle("show",!!g.printable);
