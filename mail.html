@@ -122,28 +122,29 @@ html.dark .choice input:checked + .choice-in::after{color:#1B1230;}
 .choice-txt b{display:block;font-size:0.87rem;line-height:1.25;color:var(--m-ink);font-weight:800;}
 .choice-txt small{display:block;font-size:0.71rem;line-height:1.35;color:var(--m-mute);font-weight:500;margin-top:2px;}
 
-.club-select{position:relative;margin-top:16px;max-width:430px;}
-.club-select-label{display:block;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:var(--m-mute);margin-bottom:7px;}
+.club-select{position:relative;margin-top:16px;max-width:460px;}
 .club-select-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 13px;border-radius:14px;border:1.5px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);text-align:left;transition:border-color .18s,box-shadow .18s;}
 .club-select-btn:hover{border-color:var(--m-accent);}
 .club-select-btn[aria-expanded="true"]{border-color:var(--m-accent);box-shadow:0 0 0 3px var(--m-tint);}
-.club-select-btn img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--m-line);background:#fff;flex:none;}
+.club-select-logo{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#fff;border:1.5px solid var(--m-line);color:var(--m-accent);}
+.club-select-logo img{width:100%;height:100%;object-fit:cover;display:block;}
+.club-select-logo svg{width:17px;height:17px;}
 .club-select-txt{flex:1;min-width:0;}
 .club-select-txt b{display:block;font-size:0.92rem;line-height:1.25;color:var(--m-ink);}
 .club-select-txt small{display:block;font-size:0.72rem;line-height:1.3;color:var(--m-mute);}
 .club-select-btn .chev{width:16px;height:16px;flex:none;color:var(--m-soft);transition:transform .18s;}
 .club-select-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
-.club-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;border-radius:14px;border:1px solid var(--m-line-strong);background:var(--m-card);box-shadow:0 22px 44px rgba(27,24,54,0.16);max-height:310px;overflow-y:auto;}
+.club-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;border-radius:14px;border:1px solid var(--m-line-strong);background:var(--m-card);box-shadow:0 22px 44px rgba(27,24,54,0.16);max-height:330px;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;}
 html.dark .club-menu{box-shadow:0 22px 44px rgba(0,0,0,0.5);}
-.club-opt{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;cursor:pointer;}
-.club-opt img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--m-line);background:#fff;}
+.club-opt{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border-radius:9px;cursor:pointer;}
+.club-opt img{width:26px;height:26px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--m-line);background:#fff;}
 .club-opt span{flex:1;min-width:0;}
-.club-opt b{display:block;font-size:0.84rem;line-height:1.25;color:var(--m-ink);}
-.club-opt small{display:block;font-size:0.7rem;line-height:1.3;color:var(--m-mute);}
+.club-opt b{display:block;font-size:0.8rem;line-height:1.25;color:var(--m-ink);}
+.club-opt small{display:block;font-size:0.66rem;line-height:1.3;color:var(--m-mute);}
 .club-opt:hover,.club-opt:focus{background:var(--m-band);outline:none;}
 .club-opt[aria-selected="true"]{background:var(--m-tint);}
 .club-opt[aria-selected="true"] b{color:var(--m-accent);}
-.club-opt .tick{width:14px;height:14px;flex:none;color:var(--m-accent);opacity:0;}
+.club-opt .tick{width:12px;height:12px;flex:none;color:var(--m-accent);opacity:0;}
 .club-opt[aria-selected="true"] .tick{opacity:1;}
 
 .route-line{display:flex;align-items:flex-start;gap:9px;margin-top:15px;font-size:0.84rem;font-weight:600;line-height:1.5;color:var(--m-soft);}
@@ -318,6 +319,13 @@ html.dark footer{background:#100E1D;}
 html.dark footer p{color:rgba(233,231,247,0.64);}
 
 /* ---------- responsive ---------- */
+@media (max-width:560px){
+  .club-opt small{display:none;}
+  .club-opt{padding:7px;gap:6px;}
+  .club-opt b{font-size:0.76rem;}
+  .club-opt img{width:23px;height:23px;}
+  .club-menu{max-height:280px;}
+}
 @media (max-width:720px){
   .wrap{padding:0 20px;}
   .moment{width:76vw;}
@@ -422,20 +430,22 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
       </div>
 
       <div class="club-select" id="clubBox" hidden>
-        <span class="club-select-label" id="clubSelectLabel">Which club?</span>
-        <button type="button" class="club-select-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubSelectLabel clubSelectName">
-          <img id="clubSelectLogo" src="/media/logos/balkumari.jpg" alt="" width="34" height="34">
-          <span class="club-select-txt"><b id="clubSelectName">Balkumari</b><small id="clubSelectMeta">The Sustainability Club</small></span>
+        <button type="button" class="club-select-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubSelectName">
+          <span class="club-select-logo">
+            <svg id="clubSelectPlaceholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <img id="clubSelectLogo" alt="" width="34" height="34" hidden>
+          </span>
+          <span class="club-select-txt"><b id="clubSelectName">Choose a club</b><small id="clubSelectMeta">Nine clubs in Zone 7</small></span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
         </button>
-        <ul class="club-menu" id="clubMenu" role="listbox" aria-labelledby="clubSelectLabel" hidden>
+        <ul class="club-menu" id="clubMenu" role="listbox" aria-label="Clubs in Zone 7" hidden>
       <li class="club-opt" role="option" data-club="balkumari" aria-selected="false" tabindex="-1" style="--c1:#1c8a4d;--crgb:28,138,77"><img src="/media/logos/balkumari.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Balkumari</b><small>The Sustainability Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="baneshwor" aria-selected="false" tabindex="-1" style="--c1:#d9822b;--crgb:217,130,43"><img src="/media/logos/baneshwor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Baneshwor</b><small>The Steady-Impact Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
-      <li class="club-opt" role="option" data-club="liberty" aria-selected="false" tabindex="-1" style="--c1:#5b4fd1;--crgb:91,79,209"><img src="/media/logos/liberty.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Liberty College</b><small>The Empowerment Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
-      <li class="club-opt" role="option" data-club="kathmanduwest" aria-selected="false" tabindex="-1" style="--c1:#8a6300;--crgb:138,99,0"><img src="/media/logos/kathmanduwest.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu West</b><small>The Legacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="kathmanduheight" aria-selected="false" tabindex="-1" style="--c1:#1c8fa0;--crgb:28,143,160"><img src="/media/logos/kathmanduheight.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu Height</b><small>The Rising Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
-      <li class="club-opt" role="option" data-club="sankhu" aria-selected="false" tabindex="-1" style="--c1:#b5651d;--crgb:181,101,29"><img src="/media/logos/sankhu.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sankhu</b><small>The Literacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="kathmanduwest" aria-selected="false" tabindex="-1" style="--c1:#8a6300;--crgb:138,99,0"><img src="/media/logos/kathmanduwest.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu West</b><small>The Legacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="liberty" aria-selected="false" tabindex="-1" style="--c1:#5b4fd1;--crgb:91,79,209"><img src="/media/logos/liberty.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Liberty College</b><small>The Empowerment Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="newroadcity" aria-selected="false" tabindex="-1" style="--c1:#8a1538;--crgb:138,21,56"><img src="/media/logos/newroadcity.jpg" alt="" width="30" height="30" loading="lazy"><span><b>New Road City</b><small>The Heritage Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="sankhu" aria-selected="false" tabindex="-1" style="--c1:#b5651d;--crgb:181,101,29"><img src="/media/logos/sankhu.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sankhu</b><small>The Literacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="sukedhara" aria-selected="false" tabindex="-1" style="--c1:#e0475f;--crgb:224,71,95"><img src="/media/logos/sukedhara.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sukedhara</b><small>The Compassion Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="tripureswor" aria-selected="false" tabindex="-1" style="--c1:#6a3fa0;--crgb:106,63,160"><img src="/media/logos/tripureswor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Tripureswor</b><small>The Flagship Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
         </ul>
@@ -605,33 +615,31 @@ var CLUBS = [
     "intl": null
   },
   {
-    "id": "liberty",
-    "style": "hs-editorial",
-    "icon": "⚡",
-    "pattern": "repeating-linear-gradient(115deg, rgba(127,216,255,.14) 0 2px, transparent 2px 34px)",
+    "id": "kathmanduheight",
+    "style": "hs-poster",
+    "icon": "⛰️",
+    "pattern": "repeating-linear-gradient(62deg, rgba(111,231,196,.14) 0 2px, transparent 2px 36px)",
     "bg_size": null,
-    "name": "Rotaract Club of Liberty College",
-    "short": "Liberty College",
-    "logo": "/media/logos/liberty.jpg",
-    "email": "libertycollege@rotaract3292.org",
-    "alt": "raclibertycollege123@gmail.com",
-    "identity": "The Empowerment Club",
-    "place": "Buddha Nagar, Kathmandu-10",
-    "c1": "#5b4fd1",
-    "c2": "#382c9e",
-    "gold": "#7fd8ff",
-    "rgb": "91,79,209",
-    "founded": "1 May 2012",
-    "members": "21",
-    "events": "45",
-    "reports": "304",
-    "meeting": "Tuesday · 12:00 PM · midday",
-    "sponsor": "Rotary Club of Nagarjun",
+    "name": "Rotaract Club of Kathmandu Height",
+    "short": "Kathmandu Height",
+    "logo": "/media/logos/kathmanduheight.jpg",
+    "email": "Kathmanduheight@rotaract3292.org",
+    "alt": null,
+    "identity": "The Rising Club",
+    "place": "Baneshwar, Kathmandu-31",
+    "c1": "#1c8fa0",
+    "c2": "#0f5c68",
+    "gold": "#6fe7c4",
+    "rgb": "28,143,160",
+    "founded": "6 Jan 2026",
+    "members": "23",
+    "events": "1",
+    "reports": "24",
+    "meeting": "Saturday · 10:00 AM · morning",
+    "sponsor": "Rotary Club of Kathmandu Height",
     "interact": null,
-    "vision": "To realize the spirit of \"Empower to Impact\" by building an inclusive, innovative, and sustainable Rotaract Club where every member is empowered to lead with integrity, serve with purpose, and create lasting value for the community and future generations.",
-    "twin": [
-      "Central Lumbini"
-    ],
+    "vision": "Developing competent leaders for a brighter tomorrow.",
+    "twin": [],
     "intl": null
   },
   {
@@ -668,30 +676,60 @@ var CLUBS = [
     "intl": null
   },
   {
-    "id": "kathmanduheight",
-    "style": "hs-poster",
-    "icon": "⛰️",
-    "pattern": "repeating-linear-gradient(62deg, rgba(111,231,196,.14) 0 2px, transparent 2px 36px)",
+    "id": "liberty",
+    "style": "hs-editorial",
+    "icon": "⚡",
+    "pattern": "repeating-linear-gradient(115deg, rgba(127,216,255,.14) 0 2px, transparent 2px 34px)",
     "bg_size": null,
-    "name": "Rotaract Club of Kathmandu Height",
-    "short": "Kathmandu Height",
-    "logo": "/media/logos/kathmanduheight.jpg",
-    "email": "Kathmanduheight@rotaract3292.org",
-    "alt": null,
-    "identity": "The Rising Club",
-    "place": "Baneshwar, Kathmandu-31",
-    "c1": "#1c8fa0",
-    "c2": "#0f5c68",
-    "gold": "#6fe7c4",
-    "rgb": "28,143,160",
-    "founded": "6 Jan 2026",
-    "members": "23",
-    "events": "1",
-    "reports": "24",
-    "meeting": "Saturday · 10:00 AM · morning",
-    "sponsor": "Rotary Club of Kathmandu Height",
+    "name": "Rotaract Club of Liberty College",
+    "short": "Liberty College",
+    "logo": "/media/logos/liberty.jpg",
+    "email": "libertycollege@rotaract3292.org",
+    "alt": "raclibertycollege123@gmail.com",
+    "identity": "The Empowerment Club",
+    "place": "Buddha Nagar, Kathmandu-10",
+    "c1": "#5b4fd1",
+    "c2": "#382c9e",
+    "gold": "#7fd8ff",
+    "rgb": "91,79,209",
+    "founded": "1 May 2012",
+    "members": "21",
+    "events": "45",
+    "reports": "304",
+    "meeting": "Tuesday · 12:00 PM · midday",
+    "sponsor": "Rotary Club of Nagarjun",
     "interact": null,
-    "vision": "Developing competent leaders for a brighter tomorrow.",
+    "vision": "To realize the spirit of \"Empower to Impact\" by building an inclusive, innovative, and sustainable Rotaract Club where every member is empowered to lead with integrity, serve with purpose, and create lasting value for the community and future generations.",
+    "twin": [
+      "Central Lumbini"
+    ],
+    "intl": null
+  },
+  {
+    "id": "newroadcity",
+    "style": "hs-heritage",
+    "icon": "🏮",
+    "pattern": "repeating-linear-gradient(45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px), repeating-linear-gradient(-45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px)",
+    "bg_size": null,
+    "name": "Rotaract Club of New Road City Kathmandu",
+    "short": "New Road City",
+    "logo": "/media/logos/newroadcity.jpg",
+    "email": "NewRoadCityKathmandu@rotaract3292.org",
+    "alt": "racnewroadcitykathmandu@gmail.com",
+    "identity": "The Heritage Club",
+    "place": "New Road, Kathmandu",
+    "c1": "#8a1538",
+    "c2": "#5c0d24",
+    "gold": "#cba135",
+    "rgb": "138,21,56",
+    "founded": "1 Sep 2004",
+    "members": "14",
+    "events": "33",
+    "reports": "186",
+    "meeting": "Saturday · 10:30 AM · morning",
+    "sponsor": "Rotary Club of New Road City",
+    "interact": "Interact Club of New Road City",
+    "vision": null,
     "twin": [],
     "intl": null
   },
@@ -723,34 +761,6 @@ var CLUBS = [
     "twin": [
       "Kathmandu Metro"
     ],
-    "intl": null
-  },
-  {
-    "id": "newroadcity",
-    "style": "hs-heritage",
-    "icon": "🏮",
-    "pattern": "repeating-linear-gradient(45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px), repeating-linear-gradient(-45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px)",
-    "bg_size": null,
-    "name": "Rotaract Club of New Road City Kathmandu",
-    "short": "New Road City",
-    "logo": "/media/logos/newroadcity.jpg",
-    "email": "NewRoadCityKathmandu@rotaract3292.org",
-    "alt": "racnewroadcitykathmandu@gmail.com",
-    "identity": "The Heritage Club",
-    "place": "New Road, Kathmandu",
-    "c1": "#8a1538",
-    "c2": "#5c0d24",
-    "gold": "#cba135",
-    "rgb": "138,21,56",
-    "founded": "1 Sep 2004",
-    "members": "14",
-    "events": "33",
-    "reports": "186",
-    "meeting": "Saturday · 10:30 AM · morning",
-    "sponsor": "Rotary Club of New Road City",
-    "interact": "Interact Club of New Road City",
-    "vision": null,
-    "twin": [],
     "intl": null
   },
   {
@@ -833,7 +843,7 @@ var CLUBS = [
   CLUBS.forEach(function (c) { byId[c.id] = c; });
 
   var mode = "all";
-  var selected = CLUBS[0].id;
+  var selected = null;
   var timers = new WeakMap();
   var profileCache = {};
 
@@ -847,6 +857,7 @@ var CLUBS = [
   var clubSelectBtn = $("clubSelectBtn");
   var clubMenu = $("clubMenu");
   var clubSelectLogo = $("clubSelectLogo");
+  var clubSelectPlaceholder = $("clubSelectPlaceholder");
   var clubSelectName = $("clubSelectName");
   var clubSelectMeta = $("clubSelectMeta");
   var hlPeek = $("hlPeek");
@@ -862,19 +873,19 @@ var CLUBS = [
       .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
   }
 
-  function club() { return byId[selected]; }
+  function club() { return byId[selected] || null; }
 
   function addresses() {
     if (mode === "zone") return [ZONE.email];
     if (mode === "all") return [ZONE.email].concat(CLUBS.map(function (c) { return c.email; }));
     var c = club();
-    return [c.email, c.alt].filter(Boolean);
+    return c ? [c.email, c.alt].filter(Boolean) : [];
   }
 
   function recipientName() {
     if (mode === "zone") return ZONE.name;
     if (mode === "all") return "Zone 7 and all nine clubs";
-    return club().name;
+    return club() ? club().name : "a Zone 7 club";
   }
 
   function topicLabel() { return TOPICS[fTopic.value] || TOPICS.general; }
@@ -882,7 +893,7 @@ var CLUBS = [
   function greeting() {
     if (mode === "zone") return "Namaste Zone 7 team,";
     if (mode === "all") return "Namaste Zone 7 team and all the clubs,";
-    return "Namaste " + club().short + " team,";
+    return club() ? "Namaste " + club().short + " team," : "Namaste,";
   }
 
   function buildBody() {
@@ -912,7 +923,7 @@ var CLUBS = [
   function sendLabelText() {
     if (mode === "all") return "Open mail to everyone";
     if (mode === "zone") return "Open mail to Zone 7";
-    return "Open mail to " + club().short;
+    return club() ? "Open mail to " + club().short : "Pick a club first";
   }
 
   /* ---------- copy ---------- */
@@ -1080,6 +1091,13 @@ var CLUBS = [
       return;
     }
     var c = club();
+    if (!c) {
+      clubHighlight.hidden = true;
+      clubHighlight.innerHTML = "";
+      clubHighlight.removeAttribute("data-club");
+      if (hlPeek) hlPeek.hidden = true;
+      return;
+    }
     if (hlPeek) { hlPeek.hidden = false; hlPeekName.textContent = c.short; }
     clubHighlight.hidden = false;
     if (clubHighlight.getAttribute("data-club") === c.id) return;
@@ -1090,7 +1108,8 @@ var CLUBS = [
 
   /* ---------- moments ---------- */
   function renderMoments() {
-    if (mode !== "club") {
+    var c = club();
+    if (mode !== "club" || !c) {
       momentsTitle.textContent = "Moments from the zone";
       momentsSub.textContent = "Real rooms, real Saturdays - the zonal meetings and meets these nine clubs share.";
       momentsTrack.hidden = false;
@@ -1098,7 +1117,6 @@ var CLUBS = [
       clubMoments.innerHTML = "";
       return;
     }
-    var c = club();
     momentsTitle.textContent = "Faces of " + c.short;
     momentsSub.textContent = "The people behind the inbox - board portraits from the club page.";
     momentsTrack.hidden = true;
@@ -1128,11 +1146,19 @@ var CLUBS = [
   /* ---------- modes ---------- */
   function syncSelect() {
     var c = club();
-    clubSelectLogo.src = c.logo;
-    clubSelectName.textContent = c.short;
-    clubSelectMeta.textContent = c.identity;
+    clubSelectLogo.hidden = !c;
+    if (c) clubSelectPlaceholder.setAttribute("hidden", "");
+    else clubSelectPlaceholder.removeAttribute("hidden");
+    if (c) {
+      clubSelectLogo.src = c.logo;
+      clubSelectName.textContent = c.short;
+      clubSelectMeta.textContent = c.identity;
+    } else {
+      clubSelectName.textContent = "Choose a club";
+      clubSelectMeta.textContent = "Nine clubs in Zone 7";
+    }
     Array.prototype.forEach.call(document.querySelectorAll(".club-opt"), function (o) {
-      o.setAttribute("aria-selected", String(o.getAttribute("data-club") === selected));
+      o.setAttribute("aria-selected", String(!!c && o.getAttribute("data-club") === selected));
     });
   }
 
@@ -1212,9 +1238,10 @@ var CLUBS = [
   clubMenu.addEventListener("keydown", function (ev) {
     var opts = Array.prototype.slice.call(clubMenu.querySelectorAll(".club-opt"));
     var i = opts.indexOf(document.activeElement);
-    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp" || ev.key === "ArrowRight" || ev.key === "ArrowLeft") {
       ev.preventDefault();
-      var next = ev.key === "ArrowDown" ? Math.min(opts.length - 1, i + 1) : Math.max(0, i - 1);
+      var step = (ev.key === "ArrowDown" || ev.key === "ArrowRight") ? 1 : -1;
+      var next = Math.min(opts.length - 1, Math.max(0, i + step));
       opts[next].focus();
     } else if (ev.key === "Home" || ev.key === "End") {
       ev.preventDefault();
@@ -1274,6 +1301,13 @@ var CLUBS = [
     Array.prototype.forEach.call(document.querySelectorAll(".mfield.invalid"), function (f) {
       f.classList.remove("invalid");
     });
+    if (mode === "club" && !selected) {
+      showStatus("error", "Pick a club from the list first.");
+      setMenu(true);
+      var firstOpt = clubMenu.querySelector(".club-opt");
+      if (firstOpt) firstOpt.focus();
+      return;
+    }
     var ok = true;
     var name = $("fName").value.trim();
     var email = $("fEmail").value.trim();

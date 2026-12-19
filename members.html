@@ -89,7 +89,8 @@ function clubLink(slug){ return "/" + encodeURIComponent(slug); }
 function roleLabel(r){ return (!r || r === "N/A") ? "Member" : r; }
 function initials(name){ return (name||"").replace(/^Rtr\.\s*/i,"").split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase() || "-"; }
 function renderChips(){
-  const slugs = Object.keys((typeof CLUB_DIRECTORY !== "undefined") ? CLUB_DIRECTORY : {});
+  const slugs = Object.keys((typeof CLUB_DIRECTORY !== "undefined") ? CLUB_DIRECTORY : {}).sort((a, b) =>
+    String(CLUB_DIRECTORY[a] && CLUB_DIRECTORY[a].name || a).localeCompare(String(CLUB_DIRECTORY[b] && CLUB_DIRECTORY[b].name || b)));
   const chips = ["All", ...slugs];
   document.getElementById("chipRow").innerHTML = chips.map(c =>
     `<span class="chip${c===activeClub?' active':''}" data-c="${c}">${c==="All"?"All Clubs":esc(shortClub(c))}</span>`).join("");

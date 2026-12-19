@@ -610,6 +610,7 @@
   if (grid) {
     try {
       var clubs = (typeof CLUB_DIRECTORY !== "undefined" && CLUB_DIRECTORY) ? Object.entries(CLUB_DIRECTORY) : [];
+  clubs.sort(function (a, b) { return String(a[1] && a[1].name || a[0]).localeCompare(String(b[1] && b[1].name || b[0])); });
       if (clubs.length) {
         grid.innerHTML = clubs.map(function (e) {
           var slug = e[0], c = e[1];
@@ -775,6 +776,7 @@
     var z7ClubsHtml = "";
     try {
       var z7ClubDir = (typeof CLUB_DIRECTORY !== "undefined" && CLUB_DIRECTORY) ? Object.entries(CLUB_DIRECTORY) : [];
+      z7ClubDir.sort(function (a, b) { return String(a[1] && a[1].name || a[0]).localeCompare(String(b[1] && b[1].name || b[0])); });
       z7ClubsHtml = '<div class="sh-group">Clubs</div>' + z7SheetItem("/members", "👥", "All Club Members") + (z7ClubDir.length ? z7ClubDir.map(function (e) {
         var slug = e[0], c = e[1];
         var cname = c && c.name ? c.name.replace("Rotaract Club of ", "") : slug;
