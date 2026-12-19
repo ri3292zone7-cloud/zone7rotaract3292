@@ -182,7 +182,6 @@
     text-shadow:0 2px 14px rgba(0,0,0,0.3);
   }
   .hero-actions{position:relative; z-index:1; display:flex; gap:16px; margin-top:42px; flex-wrap:wrap;}
-  .hero-actions-secondary{margin-top:14px;}
   .btn{
     padding:15px 30px; border-radius:100px; font-weight:700; font-size:0.95rem;
     display:inline-flex; align-items:center; gap:8px; transition:transform .2s, box-shadow .2s;
@@ -1281,6 +1280,17 @@
     #rotaractWordmark{ height:42px; }
   }
 
+  @media (max-width:760px){
+    .hero-actions{gap:10px;}
+    .hero-actions .btn{padding:11px 16px;font-size:0.88rem;}
+  }
+  @media (max-width:600px){
+    .hero-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+    .hero-actions .btn{justify-content:center;padding:11px 8px;font-size:0.84rem;white-space:nowrap;}
+  }
+  @media (max-width:360px){
+    .hero-actions{grid-template-columns:minmax(0,1fr);}
+  }
   @media (max-width:600px){
     .hero{padding:92px 0 48px;}
     .eyebrow{margin-bottom:18px;}
@@ -1446,8 +1456,6 @@
     <div class="hero-actions">
       <a href="/join" class="btn btn-primary">Join Us</a>
       <a href="#clubs" class="btn btn-ghost">Explore our Clubs</a>
-    </div>
-    <div class="hero-actions hero-actions-secondary">
       <a href="/guides" class="btn btn-ghost">Rotaract Resources</a>
       <a href="/mail" class="btn btn-ghost">Mail Us</a>
     </div>
