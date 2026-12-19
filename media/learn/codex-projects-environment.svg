@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">A community grows greener together</title>
+  <desc id="desc">Rotaract volunteers and neighborhood residents plant saplings and sort recyclables in a shared green space.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#D8ECE5"/></linearGradient>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="8" r="1" fill="#1B1836" opacity=".08"/><circle cx="15" cy="17" r=".9" fill="#A80F52" opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="700" rx="34" fill="url(#sky)"/>
+  <circle cx="1377" cy="113" r="53" fill="#F2A900" opacity=".85"/>
+  <path d="M0 302c174-82 271-75 412 8 111 65 193 48 317-29 133-82 215-69 330 4 137 87 265 65 541-22v247H0z" fill="#9AC6A2"/>
+  <path d="M0 376c226-91 341-5 517 18 189 24 313-105 487-70 227 46 331 62 596-22v240H0z" fill="#619B75"/>
+  <path d="M0 524c214-59 428-16 633 11s427-31 967-8v173H0z" fill="#C9A77C"/>
+  <!-- Kathmandu neighbourhood outline -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M111 296l89-72 91 72v110H111z" fill="#D8885D"/>
+    <path d="M168 314h37v92h-37z" fill="#F4D6B4"/>
+    <path d="M274 330l69-56 71 56v84H274z" fill="#F2C77B"/>
+    <path d="M302 349h27v65h-27zm43 0h26v25h-26z" fill="#FFF8EF"/>
+    <path d="M449 323l67-53 70 53v87H449z" fill="#C97B57"/>
+    <path d="M481 343h27v67h-27zm44 0h27v24h-27z" fill="#F8E6C5"/>
+  </g>
+  <!-- young trees -->
+  <g stroke="#1B1836" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M803 490v-171m0 107l-54-46m54 20l57-57" fill="none" stroke="#7A4E36" stroke-width="18"/>
+    <path d="M746 356c-49-2-64-49-27-73-7-48 53-71 84-32 38-35 91-3 79 43 43 23 27 68-16 74-42 16-83 6-120-12z" fill="#3F8F5B"/>
+    <path d="M739 334c20-24 46-36 70-39m-13 63c24-27 49-44 76-52" fill="none" stroke="#C5E3A2" stroke-width="7"/>
+    <path d="M1070 505v-130m0 81l-43-35m43 16l42-42" fill="none" stroke="#7A4E36" stroke-width="16"/>
+    <path d="M1026 401c-38 0-49-37-22-57-5-36 38-54 63-25 29-27 69-3 59 33 33 18 20 52-13 57-31 12-62 4-87-8z" fill="#4F9D68"/>
+  </g>
+  <!-- sapling and hands in soil -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M800 524c-15 39-48 53-98 44m115-43c16 37 51 49 96 35" fill="none" stroke="#7A4E36" stroke-width="15"/>
+    <path d="M782 475v-67m0 36l-25-20m25 4l23-28" fill="none" stroke="#3F8F5B" stroke-width="11"/>
+    <path d="M755 422c-15-18 1-37 19-26 14-25 39-8 28 9 22 13 6 31-14 22-12 9-25 7-33-5z" fill="#6EAE77"/>
+    <path d="M722 526c-18-4-32 5-43 23m250-22c17-5 33 2 45 17" fill="none" stroke="#D99A72" stroke-width="17"/>
+  </g>
+  <!-- volunteers and neighbours -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <circle cx="682" cy="355" r="37" fill="#B87750"/>
+    <path d="M644 348c3-45 38-62 68-39 14 11 18 25 14 43-15-8-28-19-36-32-11 14-27 24-46 28z" fill="#25213A" stroke="none"/>
+    <path d="M641 408c3-40 19-59 42-59 26 0 43 24 42 62l-9 87h-77z" fill="#E11A6E"/>
+    <path d="M659 414l68 88" fill="none" stroke="#B87750" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="924" cy="352" r="36" fill="#E4AA7C"/>
+    <path d="M888 344c4-43 34-59 66-39 15 10 20 24 16 43-17-7-29-18-38-31-10 15-23 23-44 27z" fill="#1B1836" stroke="none"/>
+    <path d="M883 407c4-39 19-57 43-57 25 0 40 21 40 59l-7 85h-81z" fill="#0E7490"/>
+    <path d="M902 408l-68 91" fill="none" stroke="#E4AA7C" stroke-width="18" stroke-linecap="round"/>
+    <circle cx="1217" cy="374" r="34" fill="#A96D4A"/>
+    <path d="M1183 369c4-42 34-58 63-38 13 9 18 23 13 41-15-7-28-17-35-30-10 14-23 22-41 27z" fill="#29213C" stroke="none"/>
+    <path d="M1178 425c3-38 18-56 40-56 25 0 40 20 39 57l-7 84h-76z" fill="#F2A900"/>
+    <path d="M1200 420l-45 54" fill="none" stroke="#A96D4A" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <!-- compostable/recycling crates -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <rect x="1321" y="436" width="83" height="82" rx="10" fill="#0E7490"/>
+    <path d="M1342 465l14-14 14 14m-14-14v31m-18 8h36" fill="none" stroke="#FFF8EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1419" y="436" width="83" height="82" rx="10" fill="#F2A900"/>
+    <path d="M1440 465l14-14 14 14m-14-14v31m-18 8h36" fill="none" stroke="#1B1836" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#F2A900"><circle cx="598" cy="281" r="11"/><circle cx="1153" cy="254" r="9"/></g>
+  <g fill="#E11A6E"><circle cx="607" cy="532" r="12"/><circle cx="1280" cy="307" r="10"/><circle cx="1000" cy="293" r="8"/></g>
+  <rect width="1600" height="700" rx="34" fill="url(#grain)"/>
+</svg>

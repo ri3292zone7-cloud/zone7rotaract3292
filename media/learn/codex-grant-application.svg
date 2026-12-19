@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">Partners build a grant plan together</title>
+  <desc id="desc">A Rotaract volunteer, a Rotary sponsor and a community partner work together on a carefully prepared grant proposal.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#F8E7E8"/></linearGradient>
+    <pattern id="paper" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="5" cy="7" r="1" fill="#1B1836" opacity=".08"/><circle cx="18" cy="18" r=".8" fill="#A80F52" opacity=".08"/></pattern>
+  </defs>
+  <rect width="1600" height="700" rx="34" fill="url(#sky)"/>
+  <path d="M0 0h1600v95c-220 45-320-8-515 26s-375 29-535-10S236 80 0 146z" fill="#F9D5E3"/>
+  <path d="M0 556c220-62 399 16 616-19s573-65 984 15v148H0z" fill="#E6D4C3"/>
+  <!-- three linked stages: need, plan, approval -->
+  <path d="M310 204c211-100 351-91 491-1s277 102 484-3" fill="none" stroke="#A80F52" stroke-width="10" stroke-linecap="round" stroke-dasharray="2 24"/>
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <circle cx="310" cy="192" r="78" fill="#F2A900"/>
+    <path d="M269 196l41-37 42 37v39h-83z" fill="#FFF8EF"/>
+    <path d="M285 209h20v26h-20zm37-1h17v16h-17z" fill="#E11A6E" stroke="none"/>
+    <circle cx="800" cy="154" r="78" fill="#E11A6E"/>
+    <rect x="767" y="115" width="66" height="84" rx="10" fill="#FFF8EF"/>
+    <path d="M780 137h39m-39 17h39m-39 17h28" stroke="#A80F52" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="1290" cy="192" r="78" fill="#0E7490"/>
+    <path d="M1256 188l23 23 47-52" fill="none" stroke="#FFF8EF" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#1B1836">
+    <circle cx="310" cy="192" r="7"/><circle cx="800" cy="154" r="7"/><circle cx="1290" cy="192" r="7"/>
+  </g>
+  <!-- community partner -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M190 458c-4-88 22-139 83-141 57-2 82 48 79 136l-13 65H208z" fill="#0E7490"/>
+    <circle cx="270" cy="286" r="43" fill="#B87750"/>
+    <path d="M229 282c1-53 44-73 81-48 18 12 25 33 20 58-14-11-30-22-42-40-15 17-34 27-59 30z" fill="#1B1836" stroke="none"/>
+    <path d="M238 390l101 69" fill="none" stroke="#B87750" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <!-- Rotaract planner -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M615 438c-3-84 22-131 81-132 58-1 84 46 79 132l-11 72H627z" fill="#E11A6E"/>
+    <circle cx="696" cy="285" r="43" fill="#E4AA7C"/>
+    <path d="M654 274c8-49 47-65 79-42 17 12 24 32 19 57-19-8-35-24-42-38-13 15-32 23-56 23z" fill="#2C2540" stroke="none"/>
+    <path d="M659 387l-91 76" fill="none" stroke="#E4AA7C" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <!-- Rotary sponsor mentor -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M1020 455c-6-92 22-144 87-142 60 2 86 55 78 144l-13 57h-138z" fill="#A80F52"/>
+    <circle cx="1104" cy="289" r="44" fill="#D99A72"/>
+    <path d="M1060 277c10-48 45-68 83-47 21 12 28 34 23 59-18-6-36-21-46-39-11 16-31 25-60 27z" fill="#25213A" stroke="none"/>
+    <path d="M1064 396l-91 62" fill="none" stroke="#D99A72" stroke-width="17" stroke-linecap="round"/>
+  </g>
+  <!-- shared table and proposal papers -->
+  <ellipse cx="804" cy="536" rx="502" ry="91" fill="#1B1836" opacity=".12"/>
+  <ellipse cx="801" cy="507" rx="500" ry="85" fill="#F2A900" stroke="#1B1836" stroke-width="9"/>
+  <path d="M457 546v78m691-78v78" stroke="#1B1836" stroke-width="20" stroke-linecap="round"/>
+  <g transform="rotate(-5 802 484)" stroke="#1B1836" stroke-width="5" stroke-linejoin="round">
+    <rect x="673" y="433" width="231" height="94" rx="12" fill="#FFFDF8"/>
+    <rect x="694" y="451" width="43" height="52" rx="7" fill="#F8D4E2"/>
+    <path d="M750 455h127m-127 19h104m-104 19h119m-119 19h84" stroke="#B9B0A8" stroke-width="6" stroke-linecap="round"/>
+    <rect x="926" y="451" width="83" height="60" rx="8" fill="#CDE7E5"/>
+    <path d="M944 490l15-17 12 10 18-21" fill="none" stroke="#0E7490" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g fill="#F2A900"><path d="M482 157l11 22 25 4-18 17 4 25-22-12-22 12 4-25-18-17 25-4z"/><circle cx="1454" cy="374" r="12"/></g>
+  <g fill="#E11A6E"><circle cx="113" cy="332" r="10"/><circle cx="1384" cy="100" r="11"/><circle cx="1320" cy="507" r="8"/></g>
+  <rect width="1600" height="700" rx="34" fill="url(#paper)"/>
+</svg>

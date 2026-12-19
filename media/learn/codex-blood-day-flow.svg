@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">A calm five-step blood donation camp</title>
+  <desc id="desc">Donors move from registration and medical screening to donation, a rest area and a thank-you station, supported by volunteers and medical staff.</desc>
+  <defs>
+    <linearGradient id="hall" x2="0" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#F6E9E5"/></linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#1B1836" opacity=".07"/><circle cx="16" cy="17" r=".8" fill="#A80F52" opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="700" rx="34" fill="url(#hall)"/>
+  <path d="M0 0h1600v116c-220 20-347-22-533 17s-360 46-555 6S185 120 0 162z" fill="#F7D4E1"/>
+  <path d="M0 580h1600v120H0z" fill="#E8D6C6"/>
+  <!-- a gentle visual route connecting each station -->
+  <path d="M130 361c190-56 237 72 386 0s251-74 370 0 244 62 358 0 212-14 283 20" fill="none" stroke="#A80F52" stroke-width="8" stroke-linecap="round" stroke-dasharray="3 22" opacity=".62"/>
+  <g>
+    <circle cx="180" cy="342" r="37" fill="#F2A900" stroke="#1B1836" stroke-width="7"/>
+    <path d="M164 343h32m-25-9h18m-18 18h18" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="495" cy="342" r="37" fill="#0E7490" stroke="#1B1836" stroke-width="7"/>
+    <path d="M484 343c0-10 6-17 11-17s11 7 11 17m-25 0h28m-22-20h16" fill="none" stroke="#FFF8EF" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="810" cy="342" r="37" fill="#E11A6E" stroke="#1B1836" stroke-width="7"/>
+    <path d="M810 323v38m-18-19h36" stroke="#FFF8EF" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="1125" cy="342" r="37" fill="#F2A900" stroke="#1B1836" stroke-width="7"/>
+    <path d="M1114 330h22l-3 27h-16z" fill="#FFF8EF" stroke="#1B1836" stroke-width="4"/>
+    <path d="M1117 343h15" stroke="#E11A6E" stroke-width="4"/>
+    <circle cx="1420" cy="342" r="37" fill="#0E7490" stroke="#1B1836" stroke-width="7"/>
+    <path d="M1404 350l11 10 20-28" fill="none" stroke="#FFF8EF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- registration: friendly welcome desk -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <rect x="78" y="421" width="203" height="105" rx="17" fill="#F2A900"/>
+    <path d="M89 456h181v70H89z" fill="#E8B766"/>
+    <circle cx="176" cy="379" r="35" fill="#B87750"/>
+    <path d="M142 372c5-40 41-54 69-32 12 10 17 25 14 43-13-8-25-19-33-31-12 13-27 20-50 20z" fill="#1B1836" stroke="none"/>
+    <path d="M145 416c3-28 18-43 36-43 21 0 33 19 34 49" fill="#E11A6E"/>
+    <rect x="113" y="435" width="63" height="13" rx="6" fill="#FFF8EF"/>
+    <rect x="190" y="435" width="48" height="13" rx="6" fill="#FFF8EF"/>
+  </g>
+  <!-- screening: clinical staff in charge -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <circle cx="483" cy="389" r="34" fill="#E2AE83"/>
+    <path d="M450 385c4-38 40-51 66-29 12 10 15 24 11 39-16-7-29-18-36-29-10 12-23 18-41 19z" fill="#2C2540" stroke="none"/>
+    <path d="M446 425c2-31 17-47 38-47 23 0 39 19 40 52" fill="#FFFDF8"/>
+    <path d="M474 395v20m0 0c-18 0-28 9-28 22h57c0-13-11-22-29-22z" fill="#CDE7E5"/>
+    <rect x="458" y="416" width="33" height="22" rx="8" fill="#FFF8EF" stroke-width="4"/>
+    <path d="M510 421c12 3 18 13 16 25" fill="none" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- donation: a relaxed donor, no blood or needle shown -->
+  <g stroke="#1B1836" stroke-width="8" stroke-linejoin="round">
+    <rect x="667" y="463" width="278" height="31" rx="15" fill="#0E7490"/>
+    <path d="M700 493v31m205-31v31" stroke-width="14"/>
+    <path d="M704 426c8-47 37-69 78-67 44 2 70 32 64 75l-12 35H716z" fill="#F2A900"/>
+    <circle cx="764" cy="367" r="32" fill="#C98258"/>
+    <path d="M733 362c6-35 34-49 60-31 12 8 17 21 14 35-15-5-28-16-35-27-9 12-22 20-39 23z" fill="#28213A" stroke="none"/>
+    <path d="M825 415c45-16 62-9 73 12 9 17 0 29-20 34l-58 9" fill="none" stroke="#C98258" stroke-width="16" stroke-linecap="round"/>
+    <rect x="683" y="446" width="237" height="22" rx="11" fill="#FFF8EF" stroke-width="4"/>
+    <path d="M721 446v22m162-22v22" stroke="#E11A6E" stroke-width="5"/>
+  </g>
+  <!-- recovery: water, fruit and a supportive volunteer -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M1025 459h214v74h-214z" fill="#FFFDF8"/>
+    <path d="M1046 533v26m173-26v26" stroke-width="13"/>
+    <circle cx="1073" cy="413" r="31" fill="#D99A72"/>
+    <path d="M1043 405c5-35 33-49 58-31 12 8 16 21 12 35-13-8-24-16-31-28-9 13-22 20-39 24z" fill="#30233F" stroke="none"/>
+    <path d="M1045 452c1-30 12-45 31-45 21 0 33 18 34 47" fill="#E11A6E"/>
+    <rect x="1133" y="394" width="35" height="46" rx="8" fill="#CDE7E5"/>
+    <path d="M1140 389h21v8h-21z" fill="#0E7490"/>
+    <circle cx="1190" cy="429" r="17" fill="#F2A900"/>
+    <path d="M1189 411c-4-8-1-14 6-16" fill="none" stroke="#3F8F5B" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <!-- thanks: a simple certificate and wave -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <rect x="1321" y="416" width="196" height="121" rx="15" fill="#FFFDF8"/>
+    <path d="M1348 445h142m-142 21h101m-101 21h117" stroke="#D5CEC6" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="1467" cy="500" r="19" fill="#F2A900"/>
+    <path d="M1460 500l6 6 11-13" fill="none" stroke="#1B1836" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M1371 416c-2-30 11-47 34-47 22 0 34 19 30 49" fill="#0E7490"/>
+    <circle cx="1402" cy="348" r="31" fill="#B87750"/>
+    <path d="M1372 344c2-35 31-49 55-30 11 8 16 20 12 34-13-5-25-14-32-25-8 12-20 19-35 21z" fill="#1B1836" stroke="none"/>
+  </g>
+  <g fill="#E11A6E"><circle cx="333" cy="273" r="10"/><circle cx="940" cy="183" r="9"/><circle cx="1241" cy="285" r="11"/></g>
+  <rect width="1600" height="700" rx="34" fill="url(#dots)"/>
+</svg>

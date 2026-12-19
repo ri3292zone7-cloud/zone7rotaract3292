@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">A welcoming kickoff brings a new club together</title>
+  <desc id="desc">Rotaract hosts welcome newcomers who begin sharing ideas for helping their community at a kickoff gathering.</desc>
+  <defs>
+    <linearGradient id="room" x2="0" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#F8E4EA"/></linearGradient>
+    <pattern id="paper" width="23" height="23" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="1" fill="#1B1836" opacity=".08"/><circle cx="17" cy="18" r=".8" fill="#A80F52" opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="700" rx="34" fill="url(#room)"/>
+  <path d="M0 0h1600v118c-190 29-343-22-516 17s-350 34-525 0S250 89 0 157z" fill="#F7D4E1"/>
+  <path d="M0 561c243-77 397 11 640-15 278-30 566-80 960 15v139H0z" fill="#E8D5C3"/>
+  <!-- venue doorway and warm light -->
+  <g stroke="#1B1836" stroke-width="8" stroke-linejoin="round">
+    <path d="M117 471V160q0-43 43-43h194q43 0 43 43v311z" fill="#A80F52"/>
+    <path d="M150 470V178q0-32 32-32h149q32 0 32 32v292z" fill="#F2A900"/>
+    <path d="M170 465V198q0-26 26-26h55v293z" fill="#FFE8A9"/>
+    <path d="M262 172h69v293h-69z" fill="#FFF8EF"/>
+    <circle cx="310" cy="333" r="8" fill="#A80F52" stroke="none"/>
+  </g>
+  <!-- pinboard with abstract idea cards -->
+  <g transform="rotate(3 1240 242)">
+    <rect x="1080" y="91" width="362" height="274" rx="25" fill="#F2A900" opacity=".26"/>
+    <rect x="1060" y="75" width="362" height="274" rx="25" fill="#FFFDF8" stroke="#1B1836" stroke-width="8"/>
+    <rect x="1092" y="106" width="114" height="91" rx="14" fill="#F8D4E2"/>
+    <circle cx="1149" cy="151" r="21" fill="#E11A6E"/>
+    <path d="M1139 151h20m-10-10v20" stroke="#FFF8EF" stroke-width="5" stroke-linecap="round"/>
+    <rect x="1222" y="106" width="166" height="91" rx="14" fill="#D9ECE8"/>
+    <path d="M1246 164l28-34 28 34 26-21 34 32" fill="none" stroke="#0E7490" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="1092" y="217" width="144" height="101" rx="14" fill="#FCE6AC"/>
+    <path d="M1118 267l24-26 21 26m-31 0l17-18 31 38h-63z" fill="#3F8F5B"/>
+    <rect x="1253" y="217" width="135" height="101" rx="14" fill="#F8D4E2"/>
+    <path d="M1281 288c0-23 17-40 39-40s39 17 39 40" fill="none" stroke="#A80F52" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="1320" cy="235" r="11" fill="#E11A6E"/>
+  </g>
+  <!-- new members and hosts in a loose welcoming circle -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M443 462c-4-82 18-131 76-132 55-1 82 46 76 132l-13 82H456z" fill="#0E7490"/>
+    <circle cx="520" cy="310" r="43" fill="#B87750"/>
+    <path d="M478 303c2-47 39-69 75-45 17 11 22 28 18 48-18-7-34-19-42-33-13 16-30 25-51 30z" fill="#26213A" stroke="none"/>
+    <path d="M493 409l-65 63" fill="none" stroke="#B87750" stroke-width="18" stroke-linecap="round"/>
+    <path d="M639 469c-2-91 24-139 82-137 61 2 81 51 72 141l-13 70H651z" fill="#E11A6E"/>
+    <circle cx="720" cy="305" r="43" fill="#E4AA7C"/>
+    <path d="M678 297c6-48 44-66 79-42 16 11 21 28 17 46-20-6-34-17-44-33-10 15-28 24-52 29z" fill="#2C2440" stroke="none"/>
+    <path d="M701 405l-84 67" fill="none" stroke="#E4AA7C" stroke-width="18" stroke-linecap="round"/>
+    <path d="M873 462c-8-89 18-135 78-135 57 0 83 49 75 138l-13 80H886z" fill="#A80F52"/>
+    <circle cx="951" cy="306" r="43" fill="#A96D4A"/>
+    <path d="M908 300c4-46 39-64 73-41 17 11 22 28 18 46-18-6-34-17-42-32-11 15-27 24-49 27z" fill="#1B1836" stroke="none"/>
+    <path d="M926 405l82 60" fill="none" stroke="#A96D4A" stroke-width="18" stroke-linecap="round"/>
+    <path d="M1119 470c-5-86 19-133 77-133 55 0 80 48 73 134l-12 75h-126z" fill="#F2A900"/>
+    <circle cx="1195" cy="319" r="41" fill="#D99A72"/>
+    <path d="M1155 311c5-45 38-61 70-39 15 10 20 26 16 44-17-7-31-18-39-31-11 15-27 23-47 26z" fill="#29213C" stroke="none"/>
+  </g>
+  <!-- circle table, tea and idea cards -->
+  <ellipse cx="827" cy="562" rx="367" ry="84" fill="#1B1836" opacity=".13"/>
+  <ellipse cx="827" cy="532" rx="364" ry="81" fill="#F2C97D" stroke="#1B1836" stroke-width="9"/>
+  <path d="M604 574v60m442-60v60" stroke="#1B1836" stroke-width="20" stroke-linecap="round"/>
+  <g stroke="#1B1836" stroke-width="5" stroke-linejoin="round">
+    <rect x="712" y="474" width="112" height="63" rx="12" fill="#FFFDF8"/>
+    <path d="M734 503l14-16 15 16 15-12 20 21h-64z" fill="#3F8F5B" stroke="none"/>
+    <rect x="844" y="478" width="92" height="59" rx="12" fill="#F8D4E2"/>
+    <circle cx="890" cy="507" r="15" fill="#E11A6E" stroke="none"/>
+    <path d="M877 507h26m-13-13v26" stroke="#FFF8EF" stroke-width="4" stroke-linecap="round"/>
+    <rect x="650" y="516" width="36" height="21" rx="7" fill="#0E7490"/>
+    <path d="M646 513v-10q0-8 9-8h26q8 0 8 8v10" fill="#FFF8EF"/>
+    <path d="M684 507h8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <!-- celebratory paper shapes -->
+  <g fill="#E11A6E"><circle cx="457" cy="180" r="11"/><circle cx="998" cy="174" r="9"/><circle cx="1432" cy="446" r="12"/></g>
+  <g fill="#F2A900"><path d="M870 91l10 19 22 3-16 15 4 22-20-10-19 10 4-22-16-15 22-3z"/><circle cx="379" cy="285" r="8"/></g>
+  <rect width="1600" height="700" rx="34" fill="url(#paper)"/>
+</svg>

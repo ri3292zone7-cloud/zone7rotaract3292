@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 700" role="img" aria-labelledby="title desc">
+  <title id="title">A meeting agenda takes shape</title>
+  <desc id="desc">Rotaractors share ideas around a table while a facilitator guides the group through a clear sequence of meeting topics.</desc>
+  <defs>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#FFF8EF"/><stop offset="1" stop-color="#F6E6E4"/></linearGradient>
+    <linearGradient id="table" x2="0" y2="1"><stop stop-color="#F7D78C"/><stop offset="1" stop-color="#E7B95D"/></linearGradient>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="5" r="1.1" fill="#1B1836" opacity=".08"/><circle cx="15" cy="16" r=".8" fill="#A80F52" opacity=".07"/></pattern>
+  </defs>
+  <rect width="1600" height="700" rx="34" fill="url(#wall)"/>
+  <path d="M0 0h1600v120c-180 42-270-16-430 14S850 180 670 140 320 102 0 174z" fill="#F8D4E2"/>
+  <path d="M0 568c260-70 410 12 680-20s520-72 920 12v140H0z" fill="#E9D5C4"/>
+  <g opacity=".95">
+    <rect x="1260" y="65" width="235" height="260" rx="24" fill="#FFFDF8" stroke="#1B1836" stroke-width="8"/>
+    <rect x="1280" y="84" width="195" height="220" rx="14" fill="#CDE7E5"/>
+    <path d="M1281 240l63-58 44 38 39-58 48 49v94h-194z" fill="#6EAA8B"/>
+    <path d="M1281 267l49-42 47 30 48-45 50 50v44h-194z" fill="#0E7490" opacity=".72"/>
+    <path d="M1368 84v220m-88-112h194" stroke="#FFFDF8" stroke-width="9"/>
+  </g>
+  <g opacity=".55" fill="#F2A900">
+    <circle cx="142" cy="126" r="17"/><circle cx="181" cy="126" r="7"/><circle cx="112" cy="166" r="7"/>
+    <path d="M1130 107l11 21 24 3-18 16 5 24-22-12-21 12 4-24-17-16 24-3z"/>
+  </g>
+  <!-- agenda board: icons and ordered marks, no generated lettering -->
+  <g transform="rotate(-3 810 264)">
+    <rect x="615" y="98" width="450" height="310" rx="28" fill="#A80F52" opacity=".14"/>
+    <rect x="600" y="82" width="450" height="310" rx="28" fill="#FFFEFB" stroke="#1B1836" stroke-width="8"/>
+    <rect x="632" y="112" width="112" height="248" rx="20" fill="#FBE7EF"/>
+    <circle cx="688" cy="166" r="27" fill="#E11A6E"/>
+    <path d="M674 166h28m-14-14v28" stroke="#FFF8EF" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="688" cy="237" r="27" fill="#F2A900"/>
+    <path d="M677 237h22m-18-8h14m-14 16h14" stroke="#1B1836" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="688" cy="308" r="27" fill="#0E7490"/>
+    <path d="M676 308l9 10 18-22" fill="none" stroke="#FFF8EF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <g fill="#D8D2CC">
+      <rect x="773" y="139" width="225" height="13" rx="7"/><rect x="773" y="165" width="185" height="9" rx="5"/>
+      <rect x="773" y="211" width="205" height="13" rx="7"/><rect x="773" y="237" width="158" height="9" rx="5"/>
+      <rect x="773" y="283" width="218" height="13" rx="7"/><rect x="773" y="309" width="176" height="9" rx="5"/>
+    </g>
+    <path d="M763 192h246M763 264h246" stroke="#E9E3DC" stroke-width="3" stroke-dasharray="7 9"/>
+  </g>
+  <!-- chairs and people around the table -->
+  <g stroke="#1B1836" stroke-width="7" stroke-linejoin="round">
+    <path d="M370 456v-90q0-28 28-28h80q28 0 28 28v90" fill="#0E7490"/>
+    <path d="M1088 455v-92q0-28 28-28h80q28 0 28 28v92" fill="#E11A6E"/>
+    <path d="M462 440c-11-68 9-116 67-128 55-11 89 15 94 74l-8 70z" fill="#1B1836"/>
+    <path d="M1026 441c-6-63 21-113 78-119 54-6 83 26 77 82l-11 56z" fill="#A80F52"/>
+    <circle cx="539" cy="270" r="49" fill="#C98258"/>
+    <path d="M492 270c-2-55 34-81 79-70 28 7 43 28 39 61-20-12-39-29-48-46-14 24-38 44-70 55z" fill="#1B1836" stroke="none"/>
+    <circle cx="1104" cy="270" r="48" fill="#E2AE83"/>
+    <path d="M1059 258c0-47 30-71 73-62 38 8 50 38 38 70-12-18-30-29-54-35-13 14-30 23-57 27z" fill="#25213A" stroke="none"/>
+    <path d="M520 385l95 85m489-83l-82 87" fill="none" stroke-width="18" stroke-linecap="round"/>
+  </g>
+  <ellipse cx="824" cy="518" rx="473" ry="111" fill="#1B1836" opacity=".13"/>
+  <ellipse cx="820" cy="488" rx="470" ry="106" fill="url(#table)" stroke="#1B1836" stroke-width="9"/>
+  <path d="M483 535v84m674-84v84" stroke="#1B1836" stroke-width="20" stroke-linecap="round"/>
+  <g transform="rotate(5 822 478)">
+    <rect x="721" y="417" width="218" height="120" rx="15" fill="#FFFDF8" stroke="#1B1836" stroke-width="6"/>
+    <rect x="746" y="441" width="68" height="68" rx="12" fill="#F8D4E2"/>
+    <path d="M762 463h36m-36 15h26m-26 15h31" stroke="#A80F52" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="869" cy="458" r="9" fill="#E11A6E"/><circle cx="869" cy="485" r="9" fill="#F2A900"/><circle cx="869" cy="512" r="9" fill="#0E7490"/>
+    <path d="M892 458h24m-24 27h24m-24 27h24" stroke="#B9B0A8" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g fill="#E11A6E"><circle cx="307" cy="599" r="13"/><circle cx="1287" cy="488" r="11"/><circle cx="1205" cy="157" r="9"/></g>
+  <rect width="1600" height="700" rx="34" fill="url(#grain)"/>
+</svg>
