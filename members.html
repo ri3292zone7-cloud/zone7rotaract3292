@@ -106,7 +106,7 @@ function render(){
   document.getElementById("mCount").textContent = view.length ? `${view.length} member${view.length===1?"":"s"}${activeClub==="All"?" across Zone 7":" in " + shortClub(activeClub)}.` : "";
   grid.innerHTML = view.length ? view.map(m => `
     <div class="m-card">
-      <div class="m-photo">${m.photo ? `<img loading="lazy" decoding="async" src="${/^https?:\/\//.test(m.photo) ? esc(m.photo) : "/" + esc(m.photo)}" alt="${esc(m.name)}" onerror="this.remove()">` : esc(initials(m.name))}</div>
+      <div class="m-photo">${m.photo ? `<img loading="lazy" decoding="async" src="${esc(typeof zone7MediaPath === "function" ? zone7MediaPath(m.photo) : (/^https?:\/\//.test(m.photo) ? m.photo : "/" + m.photo))}" alt="${esc(m.name)}" onerror="this.remove()">` : esc(initials(m.name))}</div>
       <div class="m-info"><h5>${esc(m.name)}</h5><span>${esc(roleLabel(m.role))}</span><div class="m-meta">${m.join_year ? "Joined " + esc(String(m.join_year)) : esc(m.joined || "")}</div><div class="m-club"><a href="${clubLink(m.club_slug)}">${esc(shortClub(m.club_slug))}</a></div></div>
     </div>`).join("") : `<div class="empty">No members match. Try another club or search.</div>`;
 }
@@ -116,6 +116,10 @@ document.getElementById("chipRow").addEventListener("click", e => {
 });
 document.getElementById("q").addEventListener("input", e => { q = e.target.value.trim().toLowerCase(); render(); });
 (async function(){
+  /* zone7-data.js is deferred; wait for it so photo paths resolve the same way everywhere. */
+  if (typeof zone7MediaPath !== "function") {
+    await new Promise(res => window.addEventListener("DOMContentLoaded", res, { once: true }));
+  }
   const p = new URLSearchParams(location.search);
   if(p.get("club") && typeof CLUB_DIRECTORY !== "undefined" && CLUB_DIRECTORY[p.get("club")]) activeClub = p.get("club");
   renderChips();

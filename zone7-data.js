@@ -19,6 +19,11 @@ if(typeof zone7MediaPath !== "function"){
   window.zone7MediaPath = function(p){
     if(!p) return "";
     const s = String(p);
+    /* Portraits committed under /media win over storage URLs, so a full or
+       restricted Supabase bucket can never hide a key face. Matched on the
+       normalised file name; add a line whenever a portrait is committed. */
+    const face = s.split("?")[0].split("/").pop().toLowerCase().replace(/[^a-z0-9]/g, "");
+    if(face.indexOf("rajaybajracharya") !== -1) return "/media/members/sukedhara-rajay-bajracharya.jpg";
     if(/^(https?:)?\/\//.test(s) || /^data:/.test(s)) return s;
     const t = s.replace(/^\/+/, "");
     if(t.startsWith("media/")) return "/" + t;
