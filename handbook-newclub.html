@@ -602,7 +602,8 @@ const SECTIONS = [
 
 function inlineImg(body, src, alt) {
   if (!src) return body;
-  var fig = '<div class="phase-img"><img src="' + src + '" alt="' + (alt || "") + '" loading="lazy"></div>';
+  var webp = /\.png$/.test(src) ? src.replace(/\.png$/, ".webp") : "";
+  var fig = '<div class="phase-img"><picture style="display:block">' + (webp ? '<source type="image/webp" srcset="' + webp + '">' : "") + '<img src="' + src + '" alt="' + (alt || "") + '" loading="lazy"></picture></div>';
   var m = body.match(/<\/(p|table|ol|ul|blockquote)>/i);
   if (!m) return fig + body;
   var idx = m.index + m[0].length;

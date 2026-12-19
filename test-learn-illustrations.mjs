@@ -58,6 +58,9 @@ function assertPng(asset) {
   const width = png.readUInt32BE(16);
   const height = png.readUInt32BE(20);
   assert.equal(width * 7, height * 16, `${asset} should match the existing 16:7 illustration frame`);
+  const webpUrl = new URL(`media/learn/${asset.replace(/\.png$/, ".webp")}`, import.meta.url);
+  assert.ok(existsSync(webpUrl), `${asset.replace(/\.png$/, ".webp")} should exist as the fast WebP source`);
+  assert.ok(readFileSync(webpUrl).length < readFileSync(assetUrl).length, `${asset.replace(/\.png$/, ".webp")} should be lighter than its PNG fallback`);
 }
 
 test("every Learn hub chapter shows three accessible 16:7 PNG illustrations", () => {
@@ -71,6 +74,7 @@ test("every Learn hub chapter shows three accessible 16:7 PNG illustrations", ()
     assertPng(`${stem}-small.png`);
   }
   assert.equal(new Set(HUB_ILLUSTRATIONS).size, 22, "the hub set should cover all 22 guides without duplicates");
+  assert.match(hub, /type="image\/webp"/, "the hub renderer should offer a WebP source");
 });
 
 test("five standalone Learn pages use the same PNGs and keep SVG rollback assets", () => {
@@ -80,6 +84,7 @@ test("five standalone Learn pages use the same PNGs and keep SVG rollback assets
   for (const [page, asset] of PAGE_ILLUSTRATIONS) {
     const source = read(page);
     assert.match(source, new RegExp(`img:"media/learn/${asset}",\\s*alt:"[^"]{20,}"`), `${page} should use ${asset} with descriptive alt text`);
+    assert.match(source, /type="image\/webp"/, `${page} should offer a WebP source`);
     assertPng(asset);
   }
 });

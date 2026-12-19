@@ -131,6 +131,7 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .gd-deadline{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-body);background:var(--accent);border:1px solid var(--ink-line);border-radius:8px;padding:7px 14px;margin-bottom:20px;font-family:'Inter'}
 .gd-intro{font-size:16px;color:var(--ink-strong);line-height:1.75;margin-bottom:24px}
 .gd-illus{margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--ink-line);background:var(--accent)}
+.gd-illus picture{display:block}
 .gd-illus img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}
 .gd-illus--medium{max-width:720px;margin:4px 0 26px}
 .gd-illus--small{max-width:420px;margin:8px 0 30px}
@@ -1652,9 +1653,11 @@ function renderContent(){
     const toolbar=toolbarHTML(crumb,true);
 
     const statBlock=g.stat?`<div class="gd-stat"><div class="g-icon">${g.stat.icon}</div><p>${g.stat.text}</p></div>`:"";
-    const illusBlock=g.img?`<div class="gd-illus"><img src="${g.img}" alt="${esc(g.alt||"")}" loading="lazy" decoding="async" width="1536" height="672"></div>`:"";
-    const illusMedium=g.imgMedium?`<div class="gd-illus gd-illus--medium"><img src="${g.imgMedium}" alt="" loading="lazy" decoding="async" width="1024" height="448"></div>`:"";
-    const illusSmall=g.imgSmall?`<div class="gd-illus gd-illus--small"><img src="${g.imgSmall}" alt="" loading="lazy" decoding="async" width="640" height="280"></div>`:"";
+    const pic=(s,alt,w,h)=>{const webp=s&&s.endsWith(".png")?s.replace(/\.png$/,".webp"):null;
+      return `<picture>${webp?`<source type="image/webp" srcset="${webp}">`:""}<img src="${s}" alt="${alt}" loading="lazy" decoding="async" width="${w}" height="${h}"></picture>`;};
+    const illusBlock=g.img?`<div class="gd-illus">${pic(g.img,esc(g.alt||""),1536,672)}</div>`:"";
+    const illusMedium=g.imgMedium?`<div class="gd-illus gd-illus--medium">${pic(g.imgMedium,"",1024,448)}</div>`:"";
+    const illusSmall=g.imgSmall?`<div class="gd-illus gd-illus--small">${pic(g.imgSmall,"",640,280)}</div>`:"";
     const calloutSection=renderCallouts(g)||"";
     const rulesBlock=(g.rules&&g.rules.length)?renderRules(g):"";
     const docsBlock=renderDocs(g);
