@@ -165,28 +165,14 @@ html.dark .form-status.error{background:rgba(255,157,176,0.1);border-color:rgba(
 .noscript-note{font-size:0.8rem;line-height:1.5;color:var(--m-err);margin-top:8px;}
 
 /* ---------- address list ---------- */
-.addr-list{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;}
-.addr-item{min-width:0;border:1px solid var(--m-line);border-radius:16px;background:var(--m-chip);transition:border-color .2s,box-shadow .2s,background .2s;}
-.addr-item.zone{background:linear-gradient(100deg,var(--m-chip),var(--m-band));border-color:var(--m-line-strong);}
-.addr-row{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 13px;}
-.addr-item:not(.zone) .addr-row{cursor:pointer;}
-.addr-item img{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--m-line);background:#fff;}
-.addr-item.zone img{object-fit:contain;padding:3px;}
-.addr-main{flex:1;min-width:0;}
-.addr-main b{display:block;font-size:0.95rem;line-height:1.3;color:var(--m-ink);}
-.addr-main a{display:block;font-size:0.86rem;font-weight:600;line-height:1.4;color:var(--m-accent);overflow-wrap:anywhere;}
-.addr-main a.addr-primary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.addr-main a:hover{text-decoration:underline;text-underline-offset:2px;}
-.addr-toggle{flex:none;width:34px;height:34px;border-radius:9px;border:1px solid var(--m-line);background:var(--m-card);color:var(--m-soft);display:grid;place-items:center;transition:background .18s,border-color .18s,color .18s;}
-.addr-toggle svg{width:15px;height:15px;transition:transform .18s;}
-.addr-toggle:hover{border-color:var(--m-line-strong);color:var(--m-ink);}
-.addr-item.open .addr-toggle{background:rgba(var(--crgb),0.12);border-color:color-mix(in srgb, var(--c1) 55%, var(--m-line-strong));color:color-mix(in srgb, var(--c1) 62%, var(--m-ink));}
-.addr-item.open .addr-toggle svg{transform:rotate(180deg);}
-.addr-item.open{position:relative;grid-column:1/-1;background:var(--m-card);border-color:color-mix(in srgb, var(--c1) 30%, var(--m-line-strong));box-shadow:0 18px 38px rgba(var(--crgb),0.12);}
-.addr-item.open::before{content:"";position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg,var(--c1),var(--c2));}
-html.dark .addr-item.open{box-shadow:0 18px 38px rgba(0,0,0,0.36);}
-.addr-item.open .addr-row{padding-bottom:11px;border-bottom:1px solid var(--m-line);}
-.addr-hl{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;padding:2px 16px 16px;animation:hlIn .22s ease;}
+.to-block{margin-bottom:20px;}
+.to-label{font-size:0.8rem;font-weight:700;color:var(--m-ink);margin-bottom:8px;line-height:1.4;}
+.zone-inbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;padding:9px 11px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-chip);}
+.zone-inbox img{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--m-line);flex:none;padding:2px;}
+.zone-inbox span{font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--m-mute);}
+.zone-inbox a{font-size:0.84rem;font-weight:700;color:var(--m-accent);overflow-wrap:anywhere;}
+.zone-inbox .copy-btn{margin-left:auto;}
+.club-highlight{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--m-line);animation:hlIn .22s ease;}
 @keyframes hlIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
 .copy-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 8px;border-radius:8px;border:1px solid var(--m-line);background:var(--m-card);color:var(--m-soft);font-size:0.63rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;line-height:1;transition:border-color .18s,color .18s,background .18s;}
 .copy-btn:hover{border-color:var(--m-line-strong);color:var(--m-ink);}
@@ -235,12 +221,6 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .hl-person-txt em{display:block;font-style:normal;font-size:0.56rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1.3;color:color-mix(in srgb, var(--c1) 62%, var(--m-ink));}
 .hl-person-txt b{display:block;font-size:0.8rem;line-height:1.3;color:var(--m-ink);}
 .hl-person-txt small{display:block;font-size:0.66rem;line-height:1.35;color:var(--m-mute);}
-.hl-faces{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;}
-.hl-faces::-webkit-scrollbar{display:none;}
-.hl-face{position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:var(--m-band);box-shadow:0 0 0 1.5px currentColor;opacity:0.94;transition:transform .16s,opacity .16s;}
-.hl-face img{display:block;width:100%;height:100%;object-fit:cover;}
-.hl-face:hover{transform:translateY(-2px) scale(1.08);opacity:1;}
-.hl-people-slot{display:flex;align-items:center;gap:8px;}
 .hl-face-sk{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid var(--m-card);background:linear-gradient(90deg,var(--m-band),var(--m-chip),var(--m-band));background-size:200% 100%;animation:skShimmer 1.3s linear infinite;}
 .hl-face-sk:first-child{width:52px;height:52px;}
 @keyframes skShimmer{to{background-position:-200% 0;}}
@@ -309,6 +289,10 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .moment figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:30px 14px 12px;color:#fff;background:linear-gradient(180deg,transparent,rgba(10,8,20,0.82));}
 .moment figcaption b{font-family:'Poppins',sans-serif;font-size:0.86rem;font-weight:800;line-height:1.25;}
 .moment figcaption span{font-size:0.72rem;font-weight:600;opacity:0.84;}
+.club-moments .moment-face{width:190px;}
+.moment-face img{height:230px;object-position:center 20%;}
+.moment-sk{width:190px;height:230px;border-radius:18px;flex:none;background:linear-gradient(90deg,var(--m-band),var(--m-chip),var(--m-band));background-size:200% 100%;animation:skShimmer 1.3s linear infinite;}
+.moments-empty{font-size:0.84rem;line-height:1.5;color:var(--m-mute);padding:18px 4px;}
 
 /* ---------- footer ---------- */
 footer{background:var(--ink);color:#fff;padding:46px 0;}
@@ -332,12 +316,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   .choice-logo{width:34px;height:34px;}
   .club-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
   .row2{grid-template-columns:minmax(0,1fr);}
-  .addr-list{grid-template-columns:minmax(0,1fr);gap:10px;}
-  .addr-row{padding:9px 10px;gap:9px;}
-  .addr-item img{width:34px;height:34px;}
-  .addr-main b{font-size:0.84rem;}
-  .addr-main a{font-size:0.78rem;}
-  .addr-hl{grid-template-columns:minmax(0,1fr);gap:14px;padding:2px 12px 13px;}
+  .club-highlight{grid-template-columns:minmax(0,1fr);gap:14px;}
   .hl-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
   .hl-brand h4{font-size:0.92rem;}
   .sec-head h2{font-size:1.2rem;}
@@ -395,39 +374,40 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 </header>
 
 <main class="wrap page">
-  <section class="card" aria-labelledby="whoTitle">
+  <section class="card" id="compose" aria-labelledby="composeTitle">
     <div class="sec-head">
-      <h2 id="whoTitle">Who is it for?</h2>
-      <p>Everyone is the default - the zonal inbox and all nine clubs.</p>
+      <h2 id="composeTitle">Your message</h2>
+      <p>Pick who it is for, write once, and your mail app opens ready to send.</p>
     </div>
 
-    <div class="choices" role="radiogroup" aria-label="Who is it for?">
-      <label class="choice">
-        <input type="radio" name="to" value="all" checked>
-        <span class="choice-in">
-          <span class="choice-logo"><img src="/icons/zone7-icon.svg" alt="" width="38" height="38"></span>
-          <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
-        </span>
-      </label>
-      <label class="choice">
-        <input type="radio" name="to" value="zone">
-        <span class="choice-in">
-          <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
-          <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
-        </span>
-      </label>
-      <label class="choice">
-        <input type="radio" name="to" value="club">
-        <span class="choice-in">
-          <span class="choice-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-          <span class="choice-txt"><b>One club</b><small>Pick a club by name</small></span>
-        </span>
-      </label>
-    </div>
+    <div class="to-block">
+      <p class="to-label" id="toLabel">Who is it for?</p>
+      <div class="choices" role="radiogroup" aria-labelledby="toLabel">
+        <label class="choice">
+          <input type="radio" name="to" value="all" checked>
+          <span class="choice-in">
+            <span class="choice-logo"><img src="/icons/zone7-icon.svg" alt="" width="38" height="38"></span>
+            <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="to" value="zone">
+          <span class="choice-in">
+            <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
+            <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="to" value="club">
+          <span class="choice-in">
+            <span class="choice-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <span class="choice-txt"><b>One club</b><small>Pick a club by name</small></span>
+          </span>
+        </label>
+      </div>
 
-    <div class="club-box" id="clubBox" hidden>
-      <p class="club-box-title">Which club?</p>
-      <div class="club-grid" role="group" aria-label="Choose one club">
+      <div class="club-box" id="clubBox" hidden>
+        <div class="club-grid" role="group" aria-label="Choose one club">
         <button type="button" class="club-pick" data-club="balkumari" aria-pressed="false" style="--c1:#1c8a4d;--crgb:28,138,77"><img src="/media/logos/balkumari.jpg" alt="" width="28" height="28" loading="lazy"><span>Balkumari</span></button>
         <button type="button" class="club-pick" data-club="baneshwor" aria-pressed="false" style="--c1:#d9822b;--crgb:217,130,43"><img src="/media/logos/baneshwor.jpg" alt="" width="28" height="28" loading="lazy"><span>Baneshwor</span></button>
         <button type="button" class="club-pick" data-club="liberty" aria-pressed="false" style="--c1:#5b4fd1;--crgb:91,79,209"><img src="/media/logos/liberty.jpg" alt="" width="28" height="28" loading="lazy"><span>Liberty College</span></button>
@@ -437,16 +417,17 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         <button type="button" class="club-pick" data-club="newroadcity" aria-pressed="false" style="--c1:#8a1538;--crgb:138,21,56"><img src="/media/logos/newroadcity.jpg" alt="" width="28" height="28" loading="lazy"><span>New Road City</span></button>
         <button type="button" class="club-pick" data-club="sukedhara" aria-pressed="false" style="--c1:#e0475f;--crgb:224,71,95"><img src="/media/logos/sukedhara.jpg" alt="" width="28" height="28" loading="lazy"><span>Sukedhara</span></button>
         <button type="button" class="club-pick" data-club="tripureswor" aria-pressed="false" style="--c1:#6a3fa0;--crgb:106,63,160"><img src="/media/logos/tripureswor.jpg" alt="" width="28" height="28" loading="lazy"><span>Tripureswor</span></button>
+        </div>
       </div>
-    </div>
 
-    <p class="route-line" id="routeLine"><i aria-hidden="true"></i><span>Mail goes to <b>Zone 7 and all nine clubs</b> · 10 inboxes</span></p>
-  </section>
+      <div class="club-highlight" id="clubHighlight" hidden></div>
 
-  <section class="card" id="compose" aria-labelledby="composeTitle">
-    <div class="sec-head">
-      <h2 id="composeTitle">Your message</h2>
-      <p>Name, email and message are needed. Everything else is optional.</p>
+      <div class="zone-inbox">
+        <img src="/media/logos/zone7-logo.webp" alt="" width="26" height="26" loading="lazy">
+        <span>Zone 7 inbox</span>
+        <a href="mailto:ri3292zone7@gmail.com">ri3292zone7@gmail.com</a>
+        <button class="copy-btn" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy the Zone 7 inbox">Copy</button>
+      </div>
     </div>
 
     <form id="mailForm" novalidate>
@@ -491,17 +472,17 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       </button>
       <p class="form-note">Opens your mail app with the addresses, subject and message filled in. Nothing is sent or stored from this page.</p>
-      <noscript><p class="noscript-note">JavaScript is off, so this form cannot build the mail. Every address is listed below - write from your own inbox.</p></noscript>
+      <noscript><p class="noscript-note">JavaScript is off, so this form cannot build the mail. Write to ri3292zone7@gmail.com from your own inbox.</p></noscript>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
   </section>
 
-  <section class="card moments-card" aria-labelledby="momentsTitle">
+<section class="card moments-card" aria-labelledby="momentsTitle">
   <div class="moments-top">
     <div class="moments-copy">
       <span class="kicker">Between the mails</span>
       <h2 id="momentsTitle">Moments from the zone</h2>
-      <p>Real rooms, real Saturdays - the zonal meetings and meets these nine clubs share.</p>
+      <p id="momentsSub">Real rooms, real Saturdays - the zonal meetings and meets these nine clubs share.</p>
     </div>
     <div class="moments-nav">
       <button type="button" data-moments="prev" aria-label="Previous photos">
@@ -520,109 +501,10 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <figure class="moment"><img src="/media/liberty/zonal/prev-district-conference-18.jpg" alt="The Zone 7 delegation on stage at the 18th District Conference" loading="lazy" width="300" height="200"><figcaption><b>18th District Conference</b><span>May 2026</span></figcaption></figure>
     <figure class="moment"><img src="/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg" alt="Zone 7 Rotaractors at a PS Meet" loading="lazy" width="300" height="200"><figcaption><b>PS Meet</b><span>Pokhara</span></figcaption></figure>
   </div>
+  <div class="moments-track club-moments" id="clubMoments" tabindex="0" aria-label="Club board portraits, scrollable" hidden></div>
 </section>
 
-
-  <section class="card" aria-labelledby="addrTitle">
-    <div class="sec-head">
-      <h2 id="addrTitle">All addresses</h2>
-      <p>Nine Rotaract clubs, ten inboxes, one valley. Open a club for its page and people - or copy an address and run.</p>
-    </div>
-    <ul class="addr-list">
-    <li class="addr-item zone">
-      <div class="addr-row">
-        <img src="/media/logos/zone7-logo.webp" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Zone 7 Rotaract</b>
-          <a href="mailto:ri3292zone7@gmail.com">ri3292zone7@gmail.com</a></div>
-        <button class="copy-btn" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy ri3292zone7@gmail.com">Copy</button>
-      </div>
-    </li>
-    <li class="addr-item" data-club="balkumari" style="--c1:#1c8a4d;--c2:#12633a;--crgb:28,138,77;--pg:#9ecb4a;--ppat:repeating-radial-gradient(circle at 10% 10%, rgba(158,203,74,.16) 0, rgba(158,203,74,.16) 2px, transparent 3px, transparent 42px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/balkumari.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Balkumari</b></div>
-        <button class="copy-btn" type="button" data-copy="balkumari@rotaract3292.org" title="Copy balkumari@rotaract3292.org" aria-label="Copy the Rotaract Club of Balkumari email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-balkumari" aria-label="Show Balkumari highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-balkumari" hidden></div>
-    </li>
-    <li class="addr-item" data-club="baneshwor" style="--c1:#d9822b;--c2:#a8531a;--crgb:217,130,43;--pg:#f2c94c;--ppat:radial-gradient(rgba(242,201,76,.16) 1.6px, transparent 1.6px);--psize:26px 26px">
-      <div class="addr-row">
-        <img src="/media/logos/baneshwor.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Baneshwor</b></div>
-        <button class="copy-btn" type="button" data-copy="baneshwor@rotaract3292.org" title="Copy baneshwor@rotaract3292.org" aria-label="Copy the Rotaract Club of Baneshwor email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-baneshwor" aria-label="Show Baneshwor highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-baneshwor" hidden></div>
-    </li>
-    <li class="addr-item" data-club="liberty" style="--c1:#5b4fd1;--c2:#382c9e;--crgb:91,79,209;--pg:#7fd8ff;--ppat:repeating-linear-gradient(115deg, rgba(127,216,255,.14) 0 2px, transparent 2px 34px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/liberty.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Liberty College</b></div>
-        <button class="copy-btn" type="button" data-copy="libertycollege@rotaract3292.org" title="Copy libertycollege@rotaract3292.org" aria-label="Copy the Rotaract Club of Liberty College email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-liberty" aria-label="Show Liberty College highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-liberty" hidden></div>
-    </li>
-    <li class="addr-item" data-club="kathmanduwest" style="--c1:#8a6300;--c2:#5c4300;--crgb:138,99,0;--pg:#d4af37;--ppat:repeating-radial-gradient(circle at 82% 18%, rgba(212,175,55,.14) 0, rgba(212,175,55,.14) 1px, transparent 2px, transparent 30px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/kathmanduwest.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Kathmandu West</b></div>
-        <button class="copy-btn" type="button" data-copy="Kathmanduwest@rotaract3292.org" title="Copy Kathmanduwest@rotaract3292.org" aria-label="Copy the Rotaract Club of Kathmandu West email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-kathmanduwest" aria-label="Show Kathmandu West highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-kathmanduwest" hidden></div>
-    </li>
-    <li class="addr-item" data-club="kathmanduheight" style="--c1:#1c8fa0;--c2:#0f5c68;--crgb:28,143,160;--pg:#6fe7c4;--ppat:repeating-linear-gradient(62deg, rgba(111,231,196,.14) 0 2px, transparent 2px 36px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/kathmanduheight.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Kathmandu Height</b></div>
-        <button class="copy-btn" type="button" data-copy="Kathmanduheight@rotaract3292.org" title="Copy Kathmanduheight@rotaract3292.org" aria-label="Copy the Rotaract Club of Kathmandu Height email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-kathmanduheight" aria-label="Show Kathmandu Height highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-kathmanduheight" hidden></div>
-    </li>
-    <li class="addr-item" data-club="sankhu" style="--c1:#b5651d;--c2:#7a3e0f;--crgb:181,101,29;--pg:#e0a72e;--ppat:repeating-linear-gradient(0deg, rgba(224,167,46,.13) 0 1px, transparent 1px 18px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/sankhu.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Sankhu</b></div>
-        <button class="copy-btn" type="button" data-copy="sankhu@rotaract3292.org" title="Copy sankhu@rotaract3292.org" aria-label="Copy the Rotaract Club of Sankhu email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-sankhu" aria-label="Show Sankhu highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-sankhu" hidden></div>
-    </li>
-    <li class="addr-item" data-club="newroadcity" style="--c1:#8a1538;--c2:#5c0d24;--crgb:138,21,56;--pg:#cba135;--ppat:repeating-linear-gradient(45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px), repeating-linear-gradient(-45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/newroadcity.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>New Road City</b></div>
-        <button class="copy-btn" type="button" data-copy="NewRoadCityKathmandu@rotaract3292.org" title="Copy NewRoadCityKathmandu@rotaract3292.org" aria-label="Copy the Rotaract Club of New Road City Kathmandu email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-newroadcity" aria-label="Show New Road City highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-newroadcity" hidden></div>
-    </li>
-    <li class="addr-item" data-club="sukedhara" style="--c1:#e0475f;--c2:#a82f43;--crgb:224,71,95;--pg:#ffb86b;--ppat:radial-gradient(circle at 75% 30%, rgba(255,184,107,.2), transparent 55%), radial-gradient(circle at 20% 80%, rgba(224,71,95,.14), transparent 50%);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/sukedhara.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Sukedhara</b></div>
-        <button class="copy-btn" type="button" data-copy="sukedhara@rotaract3292.org" title="Copy sukedhara@rotaract3292.org" aria-label="Copy the Rotaract Club of Sukedhara email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-sukedhara" aria-label="Show Sukedhara highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-sukedhara" hidden></div>
-    </li>
-    <li class="addr-item" data-club="tripureswor" style="--c1:#6a3fa0;--c2:#452869;--crgb:106,63,160;--pg:#d4af37;--ppat:repeating-linear-gradient(0deg, rgba(212,175,55,.09) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(212,175,55,.09) 0 1px, transparent 1px 40px);--psize:auto">
-      <div class="addr-row">
-        <img src="/media/logos/tripureswor.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Tripureswor</b></div>
-        <button class="copy-btn" type="button" data-copy="tripureshwor@rotaract3292.org" title="Copy tripureshwor@rotaract3292.org" aria-label="Copy the Rotaract Club of Tripureswor email">Copy</button>
-        <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-tripureswor" aria-label="Show Tripureswor highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-      </div>
-      <div class="addr-hl" id="hl-tripureswor" hidden></div>
-    </li>
-    </ul>
-    <p class="more-line">Planning a partnership? <a href="/handbook-twinship">Twin club guide</a> · <a href="/tutorials/international">International service tutorial</a> · <a href="/club">Meet the clubs</a></p>
-  </section>
 </main>
-
 
 <footer>
   <div class="wrap">
@@ -931,16 +813,19 @@ var CLUBS = [
   var mode = "all";
   var selected = CLUBS[0].id;
   var timers = new WeakMap();
+  var profileCache = {};
 
   var $ = function (id) { return document.getElementById(id); };
-  var routeLine = $("routeLine");
-  var routeText = routeLine.querySelector("span");
   var clubBox = $("clubBox");
-  var sendBtn = $("sendBtn");
+  var clubHighlight = $("clubHighlight");
   var sendLabel = $("sendLabel");
   var form = $("mailForm");
   var formStatus = $("formStatus");
   var fTopic = $("fTopic");
+  var momentsTitle = $("momentsTitle");
+  var momentsSub = $("momentsSub");
+  var momentsTrack = $("momentsTrack");
+  var clubMoments = $("clubMoments");
 
   function esc(s) {
     return String(s == null ? "" : s)
@@ -995,52 +880,10 @@ var CLUBS = [
       "&body=" + encodeURIComponent(buildBody());
   }
 
-  function updateRoute() {
-    var html, label, dot, rgb;
-    if (mode === "zone") {
-      html = "Mail goes to <b>Zone 7</b> · ri3292zone7@gmail.com";
-      label = "Open mail to Zone 7";
-      dot = "#E11A6E"; rgb = "225,26,110";
-    } else if (mode === "all") {
-      html = "Mail goes to <b>Zone 7 and all nine clubs</b> · 10 inboxes";
-      label = "Open mail to everyone";
-      dot = "#F2A900"; rgb = "242,169,0";
-    } else {
-      var c = club();
-      html = "Mail goes to <b>" + esc(c.short) + "</b> · " +
-        (c.alt ? "primary + alternate inbox" : "the club inbox");
-      label = "Open mail to " + c.short;
-      dot = c.c1; rgb = c.rgb;
-    }
-    routeText.innerHTML = html;
-    routeLine.style.setProperty("--dot", dot);
-    routeLine.style.setProperty("--dotr", rgb);
-    sendLabel.textContent = label;
-  }
-
-  function syncGrid() {
-    Array.prototype.forEach.call(document.querySelectorAll(".club-pick"), function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-club") === selected));
-    });
-  }
-
-  function setMode(next) {
-    if (next !== "all" && next !== "zone" && next !== "club") return;
-    mode = next;
-    Array.prototype.forEach.call(document.querySelectorAll('input[name="to"]'), function (r) {
-      r.checked = r.value === next;
-    });
-    clubBox.hidden = next !== "club";
-    if (next === "club") syncGrid();
-    updateRoute();
-  }
-
-  function selectClub(id) {
-    if (!byId[id]) return;
-    selected = id;
-    if (mode !== "club") setMode("club");
-    else syncGrid();
-    updateRoute();
+  function sendLabelText() {
+    if (mode === "all") return "Open mail to everyone";
+    if (mode === "zone") return "Open mail to Zone 7";
+    return "Open mail to " + club().short;
   }
 
   /* ---------- copy ---------- */
@@ -1100,7 +943,6 @@ var CLUBS = [
   }
 
   /* ---------- club highlight ---------- */
-  var CLUB_PAGE = "/";
   var GLOBE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>';
   var PIN_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>';
   var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>';
@@ -1135,7 +977,6 @@ var CLUBS = [
             '<span><b>' + esc(year) + '</b>chartered</span>' +
           '</div>' + vision +
           '<div class="hl-twins"><span class="hl-twins-label">Twins</span>' + twins + '</div>' +
-          '<div class="hl-page-board" hidden><span class="hl-page-board-label">The board</span><div class="hl-people-slot"></div></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
@@ -1144,15 +985,24 @@ var CLUBS = [
       copySet +
       '<div class="hl-actions">' +
         '<button type="button" class="hl-write" data-write-club="' + esc(c.id) + '">Write to ' + esc(c.short) + '</button>' +
-        '<a class="hl-open" href="' + CLUB_PAGE + encodeURIComponent(c.id) + '">Open the club page →</a>' +
+        '<a class="hl-open" href="/' + encodeURIComponent(c.id) + '">Open the club page →</a>' +
       '</div>' +
     '</div>';
   }
 
-  var profileCache = {};
-
   function mediaPath(p) {
     return (typeof window.zone7MediaPath === "function") ? window.zone7MediaPath(p) : p;
+  }
+
+  function facesDB() {
+    return (typeof ZONE7_DB !== "undefined" && ZONE7_DB && ZONE7_DB.getClubProfile) ? ZONE7_DB : null;
+  }
+
+  function profileFor(c) {
+    var db = facesDB();
+    if (!db) return null;
+    if (!profileCache[c.id]) profileCache[c.id] = db.getClubProfile(c.id);
+    return profileCache[c.id];
   }
 
   function boardPeople(p) {
@@ -1172,63 +1022,104 @@ var CLUBS = [
       if (/president/i.test(people[i].role) && !/vice|immediate/i.test(people[i].role)) { pres = people[i]; break; }
     }
     pres = pres || people[0];
-    var strip = people.filter(function (b) { return b !== pres; }).map(function (b) {
-      return '<span class="hl-face" title="' + esc(b.name + " · " + b.role) + '">' +
-        '<img src="' + esc(mediaPath(b.photo)) + '" alt="" loading="lazy" width="32" height="32"></span>';
-    }).join("");
     var person = '<div class="hl-person">' +
       '<span class="hl-person-photo"><img src="' + esc(mediaPath(pres.photo)) + '" alt="Portrait of ' + esc(pres.name) + '" loading="lazy" width="52" height="52"></span>' +
       '<span class="hl-person-txt"><em>' + esc(pres.role) + '</em><b>' + esc(pres.name) + '</b>' +
       '<small>Board of ' + people.length + '</small></span>' +
     '</div>';
-    return { count: people.length, person: person, strip: strip };
-  }
-
-  function facesDB() {
-    return (typeof ZONE7_DB !== "undefined" && ZONE7_DB && ZONE7_DB.getClubProfile) ? ZONE7_DB : null;
+    return { count: people.length, person: person, people: people };
   }
 
   function loadFaces(host, c) {
-    var personSlot = host.querySelector(".hl-person-slot");
-    var board = host.querySelector(".hl-page-board");
-    var db = facesDB();
-    if (!db) { if (personSlot) personSlot.remove(); return; }
-    if (!profileCache[c.id]) profileCache[c.id] = db.getClubProfile(c.id);
-    profileCache[c.id].then(function (p) {
+    var slot = host.querySelector(".hl-person-slot");
+    var promise = profileFor(c);
+    if (!promise) { if (slot) slot.remove(); return; }
+    promise.then(function (p) {
+      if (!slot || !slot.isConnected || host.getAttribute("data-club") !== c.id) return;
       var parts = peopleParts(p);
-      if (!parts) { if (personSlot) personSlot.remove(); return; }
-      if (personSlot) personSlot.outerHTML = parts.person;
-      if (board) {
-        board.hidden = false;
-        board.querySelector(".hl-page-board-label").textContent = "The board · " + parts.count;
-        var slot = board.querySelector(".hl-people-slot");
-        if (slot) slot.innerHTML = '<div class="hl-faces">' + parts.strip + '</div>';
-      }
-    }).catch(function () { if (personSlot) personSlot.remove(); });
+      if (!parts) { slot.remove(); return; }
+      slot.outerHTML = parts.person;
+    }).catch(function () { if (slot) slot.remove(); });
   }
 
-  function setItemOpen(item, open) {
-    var btn = item.querySelector(".addr-toggle");
-    var panel = item.querySelector(".addr-hl");
-    if (!btn || !panel) return;
-    if (open && !panel.dataset.ready) {
-      var c = byId[item.getAttribute("data-club")];
-      if (!c) return;
-      panel.innerHTML = hlHTML(c);
-      panel.dataset.ready = "1";
-      loadFaces(panel, c);
+  function renderHighlight() {
+    if (mode !== "club") {
+      clubHighlight.hidden = true;
+      clubHighlight.innerHTML = "";
+      clubHighlight.removeAttribute("data-club");
+      return;
     }
-    item.classList.toggle("open", open);
-    panel.hidden = !open;
-    btn.setAttribute("aria-expanded", String(open));
+    var c = club();
+    clubHighlight.hidden = false;
+    if (clubHighlight.getAttribute("data-club") === c.id) return;
+    clubHighlight.setAttribute("data-club", c.id);
+    clubHighlight.innerHTML = hlHTML(c);
+    loadFaces(clubHighlight, c);
   }
 
-  function toggleItem(item) {
-    var willOpen = !item.classList.contains("open");
-    Array.prototype.forEach.call(document.querySelectorAll(".addr-item.open"), function (other) {
-      if (other !== item) setItemOpen(other, false);
+  /* ---------- moments ---------- */
+  function renderMoments() {
+    if (mode !== "club") {
+      momentsTitle.textContent = "Moments from the zone";
+      momentsSub.textContent = "Real rooms, real Saturdays - the zonal meetings and meets these nine clubs share.";
+      momentsTrack.hidden = false;
+      clubMoments.hidden = true;
+      clubMoments.innerHTML = "";
+      return;
+    }
+    var c = club();
+    momentsTitle.textContent = "Faces of " + c.short;
+    momentsSub.textContent = "The people behind the inbox - board portraits from the club page.";
+    momentsTrack.hidden = true;
+    clubMoments.hidden = false;
+    clubMoments.innerHTML = '<span class="moment-sk"></span><span class="moment-sk"></span><span class="moment-sk"></span>';
+    var promise = profileFor(c);
+    if (!promise) {
+      clubMoments.innerHTML = '<p class="moments-empty">Club photos are unavailable right now.</p>';
+      return;
+    }
+    promise.then(function (p) {
+      if (mode !== "club" || selected !== c.id) return;
+      var people = boardPeople(p);
+      if (!people.length) {
+        clubMoments.innerHTML = '<p class="moments-empty">No board photos on record for ' + esc(c.short) + ' yet.</p>';
+        return;
+      }
+      clubMoments.innerHTML = people.map(function (b) {
+        return '<figure class="moment moment-face"><img src="' + esc(mediaPath(b.photo)) + '" alt="Portrait of ' + esc(b.name) + '" loading="lazy" width="190" height="230">' +
+          '<figcaption><b>' + esc(b.name) + '</b><span>' + esc(b.role) + '</span></figcaption></figure>';
+      }).join("");
+    }).catch(function () {
+      if (mode === "club" && selected === c.id) clubMoments.innerHTML = '<p class="moments-empty">Could not load club photos right now.</p>';
     });
-    setItemOpen(item, willOpen);
+  }
+
+  /* ---------- modes ---------- */
+  function syncGrid() {
+    Array.prototype.forEach.call(document.querySelectorAll(".club-pick"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-club") === selected));
+    });
+  }
+
+  function setMode(next) {
+    if (next !== "all" && next !== "zone" && next !== "club") return;
+    mode = next;
+    Array.prototype.forEach.call(document.querySelectorAll('input[name="to"]'), function (r) {
+      r.checked = r.value === next;
+    });
+    clubBox.hidden = next !== "club";
+    if (next === "club") syncGrid();
+    sendLabel.textContent = sendLabelText();
+    renderHighlight();
+    renderMoments();
+  }
+
+  function selectClub(id) {
+    if (!byId[id]) return;
+    selected = id;
+    syncGrid();
+    if (mode !== "club") setMode("club");
+    else { sendLabel.textContent = sendLabelText(); renderHighlight(); renderMoments(); }
   }
 
   function prefersReducedMotion() {
@@ -1257,13 +1148,13 @@ var CLUBS = [
     b.addEventListener("click", function () { selectClub(b.getAttribute("data-club")); });
   });
 
-  /* A broken portrait should never leave a broken-image icon in the highlight. */
-  document.addEventListener("error", function (ev) {
-    var img = ev.target;
-    if (!img || img.tagName !== "IMG") return;
-    if (img.closest(".hl-face")) img.closest(".hl-face").remove();
-    else if (img.closest(".hl-person-photo")) img.remove();
-  }, true);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {
+    btn.addEventListener("click", function () {
+      var track = clubMoments.hidden ? momentsTrack : clubMoments;
+      var dir = btn.getAttribute("data-moments") === "next" ? 1 : -1;
+      track.scrollBy({ left: dir * Math.max(240, track.clientWidth * 0.8), behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    });
+  });
 
   document.addEventListener("click", function (ev) {
     var copyBtn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
@@ -1275,12 +1166,6 @@ var CLUBS = [
       return;
     }
 
-    var toggle = ev.target.closest ? ev.target.closest(".addr-toggle") : null;
-    if (toggle) { toggleItem(toggle.closest(".addr-item")); return; }
-
-    var row = ev.target.closest ? ev.target.closest(".addr-item:not(.zone) .addr-row") : null;
-    if (row && !ev.target.closest("a, button")) { toggleItem(row.closest(".addr-item")); return; }
-
     var writeBtn = ev.target.closest ? ev.target.closest("[data-write-club]") : null;
     if (writeBtn) {
       selectClub(writeBtn.getAttribute("data-write-club"));
@@ -1290,12 +1175,15 @@ var CLUBS = [
         var el = $("fName");
         if (el) el.focus({ preventScroll: true });
       }, 480);
-      return;
     }
-
-    var clubBtn = ev.target.closest ? ev.target.closest("[data-select-club]") : null;
-    if (clubBtn) selectClub(clubBtn.getAttribute("data-select-club"));
   });
+
+  /* A broken portrait should never leave a broken-image icon in the page. */
+  document.addEventListener("error", function (ev) {
+    var img = ev.target;
+    if (!img || img.tagName !== "IMG") return;
+    if (img.closest(".hl-person-photo")) img.remove();
+  }, true);
 
   ["fName", "fEmail", "fMsg"].forEach(function (id) {
     $(id).addEventListener("input", function () {
@@ -1325,7 +1213,7 @@ var CLUBS = [
       return;
     }
     try { window.location.href = buildMailto(); } catch (err) { /* no mail handler */ }
-    showStatus("ok", "Your mail app should open with the message ready. If nothing happened, copy an address below and write from your usual inbox.");
+    showStatus("ok", "Your mail app should open with the message ready. If nothing happened, copy an address above and write from your usual inbox.");
   });
 
   /* Read-only hook for the browser verification scripts. */
@@ -1340,7 +1228,6 @@ var CLUBS = [
 
   setMode("all");
 })();
-
 
 </script>
 </body>
