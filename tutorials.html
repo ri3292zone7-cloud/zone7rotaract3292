@@ -132,6 +132,9 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .gd-intro{font-size:16px;color:var(--ink-strong);line-height:1.75;margin-bottom:24px}
 .gd-illus{margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--ink-line);background:var(--accent)}
 .gd-illus img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}
+.gd-illus-pair{display:grid;grid-template-columns:1.9fr 1fr;gap:12px;margin:0 0 26px;align-items:start}
+.gd-illus-pair .gd-illus{margin:0;min-width:0}
+@media(max-width:680px){.gd-illus-pair{grid-template-columns:1fr}}
 .case-card{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--ink-line);border-radius:18px;overflow:hidden;background:var(--paper);margin:0 0 30px}
 .case-thumb{width:100%;height:100%;min-height:210px;object-fit:cover;display:block;background:var(--accent)}
 .case-body{padding:20px 22px 18px;min-width:0}
@@ -584,7 +587,7 @@ const GROUPS=[
 ];
 
 const GUIDES=[
-  {id:"meetings",role:"meetings",source:"both",title:`Running General Meetings`,img:"media/learn/learn-meetings-agenda.png",alt:"A facilitator guides club members through discussion, decisions and action planning.",
+  {id:"meetings",role:"meetings",source:"both",title:`Running General Meetings`,img:"media/learn/learn-meetings-agenda.png",imgMedium:"media/learn/learn-meetings-agenda-medium.png",imgSmall:"media/learn/learn-meetings-agenda-small.png",alt:"A facilitator guides club members through discussion, decisions and action planning.",
    deadline:`Same day, same time, published: rhythm is everything`,
    intro:`Meeting quality is the first thing a visitor notices and the strongest predictor of club health. This tutorial covers the meeting types, the standard order of business, motions and voting, attendance records, minutes and how to host guests so members and visitors both leave wanting more.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`Meeting rules and quorum come from the <a href="media/guides/Standard-Rotaract-Club-Constitution.docx">Standard Rotaract Club Constitution</a> and the <a href="media/guides/662_rotaract_club_recommended_bylaws_en.docx">Recommended Club Bylaws</a>. The sample <a href="media/guides/Sample-Agenda-Paper.doc">Agenda Paper</a> and <a href="media/guides/Sample-GM-attendance-sheet.docx">attendance sheet</a> are the formats most Zone 7 clubs use; the minute-recording format follows the District 3292 Directory's general meeting minute sample.`}],
@@ -626,7 +629,7 @@ const GUIDES=[
    videos:[{id:"tMVYs9azy3M",title:`How to Run a Rotary Club Meeting Effectively`,desc:`A practical walkthrough of making any club meeting interesting and engaging; the structure transfers directly to Rotaract.`}, {id:"ZJm-itrb3u8",title:`Rotaract Training Videos: Episode 12`,desc:`Rotary International's official Rotaract training series covering officer roles, meetings and club operations.`}],
    links:[{label:`Standard Rotaract Club Constitution`,url:`media/guides/Standard-Rotaract-Club-Constitution.docx`}, {label:`Recommended Club Bylaws`,url:`media/guides/662_rotaract_club_recommended_bylaws_en.docx`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Sample GM Attendance Sheet (guides folder)`,url:`media/guides/Sample-GM-attendance-sheet.docx`}, {label:`Club Admin: minutes &amp; treasury`,url:`/admin`}, {label:`Minutes &amp; records playbook`,url:`/tutorials#leadership`}]},
 
-  {id:"board",role:"board",source:"both",title:`Running Board Meetings`,img:"media/learn/learn-board-meetings.png",alt:"Club officers discuss, decide by show of hands and manage funds around one table.",
+  {id:"board",role:"board",source:"both",title:`Running Board Meetings`,img:"media/learn/learn-board-meetings.png",imgMedium:"media/learn/learn-board-meetings-medium.png",imgSmall:"media/learn/learn-board-meetings-small.png",alt:"Club officers discuss, decide by show of hands and manage funds around one table.",
    deadline:`Monthly board, clear decisions, written minutes`,
    intro:`How a five-position board keeps the club moving between general meetings: roles, monthly rhythm, quorum, money and a clean handover.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`Officer roles and quorum come from the <a href="media/guides/Standard-Rotaract-Club-Constitution.docx">Standard Rotaract Club Constitution</a> and the <a href="media/guides/662_rotaract_club_recommended_bylaws_en.docx">Recommended Club Bylaws</a>; the treasury and handover practices follow what Zone 7 clubs with strong boards do. Source documents are listed under each section below.`}],
@@ -685,7 +688,7 @@ const GUIDES=[
    videos:[{id:"A3Jeki3peds",title:`Club Leadership Team Workshop`,desc:`Rotary 5360's recorded leadership team workshop on how officers divide responsibility and lead together. The board structure transfers directly to Rotaract.`}, {id:"P-dcBS_6gMc",title:`How to Organize a Rotaract Club`,desc:`Rotary District 7910's advisor training seminar covering the building blocks of a well-organized club, from founding team to operating rhythm.`}],
    links:[{label:`Standard Rotaract Club Constitution`,url:`media/guides/Standard-Rotaract-Club-Constitution.docx`}, {label:`Recommended Club Bylaws`,url:`media/guides/662_rotaract_club_recommended_bylaws_en.docx`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Statement of Policy`,url:`media/guides/statement-of-policy.docx`}, {label:`Effective Planning Guide to Clubs`,url:`media/guides/Effective-Planning-Guide-to-Clubs.docx`}]},
 
-  {id:"assembly",role:"assembly",source:"both",title:`Club Assemblies`,img:"media/learn/learn-club-assemblies.png",alt:"Board members present the year plan to the whole club while members discuss and vote.",
+  {id:"assembly",role:"assembly",source:"both",title:`Club Assemblies`,img:"media/learn/learn-club-assemblies.png",imgMedium:"media/learn/learn-club-assemblies-medium.png",imgSmall:"media/learn/learn-club-assemblies-small.png",alt:"Board members present the year plan to the whole club while members discuss and vote.",
    deadline:`The club plans together, quarterly`,
    intro:`The full membership meets as a body to plan the year, elect officers and approve the big calls. Plan it, run it, record it.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`The statutory June or July and January assembly sessions, the governing agenda and the quorum rules come from the <a href="media/guides/Standard-Rotaract-Club-Constitution.docx">Standard Rotaract Club Constitution</a>; the agenda and minutes format follow what Zone 7 clubs and the District 3292 Directory's minute samples use. Source documents are listed under each section below.`}],
@@ -734,7 +737,7 @@ const GUIDES=[
    videos:[{id:"H3KO3rn2P0o",title:`Rotaract Zone 34 Monthly Meeting: Club Information`,desc:`Rotaract Zone 34's monthly meeting session on updating Rotaract club information on My Rotary, exactly the kind of practical education assembly content members can use immediately.`}],
    links:[{label:`Standard Rotaract Club Constitution: assemblies`,url:`media/guides/Standard-Rotaract-Club-Constitution.docx`}, {label:`Recommended Club Bylaws`,url:`media/guides/662_rotaract_club_recommended_bylaws_en.docx`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Sample GM attendance sheet (record keeping)`,url:`media/guides/Sample-GM-attendance-sheet.docx`}]},
 
-  {id:"zrr",role:"zrr",source:"zone",title:`ZRR Visits`,img:"media/learn/learn-zrr-visits.png",alt:"A Zonal Rotaract Representative coaches club officers over a shared plan.",
+  {id:"zrr",role:"zrr",source:"zone",title:`ZRR Visits`,img:"media/learn/learn-zrr-visits.png",imgMedium:"media/learn/learn-zrr-visits-medium.png",imgSmall:"media/learn/learn-zrr-visits-small.png",alt:"A Zonal Rotaract Representative coaches club officers over a shared plan.",
    deadline:`Two host-ready visits a year`,
    intro:`The ZRR is your club's human line into District 3292. Know who they are, host the two visits well, and let each one strengthen the club.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`The zone structure, the nine Zone 7 clubs and the two-visits-a-year expectation come from the <a href="media/guides/RC. Dis. Dinesh Gaire BW 2082 Final District directory.pdf">District 3292 Directory</a>, with the district&#8211;club relationship from the <em>Rotaract Guidebook</em> and RI&#8217;s official Rotaract training series. The visit-preparation section follows District 3292&#8217;s <a href="media/guides/ZRR-Club-Visit-Checklist-RY-2026-27-1st-Phase.pdf">ZRR Club Visit Checklist (RY 2026-27, 1st Phase)</a>. Source documents are listed under each section below.`}],
@@ -862,7 +865,7 @@ const GUIDES=[
    videos:[{id:"ZJm-itrb3u8",title:`Rotaract Training Videos: Episode 12`,desc:`Rotary International's official Rotaract training series covering district and zone structure, officer roles and club operations. The system this tutorial describes, straight from RI.`}],
    links:[{label:`Rotaract Guidebook: zone &amp; district structure`,url:`media/guides/Rotaract-Guidebook.pdf`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Statement of Policy: reporting &amp; recognition`,url:`media/guides/statement-of-policy.docx`}]},
 
-  {id:"drr",role:"drr",source:"zone",title:`DRR Visits`,img:"media/learn/learn-drr-visits.png",alt:"A District Rotaract Representative is welcomed by a club and honoured with a trophy.",
+  {id:"drr",role:"drr",source:"zone",title:`DRR Visits`,img:"media/learn/learn-drr-visits.png",imgMedium:"media/learn/learn-drr-visits-medium.png",imgSmall:"media/learn/learn-drr-visits-small.png",alt:"A District Rotaract Representative is welcomed by a club and honoured with a trophy.",
    deadline:`One visit a year: show the file`,
    intro:`The DRR visit is your club face to face with the whole district system. Prepare it like the milestone it is, host it well, and close the loop after.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`The DRR role and the recognition and reporting expectations come from the <em>Rotaract Guidebook</em> and the <a href="media/guides/statement-of-policy.docx">District 3292 Statement of Policy</a>. Source documents are listed under each section below.`}],
@@ -913,7 +916,7 @@ const GUIDES=[
    videos:[{id:"bQ3CE1-PzDE",title:`What Is a Hybrid Meeting &amp; How to Start`,desc:`Rotary District 5950's practical session on hybrid meetings, invaluable for DRR visits to clubs that join online, and for every club reaching members who cannot attend in person.`}],
    links:[{label:`Rotaract Guidebook: district leadership`,url:`media/guides/Rotaract-Guidebook.pdf`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Statement of Policy: recognition &amp; reporting`,url:`media/guides/statement-of-policy.docx`}]},
 
-  {id:"blood",role:"blood",source:"both",title:`Blood Donation Programs`,img:"media/learn/learn-blood-camp-flow.png",alt:"Donors move through check-in, screening, donation and recovery with help from volunteers and a health worker.",
+  {id:"blood",role:"blood",source:"both",title:`Blood Donation Programs`,img:"media/learn/learn-blood-camp-flow.png",imgMedium:"media/learn/learn-blood-camp-flow-medium.png",imgSmall:"media/learn/learn-blood-camp-flow-small.png",alt:"Donors move through check-in, screening, donation and recovery with help from volunteers and a health worker.",
    deadline:`Licensed bank, screened donors, safe camp`,
    intro:`One of the most visible service projects a club runs, and one of the most regulated. Plan the logistics, let the blood bank run the medicine, and every unit counts.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`The legal and safety framework follows the licensed blood bank rules that govern camps in Nepal, with eligibility from the <a href="https://www.who.int/publications/i/item/9789241548519" target="_blank" rel="noopener">WHO Blood Donor Selection Guidelines</a> and the <a href="https://nepalredcross.org.np/" target="_blank" rel="noopener">Nepal Red Cross blood service</a>, and the District 3292 district fund available to cover costs. Source documents are listed under each section below.`}],
@@ -980,7 +983,7 @@ const GUIDES=[
    videos:[{id:"JPfHels0cXU",title:`RVU Blood Donation Drive`,desc:`A university blood donation drive organised end to end, from registration and screening to collection in one smooth flow, exactly the stations this tutorial walks through.`}, {id:"iAz-hpP83vM",title:`RVCE Blood Donation Camp`,desc:`A student-run blood donation camp in action, showing the day-of flow, donor care and the energy that makes these events work.`}, {id:"b-HmpNcdMbc",title:`Rotaract &amp; Interact Joint Blood Drive`,desc:`A joint Rotaract and Interact blood donation drive, showing how inter-club collaboration scales a camp and spreads its impact.`}],
    links:[{label:`MOU Document (partnership template)`,url:`media/guides/MOU-Document.doc`}, {label:`WHO Blood Donor Selection Guidelines`,url:`https://www.who.int/publications/i/item/9789241548519`}, {label:`Nepal Red Cross Blood Transfusion Service`,url:`https://nepalredcross.org.np/`}, {label:`District Fund Grant Criterion Document`,url:`media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf`}, {label:`Effective Planning Guide to Clubs`,url:`media/guides/Effective-Planning-Guide-to-Clubs.docx`}, {label:`Statement of Policy: reporting`,url:`media/guides/statement-of-policy.docx`}]},
 
-  {id:"grants",role:"grants",source:"both",title:"Grants: Funding Service",img:"media/learn/learn-grant-application.png",alt:"A club team, mentor and community partner move from identifying a need to planning, budgeting and reviewing a service project.",
+  {id:"grants",role:"grants",source:"both",title:"Grants: Funding Service",img:"media/learn/learn-grant-application.png",imgMedium:"media/learn/learn-grant-application-medium.png",imgSmall:"media/learn/learn-grant-application-small.png",alt:"A club team, mentor and community partner move from identifying a need to planning, budgeting and reviewing a service project.",
    deadline:"Apply in the DG's window · one application per club",
    intro:"Rotary funding comes in two speeds. District Grants are small, local and fast: short-term projects that answer an urgent, specific community need. Global Grants are large, international and rigorous: sustainable projects aligned with the 7 Areas of Focus. Both run on the same currency: preparation, partnerships and honest money.",
    callouts:[
@@ -1016,7 +1019,7 @@ const GUIDES=[
    ],
    links:[{label:"District Fund & Grant Criterion Document",url:"media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf"},{label:"My Rotary: Grant Center",url:"https://my.rotary.org/en/grants"}]},
 
-  {id:"twinship",role:"twinship",source:"zone",title:"Twinship & the MOU",img:"media/learn/learn-twinship.png",alt:"Two twin clubs meet by video call and exchange gifts in a friendly handshake.",
+  {id:"twinship",role:"twinship",source:"zone",title:"Twinship & the MOU",img:"media/learn/learn-twinship.png",imgMedium:"media/learn/learn-twinship-medium.png",imgSmall:"media/learn/learn-twinship-small.png",alt:"Two twin clubs meet by video call and exchange gifts in a friendly handshake.",
    deadline:"MOU runs to 30 June · renew yearly",
    intro:"Twinship is Rotaract's oldest relationship: two clubs that choose each other, across the district or across the world, and commit to joint projects, exchanged ideas and mutual celebration. One meeting and one project a year is the paper promise; everything beyond it is where the friendship grows.",
    callouts:[
@@ -1049,7 +1052,7 @@ const GUIDES=[
    ],
    links:[{label:"MOU template (guides folder)",url:"media/guides/MOU-Document.doc"},{label:"District Rotaract Guidebook",url:"media/guides/Rotaract-Guidebook.pdf"}]},
 
-  {id:"newclub",role:"newclub",source:"both",title:"Starting a New Club",img:"media/learn/learn-new-club-kickoff.png",alt:"A mentor supports new members as they form a club, agree on shared purpose and begin a service project.",
+  {id:"newclub",role:"newclub",source:"both",title:"Starting a New Club",img:"media/learn/learn-new-club-kickoff.png",imgMedium:"media/learn/learn-new-club-kickoff-medium.png",imgSmall:"media/learn/learn-new-club-kickoff-small.png",alt:"A mentor supports new members as they form a club, agree on shared purpose and begin a service project.",
    deadline:"Certify early · install within August",
    intro:"A new Rotaract club is a new group of young leaders in your community, and a fresh wave of energy for the sponsoring Rotary club. The directory lays out nine steps from first idea to certified club, bookended by the charter presentation ceremony when the club is born and the installation meeting every year after.",
    callouts:[
@@ -1086,7 +1089,7 @@ const GUIDES=[
    ],
    links:[{label:"Standard Rotaract Club Constitution",url:"media/guides/Standard-Rotaract-Club-Constitution.docx"},{label:"Recommended Club Bylaws",url:"media/guides/662_rotaract_club_recommended_bylaws_en.docx"},{label:"Rotaract membership form",url:"media/guides/Rotaract_-Membership_Form.docx"}]},
 
-  {id:"projects",role:"projects",source:"both",title:"Projects: 7 Areas of Focus",img:"media/learn/learn-projects-environment.png",alt:"Community volunteers survey a stream, collect litter, plant saplings and care for the riverbank.",
+  {id:"projects",role:"projects",source:"both",title:"Projects: 7 Areas of Focus",img:"media/learn/learn-projects-environment.png",imgMedium:"media/learn/learn-projects-environment-medium.png",imgSmall:"media/learn/learn-projects-environment-small.png",alt:"Community volunteers survey a stream, collect litter, plant saplings and care for the riverbank.",
    deadline:"Plan 8–12 weeks before each project",
    intro:"Rotary concentrates its service on seven Areas of Focus, the causes every grant and most club projects align with. This chapter carries the directory's low-cost project designs: one featured project per area with a real budget and timeline, plus ideas that cost almost nothing but change a lot.",
    callouts:[
@@ -1131,7 +1134,7 @@ const GUIDES=[
    ],
    links:[{label:"Effective Planning Guide for Clubs",url:"media/guides/Effective-Planning-Guide-to-Clubs.docx"},{label:"Strategic Planning Guide",url:"media/guides/Strategic-Planning-Guide.docx"},{label:"Rotary Showcase",url:"https://map.rotary.org/en/stories"}]},
 
-  {id:"health",role:"health",source:"zone",title:"The Club Health Checkup",img:"media/learn/learn-health-checkup.png",alt:"A health worker checks members' blood pressure at a warm club wellness session.",
+  {id:"health",role:"health",source:"zone",title:"The Club Health Checkup",img:"media/learn/learn-health-checkup.png",imgMedium:"media/learn/learn-health-checkup-medium.png",imgSmall:"media/learn/learn-health-checkup-small.png",alt:"A health worker checks members' blood pressure at a warm club wellness session.",
    deadline:"Run every 6 months · recognition due 30 June",
    intro:"Every six months the district's health checkup asks your club 75 honest yes-or-no questions across five sections: Club Experience, Service & Socials, Members, Public Image, and Business & Operations. One point per yes, a score you compute in a single meeting, and a two-or-three-item action plan that makes the next checkup better.",
    callouts:[
@@ -1181,7 +1184,7 @@ const GUIDES=[
    ],
    links:[{label:"Rotary's club health check",url:"https://on.rotary.org/club-health-check"},{label:"District Directory (PDF)",url:"media/guides/RC. Dis. Dinesh Gaire BW 2082 Final District directory.pdf"}]},
 
-  {id:"leadership",role:"president",source:"both",title:"Leadership & Officer Transition",img:"media/learn/learn-officer-transition.png",alt:"An outgoing president hands a symbolic golden key to the newly installed president.",deadline:"Before 1 July each year",
+  {id:"leadership",role:"president",source:"both",title:"Leadership & Officer Transition",img:"media/learn/learn-officer-transition.png",imgMedium:"media/learn/learn-officer-transition-medium.png",imgSmall:"media/learn/learn-officer-transition-small.png",alt:"An outgoing president hands a symbolic golden key to the newly installed president.",deadline:"Before 1 July each year",
    intro:"The first two weeks of July decide the entire year. A disciplined handoff, with documents transferred, logins shared and honest briefings given, is what separates clubs that launch from clubs that stall.",
    callouts:[
      {type:"warning",icon:"⚠️",title:"Handoff is a handover, not a handshake",body:"Anything not transferred before 1 July is effectively lost, logins die with the old board. Treat the handoff meeting as a hard deadline, not a formality."},
@@ -1211,7 +1214,7 @@ const GUIDES=[
    stat:{icon:"⏱️",text:"Clubs that do a <span>formal handoff meeting</span> before installation hit the ground running by August."},
    links:[{label:"Rotary Learning Center",url:"https://my.rotary.org/en/learning-reference"},{label:"RSAMDIO Library",url:"https://library.rsamdio.org/"}]},
 
-  {id:"execution",role:"vps",source:"ri",title:"Service Project Execution",img:"media/learn/learn-project-execution.png",alt:"Volunteers plan a project, clean a neighborhood park with residents, then check the result.",deadline:"Plan 8–12 weeks before event",
+  {id:"execution",role:"vps",source:"ri",title:"Service Project Execution",img:"media/learn/learn-project-execution.png",imgMedium:"media/learn/learn-project-execution-medium.png",imgSmall:"media/learn/learn-project-execution-small.png",alt:"Volunteers plan a project, clean a neighborhood park with residents, then check the result.",deadline:"Plan 8–12 weeks before event",
    intro:"Ideas are cheap; executed projects change communities. RI's project framework turns good intentions into measurable, fundable, repeatable impact.",
    callouts:[
      {type:"tip",icon:"🎯",title:"Assess before you design",body:"RI's needs-assessment template is five questions. Talking to the community first stops you from building the project nobody asked for."},
@@ -1248,7 +1251,7 @@ const GUIDES=[
    stat:{icon:"🎯",text:"Projects with <span>2–3 pre-set measurable outcomes</span> are far easier to report and fund again."},
    links:[{label:"RI Project Lifecycle Kit",url:"https://www.rotary.org/en/get-involved/rotaract-clubs/details"}]},
 
-  {id:"finance",role:"treasurer",source:"zone",title:"Finance & Fundraising",img:"media/learn/learn-finance.png",alt:"A treasurer and members sort club funds into saving, spending and giving jars.",deadline:"Budget set by second board meeting",
+  {id:"finance",role:"treasurer",source:"zone",title:"Finance & Fundraising",img:"media/learn/learn-finance.png",imgMedium:"media/learn/learn-finance-medium.png",imgSmall:"media/learn/learn-finance-small.png",alt:"A treasurer and members sort club funds into saving, spending and giving jars.",deadline:"Budget set by second board meeting",
    intro:"Nothing kills momentum faster than murky money. A clean budget, dual control on spending, and monthly transparency keep every rupee accountable, and every sponsor confident.",
    callouts:[
      {type:"warning",icon:"🔐",title:"Two signatories, always",body:"One-person authorisation is how club money quietly becomes 'someone else's problem'. Set a threshold; two hands move money beyond it."},
@@ -1278,7 +1281,7 @@ const GUIDES=[
    stat:{icon:"💸",text:"Clubs that share an <span>income/expense summary every board meeting</span> catch problems in weeks."},
    links:[]},
 
-  {id:"publicimage",role:"comms",source:"ri",title:"Public Image & Communications",img:"media/learn/learn-public-image.png",alt:"Members photograph, interview and spread the word about their project with neighbors.",deadline:"Consistent; at least weekly posts",
+  {id:"publicimage",role:"comms",source:"ri",title:"Public Image & Communications",img:"media/learn/learn-public-image.png",imgMedium:"media/learn/learn-public-image-medium.png",imgSmall:"media/learn/learn-public-image-small.png",alt:"Members photograph, interview and spread the word about their project with neighbors.",deadline:"Consistent; at least weekly posts",
    intro:"If nobody sees it, it didn't happen. Consistent, on-brand storytelling turns one-off events into a reputation that recruits members and attracts partners.",
    callouts:[
      {type:"danger",icon:"🚫",title:"RI brand rules are not optional",body:"One wrong logo on a banner undermines every partnership you've built. Use official files from the Rotary Brand Centre only."},
@@ -1313,7 +1316,7 @@ const GUIDES=[
    stat:{icon:"📸",text:"Clubs that <span>post consistently</span> feel far more alive to prospective members."},
    links:[{label:"Rotaract overview",url:"https://www.rotary.org/en/get-involved/rotaract-clubs"}]},
 
-  {id:"profdev",role:"vpp",source:"ri",title:"Professional Development",img:"media/learn/learn-professional-development.png",alt:"A mentor leads a workshop where members practice interviews and take notes.",deadline:"At least one workshop per quarter",
+  {id:"profdev",role:"vpp",source:"ri",title:"Professional Development",img:"media/learn/learn-professional-development.png",imgMedium:"media/learn/learn-professional-development-medium.png",imgSmall:"media/learn/learn-professional-development-small.png",alt:"A mentor leads a workshop where members practice interviews and take notes.",deadline:"At least one workshop per quarter",
    intro:"Members join for service but stay for growth. A serious professional-development track turns your club into the most valuable hour of a member's week.",
    callouts:[
      {type:"tip",icon:"🎓",title:"600+ courses, free, right now",body:"Rotary's Learning Center courses can be finished between meetings. Make 'one course before your next birthday' a club challenge."},
@@ -1342,7 +1345,7 @@ const GUIDES=[
    stat:{icon:"🎓",text:"Rotary's Learning Center has <span>600+ free courses</span>."},
    links:[{label:"Rotary Learning Center",url:"https://my.rotary.org/en/learning-reference"}]},
 
-  {id:"international",role:"board",source:"ri",title:"International & Twin Clubs",img:"media/learn/learn-international.png",alt:"A club connects with partner Rotaractors abroad by video call beneath a shared globe.",deadline:"One joint project per twin-club per year",
+  {id:"international",role:"board",source:"ri",title:"International & Twin Clubs",img:"media/learn/learn-international.png",imgMedium:"media/learn/learn-international-medium.png",imgSmall:"media/learn/learn-international-small.png",alt:"A club connects with partner Rotaractors abroad by video call beneath a shared globe.",deadline:"One joint project per twin-club per year",
    intro:"A twin-club agreement on paper means nothing. One joint project a year turns a signature into a living partnership, and opens doors no single club can open alone.",
    callouts:[
      {type:"info",icon:"📄",title:"Formalise before you act",body:"Twinship is voluntary but should always be written down. Sign the MOU before the first joint project so roles and length are unambiguous."},
@@ -1377,7 +1380,7 @@ const GUIDES=[
    stat:{icon:"🌏",text:"One <span>joint project per year</span> keeps a twin-club partnership alive."},
    links:[{label:"RSAMDIO Library",url:"https://library.rsamdio.org/"}]},
 
-  {id:"recognition",role:"president",source:"ri",title:"Recognition & Events",img:"media/learn/learn-recognition.png",alt:"Members celebrate a trophy award with applause, bunting and confetti.",deadline:"World Rotaract Week (March); year-end by June",
+  {id:"recognition",role:"president",source:"ri",title:"Recognition & Events",img:"media/learn/learn-recognition.png",imgMedium:"media/learn/learn-recognition-medium.png",imgSmall:"media/learn/learn-recognition-small.png",alt:"Members celebrate a trophy award with applause, bunting and confetti.",deadline:"World Rotaract Week (March); year-end by June",
    intro:"People repeat what gets celebrated. Marking milestones, from World Rotaract Week to a simple thank-you, is the cheapest retention strategy a club has.",
    callouts:[
      {type:"info",icon:"🏅",title:"Start with RI's Club Excellence Award",body:"The global benchmark: set at least half the goals in Rotary Club Central and mark them 'achieved' by 30 June. Local recognition stacks on top of it."},
@@ -1423,7 +1426,7 @@ const GUIDES=[
    stat:{icon:"🏆",text:"Clubs that run a <span>proper year-end celebration</span> report higher return rates."},
    links:[{label:"Rotary Awards",url:"https://www.rotary.org/en/get-involved/rotaract-clubs/details"}]},
 
-  {id:"sponsor",role:"board",source:"zone",title:"Sponsor Relationship",img:"media/learn/learn-sponsor-relationship.png",alt:"A senior Rotarian mentor advises young Rotaract members across a shared table.",deadline:"At least one formal check-in per quarter",
+  {id:"sponsor",role:"board",source:"zone",title:"Sponsor Relationship",img:"media/learn/learn-sponsor-relationship.png",imgMedium:"media/learn/learn-sponsor-relationship-medium.png",imgSmall:"media/learn/learn-sponsor-relationship-small.png",alt:"A senior Rotarian mentor advises young Rotaract members across a shared table.",deadline:"At least one formal check-in per quarter",
    intro:"Your sponsoring Rotary club is your biggest untapped asset: mentors, venues, credibility, funding. Treat the relationship as a partnership, not a formality.",
    callouts:[
      {type:"tip",icon:"🎙️",title:"One door in",body:"The sponsor's Youth Service Chair is your single best contact. Route venues, mentorship and grant asks through them for speed."},
@@ -1453,7 +1456,7 @@ const GUIDES=[
    stat:{icon:"🤝",text:"A quick <span>public thank-you</span> is often the biggest reason a sponsor stays engaged."},
    links:[]},
 
-  {id:"digital",role:"board",source:"zone",title:"Digital Tools & Tech",img:"media/learn/learn-digital-tools.png",alt:"A digital coordinator walks members through laptops and phones with abstract screens.",deadline:"Set up before the first board meeting",
+  {id:"digital",role:"board",source:"zone",title:"Digital Tools & Tech",img:"media/learn/learn-digital-tools.png",imgMedium:"media/learn/learn-digital-tools-medium.png",imgSmall:"media/learn/learn-digital-tools-small.png",alt:"A digital coordinator walks members through laptops and phones with abstract screens.",deadline:"Set up before the first board meeting",
    intro:"Club memory should never live in one person's phone. A single shared drive, clear naming, and backed-up records mean no knowledge is ever lost at handoff.",
    callouts:[
      {type:"tip",icon:"📁",title:"Date-first file names",body:"2026-03-14_project_report_v1.docx sorts itself. Adopt the convention once and every board inherits the discipline."},
@@ -1483,7 +1486,7 @@ const GUIDES=[
    stat:{icon:"💾",text:"One <span>shared drive</span> saves more headaches at handoff than any other habit."},
    links:[]},
 
-  {id:"wellbeing",role:"board",source:"zone",title:"Wellbeing & Culture",img:"media/learn/learn-wellbeing.png",alt:"Members sit in a calming circle with tea, breathing together and talking.",deadline:"Continuous; review every board meeting",
+  {id:"wellbeing",role:"board",source:"zone",title:"Wellbeing & Culture",img:"media/learn/learn-wellbeing.png",imgMedium:"media/learn/learn-wellbeing-medium.png",imgSmall:"media/learn/learn-wellbeing-small.png",alt:"Members sit in a calming circle with tea, breathing together and talking.",deadline:"Continuous; review every board meeting",
    intro:"Burnout silently empties clubs. Protecting energy (balanced calendars, shared load, real fellowship) keeps good people in the room year after year.",
    callouts:[
      {type:"warning",icon:"🔥",title:"The same-3-people signal",body:"If the same few names lead every project, they're already planning their exit. Redistribute before they leave, not after."},
@@ -1513,7 +1516,7 @@ const GUIDES=[
    stat:{icon:"💛",text:"Clubs that keep the same <span>3 people running everything</span> lose them to burnout fastest."},
    links:[]},
 
-  {id:"makeup",role:"secretary",source:"zone",title:"Attendance & Make-Up",img:"media/learn/learn-attendance-makeup.png",alt:"A visiting member is welcomed by another club president with calendar and check motifs.",deadline:"Within one meeting cycle of the absence",
+  {id:"makeup",role:"secretary",source:"zone",title:"Attendance & Make-Up",img:"media/learn/learn-attendance-makeup.png",imgMedium:"media/learn/learn-attendance-makeup-medium.png",imgSmall:"media/learn/learn-attendance-makeup-small.png",alt:"A visiting member is welcomed by another club president with calendar and check motifs.",deadline:"Within one meeting cycle of the absence",
    intro:"Missing a meeting doesn't have to mean falling behind. A signed make-up card keeps your attendance record clean, and connects you with another club in the process.",
    callouts:[
      {type:"danger",icon:"🚫",title:"Never backdate",body:"Backdating a make-up card is misconduct, not paperwork. One corrupted record corrodes the club's whole compliance posture."},
@@ -1650,6 +1653,7 @@ function renderContent(){
 
     const statBlock=g.stat?`<div class="gd-stat"><div class="g-icon">${g.stat.icon}</div><p>${g.stat.text}</p></div>`:"";
     const illusBlock=g.img?`<div class="gd-illus"><img src="${g.img}" alt="${esc(g.alt||"")}" loading="lazy" decoding="async" width="1536" height="672"></div>`:"";
+    const illusPair=g.imgMedium?`<div class="gd-illus-pair"><div class="gd-illus"><img src="${g.imgMedium}" alt="" loading="lazy" decoding="async" width="1024" height="448"></div><div class="gd-illus"><img src="${g.imgSmall}" alt="" loading="lazy" decoding="async" width="640" height="280"></div></div>`:"";
     const calloutSection=renderCallouts(g)||"";
     const rulesBlock=(g.rules&&g.rules.length)?renderRules(g):"";
     const docsBlock=renderDocs(g);
@@ -1659,7 +1663,7 @@ function renderContent(){
     const flowSection=(g.flow?renderFlow(g):"");
     const videoBlock=(g.videos&&g.videos.length)?renderVideosMulti(g):"";
 
-    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${illusBlock}${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
+    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${illusBlock}${illusPair}${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
 
     wireTabs(area,g);wireFlow(area);wireRules(area,g);wireDocShare(area);
     const mc=document.getElementById("makeupCard");if(mc)mc.classList.toggle("show",!!g.printable);

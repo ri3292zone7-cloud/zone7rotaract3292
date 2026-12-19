@@ -60,11 +60,15 @@ function assertPng(asset) {
   assert.equal(width * 7, height * 16, `${asset} should match the existing 16:7 illustration frame`);
 }
 
-test("every Learn hub chapter shows an accessible 16:7 PNG illustration", () => {
+test("every Learn hub chapter shows three accessible 16:7 PNG illustrations", () => {
   const hub = read("tutorials.html");
   for (const asset of HUB_ILLUSTRATIONS) {
-    assert.match(hub, new RegExp(`img:"media/learn/${asset}",alt:"[^"]{20,}"`), `the Learn hub should show ${asset} with descriptive alt text`);
+    const stem = asset.replace(/\.png$/, "");
+    assert.match(hub, new RegExp(`img:"media/learn/${asset}",imgMedium:"[^"]+",imgSmall:"[^"]+",alt:"[^"]{20,}"`), `the Learn hub should show ${asset} with descriptive alt text`);
+    assert.match(hub, new RegExp(`imgMedium:"media/learn/${stem}-medium\\.png",imgSmall:"media/learn/${stem}-small\\.png"`), `the Learn hub should pair ${stem} with its medium and small illustrations`);
     assertPng(asset);
+    assertPng(`${stem}-medium.png`);
+    assertPng(`${stem}-small.png`);
   }
   assert.equal(new Set(HUB_ILLUSTRATIONS).size, 22, "the hub set should cover all 22 guides without duplicates");
 });
