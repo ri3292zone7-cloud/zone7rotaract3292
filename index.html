@@ -250,7 +250,10 @@
     color:var(--magenta-deep);
   }
   .about .tagline-ne .tagline-hl{
-    font-size:2em; line-height:1.2; margin-left:.12em;
+    /* background-clip:text paints only inside the element box, and Devanagari
+       ascenders overshoot a tight line box - so the box gets vertical padding
+       (inline padding does not move the line) plus a roomier line-height */
+    font-size:2em; line-height:1.5; padding:.14em 0; margin-left:.12em;
     background:linear-gradient(100deg, var(--magenta), var(--magenta-deep));
     -webkit-background-clip:text; background-clip:text; color:transparent;
   }
