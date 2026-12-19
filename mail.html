@@ -122,16 +122,29 @@ html.dark .choice input:checked + .choice-in::after{color:#1B1230;}
 .choice-txt b{display:block;font-size:0.87rem;line-height:1.25;color:var(--m-ink);font-weight:800;}
 .choice-txt small{display:block;font-size:0.71rem;line-height:1.35;color:var(--m-mute);font-weight:500;margin-top:2px;}
 
-.club-box{margin-top:16px;padding-top:16px;border-top:1px dashed var(--m-line-strong);}
-.club-box-title{font-size:0.78rem;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:var(--m-mute);margin-bottom:9px;}
-.club-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.club-pick{display:flex;align-items:center;gap:8px;text-align:left;min-height:46px;padding:7px 9px;border-radius:11px;border:1.5px solid var(--m-line);background:var(--m-chip);color:var(--m-ink);transition:border-color .18s,box-shadow .18s;}
-.club-pick:hover{border-color:var(--m-line-strong);}
-.club-pick img{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--m-line);background:#fff;}
-.club-pick span{font-size:0.75rem;font-weight:700;line-height:1.2;}
-.club-pick[aria-pressed="true"]{border-color:var(--c1);box-shadow:0 0 0 3px rgba(var(--crgb),0.18);background:linear-gradient(180deg,var(--m-chip),var(--m-band));}
-.club-pick[aria-pressed="true"] img{border-color:var(--c1);}
-html.dark .club-pick[aria-pressed="true"]{border-color:color-mix(in srgb, var(--c1) 58%, #fff);}
+.club-select{position:relative;margin-top:16px;max-width:430px;}
+.club-select-label{display:block;font-size:0.72rem;font-weight:800;letter-spacing:0.07em;text-transform:uppercase;color:var(--m-mute);margin-bottom:7px;}
+.club-select-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 13px;border-radius:14px;border:1.5px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);text-align:left;transition:border-color .18s,box-shadow .18s;}
+.club-select-btn:hover{border-color:var(--m-accent);}
+.club-select-btn[aria-expanded="true"]{border-color:var(--m-accent);box-shadow:0 0 0 3px var(--m-tint);}
+.club-select-btn img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:1.5px solid var(--m-line);background:#fff;flex:none;}
+.club-select-txt{flex:1;min-width:0;}
+.club-select-txt b{display:block;font-size:0.92rem;line-height:1.25;color:var(--m-ink);}
+.club-select-txt small{display:block;font-size:0.72rem;line-height:1.3;color:var(--m-mute);}
+.club-select-btn .chev{width:16px;height:16px;flex:none;color:var(--m-soft);transition:transform .18s;}
+.club-select-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.club-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;border-radius:14px;border:1px solid var(--m-line-strong);background:var(--m-card);box-shadow:0 22px 44px rgba(27,24,54,0.16);max-height:310px;overflow-y:auto;}
+html.dark .club-menu{box-shadow:0 22px 44px rgba(0,0,0,0.5);}
+.club-opt{display:flex;align-items:center;gap:9px;padding:8px 9px;border-radius:9px;cursor:pointer;}
+.club-opt img{width:30px;height:30px;border-radius:50%;object-fit:cover;flex:none;border:1.5px solid var(--m-line);background:#fff;}
+.club-opt span{flex:1;min-width:0;}
+.club-opt b{display:block;font-size:0.84rem;line-height:1.25;color:var(--m-ink);}
+.club-opt small{display:block;font-size:0.7rem;line-height:1.3;color:var(--m-mute);}
+.club-opt:hover,.club-opt:focus{background:var(--m-band);outline:none;}
+.club-opt[aria-selected="true"]{background:var(--m-tint);}
+.club-opt[aria-selected="true"] b{color:var(--m-accent);}
+.club-opt .tick{width:14px;height:14px;flex:none;color:var(--m-accent);opacity:0;}
+.club-opt[aria-selected="true"] .tick{opacity:1;}
 
 .route-line{display:flex;align-items:flex-start;gap:9px;margin-top:15px;font-size:0.84rem;font-weight:600;line-height:1.5;color:var(--m-soft);}
 .route-line i{width:8px;height:8px;border-radius:50%;background:var(--dot,#E11A6E);flex:none;margin-top:5px;box-shadow:0 0 0 3px rgba(var(--dotr,225,26,110),0.18);}
@@ -172,8 +185,10 @@ html.dark .form-status.error{background:rgba(255,157,176,0.1);border-color:rgba(
 .zone-inbox span{font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--m-mute);}
 .zone-inbox a{font-size:0.84rem;font-weight:700;color:var(--m-accent);overflow-wrap:anywhere;}
 .zone-inbox .copy-btn{margin-left:auto;}
-.club-highlight{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;margin-top:16px;padding-top:16px;border-top:1px dashed var(--m-line);animation:hlIn .22s ease;}
+.club-highlight{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;margin-top:12px;animation:hlIn .22s ease;}
 @keyframes hlIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
+.hl-peek{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--m-line);font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--m-mute);}
+.hl-peek b{color:var(--m-accent);}
 .copy-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;min-height:28px;padding:4px 8px;border-radius:8px;border:1px solid var(--m-line);background:var(--m-card);color:var(--m-soft);font-size:0.63rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;line-height:1;transition:border-color .18s,color .18s,background .18s;}
 .copy-btn:hover{border-color:var(--m-line-strong);color:var(--m-ink);}
 .copy-btn.copied{background:rgba(28,138,77,0.14);border-color:rgba(28,138,77,0.4);color:var(--m-ok);}
@@ -314,7 +329,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   .choices{grid-template-columns:minmax(0,1fr);gap:8px;}
   .choice-in{padding:10px 34px 10px 10px;}
   .choice-logo{width:34px;height:34px;}
-  .club-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .club-select{max-width:none;}
   .row2{grid-template-columns:minmax(0,1fr);}
   .club-highlight{grid-template-columns:minmax(0,1fr);gap:14px;}
   .hl-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -406,21 +421,25 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         </label>
       </div>
 
-      <div class="club-box" id="clubBox" hidden>
-        <div class="club-grid" role="group" aria-label="Choose one club">
-        <button type="button" class="club-pick" data-club="balkumari" aria-pressed="false" style="--c1:#1c8a4d;--crgb:28,138,77"><img src="/media/logos/balkumari.jpg" alt="" width="28" height="28" loading="lazy"><span>Balkumari</span></button>
-        <button type="button" class="club-pick" data-club="baneshwor" aria-pressed="false" style="--c1:#d9822b;--crgb:217,130,43"><img src="/media/logos/baneshwor.jpg" alt="" width="28" height="28" loading="lazy"><span>Baneshwor</span></button>
-        <button type="button" class="club-pick" data-club="liberty" aria-pressed="false" style="--c1:#5b4fd1;--crgb:91,79,209"><img src="/media/logos/liberty.jpg" alt="" width="28" height="28" loading="lazy"><span>Liberty College</span></button>
-        <button type="button" class="club-pick" data-club="kathmanduwest" aria-pressed="false" style="--c1:#8a6300;--crgb:138,99,0"><img src="/media/logos/kathmanduwest.jpg" alt="" width="28" height="28" loading="lazy"><span>Kathmandu West</span></button>
-        <button type="button" class="club-pick" data-club="kathmanduheight" aria-pressed="false" style="--c1:#1c8fa0;--crgb:28,143,160"><img src="/media/logos/kathmanduheight.jpg" alt="" width="28" height="28" loading="lazy"><span>Kathmandu Height</span></button>
-        <button type="button" class="club-pick" data-club="sankhu" aria-pressed="false" style="--c1:#b5651d;--crgb:181,101,29"><img src="/media/logos/sankhu.jpg" alt="" width="28" height="28" loading="lazy"><span>Sankhu</span></button>
-        <button type="button" class="club-pick" data-club="newroadcity" aria-pressed="false" style="--c1:#8a1538;--crgb:138,21,56"><img src="/media/logos/newroadcity.jpg" alt="" width="28" height="28" loading="lazy"><span>New Road City</span></button>
-        <button type="button" class="club-pick" data-club="sukedhara" aria-pressed="false" style="--c1:#e0475f;--crgb:224,71,95"><img src="/media/logos/sukedhara.jpg" alt="" width="28" height="28" loading="lazy"><span>Sukedhara</span></button>
-        <button type="button" class="club-pick" data-club="tripureswor" aria-pressed="false" style="--c1:#6a3fa0;--crgb:106,63,160"><img src="/media/logos/tripureswor.jpg" alt="" width="28" height="28" loading="lazy"><span>Tripureswor</span></button>
-        </div>
+      <div class="club-select" id="clubBox" hidden>
+        <span class="club-select-label" id="clubSelectLabel">Which club?</span>
+        <button type="button" class="club-select-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubSelectLabel clubSelectName">
+          <img id="clubSelectLogo" src="/media/logos/balkumari.jpg" alt="" width="34" height="34">
+          <span class="club-select-txt"><b id="clubSelectName">Balkumari</b><small id="clubSelectMeta">The Sustainability Club</small></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <ul class="club-menu" id="clubMenu" role="listbox" aria-labelledby="clubSelectLabel" hidden>
+      <li class="club-opt" role="option" data-club="balkumari" aria-selected="false" tabindex="-1" style="--c1:#1c8a4d;--crgb:28,138,77"><img src="/media/logos/balkumari.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Balkumari</b><small>The Sustainability Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="baneshwor" aria-selected="false" tabindex="-1" style="--c1:#d9822b;--crgb:217,130,43"><img src="/media/logos/baneshwor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Baneshwor</b><small>The Steady-Impact Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="liberty" aria-selected="false" tabindex="-1" style="--c1:#5b4fd1;--crgb:91,79,209"><img src="/media/logos/liberty.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Liberty College</b><small>The Empowerment Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="kathmanduwest" aria-selected="false" tabindex="-1" style="--c1:#8a6300;--crgb:138,99,0"><img src="/media/logos/kathmanduwest.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu West</b><small>The Legacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="kathmanduheight" aria-selected="false" tabindex="-1" style="--c1:#1c8fa0;--crgb:28,143,160"><img src="/media/logos/kathmanduheight.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu Height</b><small>The Rising Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="sankhu" aria-selected="false" tabindex="-1" style="--c1:#b5651d;--crgb:181,101,29"><img src="/media/logos/sankhu.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sankhu</b><small>The Literacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="newroadcity" aria-selected="false" tabindex="-1" style="--c1:#8a1538;--crgb:138,21,56"><img src="/media/logos/newroadcity.jpg" alt="" width="30" height="30" loading="lazy"><span><b>New Road City</b><small>The Heritage Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="sukedhara" aria-selected="false" tabindex="-1" style="--c1:#e0475f;--crgb:224,71,95"><img src="/media/logos/sukedhara.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sukedhara</b><small>The Compassion Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+      <li class="club-opt" role="option" data-club="tripureswor" aria-selected="false" tabindex="-1" style="--c1:#6a3fa0;--crgb:106,63,160"><img src="/media/logos/tripureswor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Tripureswor</b><small>The Flagship Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+        </ul>
       </div>
-
-      <div class="club-highlight" id="clubHighlight" hidden></div>
 
       <div class="zone-inbox">
         <img src="/media/logos/zone7-logo.webp" alt="" width="26" height="26" loading="lazy">
@@ -475,6 +494,9 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
       <noscript><p class="noscript-note">JavaScript is off, so this form cannot build the mail. Write to ri3292zone7@gmail.com from your own inbox.</p></noscript>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
+
+    <p class="hl-peek" id="hlPeek" hidden>A peek at <b id="hlPeekName">Balkumari</b></p>
+    <div class="club-highlight" id="clubHighlight" hidden></div>
   </section>
 
 <section class="card moments-card" aria-labelledby="momentsTitle">
@@ -822,6 +844,13 @@ var CLUBS = [
   var form = $("mailForm");
   var formStatus = $("formStatus");
   var fTopic = $("fTopic");
+  var clubSelectBtn = $("clubSelectBtn");
+  var clubMenu = $("clubMenu");
+  var clubSelectLogo = $("clubSelectLogo");
+  var clubSelectName = $("clubSelectName");
+  var clubSelectMeta = $("clubSelectMeta");
+  var hlPeek = $("hlPeek");
+  var hlPeekName = $("hlPeekName");
   var momentsTitle = $("momentsTitle");
   var momentsSub = $("momentsSub");
   var momentsTrack = $("momentsTrack");
@@ -1047,9 +1076,11 @@ var CLUBS = [
       clubHighlight.hidden = true;
       clubHighlight.innerHTML = "";
       clubHighlight.removeAttribute("data-club");
+      if (hlPeek) hlPeek.hidden = true;
       return;
     }
     var c = club();
+    if (hlPeek) { hlPeek.hidden = false; hlPeekName.textContent = c.short; }
     clubHighlight.hidden = false;
     if (clubHighlight.getAttribute("data-club") === c.id) return;
     clubHighlight.setAttribute("data-club", c.id);
@@ -1095,10 +1126,23 @@ var CLUBS = [
   }
 
   /* ---------- modes ---------- */
-  function syncGrid() {
-    Array.prototype.forEach.call(document.querySelectorAll(".club-pick"), function (b) {
-      b.setAttribute("aria-pressed", String(b.getAttribute("data-club") === selected));
+  function syncSelect() {
+    var c = club();
+    clubSelectLogo.src = c.logo;
+    clubSelectName.textContent = c.short;
+    clubSelectMeta.textContent = c.identity;
+    Array.prototype.forEach.call(document.querySelectorAll(".club-opt"), function (o) {
+      o.setAttribute("aria-selected", String(o.getAttribute("data-club") === selected));
     });
+  }
+
+  function setMenu(open) {
+    clubMenu.hidden = !open;
+    clubSelectBtn.setAttribute("aria-expanded", String(open));
+    if (open) {
+      var active = clubMenu.querySelector('[aria-selected="true"]') || clubMenu.querySelector(".club-opt");
+      if (active) active.focus();
+    }
   }
 
   function setMode(next) {
@@ -1108,7 +1152,8 @@ var CLUBS = [
       r.checked = r.value === next;
     });
     clubBox.hidden = next !== "club";
-    if (next === "club") syncGrid();
+    if (next !== "club") setMenu(false);
+    if (next === "club") syncSelect();
     sendLabel.textContent = sendLabelText();
     renderHighlight();
     renderMoments();
@@ -1117,7 +1162,7 @@ var CLUBS = [
   function selectClub(id) {
     if (!byId[id]) return;
     selected = id;
-    syncGrid();
+    syncSelect();
     if (mode !== "club") setMode("club");
     else { sendLabel.textContent = sendLabelText(); renderHighlight(); renderMoments(); }
   }
@@ -1144,8 +1189,51 @@ var CLUBS = [
     r.addEventListener("change", function () { if (r.checked) setMode(r.value); });
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll(".club-pick"), function (b) {
-    b.addEventListener("click", function () { selectClub(b.getAttribute("data-club")); });
+  /* club dropdown */
+  clubSelectBtn.addEventListener("click", function () {
+    setMenu(clubMenu.hidden);
+  });
+
+  clubSelectBtn.addEventListener("keydown", function (ev) {
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      setMenu(true);
+    }
+  });
+
+  clubMenu.addEventListener("click", function (ev) {
+    var opt = ev.target.closest ? ev.target.closest(".club-opt") : null;
+    if (!opt) return;
+    selectClub(opt.getAttribute("data-club"));
+    setMenu(false);
+    clubSelectBtn.focus();
+  });
+
+  clubMenu.addEventListener("keydown", function (ev) {
+    var opts = Array.prototype.slice.call(clubMenu.querySelectorAll(".club-opt"));
+    var i = opts.indexOf(document.activeElement);
+    if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
+      ev.preventDefault();
+      var next = ev.key === "ArrowDown" ? Math.min(opts.length - 1, i + 1) : Math.max(0, i - 1);
+      opts[next].focus();
+    } else if (ev.key === "Home" || ev.key === "End") {
+      ev.preventDefault();
+      opts[ev.key === "Home" ? 0 : opts.length - 1].focus();
+    } else if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      if (i >= 0) selectClub(opts[i].getAttribute("data-club"));
+      setMenu(false);
+      clubSelectBtn.focus();
+    } else if (ev.key === "Escape") {
+      setMenu(false);
+      clubSelectBtn.focus();
+    } else if (ev.key === "Tab") {
+      setMenu(false);
+    }
+  });
+
+  document.addEventListener("click", function (ev) {
+    if (!clubMenu.hidden && !ev.target.closest(".club-select")) setMenu(false);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {
@@ -1163,18 +1251,6 @@ var CLUBS = [
     var linkBtn = ev.target.closest ? ev.target.closest("#copyLink") : null;
     if (linkBtn) {
       copyText(location.origin + "/mail").then(function () { flash(linkBtn); }).catch(function () { markCopyHint(linkBtn); });
-      return;
-    }
-
-    var writeBtn = ev.target.closest ? ev.target.closest("[data-write-club]") : null;
-    if (writeBtn) {
-      selectClub(writeBtn.getAttribute("data-write-club"));
-      var compose = $("compose");
-      if (compose) compose.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
-      setTimeout(function () {
-        var el = $("fName");
-        if (el) el.focus({ preventScroll: true });
-      }, 480);
     }
   });
 
