@@ -122,18 +122,12 @@ html.dark .choice input:checked + .choice-in::after{color:#1B1230;}
 .choice-txt b{display:block;font-size:0.87rem;line-height:1.25;color:var(--m-ink);font-weight:800;}
 .choice-txt small{display:block;font-size:0.71rem;line-height:1.35;color:var(--m-mute);font-weight:500;margin-top:2px;}
 
-.club-select{position:relative;margin-top:16px;max-width:460px;}
-.club-select-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;padding:8px 13px;border-radius:14px;border:1.5px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);text-align:left;transition:border-color .18s,box-shadow .18s;}
-.club-select-btn:hover{border-color:var(--m-accent);}
-.club-select-btn[aria-expanded="true"]{border-color:var(--m-accent);box-shadow:0 0 0 3px var(--m-tint);}
-.club-select-logo{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:#fff;border:1.5px solid var(--m-line);color:var(--m-accent);}
-.club-select-logo img{width:100%;height:100%;object-fit:cover;display:block;}
-.club-select-logo svg{width:17px;height:17px;}
-.club-select-txt{flex:1;min-width:0;}
-.club-select-txt b{display:block;font-size:0.92rem;line-height:1.25;color:var(--m-ink);}
-.club-select-txt small{display:block;font-size:0.72rem;line-height:1.3;color:var(--m-mute);}
-.club-select-btn .chev{width:16px;height:16px;flex:none;color:var(--m-soft);transition:transform .18s;}
-.club-select-btn[aria-expanded="true"] .chev{transform:rotate(180deg);}
+.choice-wrap{position:relative;}
+.choice-btn{display:block;min-width:0;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;}
+.choice-btn .choice-in{height:100%;padding-right:12px;}
+.choice-btn.is-on .choice-in{border-color:var(--m-accent);background:linear-gradient(180deg,var(--m-chip),var(--m-band));box-shadow:0 0 0 3px var(--m-tint);}
+.choice-chev{width:15px;height:15px;flex:none;margin-left:auto;color:var(--m-soft);transition:transform .18s;}
+.choice-btn[aria-expanded="true"] .choice-chev{transform:rotate(180deg);}
 .club-menu{position:absolute;left:0;right:0;top:calc(100% + 6px);z-index:20;margin:0;padding:6px;list-style:none;border-radius:14px;border:1px solid var(--m-line-strong);background:var(--m-card);box-shadow:0 22px 44px rgba(27,24,54,0.16);max-height:330px;overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;}
 html.dark .club-menu{box-shadow:0 22px 44px rgba(0,0,0,0.5);}
 .club-opt{display:flex;align-items:center;gap:8px;min-width:0;padding:8px;border-radius:9px;cursor:pointer;}
@@ -337,7 +331,6 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   .choices{grid-template-columns:minmax(0,1fr);gap:8px;}
   .choice-in{padding:10px 34px 10px 10px;}
   .choice-logo{width:34px;height:34px;}
-  .club-select{max-width:none;}
   .row2{grid-template-columns:minmax(0,1fr);}
   .club-highlight{grid-template-columns:minmax(0,1fr);gap:14px;}
   .hl-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
@@ -405,40 +398,34 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 
     <div class="to-block">
       <p class="to-label" id="toLabel">Who is it for?</p>
-      <div class="choices" role="radiogroup" aria-labelledby="toLabel">
-        <label class="choice">
-          <input type="radio" name="to" value="all" checked>
-          <span class="choice-in">
-            <span class="choice-logo"><img src="/icons/zone7-icon.svg" alt="" width="38" height="38"></span>
-            <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
-          </span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="to" value="zone">
-          <span class="choice-in">
-            <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
-            <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
-          </span>
-        </label>
-        <label class="choice">
-          <input type="radio" name="to" value="club">
-          <span class="choice-in">
-            <span class="choice-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-            <span class="choice-txt"><b>One club</b><small>Pick a club by name</small></span>
-          </span>
-        </label>
-      </div>
-
-      <div class="club-select" id="clubBox" hidden>
-        <button type="button" class="club-select-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubSelectName">
-          <span class="club-select-logo">
-            <svg id="clubSelectPlaceholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
-            <img id="clubSelectLogo" alt="" width="34" height="34" hidden>
-          </span>
-          <span class="club-select-txt"><b id="clubSelectName">Choose a club</b><small id="clubSelectMeta">Nine clubs in Zone 7</small></span>
-          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
-        </button>
-        <ul class="club-menu" id="clubMenu" role="listbox" aria-label="Clubs in Zone 7" hidden>
+      <div class="choice-wrap">
+        <div class="choices" aria-labelledby="toLabel">
+          <label class="choice">
+            <input type="radio" name="to" value="all" checked>
+            <span class="choice-in">
+              <span class="choice-logo"><img src="/icons/zone7-icon.svg" alt="" width="38" height="38"></span>
+              <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
+            </span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="to" value="zone">
+            <span class="choice-in">
+              <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
+              <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
+            </span>
+          </label>
+          <button type="button" class="choice choice-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="choice-in">
+              <span class="choice-logo">
+                <svg id="clubSelectPlaceholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <img id="clubSelectLogo" alt="" width="26" height="26" hidden>
+              </span>
+              <span class="choice-txt"><b id="clubSelectName">Choose a club</b><small id="clubSelectMeta">Nine clubs in Zone 7</small></span>
+              <svg class="choice-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </span>
+          </button>
+        </div>
+        <ul class="club-menu" id="clubMenu" role="listbox" aria-labelledby="toLabel" hidden>
       <li class="club-opt" role="option" data-club="balkumari" aria-selected="false" tabindex="-1" style="--c1:#1c8a4d;--crgb:28,138,77"><img src="/media/logos/balkumari.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Balkumari</b><small>The Sustainability Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="baneshwor" aria-selected="false" tabindex="-1" style="--c1:#d9822b;--crgb:217,130,43"><img src="/media/logos/baneshwor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Baneshwor</b><small>The Steady-Impact Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
       <li class="club-opt" role="option" data-club="kathmanduheight" aria-selected="false" tabindex="-1" style="--c1:#1c8fa0;--crgb:28,143,160"><img src="/media/logos/kathmanduheight.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu Height</b><small>The Rising Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
@@ -848,8 +835,8 @@ var CLUBS = [
   var profileCache = {};
 
   var $ = function (id) { return document.getElementById(id); };
-  var clubBox = $("clubBox");
   var clubHighlight = $("clubHighlight");
+  var sendLabel = $("sendLabel");
   var sendLabel = $("sendLabel");
   var form = $("mailForm");
   var formStatus = $("formStatus");
@@ -1177,9 +1164,9 @@ var CLUBS = [
     Array.prototype.forEach.call(document.querySelectorAll('input[name="to"]'), function (r) {
       r.checked = r.value === next;
     });
-    clubBox.hidden = next !== "club";
+    clubSelectBtn.classList.toggle("is-on", next === "club");
     if (next !== "club") setMenu(false);
-    if (next === "club") syncSelect();
+    syncSelect();
     sendLabel.textContent = sendLabelText();
     renderHighlight();
     renderMoments();
@@ -1217,12 +1204,14 @@ var CLUBS = [
 
   /* club dropdown */
   clubSelectBtn.addEventListener("click", function () {
+    if (mode !== "club") setMode("club");
     setMenu(clubMenu.hidden);
   });
 
   clubSelectBtn.addEventListener("keydown", function (ev) {
     if (ev.key === "ArrowDown" || ev.key === "ArrowUp") {
       ev.preventDefault();
+      if (mode !== "club") setMode("club");
       setMenu(true);
     }
   });
@@ -1260,7 +1249,7 @@ var CLUBS = [
   });
 
   document.addEventListener("click", function (ev) {
-    if (!clubMenu.hidden && !ev.target.closest(".club-select")) setMenu(false);
+    if (!clubMenu.hidden && !ev.target.closest(".choice-wrap")) setMenu(false);
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {
