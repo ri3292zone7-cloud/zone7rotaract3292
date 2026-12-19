@@ -90,11 +90,18 @@ html.dark .hl{background:linear-gradient(100deg,#FFA5C4,#E06093);-webkit-backgro
 .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--gold);flex:none;}
 .mhero h1{font-size:clamp(2.2rem,4.8vw,3.3rem);line-height:1.05;max-width:640px;}
 .lead{font-size:1.03rem;line-height:1.65;color:var(--m-soft);max-width:610px;margin-top:16px;}
+.hero-share{margin-top:16px;}
+.share-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:7px 13px;border-radius:100px;border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-soft);font-size:0.76rem;font-weight:800;line-height:1.2;transition:border-color .18s,color .18s,background .18s;}
+.share-btn svg{width:13px;height:13px;flex:none;}
+.share-btn:hover{border-color:var(--m-accent);color:var(--m-ink);}
+.share-btn.copied{background:rgba(28,138,77,0.14);border-color:rgba(28,138,77,0.4);color:var(--m-ok);}
+html.dark .share-btn.copied{background:rgba(111,227,160,0.14);border-color:rgba(111,227,160,0.4);}
 
 /* ---------- page ---------- */
-.page{max-width:880px;padding-top:20px;padding-bottom:84px;display:grid;gap:20px;}
-.card{background:var(--m-card);border:1px solid var(--m-line);border-radius:22px;padding:26px 26px 24px;box-shadow:var(--m-shadow);}
+.page{max-width:880px;padding-top:20px;padding-bottom:84px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px;}
+.card{min-width:0;background:var(--m-card);border:1px solid var(--m-line);border-radius:22px;padding:26px 26px 24px;box-shadow:var(--m-shadow);}
 .sec-head{margin-bottom:16px;}
+.kicker{display:block;font-size:0.72rem;font-weight:800;letter-spacing:0.14em;text-transform:uppercase;color:var(--m-accent);margin-bottom:8px;line-height:1.4;}
 .sec-head h2{font-size:1.32rem;line-height:1.25;margin-bottom:4px;}
 .sec-head p{font-size:0.87rem;line-height:1.5;color:var(--m-mute);}
 
@@ -215,12 +222,12 @@ html.dark .copy-btn.copied{background:rgba(111,227,160,0.14);border-color:rgba(1
 .hl-none{font-size:0.64rem;font-style:italic;color:var(--m-mute);}
 .hl-side{display:flex;flex-direction:column;gap:11px;min-width:0;}
 .hl-copy-set{display:flex;flex-wrap:wrap;gap:6px;}
-.copy-chip{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:6px 11px;border-radius:100px;border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-soft);font-size:0.72rem;font-weight:800;line-height:1.2;transition:border-color .18s,color .18s,background .18s;}
+.copy-chip{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1 1 0;min-height:34px;padding:6px 9px;border-radius:100px;border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-soft);font-size:0.7rem;font-weight:800;line-height:1.2;white-space:nowrap;transition:border-color .18s,color .18s,background .18s;}
 .copy-chip svg{width:12px;height:12px;flex:none;}
 .copy-chip:hover{border-color:var(--m-accent);color:var(--m-ink);}
 .copy-chip.copied{background:rgba(28,138,77,0.14);border-color:rgba(28,138,77,0.4);color:var(--m-ok);}
 html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(111,227,160,0.4);}
-.hl-people{padding-top:0;}
+.hl-person-slot{display:flex;align-items:center;gap:8px;min-height:52px;}
 .hl-person{display:flex;align-items:center;gap:10px;min-width:0;}
 .hl-person-photo{flex:none;width:52px;height:52px;border-radius:50%;padding:2px;background:linear-gradient(145deg,var(--c1),var(--pg));}
 .hl-person-photo img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:2px solid var(--m-card);background:var(--m-band);}
@@ -228,19 +235,18 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .hl-person-txt em{display:block;font-style:normal;font-size:0.56rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1.3;color:color-mix(in srgb, var(--c1) 62%, var(--m-ink));}
 .hl-person-txt b{display:block;font-size:0.8rem;line-height:1.3;color:var(--m-ink);}
 .hl-person-txt small{display:block;font-size:0.66rem;line-height:1.35;color:var(--m-mute);}
-.hl-faces{display:flex;align-items:center;gap:6px;margin-top:9px;padding:2px 2px 7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--m-line-strong) transparent;}
-.hl-faces::-webkit-scrollbar{height:4px;}
-.hl-faces::-webkit-scrollbar-thumb{background:var(--m-line-strong);border-radius:3px;}
-.hl-face{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:var(--m-band);border:2px solid var(--m-card);box-shadow:0 0 0 1px color-mix(in srgb, var(--c1) 35%, var(--m-line));scroll-snap-align:start;transition:transform .16s;}
+.hl-faces{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:1px 0 2px;scrollbar-width:none;}
+.hl-faces::-webkit-scrollbar{display:none;}
+.hl-face{position:relative;width:32px;height:32px;border-radius:50%;overflow:hidden;flex:none;background:var(--m-band);box-shadow:0 0 0 1.5px currentColor;opacity:0.94;transition:transform .16s,opacity .16s;}
 .hl-face img{display:block;width:100%;height:100%;object-fit:cover;}
-.hl-face:hover{transform:translateY(-3px);}
+.hl-face:hover{transform:translateY(-2px) scale(1.08);opacity:1;}
 .hl-people-slot{display:flex;align-items:center;gap:8px;}
 .hl-face-sk{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid var(--m-card);background:linear-gradient(90deg,var(--m-band),var(--m-chip),var(--m-band));background-size:200% 100%;animation:skShimmer 1.3s linear infinite;}
 .hl-face-sk:first-child{width:52px;height:52px;}
 @keyframes skShimmer{to{background-position:-200% 0;}}
-.hl-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:auto;}
-.hl-write{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 16px;border-radius:100px;border:none;background:linear-gradient(100deg,var(--c2),color-mix(in srgb, var(--c2) 60%, #000));color:#fff;font-weight:800;font-size:0.8rem;box-shadow:0 8px 18px rgba(var(--crgb),0.26);}
-.hl-open{font-size:0.77rem;font-weight:800;color:var(--m-accent);}
+.hl-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:4px;padding-top:13px;border-top:1px dashed var(--m-line);}
+.hl-write{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:42px;padding:8px 16px;border-radius:100px;border:none;background:linear-gradient(100deg,var(--c2),color-mix(in srgb, var(--c2) 60%, #000));color:#fff;font-weight:800;font-size:0.82rem;box-shadow:0 8px 18px rgba(var(--crgb),0.26);}
+.hl-open{font-size:0.77rem;font-weight:800;color:var(--m-accent);text-align:center;padding:2px 0;}
 .hl-open:hover{text-decoration:underline;text-underline-offset:2px;}
 
 /* ---------- per-club page personalities (mirrors each club's own demo page) ---------- */
@@ -285,16 +291,24 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .more-line a{color:var(--m-accent);font-weight:700;}
 .more-line a:hover{text-decoration:underline;text-underline-offset:2px;}
 
-/* ---------- moments carousel ---------- */
-.addr-moments{grid-column:1/-1;min-width:0;padding:2px 0 4px;}
-.moments-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--m-mute);margin-bottom:8px;}
-.moments-head span{font-weight:600;letter-spacing:0;text-transform:none;font-size:0.74rem;}
-.moments-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--m-line-strong) transparent;}
-.moments-track::-webkit-scrollbar{height:5px;}
+/* ---------- moments section ---------- */
+.moments-card{padding-bottom:20px;}
+.moments-top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:15px;}
+.moments-copy h2{font-size:1.32rem;line-height:1.25;margin-bottom:4px;}
+.moments-copy p{font-size:0.87rem;line-height:1.5;color:var(--m-mute);max-width:560px;}
+.moments-nav{display:flex;gap:8px;flex:none;}
+.moments-nav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);display:grid;place-items:center;transition:border-color .18s,color .18s,transform .18s;}
+.moments-nav button:hover{border-color:var(--m-accent);color:var(--m-accent);transform:translateY(-1px);}
+.moments-nav svg{width:16px;height:16px;}
+.moments-track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;min-width:0;scrollbar-width:thin;scrollbar-color:var(--m-line-strong) transparent;}
+.moments-track::-webkit-scrollbar{height:6px;}
 .moments-track::-webkit-scrollbar-thumb{background:var(--m-line-strong);border-radius:3px;}
-.moment{position:relative;flex:none;width:210px;border-radius:14px;overflow:hidden;background:var(--m-band);border:1px solid var(--m-line);scroll-snap-align:start;}
-.moment img{display:block;width:100%;height:132px;object-fit:cover;}
-.moment figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:0.68rem;font-weight:700;line-height:1.3;color:#fff;background:linear-gradient(180deg,transparent,rgba(10,8,20,0.8));}
+.moment{position:relative;flex:none;width:300px;border-radius:18px;overflow:hidden;background:var(--m-band);border:1px solid var(--m-line);scroll-snap-align:start;}
+.moment img{display:block;width:100%;height:200px;object-fit:cover;transition:transform .5s cubic-bezier(.2,.8,.2,1);}
+.moment:hover img{transform:scale(1.06);}
+.moment figcaption{position:absolute;left:0;right:0;bottom:0;display:flex;flex-direction:column;gap:2px;padding:30px 14px 12px;color:#fff;background:linear-gradient(180deg,transparent,rgba(10,8,20,0.82));}
+.moment figcaption b{font-family:'Poppins',sans-serif;font-size:0.86rem;font-weight:800;line-height:1.25;}
+.moment figcaption span{font-size:0.72rem;font-weight:600;opacity:0.84;}
 
 /* ---------- footer ---------- */
 footer{background:var(--ink);color:#fff;padding:46px 0;}
@@ -307,8 +321,9 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 /* ---------- responsive ---------- */
 @media (max-width:720px){
   .wrap{padding:0 20px;}
-  .moment{width:170px;}
-  .moment img{height:108px;}
+  .moment{width:76vw;}
+  .moment img{height:180px;}
+  .moments-nav{display:none;}
   .mhero{padding:38px 0 18px;}
   .page{padding-top:16px;padding-bottom:64px;gap:16px;}
   .card{padding:20px 17px 18px;border-radius:18px;}
@@ -370,6 +385,12 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <div class="eyebrow"><i></i>Mail Zone 7 · District 3292</div>
     <h1>Write to <span class="hl">Zone 7.</span></h1>
     <p class="lead">One mail to the whole zone, to the zonal team alone, or to a single club. Pick below, write once, and your mail app opens ready to send.</p>
+    <div class="hero-share">
+      <button type="button" class="share-btn" id="copyLink" data-copied="Link copied">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>
+        <span class="cp-t">Copy link</span>
+      </button>
+    </div>
   </div>
 </header>
 
@@ -475,6 +496,33 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     </form>
   </section>
 
+  <section class="card moments-card" aria-labelledby="momentsTitle">
+  <div class="moments-top">
+    <div class="moments-copy">
+      <span class="kicker">Between the mails</span>
+      <h2 id="momentsTitle">Moments from the zone</h2>
+      <p>Real rooms, real Saturdays - the zonal meetings and meets these nine clubs share.</p>
+    </div>
+    <div class="moments-nav">
+      <button type="button" data-moments="prev" aria-label="Previous photos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+      </button>
+      <button type="button" data-moments="next" aria-label="Next photos">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="moments-track" id="momentsTrack" tabindex="0" aria-label="Zone 7 moments, scrollable">
+    <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-2.jpg" alt="Zone 7 Rotaractors gathered at the 2nd Zonal Meeting" loading="lazy" width="300" height="200"><figcaption><b>2nd Zonal Meeting</b><span>Sep 2026 · Liberty College</span></figcaption></figure>
+    <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-1.jpg" alt="Zone 7 Rotaractors at the 1st Zonal Meeting" loading="lazy" width="300" height="200"><figcaption><b>1st Zonal Meeting</b><span>Aug 2026</span></figcaption></figure>
+    <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-3.jpg" alt="Zone 7 Rotaractors at the 3rd Zonal Meeting" loading="lazy" width="300" height="200"><figcaption><b>3rd Zonal Meeting</b><span>Oct 2026</span></figcaption></figure>
+    <figure class="moment"><img src="/media/liberty/zonal/prev-zonal-meeting-11.jpg" alt="Zone 7 Rotaractors at the 11th Zonal Meeting" loading="lazy" width="300" height="200"><figcaption><b>11th Zonal Meeting</b><span>Jun 2026</span></figcaption></figure>
+    <figure class="moment"><img src="/media/liberty/zonal/prev-district-conference-18.jpg" alt="The Zone 7 delegation on stage at the 18th District Conference" loading="lazy" width="300" height="200"><figcaption><b>18th District Conference</b><span>May 2026</span></figcaption></figure>
+    <figure class="moment"><img src="/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg" alt="Zone 7 Rotaractors at a PS Meet" loading="lazy" width="300" height="200"><figcaption><b>PS Meet</b><span>Pokhara</span></figcaption></figure>
+  </div>
+</section>
+
+
   <section class="card" aria-labelledby="addrTitle">
     <div class="sec-head">
       <h2 id="addrTitle">All addresses</h2>
@@ -516,17 +564,6 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
       </div>
       <div class="addr-hl" id="hl-liberty" hidden></div>
     </li>
-      <li class="addr-moments">
-        <div class="moments-head"><b>Moments</b><span>Zonal meetings &amp; meets - swipe</span></div>
-        <div class="moments-track">
-          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-2.jpg" alt="Zone 7 Rotaractors gathered at the 2nd Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>2nd Zonal Meeting · Sep 2026</figcaption></figure>
-          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-1.jpg" alt="Zone 7 Rotaractors at the 1st Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>1st Zonal Meeting · Aug 2026</figcaption></figure>
-          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-3.jpg" alt="Zone 7 Rotaractors at the 3rd Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>3rd Zonal Meeting · Oct 2026</figcaption></figure>
-          <figure class="moment"><img src="/media/liberty/zonal/prev-zonal-meeting-11.jpg" alt="Zone 7 Rotaractors at the 11th Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>11th Zonal Meeting · Jun 2026</figcaption></figure>
-          <figure class="moment"><img src="/media/liberty/zonal/prev-district-conference-18.jpg" alt="The Zone 7 delegation on stage at the 18th District Conference" loading="lazy" width="210" height="132"><figcaption>18th District Conference · May 2026</figcaption></figure>
-          <figure class="moment"><img src="/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg" alt="Zone 7 Rotaractors at a PS Meet" loading="lazy" width="210" height="132"><figcaption>PS Meet · Pokhara</figcaption></figure>
-        </div>
-      </li>
     <li class="addr-item" data-club="kathmanduwest" style="--c1:#8a6300;--c2:#5c4300;--crgb:138,99,0;--pg:#d4af37;--ppat:repeating-radial-gradient(circle at 82% 18%, rgba(212,175,55,.14) 0, rgba(212,175,55,.14) 1px, transparent 2px, transparent 30px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/kathmanduwest.jpg" alt="" width="42" height="42" loading="lazy">
@@ -1030,7 +1067,7 @@ var CLUBS = [
   function flash(btn) {
     var label = btn.querySelector(".cp-t") || btn;
     if (!label.dataset.label) label.dataset.label = label.textContent;
-    label.textContent = "Copied";
+    label.textContent = btn.getAttribute("data-copied") || "Copied";
     btn.classList.add("copied");
     clearTimeout(timers.get(btn));
     timers.set(btn, setTimeout(function () {
@@ -1098,11 +1135,12 @@ var CLUBS = [
             '<span><b>' + esc(year) + '</b>chartered</span>' +
           '</div>' + vision +
           '<div class="hl-twins"><span class="hl-twins-label">Twins</span>' + twins + '</div>' +
+          '<div class="hl-page-board" hidden><span class="hl-page-board-label">The board</span><div class="hl-people-slot"></div></div>' +
         '</div>' +
       '</div>' +
     '</div>' +
     '<div class="hl-side">' +
-      '<div class="hl-people-slot" aria-hidden="true"><span class="hl-face-sk"></span><span class="hl-face-sk"></span><span class="hl-face-sk"></span></div>' +
+      '<div class="hl-person-slot" aria-hidden="true"><span class="hl-face-sk"></span></div>' +
       copySet +
       '<div class="hl-actions">' +
         '<button type="button" class="hl-write" data-write-club="' + esc(c.id) + '">Write to ' + esc(c.short) + '</button>' +
@@ -1126,27 +1164,24 @@ var CLUBS = [
     return people;
   }
 
-  function facesHTML(p) {
+  function peopleParts(p) {
     var people = boardPeople(p);
-    if (!people.length) return "";
+    if (!people.length) return null;
     var pres = null;
     for (var i = 0; i < people.length; i++) {
       if (/president/i.test(people[i].role) && !/vice|immediate/i.test(people[i].role)) { pres = people[i]; break; }
     }
     pres = pres || people[0];
-    var rest = people.filter(function (b) { return b !== pres; });
-    var strip = rest.map(function (b) {
-      return '<span class="hl-face" title="' + esc(b.name + " · " + b.role) + '" aria-label="' + esc(b.name + ", " + b.role) + '">' +
-        '<img src="' + esc(mediaPath(b.photo)) + '" alt="" loading="lazy" width="44" height="44"></span>';
+    var strip = people.filter(function (b) { return b !== pres; }).map(function (b) {
+      return '<span class="hl-face" title="' + esc(b.name + " · " + b.role) + '">' +
+        '<img src="' + esc(mediaPath(b.photo)) + '" alt="" loading="lazy" width="32" height="32"></span>';
     }).join("");
-    return '<div class="hl-people">' +
-      '<div class="hl-person">' +
-        '<span class="hl-person-photo"><img src="' + esc(mediaPath(pres.photo)) + '" alt="Portrait of ' + esc(pres.name) + '" loading="lazy" width="52" height="52"></span>' +
-        '<span class="hl-person-txt"><em>' + esc(pres.role) + '</em><b>' + esc(pres.name) + '</b>' +
-        '<small>Board of ' + people.length + '</small></span>' +
-      '</div>' +
-      (strip ? '<div class="hl-faces" role="list" aria-label="More board members">' + strip + '</div>' : '') +
+    var person = '<div class="hl-person">' +
+      '<span class="hl-person-photo"><img src="' + esc(mediaPath(pres.photo)) + '" alt="Portrait of ' + esc(pres.name) + '" loading="lazy" width="52" height="52"></span>' +
+      '<span class="hl-person-txt"><em>' + esc(pres.role) + '</em><b>' + esc(pres.name) + '</b>' +
+      '<small>Board of ' + people.length + '</small></span>' +
     '</div>';
+    return { count: people.length, person: person, strip: strip };
   }
 
   function facesDB() {
@@ -1154,15 +1189,22 @@ var CLUBS = [
   }
 
   function loadFaces(host, c) {
-    var slot = host.querySelector(".hl-people-slot");
-    if (!slot) return;
+    var personSlot = host.querySelector(".hl-person-slot");
+    var board = host.querySelector(".hl-page-board");
     var db = facesDB();
-    if (!db) { slot.remove(); return; }
+    if (!db) { if (personSlot) personSlot.remove(); return; }
     if (!profileCache[c.id]) profileCache[c.id] = db.getClubProfile(c.id);
     profileCache[c.id].then(function (p) {
-      var html = facesHTML(p);
-      if (html) slot.outerHTML = html; else slot.remove();
-    }).catch(function () { slot.remove(); });
+      var parts = peopleParts(p);
+      if (!parts) { if (personSlot) personSlot.remove(); return; }
+      if (personSlot) personSlot.outerHTML = parts.person;
+      if (board) {
+        board.hidden = false;
+        board.querySelector(".hl-page-board-label").textContent = "The board · " + parts.count;
+        var slot = board.querySelector(".hl-people-slot");
+        if (slot) slot.innerHTML = '<div class="hl-faces">' + parts.strip + '</div>';
+      }
+    }).catch(function () { if (personSlot) personSlot.remove(); });
   }
 
   function setItemOpen(item, open) {
@@ -1226,6 +1268,12 @@ var CLUBS = [
   document.addEventListener("click", function (ev) {
     var copyBtn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
     if (copyBtn) { handleCopy(copyBtn); return; }
+
+    var linkBtn = ev.target.closest ? ev.target.closest("#copyLink") : null;
+    if (linkBtn) {
+      copyText(location.origin + "/mail").then(function () { flash(linkBtn); }).catch(function () { markCopyHint(linkBtn); });
+      return;
+    }
 
     var toggle = ev.target.closest ? ev.target.closest(".addr-toggle") : null;
     if (toggle) { toggleItem(toggle.closest(".addr-item")); return; }

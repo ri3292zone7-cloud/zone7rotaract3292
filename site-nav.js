@@ -792,6 +792,7 @@
       '<div class="sh-group">Zone</div>' +
       z7SheetItem("/about", "ℹ️", "About Us") +
       z7SheetItem("/gallery", "🖼️", "Gallery") +
+      z7SheetItem("/mail", "✉️", "Mail Us") +
       z7ClubsHtml +
       '<div class="sh-group">Account</div>' +
       '<div class="sh-foot">' +
