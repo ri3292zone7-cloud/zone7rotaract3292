@@ -228,12 +228,12 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .hl-person-txt em{display:block;font-style:normal;font-size:0.56rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;line-height:1.3;color:color-mix(in srgb, var(--c1) 62%, var(--m-ink));}
 .hl-person-txt b{display:block;font-size:0.8rem;line-height:1.3;color:var(--m-ink);}
 .hl-person-txt small{display:block;font-size:0.66rem;line-height:1.35;color:var(--m-mute);}
-.hl-faces{display:flex;align-items:center;margin-top:9px;padding-left:2px;}
-.hl-face{position:relative;width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;background:var(--m-band);border:2px solid var(--m-card);box-shadow:0 0 0 1px color-mix(in srgb, var(--c1) 35%, var(--m-line));transition:transform .16s;}
-.hl-face + .hl-face{margin-left:-9px;}
+.hl-faces{display:flex;align-items:center;gap:6px;margin-top:9px;padding:2px 2px 7px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--m-line-strong) transparent;}
+.hl-faces::-webkit-scrollbar{height:4px;}
+.hl-faces::-webkit-scrollbar-thumb{background:var(--m-line-strong);border-radius:3px;}
+.hl-face{position:relative;width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:var(--m-band);border:2px solid var(--m-card);box-shadow:0 0 0 1px color-mix(in srgb, var(--c1) 35%, var(--m-line));scroll-snap-align:start;transition:transform .16s;}
 .hl-face img{display:block;width:100%;height:100%;object-fit:cover;}
-.hl-face:hover{transform:translateY(-3px);z-index:1;}
-.hl-face-more{display:grid;place-items:center;font-size:0.62rem;font-weight:800;color:var(--m-soft);}
+.hl-face:hover{transform:translateY(-3px);}
 .hl-people-slot{display:flex;align-items:center;gap:8px;}
 .hl-face-sk{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid var(--m-card);background:linear-gradient(90deg,var(--m-band),var(--m-chip),var(--m-band));background-size:200% 100%;animation:skShimmer 1.3s linear infinite;}
 .hl-face-sk:first-child{width:52px;height:52px;}
@@ -285,6 +285,17 @@ html.dark .copy-chip.copied{background:rgba(111,227,160,0.14);border-color:rgba(
 .more-line a{color:var(--m-accent);font-weight:700;}
 .more-line a:hover{text-decoration:underline;text-underline-offset:2px;}
 
+/* ---------- moments carousel ---------- */
+.addr-moments{grid-column:1/-1;min-width:0;padding:2px 0 4px;}
+.moments-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:0.72rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:var(--m-mute);margin-bottom:8px;}
+.moments-head span{font-weight:600;letter-spacing:0;text-transform:none;font-size:0.74rem;}
+.moments-track{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:var(--m-line-strong) transparent;}
+.moments-track::-webkit-scrollbar{height:5px;}
+.moments-track::-webkit-scrollbar-thumb{background:var(--m-line-strong);border-radius:3px;}
+.moment{position:relative;flex:none;width:210px;border-radius:14px;overflow:hidden;background:var(--m-band);border:1px solid var(--m-line);scroll-snap-align:start;}
+.moment img{display:block;width:100%;height:132px;object-fit:cover;}
+.moment figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 10px 8px;font-size:0.68rem;font-weight:700;line-height:1.3;color:#fff;background:linear-gradient(180deg,transparent,rgba(10,8,20,0.8));}
+
 /* ---------- footer ---------- */
 footer{background:var(--ink);color:#fff;padding:46px 0;}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;}
@@ -296,6 +307,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 /* ---------- responsive ---------- */
 @media (max-width:720px){
   .wrap{padding:0 20px;}
+  .moment{width:170px;}
+  .moment img{height:108px;}
   .mhero{padding:38px 0 18px;}
   .page{padding-top:16px;padding-bottom:64px;gap:16px;}
   .card{padding:20px 17px 18px;border-radius:18px;}
@@ -465,7 +478,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   <section class="card" aria-labelledby="addrTitle">
     <div class="sec-head">
       <h2 id="addrTitle">All addresses</h2>
-      <p>Open a club for its page and people - or copy an inbox in one tap.</p>
+      <p>Nine Rotaract clubs, ten inboxes, one valley. Open a club for its page and people - or copy an address and run.</p>
     </div>
     <ul class="addr-list">
     <li class="addr-item zone">
@@ -479,8 +492,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="balkumari" style="--c1:#1c8a4d;--c2:#12633a;--crgb:28,138,77;--pg:#9ecb4a;--ppat:repeating-radial-gradient(circle at 10% 10%, rgba(158,203,74,.16) 0, rgba(158,203,74,.16) 2px, transparent 3px, transparent 42px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/balkumari.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Balkumari</b></div>
-        <button class="copy-btn" type="button" data-copy="balkumari@rotaract3292.org" title="Copy balkumari@rotaract3292.org" aria-label="Copy balkumari@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Balkumari</b></div>
+        <button class="copy-btn" type="button" data-copy="balkumari@rotaract3292.org" title="Copy balkumari@rotaract3292.org" aria-label="Copy the Rotaract Club of Balkumari email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-balkumari" aria-label="Show Balkumari highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-balkumari" hidden></div>
@@ -488,8 +501,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="baneshwor" style="--c1:#d9822b;--c2:#a8531a;--crgb:217,130,43;--pg:#f2c94c;--ppat:radial-gradient(rgba(242,201,76,.16) 1.6px, transparent 1.6px);--psize:26px 26px">
       <div class="addr-row">
         <img src="/media/logos/baneshwor.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Baneshwor</b></div>
-        <button class="copy-btn" type="button" data-copy="baneshwor@rotaract3292.org" title="Copy baneshwor@rotaract3292.org" aria-label="Copy baneshwor@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Baneshwor</b></div>
+        <button class="copy-btn" type="button" data-copy="baneshwor@rotaract3292.org" title="Copy baneshwor@rotaract3292.org" aria-label="Copy the Rotaract Club of Baneshwor email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-baneshwor" aria-label="Show Baneshwor highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-baneshwor" hidden></div>
@@ -497,17 +510,28 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="liberty" style="--c1:#5b4fd1;--c2:#382c9e;--crgb:91,79,209;--pg:#7fd8ff;--ppat:repeating-linear-gradient(115deg, rgba(127,216,255,.14) 0 2px, transparent 2px 34px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/liberty.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Liberty College</b></div>
-        <button class="copy-btn" type="button" data-copy="libertycollege@rotaract3292.org" title="Copy libertycollege@rotaract3292.org" aria-label="Copy libertycollege@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Liberty College</b></div>
+        <button class="copy-btn" type="button" data-copy="libertycollege@rotaract3292.org" title="Copy libertycollege@rotaract3292.org" aria-label="Copy the Rotaract Club of Liberty College email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-liberty" aria-label="Show Liberty College highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-liberty" hidden></div>
     </li>
+      <li class="addr-moments">
+        <div class="moments-head"><b>Moments</b><span>Zonal meetings &amp; meets - swipe</span></div>
+        <div class="moments-track">
+          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-2.jpg" alt="Zone 7 Rotaractors gathered at the 2nd Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>2nd Zonal Meeting · Sep 2026</figcaption></figure>
+          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-1.jpg" alt="Zone 7 Rotaractors at the 1st Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>1st Zonal Meeting · Aug 2026</figcaption></figure>
+          <figure class="moment"><img src="/media/liberty/zonal/zonal-meeting-3.jpg" alt="Zone 7 Rotaractors at the 3rd Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>3rd Zonal Meeting · Oct 2026</figcaption></figure>
+          <figure class="moment"><img src="/media/liberty/zonal/prev-zonal-meeting-11.jpg" alt="Zone 7 Rotaractors at the 11th Zonal Meeting" loading="lazy" width="210" height="132"><figcaption>11th Zonal Meeting · Jun 2026</figcaption></figure>
+          <figure class="moment"><img src="/media/liberty/zonal/prev-district-conference-18.jpg" alt="The Zone 7 delegation on stage at the 18th District Conference" loading="lazy" width="210" height="132"><figcaption>18th District Conference · May 2026</figcaption></figure>
+          <figure class="moment"><img src="/media/liberty/zonal/zonal-ps-meet-sukedhara.jpg" alt="Zone 7 Rotaractors at a PS Meet" loading="lazy" width="210" height="132"><figcaption>PS Meet · Pokhara</figcaption></figure>
+        </div>
+      </li>
     <li class="addr-item" data-club="kathmanduwest" style="--c1:#8a6300;--c2:#5c4300;--crgb:138,99,0;--pg:#d4af37;--ppat:repeating-radial-gradient(circle at 82% 18%, rgba(212,175,55,.14) 0, rgba(212,175,55,.14) 1px, transparent 2px, transparent 30px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/kathmanduwest.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Kathmandu West</b></div>
-        <button class="copy-btn" type="button" data-copy="Kathmanduwest@rotaract3292.org" title="Copy Kathmanduwest@rotaract3292.org" aria-label="Copy Kathmanduwest@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Kathmandu West</b></div>
+        <button class="copy-btn" type="button" data-copy="Kathmanduwest@rotaract3292.org" title="Copy Kathmanduwest@rotaract3292.org" aria-label="Copy the Rotaract Club of Kathmandu West email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-kathmanduwest" aria-label="Show Kathmandu West highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-kathmanduwest" hidden></div>
@@ -515,8 +539,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="kathmanduheight" style="--c1:#1c8fa0;--c2:#0f5c68;--crgb:28,143,160;--pg:#6fe7c4;--ppat:repeating-linear-gradient(62deg, rgba(111,231,196,.14) 0 2px, transparent 2px 36px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/kathmanduheight.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Kathmandu Height</b></div>
-        <button class="copy-btn" type="button" data-copy="Kathmanduheight@rotaract3292.org" title="Copy Kathmanduheight@rotaract3292.org" aria-label="Copy Kathmanduheight@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Kathmandu Height</b></div>
+        <button class="copy-btn" type="button" data-copy="Kathmanduheight@rotaract3292.org" title="Copy Kathmanduheight@rotaract3292.org" aria-label="Copy the Rotaract Club of Kathmandu Height email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-kathmanduheight" aria-label="Show Kathmandu Height highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-kathmanduheight" hidden></div>
@@ -524,8 +548,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="sankhu" style="--c1:#b5651d;--c2:#7a3e0f;--crgb:181,101,29;--pg:#e0a72e;--ppat:repeating-linear-gradient(0deg, rgba(224,167,46,.13) 0 1px, transparent 1px 18px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/sankhu.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Sankhu</b></div>
-        <button class="copy-btn" type="button" data-copy="sankhu@rotaract3292.org" title="Copy sankhu@rotaract3292.org" aria-label="Copy sankhu@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Sankhu</b></div>
+        <button class="copy-btn" type="button" data-copy="sankhu@rotaract3292.org" title="Copy sankhu@rotaract3292.org" aria-label="Copy the Rotaract Club of Sankhu email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-sankhu" aria-label="Show Sankhu highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-sankhu" hidden></div>
@@ -533,8 +557,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="newroadcity" style="--c1:#8a1538;--c2:#5c0d24;--crgb:138,21,56;--pg:#cba135;--ppat:repeating-linear-gradient(45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px), repeating-linear-gradient(-45deg, rgba(203,161,53,.10) 0 1px, transparent 1px 24px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/newroadcity.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of New Road City Kathmandu</b></div>
-        <button class="copy-btn" type="button" data-copy="NewRoadCityKathmandu@rotaract3292.org" title="Copy NewRoadCityKathmandu@rotaract3292.org" aria-label="Copy NewRoadCityKathmandu@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>New Road City</b></div>
+        <button class="copy-btn" type="button" data-copy="NewRoadCityKathmandu@rotaract3292.org" title="Copy NewRoadCityKathmandu@rotaract3292.org" aria-label="Copy the Rotaract Club of New Road City Kathmandu email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-newroadcity" aria-label="Show New Road City highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-newroadcity" hidden></div>
@@ -542,8 +566,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="sukedhara" style="--c1:#e0475f;--c2:#a82f43;--crgb:224,71,95;--pg:#ffb86b;--ppat:radial-gradient(circle at 75% 30%, rgba(255,184,107,.2), transparent 55%), radial-gradient(circle at 20% 80%, rgba(224,71,95,.14), transparent 50%);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/sukedhara.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Sukedhara</b></div>
-        <button class="copy-btn" type="button" data-copy="sukedhara@rotaract3292.org" title="Copy sukedhara@rotaract3292.org" aria-label="Copy sukedhara@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Sukedhara</b></div>
+        <button class="copy-btn" type="button" data-copy="sukedhara@rotaract3292.org" title="Copy sukedhara@rotaract3292.org" aria-label="Copy the Rotaract Club of Sukedhara email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-sukedhara" aria-label="Show Sukedhara highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-sukedhara" hidden></div>
@@ -551,8 +575,8 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
     <li class="addr-item" data-club="tripureswor" style="--c1:#6a3fa0;--c2:#452869;--crgb:106,63,160;--pg:#d4af37;--ppat:repeating-linear-gradient(0deg, rgba(212,175,55,.09) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(212,175,55,.09) 0 1px, transparent 1px 40px);--psize:auto">
       <div class="addr-row">
         <img src="/media/logos/tripureswor.jpg" alt="" width="42" height="42" loading="lazy">
-        <div class="addr-main"><b>Rotaract Club of Tripureswor</b></div>
-        <button class="copy-btn" type="button" data-copy="tripureshwor@rotaract3292.org" title="Copy tripureshwor@rotaract3292.org" aria-label="Copy tripureshwor@rotaract3292.org">Copy</button>
+        <div class="addr-main"><b>Tripureswor</b></div>
+        <button class="copy-btn" type="button" data-copy="tripureshwor@rotaract3292.org" title="Copy tripureshwor@rotaract3292.org" aria-label="Copy the Rotaract Club of Tripureswor email">Copy</button>
         <button class="addr-toggle" type="button" aria-expanded="false" aria-controls="hl-tripureswor" aria-label="Show Tripureswor highlights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
       </div>
       <div class="addr-hl" id="hl-tripureswor" hidden></div>
@@ -1111,20 +1135,17 @@ var CLUBS = [
     }
     pres = pres || people[0];
     var rest = people.filter(function (b) { return b !== pres; });
-    var shown = rest.slice(0, 6);
-    var extra = rest.length - shown.length;
-    var stack = shown.map(function (b) {
-      return '<span class="hl-face" title="' + esc(b.name + " · " + b.role) + '">' +
-        '<img src="' + esc(mediaPath(b.photo)) + '" alt="" loading="lazy" width="34" height="34"></span>';
+    var strip = rest.map(function (b) {
+      return '<span class="hl-face" title="' + esc(b.name + " · " + b.role) + '" aria-label="' + esc(b.name + ", " + b.role) + '">' +
+        '<img src="' + esc(mediaPath(b.photo)) + '" alt="" loading="lazy" width="44" height="44"></span>';
     }).join("");
-    if (extra > 0) stack += '<span class="hl-face hl-face-more">+' + extra + '</span>';
     return '<div class="hl-people">' +
       '<div class="hl-person">' +
         '<span class="hl-person-photo"><img src="' + esc(mediaPath(pres.photo)) + '" alt="Portrait of ' + esc(pres.name) + '" loading="lazy" width="52" height="52"></span>' +
         '<span class="hl-person-txt"><em>' + esc(pres.role) + '</em><b>' + esc(pres.name) + '</b>' +
-        '<small>Board of ' + people.length + ' · photos from the club page</small></span>' +
+        '<small>Board of ' + people.length + '</small></span>' +
       '</div>' +
-      (stack ? '<div class="hl-faces">' + stack + '</div>' : '') +
+      (strip ? '<div class="hl-faces" role="list" aria-label="More board members">' + strip + '</div>' : '') +
     '</div>';
   }
 
