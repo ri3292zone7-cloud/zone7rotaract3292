@@ -29,9 +29,11 @@ test("five Learn pages use accessible 16:7 PNG illustrations and retain SVG roll
     assert.ok(existsSync(new URL(`media/learn/${asset}`, import.meta.url)), `${asset} should remain available for rollback`);
   }
 
+  const hub = read("tutorials.html");
   for (const [page, asset] of illustrations) {
     const source = read(page);
     assert.match(source, new RegExp(`img:"media/learn/${asset}",\\s*alt:"[^"]{20,}"`), `${page} should use ${asset} with descriptive alt text`);
+    assert.match(hub, new RegExp(`img:"media/learn/${asset}",alt:"[^"]{20,}"`), `the Learn hub should show ${asset} with descriptive alt text`);
 
     const assetUrl = new URL(`media/learn/${asset}`, import.meta.url);
     assert.ok(existsSync(assetUrl), `${asset} should exist`);

@@ -130,6 +130,8 @@ html.has-subnav [data-spy],html.has-subnav #contentArea [id]{scroll-margin-top:1
 .guide-detail h1{font-size:clamp(1.5rem,3vw,2rem);line-height:1.1;margin:6px 0 10px}
 .gd-deadline{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--ink-body);background:var(--accent);border:1px solid var(--ink-line);border-radius:8px;padding:7px 14px;margin-bottom:20px;font-family:'Inter'}
 .gd-intro{font-size:16px;color:var(--ink-strong);line-height:1.75;margin-bottom:24px}
+.gd-illus{margin:0 0 26px;border-radius:16px;overflow:hidden;border:1px solid var(--ink-line);background:var(--accent)}
+.gd-illus img{display:block;width:100%;height:auto;aspect-ratio:16/7;object-fit:cover}
 .case-card{display:grid;grid-template-columns:300px 1fr;border:1px solid var(--ink-line);border-radius:18px;overflow:hidden;background:var(--paper);margin:0 0 30px}
 .case-thumb{width:100%;height:100%;min-height:210px;object-fit:cover;display:block;background:var(--accent)}
 .case-body{padding:20px 22px 18px;min-width:0}
@@ -582,7 +584,7 @@ const GROUPS=[
 ];
 
 const GUIDES=[
-  {id:"meetings",role:"meetings",source:"both",title:`Running General Meetings`,
+  {id:"meetings",role:"meetings",source:"both",title:`Running General Meetings`,img:"media/learn/learn-meetings-agenda.png",alt:"A facilitator guides club members through discussion, decisions and action planning.",
    deadline:`Same day, same time, published: rhythm is everything`,
    intro:`Meeting quality is the first thing a visitor notices and the strongest predictor of club health. This tutorial covers the meeting types, the standard order of business, motions and voting, attendance records, minutes and how to host guests so members and visitors both leave wanting more.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`Meeting rules and quorum come from the <a href="media/guides/Standard-Rotaract-Club-Constitution.docx">Standard Rotaract Club Constitution</a> and the <a href="media/guides/662_rotaract_club_recommended_bylaws_en.docx">Recommended Club Bylaws</a>. The sample <a href="media/guides/Sample-Agenda-Paper.doc">Agenda Paper</a> and <a href="media/guides/Sample-GM-attendance-sheet.docx">attendance sheet</a> are the formats most Zone 7 clubs use; the minute-recording format follows the District 3292 Directory's general meeting minute sample.`}],
@@ -911,7 +913,7 @@ const GUIDES=[
    videos:[{id:"bQ3CE1-PzDE",title:`What Is a Hybrid Meeting &amp; How to Start`,desc:`Rotary District 5950's practical session on hybrid meetings, invaluable for DRR visits to clubs that join online, and for every club reaching members who cannot attend in person.`}],
    links:[{label:`Rotaract Guidebook: district leadership`,url:`media/guides/Rotaract-Guidebook.pdf`}, {label:`Sample Agenda Paper (guides folder)`,url:`media/guides/Sample-Agenda-Paper.doc`}, {label:`Statement of Policy: recognition &amp; reporting`,url:`media/guides/statement-of-policy.docx`}]},
 
-  {id:"blood",role:"blood",source:"both",title:`Blood Donation Programs`,
+  {id:"blood",role:"blood",source:"both",title:`Blood Donation Programs`,img:"media/learn/learn-blood-camp-flow.png",alt:"Donors move through check-in, screening, donation and recovery with help from volunteers and a health worker.",
    deadline:`Licensed bank, screened donors, safe camp`,
    intro:`One of the most visible service projects a club runs, and one of the most regulated. Plan the logistics, let the blood bank run the medicine, and every unit counts.`,
    callouts:[{type:"info",icon:"📚",title:"Sources for this tutorial",body:`The legal and safety framework follows the licensed blood bank rules that govern camps in Nepal, with eligibility from the <a href="https://www.who.int/publications/i/item/9789241548519" target="_blank" rel="noopener">WHO Blood Donor Selection Guidelines</a> and the <a href="https://nepalredcross.org.np/" target="_blank" rel="noopener">Nepal Red Cross blood service</a>, and the District 3292 district fund available to cover costs. Source documents are listed under each section below.`}],
@@ -978,7 +980,7 @@ const GUIDES=[
    videos:[{id:"JPfHels0cXU",title:`RVU Blood Donation Drive`,desc:`A university blood donation drive organised end to end, from registration and screening to collection in one smooth flow, exactly the stations this tutorial walks through.`}, {id:"iAz-hpP83vM",title:`RVCE Blood Donation Camp`,desc:`A student-run blood donation camp in action, showing the day-of flow, donor care and the energy that makes these events work.`}, {id:"b-HmpNcdMbc",title:`Rotaract &amp; Interact Joint Blood Drive`,desc:`A joint Rotaract and Interact blood donation drive, showing how inter-club collaboration scales a camp and spreads its impact.`}],
    links:[{label:`MOU Document (partnership template)`,url:`media/guides/MOU-Document.doc`}, {label:`WHO Blood Donor Selection Guidelines`,url:`https://www.who.int/publications/i/item/9789241548519`}, {label:`Nepal Red Cross Blood Transfusion Service`,url:`https://nepalredcross.org.np/`}, {label:`District Fund Grant Criterion Document`,url:`media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf`}, {label:`Effective Planning Guide to Clubs`,url:`media/guides/Effective-Planning-Guide-to-Clubs.docx`}, {label:`Statement of Policy: reporting`,url:`media/guides/statement-of-policy.docx`}]},
 
-  {id:"grants",role:"grants",source:"both",title:"Grants: Funding Service",
+  {id:"grants",role:"grants",source:"both",title:"Grants: Funding Service",img:"media/learn/learn-grant-application.png",alt:"A club team, mentor and community partner move from identifying a need to planning, budgeting and reviewing a service project.",
    deadline:"Apply in the DG's window · one application per club",
    intro:"Rotary funding comes in two speeds. District Grants are small, local and fast: short-term projects that answer an urgent, specific community need. Global Grants are large, international and rigorous: sustainable projects aligned with the 7 Areas of Focus. Both run on the same currency: preparation, partnerships and honest money.",
    callouts:[
@@ -1047,7 +1049,7 @@ const GUIDES=[
    ],
    links:[{label:"MOU template (guides folder)",url:"media/guides/MOU-Document.doc"},{label:"District Rotaract Guidebook",url:"media/guides/Rotaract-Guidebook.pdf"}]},
 
-  {id:"newclub",role:"newclub",source:"both",title:"Starting a New Club",
+  {id:"newclub",role:"newclub",source:"both",title:"Starting a New Club",img:"media/learn/learn-new-club-kickoff.png",alt:"A mentor supports new members as they form a club, agree on shared purpose and begin a service project.",
    deadline:"Certify early · install within August",
    intro:"A new Rotaract club is a new group of young leaders in your community, and a fresh wave of energy for the sponsoring Rotary club. The directory lays out nine steps from first idea to certified club, bookended by the charter presentation ceremony when the club is born and the installation meeting every year after.",
    callouts:[
@@ -1084,7 +1086,7 @@ const GUIDES=[
    ],
    links:[{label:"Standard Rotaract Club Constitution",url:"media/guides/Standard-Rotaract-Club-Constitution.docx"},{label:"Recommended Club Bylaws",url:"media/guides/662_rotaract_club_recommended_bylaws_en.docx"},{label:"Rotaract membership form",url:"media/guides/Rotaract_-Membership_Form.docx"}]},
 
-  {id:"projects",role:"projects",source:"both",title:"Projects: 7 Areas of Focus",
+  {id:"projects",role:"projects",source:"both",title:"Projects: 7 Areas of Focus",img:"media/learn/learn-projects-environment.png",alt:"Community volunteers survey a stream, collect litter, plant saplings and care for the riverbank.",
    deadline:"Plan 8–12 weeks before each project",
    intro:"Rotary concentrates its service on seven Areas of Focus, the causes every grant and most club projects align with. This chapter carries the directory's low-cost project designs: one featured project per area with a real budget and timeline, plus ideas that cost almost nothing but change a lot.",
    callouts:[
@@ -1647,6 +1649,7 @@ function renderContent(){
     const toolbar=toolbarHTML(crumb,true);
 
     const statBlock=g.stat?`<div class="gd-stat"><div class="g-icon">${g.stat.icon}</div><p>${g.stat.text}</p></div>`:"";
+    const illusBlock=g.img?`<div class="gd-illus"><img src="${g.img}" alt="${esc(g.alt||"")}" loading="lazy" decoding="async" width="1536" height="672"></div>`:"";
     const calloutSection=renderCallouts(g)||"";
     const rulesBlock=(g.rules&&g.rules.length)?renderRules(g):"";
     const docsBlock=renderDocs(g);
@@ -1656,7 +1659,7 @@ function renderContent(){
     const flowSection=(g.flow?renderFlow(g):"");
     const videoBlock=(g.videos&&g.videos.length)?renderVideosMulti(g):"";
 
-    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
+    area.innerHTML=`<div class="guide-detail">${toolbar}<div class="gd-head" id="${blockAnchor(g.id,'head',0)}"><span class="gd-role" style="background:${ROLES[g.role].bg}">${ROLES[g.role].label}</span><span class="gd-src ${srcClass}">${srcLabel}</span></div><h1 id="${g.id}">${g.title}</h1><div class="gd-deadline">⏰ ${g.deadline}</div><p class="gd-intro">${g.intro}</p>${illusBlock}${caseCardHTML(g.id)}${statBlock}${calloutSection}${rulesBlock}${docsBlock}${specBlock+specB}${tabSection}${flowSection}${g.links.length?`<div class="gd-sources" id="sec-links">${g.links.map(l=>`<a href="${l.url}" target="_blank" rel="noopener">↗ ${l.label}</a>`).join("")}</div>`:""}${g.printable?`<div class="mu-block"><button class="print-btn" type="button" onclick="window.print()">🖨 Print the make-up card</button></div>`:""}${videoBlock}<div class="gd-related"><div class="related-cards">${related.map(r=>`<a class="rel-card" href="#${r.id}" data-guide="${r.id}"><span class="dot" style="background:${ROLES[r.role].bg}"></span><div><h4>${r.title}</h4><p>${r.deadline}</p></div><span class="arrow">→</span></a>`).join("")}</div></div></div>`;
 
     wireTabs(area,g);wireFlow(area);wireRules(area,g);wireDocShare(area);
     const mc=document.getElementById("makeupCard");if(mc)mc.classList.toggle("show",!!g.printable);
