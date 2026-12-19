@@ -670,7 +670,11 @@
   });
   document.body.appendChild(backTop);
   function onScroll() {
-    if (window.scrollY > 600) backTop.classList.add("show");
+    // Hide once the footer is on screen: at the end of the page the button
+    // has nothing to do and it overlaps the footer links on phones.
+    var ft = document.querySelector("footer");
+    var atFoot = ft ? ft.getBoundingClientRect().top < window.innerHeight - 48 : false;
+    if (window.scrollY > 600 && !atFoot) backTop.classList.add("show");
     else backTop.classList.remove("show");
   }
   window.addEventListener("scroll", onScroll, { passive: true });

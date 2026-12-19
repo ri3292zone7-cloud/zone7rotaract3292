@@ -175,11 +175,9 @@ html.dark .form-status.error{background:rgba(255,157,176,0.1);border-color:rgba(
 /* ---------- address list ---------- */
 .to-block{margin-bottom:20px;}
 .to-label{font-size:0.8rem;font-weight:700;color:var(--m-ink);margin-bottom:8px;line-height:1.4;}
-.zone-inbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;padding:9px 11px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-chip);}
-.zone-inbox img{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--m-line);flex:none;padding:2px;}
-.zone-inbox span{font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--m-mute);}
-.zone-inbox a{font-size:0.84rem;font-weight:700;color:var(--m-accent);overflow-wrap:anywhere;}
-.zone-inbox .copy-btn{margin-left:auto;}
+.choice-zone .choice-in{padding-right:64px;}
+.zone-copy{position:absolute;right:10px;bottom:10px;z-index:1;background:var(--m-card);}
+.zone-copy.copied{border-color:rgba(28,138,77,0.4);background:rgba(28,138,77,0.14);color:var(--m-ok);}
 .club-highlight{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;margin-top:12px;animation:hlIn .22s ease;}
 @keyframes hlIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
 .hl-peek{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--m-line);font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--m-mute);}
@@ -407,13 +405,14 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
               <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
             </span>
           </label>
-          <label class="choice">
-            <input type="radio" name="to" value="zone">
-            <span class="choice-in">
+          <div class="choice choice-zone">
+            <input type="radio" name="to" value="zone" id="toZone">
+            <label class="choice-in" for="toZone">
               <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
               <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
-            </span>
-          </label>
+            </label>
+            <button class="copy-btn zone-copy" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy the Zone 7 inbox">Copy</button>
+          </div>
           <button type="button" class="choice choice-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false">
             <span class="choice-in">
               <span class="choice-logo">
@@ -438,12 +437,6 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         </ul>
       </div>
 
-      <div class="zone-inbox">
-        <img src="/media/logos/zone7-logo.webp" alt="" width="26" height="26" loading="lazy">
-        <span>Zone 7 inbox</span>
-        <a href="mailto:ri3292zone7@gmail.com">ri3292zone7@gmail.com</a>
-        <button class="copy-btn" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy the Zone 7 inbox">Copy</button>
-      </div>
     </div>
 
     <form id="mailForm" novalidate>
