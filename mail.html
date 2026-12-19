@@ -165,6 +165,9 @@ html.dark .mfield select option{background:#1C1A33;color:#F1EDFB;}
 .btn-send svg{width:17px;height:17px;flex:none;}
 html.dark .btn-send{background:linear-gradient(100deg,#FFA0C1,#FF8FB5);color:#1B1230;box-shadow:0 12px 26px rgba(255,143,181,0.14);}
 .form-note{margin-top:9px;font-size:0.75rem;line-height:1.5;color:var(--m-mute);text-align:center;}
+.link-btn{display:inline;padding:0;border:0;background:none;color:var(--m-accent);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;}
+.link-btn:hover{text-decoration-thickness:2px;}
+.hp-field{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;}
 .form-status{display:none;margin-top:12px;padding:11px 13px;border-radius:11px;font-size:0.81rem;font-weight:600;line-height:1.55;}
 .form-status.ok{display:block;background:rgba(28,138,77,0.12);border:1px solid rgba(28,138,77,0.28);color:var(--m-ok);}
 .form-status.error{display:block;background:var(--m-tint);border:1px solid rgba(180,35,60,0.28);color:var(--m-err);}
@@ -175,9 +178,11 @@ html.dark .form-status.error{background:rgba(255,157,176,0.1);border-color:rgba(
 /* ---------- address list ---------- */
 .to-block{margin-bottom:20px;}
 .to-label{font-size:0.8rem;font-weight:700;color:var(--m-ink);margin-bottom:8px;line-height:1.4;}
-.choice-zone .choice-in{padding-right:64px;}
-.zone-copy{position:absolute;right:10px;bottom:10px;z-index:1;background:var(--m-card);}
-.zone-copy.copied{border-color:rgba(28,138,77,0.4);background:rgba(28,138,77,0.14);color:var(--m-ok);}
+.zone-inbox{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px;padding:9px 11px;border:1px solid var(--m-line);border-radius:12px;background:var(--m-chip);}
+.zone-inbox img{width:26px;height:26px;border-radius:50%;object-fit:contain;background:#fff;border:1px solid var(--m-line);flex:none;padding:2px;}
+.zone-inbox span{font-size:0.7rem;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;color:var(--m-mute);}
+.zone-inbox a{font-size:0.84rem;font-weight:700;color:var(--m-accent);overflow-wrap:anywhere;}
+.zone-inbox .copy-btn{margin-left:auto;}
 .club-highlight{display:grid;grid-template-columns:minmax(0,1.34fr) minmax(0,0.66fr);gap:22px;margin-top:12px;animation:hlIn .22s ease;}
 @keyframes hlIn{from{opacity:0;transform:translateY(-4px);}to{opacity:1;transform:none;}}
 .hl-peek{display:flex;align-items:center;gap:6px;margin-top:18px;padding-top:16px;border-top:1px dashed var(--m-line);font-size:0.74rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--m-mute);}
@@ -411,14 +416,13 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
               <span class="choice-txt"><b>Everyone</b><small>Zone 7 + all 9 clubs</small></span>
             </span>
           </label>
-          <div class="choice choice-zone">
-            <input type="radio" name="to" value="zone" id="toZone">
-            <label class="choice-in" for="toZone">
+          <label class="choice">
+            <input type="radio" name="to" value="zone">
+            <span class="choice-in">
               <span class="choice-logo"><img src="/media/logos/zone7-logo.webp" alt="" width="38" height="38"></span>
               <span class="choice-txt"><b>Zone 7 only</b><small>Just the zonal inbox</small></span>
-            </label>
-            <button class="copy-btn zone-copy" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy the Zone 7 inbox">Copy</button>
-          </div>
+            </span>
+          </label>
           <button type="button" class="choice choice-btn" id="clubSelectBtn" aria-haspopup="listbox" aria-expanded="false">
             <span class="choice-in">
               <span class="choice-logo">
@@ -443,6 +447,12 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         </ul>
       </div>
 
+      <div class="zone-inbox">
+        <img src="/media/logos/zone7-logo.webp" alt="" width="26" height="26" loading="lazy">
+        <span>Zone 7 inbox</span>
+        <a href="mailto:ri3292zone7@gmail.com">ri3292zone7@gmail.com</a>
+        <button class="copy-btn" type="button" data-copy="ri3292zone7@gmail.com" aria-label="Copy the Zone 7 inbox">Copy</button>
+      </div>
     </div>
 
     <form id="mailForm" novalidate>
@@ -483,11 +493,12 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         <p class="field-err" id="fMsgErr"></p>
       </div>
 
-      <button type="submit" class="btn-send" id="sendBtn"><span id="sendLabel">Open mail to everyone</span>
+      <button type="submit" class="btn-send" id="sendBtn"><span id="sendLabel">Send mail to everyone</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       </button>
-      <p class="form-note">Opens your mail app with the addresses, subject and message filled in. Nothing is sent or stored from this page.</p>
-      <noscript><p class="noscript-note">JavaScript is off, so this form cannot build the mail. Write to ri3292zone7@gmail.com from your own inbox.</p></noscript>
+      <p class="form-note">Sent through Zone 7's mail server - replies come to your email. Prefer your own app? <button type="button" class="link-btn" id="mailtoBtn">Open it in your mail app</button>.</p>
+      <div class="hp-field" aria-hidden="true"><label for="fWebsite">Website</label><input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off"></div>
+      <noscript><p class="noscript-note">JavaScript is off, so this form cannot send. Write to ri3292zone7@gmail.com from your own inbox.</p></noscript>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
     </form>
 
@@ -845,6 +856,7 @@ var CLUBS = [
   var sendLabel = $("sendLabel");
   var form = $("mailForm");
   var formStatus = $("formStatus");
+  var sendBtn = $("sendBtn");
   var fTopic = $("fTopic");
   var clubSelectBtn = $("clubSelectBtn");
   var clubMenu = $("clubMenu");
@@ -913,9 +925,9 @@ var CLUBS = [
   }
 
   function sendLabelText() {
-    if (mode === "all") return "Open mail to everyone";
-    if (mode === "zone") return "Open mail to Zone 7";
-    return club() ? "Open mail to " + club().short : "Pick a club first";
+    if (mode === "all") return "Send mail to everyone";
+    if (mode === "zone") return "Send mail to Zone 7";
+    return club() ? "Send mail to " + club().short : "Pick a club first";
   }
 
   /* ---------- copy ---------- */
@@ -1202,6 +1214,43 @@ var CLUBS = [
     formStatus.textContent = message;
   }
 
+  function setSending(on) {
+    sendBtn.disabled = on;
+    sendLabel.textContent = on ? "Sending…" : sendLabelText();
+  }
+
+  function sendMail() {
+    var email = $("fEmail").value.trim();
+    var payload = {
+      mode: mode,
+      club: mode === "club" ? selected : null,
+      name: $("fName").value.trim(),
+      email: email,
+      org: $("fOrg").value.trim(),
+      topic: fTopic.value,
+      message: $("fMsg").value.trim(),
+      website: $("fWebsite") ? $("fWebsite").value : ""
+    };
+    setSending(true);
+    fetch("/api/send-mail", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return !!(r.ok && j.ok); });
+    }).then(function (ok) {
+      if (ok) {
+        showStatus("ok", "Mail sent to " + recipientName() + ". Replies will come to " + email + ".");
+      } else {
+        showStatus("error", "Couldn't send from the site right now - use \"Open it in your mail app\" and it goes out from your inbox.");
+      }
+    }).catch(function () {
+      showStatus("error", "You seem to be offline - use \"Open it in your mail app\" and it goes out from your inbox.");
+    }).then(function () {
+      setSending(false);
+    });
+  }
+
   /* ---------- events ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('input[name="to"]'), function (r) {
     r.addEventListener("change", function () { if (r.checked) setMode(r.value); });
@@ -1257,12 +1306,16 @@ var CLUBS = [
     if (!clubMenu.hidden && !ev.target.closest(".choice-wrap")) setMenu(false);
   });
 
-  Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {
-    btn.addEventListener("click", function () {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {    btn.addEventListener("click", function () {
       var track = clubMoments.hidden ? momentsTrack : clubMoments;
       var dir = btn.getAttribute("data-moments") === "next" ? 1 : -1;
       track.scrollBy({ left: dir * Math.max(240, track.clientWidth * 0.8), behavior: prefersReducedMotion() ? "auto" : "smooth" });
     });
+  });
+
+  var mailtoBtn = $("mailtoBtn");
+  if (mailtoBtn) mailtoBtn.addEventListener("click", function () {
+    try { window.location.href = buildMailto(); } catch (e) { /* no mail handler */ }
   });
 
   document.addEventListener("click", function (ev) {
@@ -1316,8 +1369,7 @@ var CLUBS = [
       if (firstBad) firstBad.focus();
       return;
     }
-    try { window.location.href = buildMailto(); } catch (err) { /* no mail handler */ }
-    showStatus("ok", "Your mail app should open with the message ready. If nothing happened, copy an address above and write from your usual inbox.");
+    sendMail();
   });
 
   /* Read-only hook for the browser verification scripts. */
