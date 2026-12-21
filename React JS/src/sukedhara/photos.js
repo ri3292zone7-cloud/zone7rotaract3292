@@ -65,7 +65,6 @@ export const QUICK_FACTS = [
   ['International Twin', 'N/A'],
   ['Inactive Members on Record', '68'],
   ['Contact Email', 'sukedhara@rotaract3292.org'],
-  ['Alternate Email', 's.sukedhara@rotaract3292.org'],
   ['Zone', 'Zone VII, District 3292'],
   ['Charter Date', '1 Jul 2019']
 ];

@@ -23,7 +23,7 @@ const CLUB_ALTERNATES = [
   [],
   ["Rotaractclubofsankhu@gmail.com"],
   ["racnewroadcitykathmandu@gmail.com"],
-  ["s.sukedhara@rotaract3292.org"],
+  [],
   []
 ];
 

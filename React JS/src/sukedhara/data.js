@@ -8,7 +8,7 @@ export const CLUB = {
   identity: 'The Compassion Club',
   ig: 'rac_sukedhara',
   igUrl: 'https://instagram.com/rac_sukedhara',
-  emails: ['sukedhara@rotaract3292.org', 's.sukedhara@rotaract3292.org'],
+  emails: ['sukedhara@rotaract3292.org'],
   venue: 'Kathmandu National School, Surya Bikram Gyawali Marga, Baneshwar',
   fullLoc: 'Kathmandu National School, Surya Bikram Gyawali Marga, Baneshwar, Kathmandu-31, Bagmati Province · Zone VII',
   meeting: 'Every Saturday, 10:00 AM',

@@ -48,7 +48,7 @@ const CLUB_EMAILS = {
   },
   "Rotaract Club of Sukedhara": {
     primary: "sukedhara@rotaract3292.org",
-    alternates: ["s.sukedhara@rotaract3292.org"]
+    alternates: []
   },
   "Rotaract Club of Tripureswor": {
     primary: "tripureshwor@rotaract3292.org",

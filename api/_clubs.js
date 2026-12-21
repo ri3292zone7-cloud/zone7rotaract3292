@@ -12,7 +12,7 @@ export const CLUB_EMAILS = {
   kathmanduheight: { name: "Rotaract Club of Kathmandu Height", primary: "kathmanduheight@rotaract3292.org", alternates: [] },
   sankhu: { name: "Rotaract Club of Sankhu", primary: "sankhu@rotaract3292.org", alternates: ["Rotaractclubofsankhu@gmail.com"] },
   newroadcity: { name: "Rotaract Club of New Road City Kathmandu", primary: "NewRoadCityKathmandu@rotaract3292.org", alternates: ["racnewroadcitykathmandu@gmail.com"] },
-  sukedhara: { name: "Rotaract Club of Sukedhara", primary: "sukedhara@rotaract3292.org", alternates: ["s.sukedhara@rotaract3292.org"] },
+  sukedhara: { name: "Rotaract Club of Sukedhara", primary: "sukedhara@rotaract3292.org", alternates: [] },
   tripureswor: { name: "Rotaract Club of Tripureswor", primary: "tripureshwor@rotaract3292.org", alternates: [] }
 };
 
