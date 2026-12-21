@@ -15,14 +15,14 @@ import pawsLogo from '../vendors/paws-nepal/media/paws-logo.webp';
 import mannkaPhoto from '../vendors/mannka-creation/media/mannka-card.jpg';
 import lumosPhoto from '../vendors/studiolumos/media/stickers.jpg';
 import pustakCover from '../vendors/shankharapur-pustak-pasal/media/cover.jpg';
-import dekkibyuCard from '../vendors/dekkibyu/media/card.jpg';
+import dekkibyuCover from '../vendors/dekkibyu/media/cover.jpg';
 
 const PHOTOS = {
   'paws-nepal': pawsLogo,
   'mannka-creation': mannkaPhoto,
   'studio-lumos': lumosPhoto,
   'shankharapur-pustak-pasal': pustakCover,
-  'dekkibyu': dekkibyuCard
+  'dekkibyu': dekkibyuCover
 };
 
 /* per-vendor accent — contrast colors used across spotlight, chips and cards */
@@ -41,6 +41,17 @@ function shuffle(arr) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+/* Dekkibyu stays first in the spotlight and the directory, however often
+   the list is shuffled or filtered. */
+const PINNED_VENDOR = 'dekkibyu';
+function pinFirst(list) {
+  const i = list.findIndex((v) => v.id === PINNED_VENDOR);
+  if (i <= 0) return list;
+  const a = [...list];
+  const [pin] = a.splice(i, 1);
+  return [pin, ...a];
 }
 
 /*
@@ -141,8 +152,8 @@ const REASONS = [
 ];
 
 export default function VendorsLandingPage() {
-  const [order, setOrder] = useState(() => shuffle(VENDORS));
-  const [spotIdx, setSpotIdx] = useState(() => Math.floor(Math.random() * VENDORS.length));
+  const [order, setOrder] = useState(() => pinFirst(shuffle(VENDORS)));
+  const [spotIdx, setSpotIdx] = useState(0);
   const [query, setQuery] = useState('');
   const [chip, setChip] = useState('All');
   const [stuck, setStuck] = useState(false);
@@ -176,8 +187,8 @@ export default function VendorsLandingPage() {
   );
 
   const reshuffle = () => {
-    setOrder(shuffle(VENDORS));
-    setSpotIdx(Math.floor(Math.random() * VENDORS.length));
+    setOrder(pinFirst(shuffle(VENDORS)));
+    setSpotIdx(0);
   };
 
   return (
