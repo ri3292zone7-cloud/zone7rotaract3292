@@ -183,7 +183,7 @@ window.ROTA_KB = [
   {
     k: ["grant", "grants", "district grant", "district fund", "rdg", "funding", "money for projects", "how to get funding", "funding for projects"],
     a: "The Grants chapter covers both district grants and global grants. A District (RDG) grant supports club projects from the district fund pool, with amounts and matching set yearly by the District Governor. A Global Grant is a bigger Rotary Foundation grant (USD 30,000 minimum) that needs at least 15% of the budget funded from outside your country, three competitive quotes, and a separate club-controlled bank account. Apply at least 90 days before the project start date, first report due within 12 months, final report within 2 months.",
-    links: [{ label: "Grants chapter", url: "/tutorials#grants" }, { label: "Grant criteria document", url: "media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf" }]
+    links: [{ label: "Grants chapter", url: "/tutorials#grants" }, { label: "Grant criteria document", url: "/media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf" }]
   },
   {
     k: ["global grant", "global grants", "foundation grant", "trf", "rotary foundation grant"],
@@ -193,7 +193,7 @@ window.ROTA_KB = [
   {
     k: ["district grant", "rdg", "rotaract district fund", "district funding"],
     a: "District Grants (RDG) support club projects from the district fund pool. Amounts and matching ratios are set yearly by the District Governor. These are smaller and faster than Global Grants. Apply through the district's grant process. The Grant Criterion document has the full eligibility rules and scoring criteria.",
-    links: [{ label: "Grants chapter", url: "/tutorials#grants" }, { label: "Grant criteria", url: "media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf" }]
+    links: [{ label: "Grants chapter", url: "/tutorials#grants" }, { label: "Grant criteria", url: "/media/guides/Rotaract-District-Fund_Grant-Criterion-Document.pdf" }]
   },
   {
     k: ["grant management seminar", "gms", "grant training"],
@@ -205,12 +205,12 @@ window.ROTA_KB = [
   {
     k: ["twinship", "twin club", "sister club", "twinning", "partnership", "international club", "twin"],
     a: "A twinship is a long-term relationship between two clubs — intra-district (same district) or inter-district (different districts or countries). It is made official with a Memorandum of Understanding (MOU), usually requiring 1 joint meeting and 1 joint project per year, and renewed each June 30. Goodwill visits need at least 5 members. The chapter has the MOU template and the finding-a-partner guide.",
-    links: [{ label: "Twinship chapter", url: "/tutorials#twinship" }, { label: "MOU template", url: "media/guides/MOU-Document.doc" }]
+    links: [{ label: "Twinship chapter", url: "/tutorials#twinship" }, { label: "MOU template", url: "/media/guides/MOU-Document.doc" }]
   },
   {
     k: ["mou", "memorandum of understanding", "twin agreement", "twinship agreement"],
     a: "The MOU is the signed agreement that makes a twinship official. The district's sample template is short and adaptable: both clubs agree to be twin clubs, follow Rotary International rules, run joint meetings and projects, and print both clubs' names and emblems on publications during the twinship. The template is downloadable from the Resources library.",
-    links: [{ label: "Twinship chapter", url: "/tutorials#twinship" }, { label: "Download MOU template", url: "media/guides/MOU-Document.doc" }]
+    links: [{ label: "Twinship chapter", url: "/tutorials#twinship" }, { label: "Download MOU template", url: "/media/guides/MOU-Document.doc" }]
   },
   {
     k: ["goodwill visit", "visit", "interclub", "inter-club", "club visit", "visiting another club"],
