@@ -29,6 +29,45 @@
     } catch (err) { return p || ""; }
   }
 
+  // --- Share helper: the native share sheet when the browser has one
+  // (phones, Windows), clipboard otherwise. Resolves "shared", "copied",
+  // "cancelled" or "failed"; callers keep their own feedback text.
+  function z7CopyText(t) {
+    var fallback = function () {
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = t;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        var done = false;
+        try { done = document.execCommand("copy"); } catch (e) {}
+        ta.remove();
+        done ? resolve() : reject(new Error("copy failed"));
+      });
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(t).catch(fallback);
+    }
+    return fallback();
+  }
+  window.z7Share = function (url, title) {
+    var target = url || location.href;
+    if (navigator.share) {
+      try {
+        return navigator.share({ title: title || document.title, url: target }).then(function () {
+          try { if (navigator.vibrate) navigator.vibrate(10); } catch (e) {}
+          return "shared";
+        }, function (err) {
+          if (err && err.name === "AbortError") return "cancelled";
+          return z7CopyText(target).then(function () { return "copied"; }, function () { return "failed"; });
+        });
+      } catch (e) { /* fall through to clipboard */ }
+    }
+    return z7CopyText(target).then(function () { return "copied"; }, function () { return "failed"; });
+  };
+
   // --- Universal night mode. All pages run an early-paint head snippet that
   // applies the class before CSS renders, so there is no light flash. Storage
   // is a single "z7-theme" key; legacy "hb-theme"/"z7guides-theme" keys are

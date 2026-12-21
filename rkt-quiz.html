@@ -1140,7 +1140,9 @@
   function flashCopy(btn, url){
     var lab = btn.querySelector("span") || btn;
     var orig = lab.textContent;
-    copyTextFB(url).then(function(){
+    var act = (window.z7Share) ? window.z7Share(url, document.title) : copyTextFB(url).then(function(){ return "copied"; });
+    act.then(function(r){
+      if (r === "cancelled" || r === "failed") return;
       lab.textContent = "Copied ✓";
       setTimeout(function(){ lab.textContent = orig; }, 1400);
     }, function(){

@@ -1714,19 +1714,26 @@ function copyText(t){
   if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t).catch(fallback);
   return fallback();
 }
+/* Native share sheet first (phones, Windows), clipboard otherwise.
+   Resolves true when the link went out, false when cancelled or failed. */
+function shareText(t){
+  if(window.z7Share) return window.z7Share(t, document.title).then(r=>r==="shared"||r==="copied");
+  return copyText(t).then(()=>true,()=>false);
+}
 function wireToolbar(){const tb=document.querySelector("#contentArea .page-toolbar");if(!tb)return;
-  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{const url=currentView==="guide"&&currentGuide?shareURL(currentGuide):location.origin+"/tutorials";const lab=cl.querySelector("span");const done=()=>{if(lab){lab.textContent="Copied";setTimeout(()=>lab.textContent="Share",1400)}};copyText(url).then(done,()=>{if(lab){lab.textContent="Copy failed";setTimeout(()=>lab.textContent="Share",1400)}})});
+  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{const url=currentView==="guide"&&currentGuide?shareURL(currentGuide):location.origin+"/tutorials";const lab=cl.querySelector("span");const done=()=>{if(lab){lab.textContent="Copied";setTimeout(()=>lab.textContent="Share",1400)}};shareText(url).then(ok=>{if(ok){done()}else if(lab){lab.textContent="Copy failed";setTimeout(()=>lab.textContent="Share",1400)}})});
 }
 function wireDocShare(root){
   root.querySelectorAll(".doc-share").forEach(btn=>{
     const label=btn.querySelector("span");
     btn.addEventListener("click",()=>{
-      copyText(shareURL(btn.dataset.share)).then(()=>{
-        btn.classList.add("copied");label.textContent="Copied";
-        setTimeout(()=>{btn.classList.remove("copied");label.textContent="Share"},1600);
-      },()=>{
-        label.textContent="Copy failed";
-        setTimeout(()=>label.textContent="Share",1600);
+      shareText(shareURL(btn.dataset.share)).then(ok=>{
+        if(ok){ btn.classList.add("copied");label.textContent="Copied";
+          setTimeout(()=>{btn.classList.remove("copied");label.textContent="Share"},1600);
+        } else {
+          label.textContent="Copy failed";
+          setTimeout(()=>label.textContent="Share",1600);
+        }
       });
     });
   });

@@ -616,6 +616,10 @@ document.getElementById('searchBox').addEventListener('input', loadRsamdio);
       ta.remove(); done ? resolve() : reject(new Error("copy failed"));
     });
   }
+  function shareText(t){
+    if (window.z7Share) return window.z7Share(t, document.title).then(function(r){ return r === "shared" || r === "copied"; });
+    return copyText(t).then(function(){ return true; }, function(){ return false; });
+  }
   function flash(btn, label){
     var lab = btn.querySelector("span") || btn;
     var orig = lab.textContent;
@@ -624,11 +628,11 @@ document.getElementById('searchBox').addEventListener('input', loadRsamdio);
   }
   document.addEventListener("click", function(ev){
     var pageBtn = ev.target.closest ? ev.target.closest("[data-copy-page]") : null;
-    if (pageBtn) { copyText(location.origin + "/guides").then(function(){ flash(pageBtn, "Link copied ✓"); }); return; }
+    if (pageBtn) { shareText(location.origin + "/guides").then(function(ok){ if (ok) flash(pageBtn, "Link copied ✓"); }); return; }
     var guideBtn = ev.target.closest ? ev.target.closest("[data-copy-guide]") : null;
     if (guideBtn) {
       var url = location.origin + "/guides/" + encodeURIComponent(guideBtn.getAttribute("data-copy-guide"));
-      copyText(url).then(function(){ flash(guideBtn, "Link copied ✓"); });
+      shareText(url).then(function(ok){ if (ok) flash(guideBtn, "Link copied ✓"); });
     }
   });
 })();

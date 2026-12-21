@@ -1364,7 +1364,14 @@ var CLUBS = [
 
     var linkBtn = ev.target.closest ? ev.target.closest("#copyLink") : null;
     if (linkBtn) {
-      copyText(location.origin + "/mail").then(function () { flash(linkBtn); }).catch(function () { markCopyHint(linkBtn); });
+      var url = location.origin + "/mail";
+      var act = (typeof window.z7Share === "function") ? window.z7Share(url, document.title)
+        : copyText(url).then(function () { return "copied"; }, function () { return "failed"; });
+      act.then(function (r) {
+        if (r === "cancelled") return;
+        if (r === "failed") { markCopyHint(linkBtn); return; }
+        flash(linkBtn);
+      });
     }
   });
 

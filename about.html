@@ -661,8 +661,10 @@ function initials(name){
       btn.textContent = "✓ Link copied";
       setTimeout(function(){ btn.textContent = orig; }, 1400);
     };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(url).then(done, done);
+    var act = (window.z7Share) ? window.z7Share(url, document.title)
+      : (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : null);
+    if (act) {
+      act.then(function(r){ if (r !== "cancelled" && r !== "failed") done(); }, done);
     } else {
       var ta = document.createElement("textarea");
       ta.value = url; ta.setAttribute("readonly", "");

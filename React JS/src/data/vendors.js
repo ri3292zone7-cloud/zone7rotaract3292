@@ -50,6 +50,20 @@ export const VENDORS = [
     page: '/vendor/studio-lumos'
   },
   {
+    id: 'dekkibyu',
+    name: 'Dekkibyu',
+    shortName: 'Dekkibyu',
+    tagline: 'Architecture, interiors and public space from Kathmandu.',
+    desc: 'An architecture and design studio in Kathmandu building across architecture, interiors, product and public space. Dekkibyu means \u201cBuild it.\u201d',
+    location: 'Kathmandu',
+    club: 'Rotaract Club of Sukedhara',
+    category: 'Architecture \u00b7 Interiors',
+    emoji: '\ud83c\udfd7\ufe0f',
+    site: 'https://dekibyu.com',
+    instagram: '',
+    page: 'https://dekibyu.com'
+  },
+  {
     id: 'shankharapur-pustak-pasal',
     name: 'Shree Shankharapur Pustak Pasal',
     shortName: 'Shree Shankharapur Pustak Pasal',

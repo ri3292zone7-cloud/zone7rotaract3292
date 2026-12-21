@@ -12,6 +12,16 @@ export default function CopyLink({ to, label = 'Share', style }) {
     e.preventDefault();
     e.stopPropagation();
     const url = window.location.origin + to;
+    /* Native share sheet first (phones, Windows), clipboard otherwise -
+       the button itself never changes. */
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: document.title, url });
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+      }
+    }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
         await navigator.clipboard.writeText(url);

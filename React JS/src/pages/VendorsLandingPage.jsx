@@ -15,12 +15,14 @@ import pawsLogo from '../vendors/paws-nepal/media/paws-logo.webp';
 import mannkaPhoto from '../vendors/mannka-creation/media/mannka-card.jpg';
 import lumosPhoto from '../vendors/studiolumos/media/stickers.jpg';
 import pustakCover from '../vendors/shankharapur-pustak-pasal/media/cover.jpg';
+import dekkibyuCard from '../vendors/dekkibyu/media/card.jpg';
 
 const PHOTOS = {
   'paws-nepal': pawsLogo,
   'mannka-creation': mannkaPhoto,
   'studio-lumos': lumosPhoto,
-  'shankharapur-pustak-pasal': pustakCover
+  'shankharapur-pustak-pasal': pustakCover,
+  'dekkibyu': dekkibyuCard
 };
 
 /* per-vendor accent — contrast colors used across spotlight, chips and cards */
@@ -28,7 +30,8 @@ const ACCENTS = {
   'paws-nepal': '#38D9C4',
   'mannka-creation': '#FF6BA9',
   'studio-lumos': '#FFD34D',
-  'shankharapur-pustak-pasal': '#E8832A'
+  'shankharapur-pustak-pasal': '#E8832A',
+  'dekkibyu': '#B08D57'
 };
 
 function shuffle(arr) {

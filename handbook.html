@@ -633,7 +633,7 @@ function renderAll(){renderSidebar();renderContent();renderRightRail();wireToolb
 function wireToolbar(){const tb=document.querySelector("#contentArea .page-toolbar");if(!tb)return;
   const th=tb.querySelector("[data-theme]");if(th)th.addEventListener("click",()=>{const dark=document.documentElement.classList.toggle("dark");try{window.Z7Theme&&Z7Theme.persist(dark)}catch(e){}th.textContent=dark?"☀":"☾";th.setAttribute("aria-pressed",dark)});
   const pl=tb.querySelector("[data-palette]");if(pl)pl.addEventListener("click",openPalette);
-  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{navigator.clipboard.writeText("https://zone7rotaract3292.vercel.app/handbook#"+currentGuide).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗 Share",1400)})});
+  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{const url="https://zone7rotaract3292.vercel.app/handbook#"+currentGuide;const act=(window.z7Share)?window.z7Share(url,document.title):navigator.clipboard.writeText(url).then(()=>"copied");act.then(r=>{if(r==="cancelled"||r==="failed")return;cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗 Share",1400)})});
 }
 
 /* ── sidebar ── */
