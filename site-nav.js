@@ -563,7 +563,7 @@
   var html =
     '<nav id="siteNav" aria-label="Main navigation">' +
     '<div class="wrap">' +
-    '<a href="/" aria-label="Zone 7 Rotaract 3292 home"><div class="brand"><span class="z">7</span> <span class="bt-z7">Zone 7</span> <span class="bt-r">Rotaract</span> <span class="bt-d">3292</span></div></a>' +
+    '<a href="/" aria-label="Zone 7 Rotaract 3292 home"><div class="brand"><span class="z">7</span><span class="bt-txt"><span class="bt-z7">Zone 7</span> <span class="bt-r">Rotaract</span> <span class="bt-d">3292</span></span></div></a>' +
     '<div class="nav-center">' +
     '<div class="navlinks">' +
     item("/about", "About", "about") +
