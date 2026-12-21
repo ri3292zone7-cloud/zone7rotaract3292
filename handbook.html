@@ -613,7 +613,7 @@ function renderContent(){
 
 function toolbarHTML(crumb,isGuide){
   const darkNow=document.documentElement.classList.contains("dark");
-  return `<div class="page-toolbar" id="pageToolbar"><div class="pb-crumb">${crumb}</div><div class="pb-spacer"></div><div class="tool-actions">${isGuide?`<button class="tool-btn" type="button" data-copylink title="Copy link to this chapter">🔗 Copy link</button>`:""}<button class="tool-btn" type="button" data-palette>Search <kbd>⌘K</kbd></button><button class="tool-btn" type="button" data-theme title="Toggle dark mode" aria-pressed="${darkNow}">${darkNow?"☀":"☾"}</button></div></div>`;
+  return `<div class="page-toolbar" id="pageToolbar"><div class="pb-crumb">${crumb}</div><div class="pb-spacer"></div><div class="tool-actions">${isGuide?`<button class="tool-btn" type="button" data-copylink title="Share this chapter">🔗 Share</button>`:""}<button class="tool-btn" type="button" data-palette>Search <kbd>⌘K</kbd></button><button class="tool-btn" type="button" data-theme title="Toggle dark mode" aria-pressed="${darkNow}">${darkNow?"☀":"☾"}</button></div></div>`;
 }
 
 function renderOverview(){
@@ -633,7 +633,7 @@ function renderAll(){renderSidebar();renderContent();renderRightRail();wireToolb
 function wireToolbar(){const tb=document.querySelector("#contentArea .page-toolbar");if(!tb)return;
   const th=tb.querySelector("[data-theme]");if(th)th.addEventListener("click",()=>{const dark=document.documentElement.classList.toggle("dark");try{window.Z7Theme&&Z7Theme.persist(dark)}catch(e){}th.textContent=dark?"☀":"☾";th.setAttribute("aria-pressed",dark)});
   const pl=tb.querySelector("[data-palette]");if(pl)pl.addEventListener("click",openPalette);
-  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{navigator.clipboard.writeText("https://zone7rotaract3292.vercel.app/handbook#"+currentGuide).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗 Copy link",1400)})});
+  const cl=tb.querySelector("[data-copylink]");if(cl)cl.addEventListener("click",()=>{navigator.clipboard.writeText("https://zone7rotaract3292.vercel.app/handbook#"+currentGuide).then(()=>{cl.textContent="✓ copied";setTimeout(()=>cl.textContent="🔗 Share",1400)})});
 }
 
 /* ── sidebar ── */

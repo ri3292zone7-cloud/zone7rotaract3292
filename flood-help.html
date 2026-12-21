@@ -642,7 +642,7 @@
  var btn = e.target.closest && e.target.closest('.reveal, .reveal-btn');
  if(btn){ e.preventDefault(); revealContact(btn); }
  });
- function sharePerson(slug){ var url=location.origin+'/flood-help#'+slug; if(navigator.share){ navigator.share({title:'Missing: '+slug, url:url}); } else { prompt('Copy link:', url); } }
+ function sharePerson(slug){ var url=location.origin+'/flood-help#'+slug; if(navigator.share){ navigator.share({title:'Missing: '+slug, url:url}); } else { prompt('Share:', url); } }
   function posterPerson(slug){
   var url = location.origin + '/flood-help#' + slug;
   var qr = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=' + encodeURIComponent(url) + '&color=1B1836';
@@ -716,7 +716,7 @@
     + '<div class="cta noprint">'
     + '<button class="btn btn-pri" onclick="window.print()">🖨️ Print / Save PDF</button>'
     + '<button class="btn btn-wa" onclick="if(navigator.share){navigator.share({title:\'Missing — ' + displayName.replace(/'/g, "\\'") + '\', text:\'Please share to help find ' + displayName.replace(/'/g, "\\'") + '\', url:\'' + url + '\'})} else { window.open(\'https://wa.me/?text=\'+encodeURIComponent(\'Missing: ' + displayName.replace(/'/g, "\\'") + ' \'+ \'' + url + '\'), \'_blank\')}">💬 Share on WhatsApp</button>'
-    + '<button class="btn btn-sec" onclick="navigator.clipboard.writeText(\'' + url + '\').then(function(){alert(\'Link copied\')})">🔗 Copy link</button>'
+    + '<button class="btn btn-sec" onclick="navigator.clipboard.writeText(\'' + url + '\').then(function(){alert(\'Link copied\')})">🔗 Share</button>'
     + '<a class="btn btn-sec" href="' + url + '" target="_blank">↗ Open page</a>'
     + '</div>'
     + '<div class="foot">Poster generated from <b>zone7rotaract3292.vercel.app/flood-help</b> • Source-linked to NDRRMA/BIPAD & flood.sodhera.com • For rescue call <b>1149</b></div>'

@@ -143,10 +143,10 @@
   const url='https://docs.google.com/forms/d/e/1FAIpQLSfgQ0YZ1CpaCx-9bfDcsPQ4FaEeYm15wIs-QyoyeMr6ZsQkZg/viewform';
   document.getElementById('copyLink')?.addEventListener('click', async e=>{
     const b=e.currentTarget;
-    try{ await navigator.clipboard.writeText(url); const o=b.textContent; b.textContent='Copied ✓'; setTimeout(()=>b.textContent=o,1500);}catch{prompt('Copy link:',url)}
+    try{ await navigator.clipboard.writeText(url); const o=b.textContent; b.textContent='Copied ✓'; setTimeout(()=>b.textContent=o,1500);}catch{prompt('Share:',url)}
   });
   document.getElementById('formCode')?.addEventListener('click', async ()=>{
-    try{ await navigator.clipboard.writeText(url); const c=document.getElementById('formCode'); const o=c.textContent; c.textContent='Copied!'; setTimeout(()=>c.textContent=o,1200);}catch{prompt('Copy link:',url)}
+    try{ await navigator.clipboard.writeText(url); const c=document.getElementById('formCode'); const o=c.textContent; c.textContent='Copied!'; setTimeout(()=>c.textContent=o,1200);}catch{prompt('Share:',url)}
   });
 })();
 </script>

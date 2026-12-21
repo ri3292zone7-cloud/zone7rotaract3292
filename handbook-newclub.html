@@ -738,7 +738,7 @@ function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 var wrap=document.querySelector(".doc-wrap")||document.querySelector(".wrap");
 var tb=document.createElement("div");
 tb.className="page-toolbar";tb.id="pageToolbar";
-tb.innerHTML='<div class="tool-actions"><button class="tool-btn" type="button" data-palette>Search <kbd>&#8984;K</kbd></button><button class="tool-btn" type="button" data-theme title="Toggle dark mode">&#9789;</button><button class="tool-btn" type="button" data-copylink title="Copy link to this chapter">&#128279; Copy link</button></div>';
+tb.innerHTML='<div class="tool-actions"><button class="tool-btn" type="button" data-palette>Search <kbd>&#8984;K</kbd></button><button class="tool-btn" type="button" data-theme title="Toggle dark mode">&#9789;</button><button class="tool-btn" type="button" data-copylink title="Share this chapter">&#128279; Share</button></div>';
 if(wrap)wrap.insertBefore(tb,wrap.firstChild);
 function paintThemeBtn(){var b=tb.querySelector("[data-theme]");if(!b)return;var d=root.classList.contains("dark");b.innerHTML=d?"&#9728;":"&#9789;";b.setAttribute("aria-pressed",d?"true":"false")}
 paintThemeBtn();
@@ -748,7 +748,7 @@ var palBtn=tb.querySelector("[data-palette]");
 if(palBtn)palBtn.addEventListener("click",openPalette);
 var cpBtn=tb.querySelector("[data-copylink]");
 if(cpBtn)cpBtn.addEventListener("click",function(){
-  var done=function(){cpBtn.innerHTML="&#10003; copied";setTimeout(function(){cpBtn.innerHTML="&#128279; Copy link"},1400)};
+  var done=function(){cpBtn.innerHTML="&#10003; copied";setTimeout(function(){cpBtn.innerHTML="&#128279; Share"},1400)};
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(location.href).then(done,done)}
   else{done()}
 });

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 
-/* Small "Copy link" pill that copies an absolute share URL for a page or
+/* Small "Share" pill that copies an absolute share URL for a page or
    section (e.g. /store#shop). Self-styled so it drops into any section. */
-export default function CopyLink({ to, label = 'Copy link', style }) {
+export default function CopyLink({ to, label = 'Share', style }) {
   const [done, setDone] = useState(false);
   const timer = useRef(null);
 
@@ -37,7 +37,7 @@ export default function CopyLink({ to, label = 'Copy link', style }) {
     <button
       type="button"
       onClick={onClick}
-      aria-label={`Copy link to ${to}`}
+      aria-label={`Share link to ${to}`}
       style={{
         display: 'inline-flex',
         alignItems: 'center',

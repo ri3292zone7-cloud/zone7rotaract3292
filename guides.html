@@ -234,7 +234,7 @@ footer a{color:var(--brand-deep);font-weight:700}
   <div class="overview-hero">
     <h1>Rotaract <em>resources</em>.</h1>
     <p class="page-desc"><b>Rotaract Resources</b> — official templates, constitutions and planning guides from <b>Rotaract District 3292 Nepal Bhutan</b>. Everything a new member needs to onboard and a president needs to run the year, free to download.</p>
-    <button class="copy-link-btn" type="button" data-copy-page>🔗 <span>Copy link to Resources</span></button>
+    <button class="copy-link-btn" type="button" data-copy-page>🔗 <span>Share Resources</span></button>
   </div>
 
   <style>
@@ -421,7 +421,7 @@ function render(){
           <span class="meta-chip">${zone7Esc(g.size || (g.file.split(".").pop().toUpperCase()))}</span>
         </div>
         <a class="dl-btn" href="${g.file}" download="${zone7Esc(g.fileName || '')}">Download ↓</a>
-        <button class="copy-mini" type="button" data-copy-guide="${zone7Esc(g.id)}" title="Copy a shareable link to this document" aria-label="Copy link to ${zone7Esc(g.title)}">🔗 Copy link</button>
+        <button class="copy-mini" type="button" data-copy-guide="${zone7Esc(g.id)}" title="Copy a shareable link to this document" aria-label="Share a link to ${zone7Esc(g.title)}">🔗 Share</button>
       </div>
     </div>
   `).join("") || `<p class="empty">No documents match these filters. Try another keyword or clear a chip.</p>`;
