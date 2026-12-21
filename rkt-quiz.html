@@ -58,7 +58,12 @@
   .fig-vidbtn:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
   .fig-bar{display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:10px;}
   .fig-read{margin-left:auto; font-size:.8rem; font-weight:600; color:rgba(27,24,54,.55);}
-  @media (max-width:600px){ .fig-card{padding:16px 14px 14px;} .fig-title{font-size:.88rem;} .fig-read{margin-left:0; width:100%; justify-content:center;} .fig-vidbtns{right:8px; top:8px;} }
+  @media (max-width:600px){ .fig-card{padding:16px 14px 14px;} .fig-title{font-size:.88rem;} .fig-read{margin-left:0; width:100%; justify-content:center;} .fig-vidbtns{right:8px; top:8px;}
+    /* phones: the three mode cards come first, the showcase video follows */
+    .wrap{display:flex; flex-direction:column;}
+    .modes{order:-1; margin-top:6px;}
+    .fig-card{order:0; margin-bottom:18px;}
+  }
   @media (prefers-reduced-motion: reduce){ .fig-vidbtn{transition:none;} }
 
   .modes{display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:30px 0 56px;}
@@ -105,6 +110,15 @@
   .p-hint{display:block; margin-top:3px; font-size:.68rem; font-weight:800; letter-spacing:.08em; text-transform:uppercase; color:rgba(27,24,54,.42);}
   .p-back{background:#fff; border:1.5px solid var(--line); color:var(--ink); border-radius:100px; padding:9px 18px; font-weight:800; font-size:0.82rem; cursor:pointer; transition:all .15s; flex:none;}
   .p-back:hover{border-color:var(--magenta); color:var(--magenta-deep); transform:translateX(-2px);}
+  .p-copy{background:transparent; border:1.5px solid var(--line); color:var(--ink); border-radius:100px; padding:9px 16px; font-weight:800; font-size:0.82rem; cursor:pointer; transition:all .15s; flex:none;}
+  .p-copy:hover{border-color:var(--magenta); color:var(--magenta-deep);}
+  .p-copy:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
+  .p-head-actions{display:flex; gap:8px; align-items:center; flex:none;}
+  .copy-link-row{margin-top:14px;}
+  .copy-link-btn{display:inline-flex; align-items:center; gap:7px; background:#fff; border:1.5px solid var(--line); color:var(--ink); border-radius:100px; padding:9px 18px; font-weight:800; font-size:0.85rem; cursor:pointer; transition:all .15s;}
+  .copy-link-btn:hover{border-color:var(--magenta); color:var(--magenta-deep); transform:translateY(-1px);}
+  .copy-link-btn:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
+  html.dark .p-copy,html.dark .copy-link-btn{background:#221E3E; color:#EDEAF8; border-color:rgba(233,231,247,.2);}
   .p-back:focus-visible{outline:3px solid var(--magenta); outline-offset:2px;}
   .p-body{padding:18px 22px 22px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:rgba(27,24,54,.25) transparent;}
   .p-body::-webkit-scrollbar{width:10px;}
@@ -301,6 +315,7 @@
   <h1>Train like the quiz is tomorrow.</h1>
   <p class="sub">District 3292 runs a real Rota Quiz every year, and these questions come straight from the official reading materials. Learn with flashcards, test yourself with a challenge that gives you hearts, streaks and instant explanations, then prove you know your acronyms.</p>
   <p class="note">Source documents: <a href="/media/guides/Rotary-Rotaract-Reading-Materials-Rota-Quiz-2025-26.pdf" target="_blank" rel="noopener">Rotary-Rotaract Reading Materials 2025-26 (PDF)</a> and <a href="/media/guides/Reading%20materials%20for%20Rota%20Quiz%2025-26.pdf" target="_blank" rel="noopener">Reading Materials for Rota Quiz 25-26 (PDF)</a>. Every fact here is pulled from those pages.</p>
+  <div class="copy-link-row"><button class="copy-link-btn" id="quizCopyLink" type="button" data-copied="Link copied">🔗 <span>Copy link</span></button></div>
 </header>
 
 <div class="wrap">
@@ -351,7 +366,7 @@
             <span class="p-hint">Flashcards · filter · shuffle</span>
           </div>
         </div>
-        <button class="p-back" data-back="study" type="button" aria-label="Back to modes">← Back</button>
+        <span class="p-head-actions"><button class="p-copy" type="button" aria-label="Copy link to this mode">🔗 Copy link</button><button class="p-back" data-back="study" type="button" aria-label="Back to modes">← Back</button></span>
       </div>
       <div class="p-body">
         <div class="chip-row" id="studyChips"></div>
@@ -389,7 +404,7 @@
             <span class="p-hint">10 questions · 3 hearts · streaks</span>
           </div>
         </div>
-        <button class="p-back" data-back="quiz" type="button" aria-label="Back to modes">← Back</button>
+        <span class="p-head-actions"><button class="p-copy" type="button" aria-label="Copy link to this mode">🔗 Copy link</button><button class="p-back" data-back="quiz" type="button" aria-label="Back to modes">← Back</button></span>
       </div>
       <div class="p-body">
         <div class="stage">
@@ -454,7 +469,7 @@
             <span class="p-hint">15 acronyms · 6 seconds each</span>
           </div>
         </div>
-        <button class="p-back" data-back="sprint" type="button" aria-label="Back to modes">← Back</button>
+        <span class="p-head-actions"><button class="p-copy" type="button" aria-label="Copy link to this mode">🔗 Copy link</button><button class="p-back" data-back="sprint" type="button" aria-label="Back to modes">← Back</button></span>
       </div>
       <div class="p-body">
         <div class="stage">
@@ -709,6 +724,8 @@
     }
   }
 
+  var PANEL_HASH = { panelStudy: "study", panelQuiz: "quiz", panelSprint: "sprint" };
+
   function showPanel(name, trigger){
     ["panelStudy","panelQuiz","panelSprint"].forEach(function(id){
       var p = $(id);
@@ -718,6 +735,10 @@
     });
     var wasOpen = !!currentPanel;
     currentPanel = name || null;
+    /* Keep the URL shareable: #study / #quiz / #sprint reopen this mode. */
+    try {
+      history.replaceState(null, "", currentPanel ? "#" + PANEL_HASH[currentPanel] : location.pathname + location.search);
+    } catch(e){}
     lockScroll(!!currentPanel);
     if (currentPanel && trigger) lastTrigger = trigger;
     if (currentPanel){
@@ -1100,6 +1121,45 @@
   });
 
   deckRender();
+
+  /* Copy-link buttons (hero + inside each mode panel). */
+  function copyTextFB(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = t; ta.setAttribute("readonly", "");
+      ta.style.cssText = "position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      var done = false; try { done = document.execCommand("copy"); } catch(e){}
+      ta.remove(); done ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  function flashCopy(btn, url){
+    var lab = btn.querySelector("span") || btn;
+    var orig = lab.textContent;
+    copyTextFB(url).then(function(){
+      lab.textContent = "Copied ✓";
+      setTimeout(function(){ lab.textContent = orig; }, 1400);
+    }, function(){
+      lab.textContent = "Copy failed";
+      setTimeout(function(){ lab.textContent = orig; }, 1400);
+    });
+  }
+  var heroCopy = $("quizCopyLink");
+  if (heroCopy) heroCopy.addEventListener("click", function(){ flashCopy(heroCopy, location.origin + "/rkt-quiz" + location.hash); });
+  document.querySelectorAll(".p-copy").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var panel = btn.closest(".panel");
+      var frag = panel ? PANEL_HASH[panel.id] : "";
+      flashCopy(btn, location.origin + "/rkt-quiz" + (frag ? "#" + frag : ""));
+    });
+  });
+
+  /* Deep link: /rkt-quiz#study (or #quiz / #sprint) opens that mode. */
+  var startHash = (location.hash || "").replace("#", "");
+  var startPanel = Object.keys(PANEL_HASH).find(function(k){ return PANEL_HASH[k] === startHash; });
+  if (startPanel) showPanel(startPanel, null);
+
   /* Read-only bridge for the home-page schematic (Fig 01): live counts +
      panel navigation without leaking anything writable. */
   window.Z7Quiz = { cats: CATS, bank: BANK, acro: ACRO, show: showPanel };

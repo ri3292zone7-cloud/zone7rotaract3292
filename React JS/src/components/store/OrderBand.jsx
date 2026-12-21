@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 import { STORE, money } from '../../data/merch-catalog';
 import { useStoreCart } from '../../context/useStoreCart';
 
@@ -25,6 +26,9 @@ export default function OrderBand() {
           <Reveal>
             <span className="st-tag">How buying works</span>
             <h2>Three steps between you and the drop.</h2>
+            <div style={{ marginTop: 12 }}>
+              <CopyLink to="/store#how" />
+            </div>
           </Reveal>
           <div className="st-steps">
             {STEPS.map((s, i) => (

@@ -186,6 +186,12 @@ a{color:var(--brand-deep);text-decoration:none}a:hover{text-decoration:underline
   display:inline-flex;align-items:center;gap:6px;white-space:nowrap;transition:.22s;
 }
 .dl-btn:hover{transform:translateY(-2px);background:var(--cat-deep);box-shadow:0 10px 22px rgba(27,24,54,.16);text-decoration:none}
+.copy-mini{display:inline-flex;align-items:center;gap:5px;background:transparent;color:var(--cat-deep);border:1.5px solid color-mix(in srgb,var(--cat) 45%,transparent);padding:9px 14px;border-radius:100px;font-weight:700;font-size:0.82rem;cursor:pointer;white-space:nowrap;transition:.22s}
+.copy-mini:hover{transform:translateY(-2px);border-color:var(--cat);text-decoration:none}
+.copy-mini:focus-visible,.copy-link-btn:focus-visible{outline:2px solid var(--cat-deep);outline-offset:2px}
+.copy-link-btn{display:inline-flex;align-items:center;gap:7px;margin-top:14px;background:#fff;border:1.5px solid var(--ink-line);color:var(--ink);border-radius:100px;padding:9px 18px;font-weight:800;font-size:0.85rem;cursor:pointer;transition:.2s;font-family:'Inter',sans-serif}
+.copy-link-btn:hover{border-color:var(--brand);color:var(--brand-deep);transform:translateY(-1px)}
+html.dark .copy-link-btn{background:#1C1A33;color:#EDEAF8;border-color:rgba(233,231,247,.2)}
 .empty{padding:40px 0;color:var(--ink-dim);text-align:center;grid-column:1/-1}
 
 /* ── cta band ── */
@@ -228,6 +234,7 @@ footer a{color:var(--brand-deep);font-weight:700}
   <div class="overview-hero">
     <h1>Rotaract <em>resources</em>.</h1>
     <p class="page-desc"><b>Rotaract Resources</b> — official templates, constitutions and planning guides from <b>Rotaract District 3292 Nepal Bhutan</b>. Everything a new member needs to onboard and a president needs to run the year, free to download.</p>
+    <button class="copy-link-btn" type="button" data-copy-page>🔗 <span>Copy link to Resources</span></button>
   </div>
 
   <style>
@@ -414,6 +421,7 @@ function render(){
           <span class="meta-chip">${zone7Esc(g.size || (g.file.split(".").pop().toUpperCase()))}</span>
         </div>
         <a class="dl-btn" href="${g.file}" download="${zone7Esc(g.fileName || '')}">Download ↓</a>
+        <button class="copy-mini" type="button" data-copy-guide="${zone7Esc(g.id)}" title="Copy a shareable link to this document" aria-label="Copy link to ${zone7Esc(g.title)}">🔗 Copy link</button>
       </div>
     </div>
   `).join("") || `<p class="empty">No documents match these filters. Try another keyword or clear a chip.</p>`;
@@ -594,6 +602,35 @@ document.getElementById('searchBox').addEventListener('input', loadRsamdio);
   setTimeout(apply,400);
   var iv=setInterval(function(){var g=(allGuides||[]).find(function(x){return x.id===id}); if(g){apply(); clearInterval(iv);}},500);
   setTimeout(function(){clearInterval(iv)},5000);
+})();
+</script>
+<script>
+(function(){
+  function copyText(t){
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
+    return new Promise(function(resolve, reject){
+      var ta=document.createElement("textarea"); ta.value=t; ta.setAttribute("readonly","");
+      ta.style.cssText="position:fixed;left:-9999px;top:0;opacity:0";
+      document.body.appendChild(ta); ta.select();
+      var done=false; try{ done=document.execCommand("copy"); }catch(e){}
+      ta.remove(); done ? resolve() : reject(new Error("copy failed"));
+    });
+  }
+  function flash(btn, label){
+    var lab = btn.querySelector("span") || btn;
+    var orig = lab.textContent;
+    lab.textContent = label;
+    setTimeout(function(){ lab.textContent = orig; }, 1400);
+  }
+  document.addEventListener("click", function(ev){
+    var pageBtn = ev.target.closest ? ev.target.closest("[data-copy-page]") : null;
+    if (pageBtn) { copyText(location.origin + "/guides").then(function(){ flash(pageBtn, "Link copied ✓"); }); return; }
+    var guideBtn = ev.target.closest ? ev.target.closest("[data-copy-guide]") : null;
+    if (guideBtn) {
+      var url = location.origin + "/guides/" + encodeURIComponent(guideBtn.getAttribute("data-copy-guide"));
+      copyText(url).then(function(){ flash(guideBtn, "Link copied ✓"); });
+    }
+  });
 })();
 </script>
 

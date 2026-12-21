@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { getCoverCanvas } from '../../lib/pdf';
 import { MAGAZINE } from '../../data/store';
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 
 export default function FeaturedCard() {
   const coverRef = useRef(null);
@@ -20,7 +21,7 @@ export default function FeaturedCard() {
   }, []);
 
   return (
-    <section className="featured" aria-label="Featured drop">
+    <section className="featured" id="featured" aria-label="Featured drop">
       <Reveal className="featured-card">
         <div className="feat-media">
           <div className="aurora a1" style={{ width: 300, height: 300, background: '#E11A6E', top: -60, left: -60, opacity: 0.3 }}></div>
@@ -43,6 +44,9 @@ export default function FeaturedCard() {
           <div className="feat-price">
             <div className="price">{MAGAZINE.priceLabel}</div>
             <div className="price-note">{MAGAZINE.priceNote}</div>
+          </div>
+          <div style={{ marginTop: 14 }}>
+            <CopyLink to="/merch#featured" />
           </div>
           <ul className="feat-bullets">
             {MAGAZINE.bullets.map((b) => <li key={b}>{b}</li>)}

@@ -1,10 +1,14 @@
 import { HOW_IT_WORKS, PAY_CHIPS } from '../../data/store';
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 
 export default function HowItWorks() {
   return (
     <div className="how-wrap" id="how">
       <div className="section-label">How buying works</div>
+      <div style={{ margin: '10px 0 16px' }}>
+        <CopyLink to="/merch#how" />
+      </div>
       <div className="how-grid">
         {HOW_IT_WORKS.map((h, i) => (
           <Reveal className="how-card" key={h.num} delay={i * 0.08}>

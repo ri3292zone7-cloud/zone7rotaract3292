@@ -8,6 +8,7 @@ import {
   PRE_RENDER_AHEAD
 } from '../../lib/pdf';
 import { PRODUCTS, formatBytes } from '../../data/store';
+import CopyLink from '../ui/CopyLink';
 
 function Ico({ d }) {
   return (
@@ -333,6 +334,9 @@ export default function FlipReader() {
           <div className="eyebrow" style={{ marginBottom: 12 }}><span className="dot"></span>Preview before you download</div>
           <h2>Read it like a real book.</h2>
           <p>Grab a page corner and drag it — the magazine flips with the weight of a printed copy. Use the arrows, the thumbnails, or your keyboard.</p>
+          <div style={{ marginTop: 12 }}>
+            <CopyLink to="/merch#reader" />
+          </div>
         </div>
         {spec && (
           <div className="tabs-row" style={{ margin: 0 }}>

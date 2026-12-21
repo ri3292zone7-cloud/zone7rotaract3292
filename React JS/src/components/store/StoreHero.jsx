@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { ContactShadows } from '@react-three/drei';
 import Eyebrow from '../ui/Eyebrow';
+import CopyLink from '../ui/CopyLink';
 import TShirtGLB from './models/TShirtGLB';
 import Badge from './models/Badge';
 import Cap from './models/Cap';
@@ -332,6 +333,7 @@ export default function StoreHero() {
                   >
                     {s.cta} →
                   </a>
+                  <CopyLink to="/store" />
                 </div>
               </div>
             ))}

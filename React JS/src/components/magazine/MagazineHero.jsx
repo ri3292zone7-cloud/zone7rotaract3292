@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Eyebrow from '../ui/Eyebrow';
+import CopyLink from '../ui/CopyLink';
 import Reveal from '../ui/Reveal';
 import MagazineScene from './MagazineScene';
 import { bookMotion } from '../../lib/bookMotion';
@@ -130,6 +131,7 @@ export default function MagazineHero() {
           <a className="btn btn-glass" href={MAGAZINE.file} download={MAGAZINE.pdfName}>
             ⬇&nbsp; Download PDF
           </a>
+          <CopyLink to="/merch" />
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 import { PRODUCTS, COMING_SOON, money } from '../../data/store';
 import { useCart } from '../../context/useCart';
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 
 export default function ShopGrid() {
   const cart = useCart();
@@ -13,6 +14,9 @@ export default function ShopGrid() {
   return (
     <>
       <div className="section-label" id="shop">Shop the zone</div>
+      <div style={{ margin: '10px 0 16px' }}>
+        <CopyLink to="/merch#shop" />
+      </div>
       <div className="shop-grid">
         {PRODUCTS.map((p, i) => (
           <Reveal className="product-card" key={p.id} delay={i * 0.06}>

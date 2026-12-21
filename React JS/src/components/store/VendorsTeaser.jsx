@@ -1,4 +1,5 @@
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 import { VENDORS } from '../../data/vendors';
 
 /*
@@ -19,6 +20,9 @@ export default function VendorsTeaser() {
               inside Zone 7 — pet care, fresh flowers and more. Meet them on their
               own pages, with photos, videos and the story behind the craft.
             </p>
+            <div style={{ marginTop: 14 }}>
+              <CopyLink to="/store#vendors" />
+            </div>
           </div>
           <a className="st-teaser-btn" href="/vendors">
             Visit Local Vendors →

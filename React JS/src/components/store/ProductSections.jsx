@@ -3,6 +3,7 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Reveal from '../ui/Reveal';
+import CopyLink from '../ui/CopyLink';
 import { CATALOG, money } from '../../data/merch-catalog';
 import { useStoreCart } from '../../context/useStoreCart';
 import Badge from './models/Badge';
@@ -514,6 +515,9 @@ export default function ProductSections() {
               <p className="st-sub">
                 One card per category — tap a card to see every colourway and pick yours. Real 3D mockups, rotating on the page.
               </p>
+              <div style={{ marginTop: 14 }}>
+                <CopyLink to="/store#shop" />
+              </div>
             </div>
             <div className="st-shop-side">
               <div className="st-filters" role="group" aria-label="Filter products">
