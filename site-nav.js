@@ -491,7 +491,7 @@
     "@media (max-width:920px){#siteNav .learn-subnav-inner{padding:8px 14px 10px;display:grid;grid-template-columns:40px minmax(0,1fr) 40px;align-items:center}#siteNav .learn-chapters{grid-column:1;justify-self:start}#siteNav .learn-tabs{grid-column:2;justify-self:center;min-width:0;max-width:100%;overflow-x:auto;-webkit-mask-image:none;mask-image:none;scroll-snap-type:x proximity}#siteNav .learn-subnav a{font-size:.8rem;padding:9px 10px;flex-shrink:0;scroll-snap-align:start}}",
     "@media (max-width:380px){#siteNav .learn-subnav-inner{padding:8px 10px}#siteNav .learn-subnav a{font-size:.75rem;padding:8px 10px}}",
     "@media (max-width:920px){#siteNav .nav-search-pill{height:40px;padding:0 15px 0 16px;gap:8px;font-size:.86rem}#siteNav .nav-search-pill .ns-label{display:inline}#siteNav .nav-search-pill kbd{display:none}}",
-    "@media (max-width:920px){#siteNav .bt-r{display:none}}",
+    "@media (max-width:920px){#siteNav .bt-r,#siteNav .bt-d{display:none}}",
     "@media (max-width:380px){#siteNav .bt-z7{display:none}#siteNav .brand{gap:0}}"
   ].join("\n");
 
@@ -563,7 +563,7 @@
   var html =
     '<nav id="siteNav" aria-label="Main navigation">' +
     '<div class="wrap">' +
-    '<a href="/" aria-label="Zone 7 Rotaract home"><div class="brand"><span class="z">7</span> <span class="bt-z7">Zone 7</span> <span class="bt-r">Rotaract</span></div></a>' +
+    '<a href="/" aria-label="Zone 7 Rotaract 3292 home"><div class="brand"><span class="z">7</span> <span class="bt-z7">Zone 7</span> <span class="bt-r">Rotaract</span> <span class="bt-d">3292</span></div></a>' +
     '<div class="nav-center">' +
     '<div class="navlinks">' +
     item("/about", "About", "about") +
