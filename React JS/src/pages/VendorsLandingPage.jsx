@@ -44,8 +44,8 @@ function shuffle(arr) {
   return a;
 }
 
-/* Dekkibyu stays first in the spotlight and the directory, however often
-   the list is shuffled or filtered. */
+/* Dekkibyu stays first in the directory, however often the list is
+   shuffled; the spotlight keeps cycling through every vendor. */
 const PINNED_VENDOR = 'dekkibyu';
 function pinFirst(list) {
   const i = list.findIndex((v) => v.id === PINNED_VENDOR);
@@ -154,7 +154,7 @@ const REASONS = [
 
 export default function VendorsLandingPage() {
   const [order, setOrder] = useState(() => pinFirst(shuffle(VENDORS)));
-  const [spotIdx, setSpotIdx] = useState(0);
+  const [spotIdx, setSpotIdx] = useState(() => Math.floor(Math.random() * VENDORS.length));
   const [query, setQuery] = useState('');
   const [chip, setChip] = useState('All');
   const [stuck, setStuck] = useState(false);
@@ -189,7 +189,7 @@ export default function VendorsLandingPage() {
 
   const reshuffle = () => {
     setOrder(pinFirst(shuffle(VENDORS)));
-    setSpotIdx(0);
+    setSpotIdx(Math.floor(Math.random() * VENDORS.length));
   };
 
   return (
