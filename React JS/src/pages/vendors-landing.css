@@ -489,3 +489,5 @@
   .vl-title { font-size: 2.2rem; }
   .vl-spot-body { padding: 26px 22px 28px; }
 }
+/* Dekkibyu wordmark badge over its cover render */
+.vl-brand-badge{position:absolute;left:14px;bottom:14px;width:104px;height:72px;border-radius:10px;background-color:rgba(20,22,28,.78);background-repeat:no-repeat;background-position:center;background-size:74% auto;pointer-events:none;box-shadow:0 4px 14px rgba(0,0,0,.28);}

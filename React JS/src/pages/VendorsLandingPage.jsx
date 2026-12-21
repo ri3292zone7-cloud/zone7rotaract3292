@@ -16,6 +16,7 @@ import mannkaPhoto from '../vendors/mannka-creation/media/mannka-card.jpg';
 import lumosPhoto from '../vendors/studiolumos/media/stickers.jpg';
 import pustakCover from '../vendors/shankharapur-pustak-pasal/media/cover.jpg';
 import dekkibyuCover from '../vendors/dekkibyu/media/cover.jpg';
+import dekkibyuLogo from '../vendors/dekkibyu/media/logo-light.png';
 
 const PHOTOS = {
   'paws-nepal': pawsLogo,
@@ -238,6 +239,7 @@ export default function VendorsLandingPage() {
             <Reveal className="vl-spot-card" style={{ '--acc': ACCENTS[spotlight.id] }}>
               <div className={`vl-spot-media${spotlight.id === 'paws-nepal' ? ' fit' : ''}`}>
                 <img src={PHOTOS[spotlight.id]} alt={spotlight.name} loading="eager" />
+                {spotlight.id === 'dekkibyu' ? <span className="vl-brand-badge" aria-hidden="true" style={{ backgroundImage: `url(${dekkibyuLogo})` }} /> : null}
                 <span className="vl-spot-emoji" aria-hidden="true">{spotlight.emoji}</span>
               </div>
               <div className="vl-spot-body">
@@ -299,6 +301,7 @@ export default function VendorsLandingPage() {
                 <a className="vl-card-link" href={v.page} id={`shop-${v.id}`} style={{ '--acc': ACCENTS[v.id] }}>
                   <div className={`vl-card-media${v.id === 'paws-nepal' ? ' fit' : ''}`}>
                     <img src={PHOTOS[v.id]} alt={v.shortName} loading="lazy" />
+                    {v.id === 'dekkibyu' ? <span className="vl-brand-badge" aria-hidden="true" style={{ backgroundImage: `url(${dekkibyuLogo})` }} /> : null}
                     <span className="vl-card-badge">{v.category}</span>
                     <span className="vl-card-emoji" aria-hidden="true">{v.emoji}</span>
                   </div>
