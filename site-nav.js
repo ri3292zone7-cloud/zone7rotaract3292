@@ -362,7 +362,7 @@
     "#siteNav .wrap{padding:0 28px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;height:72px;gap:22px;overflow:visible;max-width:none;margin:0;width:auto}",
     "#siteNav .wrap > a{justify-self:start}",
     "#siteNav .nav-actions{justify-self:end}",
-    "#siteNav .brand{display:flex;align-items:center;gap:10px;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:var(--nav-ink);white-space:nowrap}",
+    "#siteNav .brand{display:flex;align-items:center;gap:8px;font-family:'Poppins',sans-serif;font-weight:800;font-size:1.05rem;color:var(--nav-ink);white-space:nowrap}",
     "#siteNav .brand .z{background:#E11A6E;color:#fff;width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:'Poppins',sans-serif}",
     "#siteNav .nav-center{display:flex;align-items:center;gap:18px;justify-self:center}",
     "#siteNav .navlinks{display:flex;gap:26px;font-weight:600;font-size:.92rem;align-items:center}",
@@ -563,7 +563,7 @@
   var html =
     '<nav id="siteNav" aria-label="Main navigation">' +
     '<div class="wrap">' +
-    '<a href="/" aria-label="Zone 7 Rotaract 3292 home"><div class="brand"><span class="z">7</span><span class="bt-txt"><span class="bt-z7">Zone 7</span> <span class="bt-r">Rotaract</span> <span class="bt-d">3292</span></span></div></a>' +
+    '<a href="/" aria-label="Zone 7 Rotaract 3292 home"><div class="brand"><span class="z">7</span><span class="bt-z7">Zone 7</span><span class="bt-r">Rotaract</span><span class="bt-d">3292</span></div></a>' +
     '<div class="nav-center">' +
     '<div class="navlinks">' +
     item("/about", "About", "about") +
