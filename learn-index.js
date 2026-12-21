@@ -36,7 +36,7 @@ window.LEARN_INDEX = [
   { p: "/guides", t: "Rotary-Rotaract Reading Materials (Rota Quiz 2025-26)", s: "Quiz", icon: "🏆" },
   { p: "/guides", t: "Reading Materials for Rota Quiz 25-26", s: "Quiz", icon: "🧠" },
   { p: "/guides", t: "District Directory 25-26", s: "Misc", icon: "📎" },
-  { p: "/rkt-quiz", a: "study", t: "Study Deck", s: "RotaQuiz", icon: "📘" },
+  { p: "/rkt-quiz", a: "study", t: "Flash Card Challenge", s: "RotaQuiz", icon: "📘" },
   { p: "/rkt-quiz", a: "quiz", t: "Quiz Challenge", s: "RotaQuiz", icon: "🎮" },
-  { p: "/rkt-quiz", a: "sprint", t: "Acronym Sprint", s: "RotaQuiz", icon: "⚡" }
+  { p: "/rkt-quiz", a: "sprint", t: "Full Form Challenge", s: "RotaQuiz", icon: "⚡" }
 ];

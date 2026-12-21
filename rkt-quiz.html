@@ -12,12 +12,12 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Zone 7 Rotaract">
 <meta property="og:title" content="Rota Quiz Training Ground | Zone 7 Rotaract 3292">
-<meta property="og:description" content="Study cards, a gamified quiz challenge and an acronym sprint built from the official Rota Quiz reading materials.">
+<meta property="og:description" content="Study cards, a gamified quiz challenge and a full form challenge built from the official Rota Quiz reading materials.">
 <meta property="og:image" content="https://zone7rotaract3292.vercel.app/zone7_og_image.png">
 <meta property="og:url" content="https://zone7rotaract3292.vercel.app/rkt-quiz">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rota Quiz Training Ground | Zone 7 Rotaract 3292">
-<meta name="twitter:description" content="Study cards, a gamified quiz challenge and an acronym sprint built from the official Rota Quiz reading materials.">
+<meta name="twitter:description" content="Study cards, a gamified quiz challenge and a full form challenge built from the official Rota Quiz reading materials.">
 <meta name="twitter:image" content="https://zone7rotaract3292.vercel.app/zone7_og_image.png">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -337,7 +337,7 @@
   <h2 class="modes-title" id="modesTitle">Challenges</h2>
   <div class="modes" aria-labelledby="modesTitle">
     <button class="mode-card" id="modeStudy" aria-haspopup="dialog">
-      <div class="mode-head"><div class="mode-ico">📚</div><h3>Study Deck</h3></div>
+      <div class="mode-head"><div class="mode-ico">📚</div><h3>Flash Card Challenge</h3></div>
       <div class="mode-body">
         <p>Flip through every fact like flashcards. Filter by topic, shuffle the order, and let the answer sink in before you are ever tested on it.</p>
         <div class="mode-meta"><span class="meta-chip" id="metaStudyCount"></span><span class="meta-chip">Tap to flip</span></div>
@@ -351,7 +351,7 @@
       </div>
     </button>
     <button class="mode-card" id="modeSprint" aria-haspopup="dialog">
-      <div class="mode-head"><div class="mode-ico">⚡</div><h3>Acronym Sprint</h3></div>
+      <div class="mode-head"><div class="mode-ico">⚡</div><h3>Full Form Challenge</h3></div>
       <div class="mode-body">
         <p>Rotary loves initials. Decode them fast, one after another, before the timer runs out. Pure speed round.</p>
         <div class="mode-meta"><span class="meta-chip hot">⏱ 6s each</span><span class="meta-chip">15 rounds</span></div>
@@ -365,7 +365,7 @@
         <div class="p-title">
           <span class="p-ico" aria-hidden="true">📚</span>
           <div>
-            <span class="p-name" id="pStudyTitle">Study Deck</span>
+            <span class="p-name" id="pStudyTitle">Flash Card Challenge</span>
             <span class="p-hint">Flashcards · filter · shuffle</span>
           </div>
         </div>
@@ -453,7 +453,7 @@
         <div class="btns">
           <button class="btn" id="qzRetry">Run it back →</button>
           <button class="btn ghost" id="qzToStudy">Study the deck</button>
-          <button class="btn ghost" id="qzToSprint">Acronym sprint</button>
+          <button class="btn ghost" id="qzToSprint">Full form challenge</button>
           <a class="btn ghost" href="/join">Join a club</a>
         </div>
       </div>
@@ -468,8 +468,8 @@
         <div class="p-title">
           <span class="p-ico" aria-hidden="true">⚡</span>
           <div>
-            <span class="p-name" id="pSprintTitle">Acronym Sprint</span>
-            <span class="p-hint">15 acronyms · 6 seconds each</span>
+            <span class="p-name" id="pSprintTitle">Full Form Challenge</span>
+            <span class="p-hint">15 full forms · 6 seconds each</span>
           </div>
         </div>
         <span class="p-head-actions"><button class="p-copy" type="button" aria-label="Share this mode">🔗 Share</button><button class="p-back" data-back="sprint" type="button" aria-label="Back to modes">← Back</button></span>
@@ -477,7 +477,7 @@
       <div class="p-body">
         <div class="stage">
           <div id="spSetup">
-        <h3 style="font-size:1.25rem; margin-bottom:8px;">Acronym sprint.</h3>
+        <h3 style="font-size:1.25rem; margin-bottom:8px;">Full form challenge.</h3>
         <p style="font-size:0.9rem; color:var(--quiz-soft); margin-bottom:22px; line-height:1.6;">Fifteen initials, six seconds each. Answer fast, keep the streak alive, and finish with a score your club will hear about.</p>
         <button class="btn gold" id="spStart">Start the Sprint →</button>
       </div>
@@ -705,10 +705,10 @@
 
   function verdictFor(pct){
     if (pct === 1) return { t:"Rotary Legend. 🏆", b:"Flawless. You know the materials better than most club presidents. The district quiz has nothing on you." };
-    if (pct >= 0.8) return { t:"District Ready. 🎓", b:"Strong run. A quick pass through the study deck on your weak topics and you will be dangerous." };
+    if (pct >= 0.8) return { t:"District Ready. 🎓", b:"Strong run. A quick pass through the flash cards on your weak topics and you will be dangerous." };
     if (pct >= 0.6) return { t:"Solid Foundation. 🧱", b:"You clearly understand the core. Review the misses below, then run it back." };
     if (pct >= 0.4) return { t:"Keep Training. 📈", b:"The good news: every miss here is a fact you will never forget now. Study the deck and try again." };
-    return { t:"Everyone Starts Here. 🌱", b:"No shame at all. Flip through the study deck first, then come back and crush it." };
+    return { t:"Everyone Starts Here. 🌱", b:"No shame at all. Flip through the flash cards first, then come back and crush it." };
   }
 
   /* ---------------- navigation ---------------- */
@@ -1077,7 +1077,7 @@
     $("spScore").textContent = ok + "/" + spQ.length;
     var v = verdictFor(pct);
     v.t = pct === 1 ? "Decoding Machine. 🏆" : v.t;
-    v.b = pct === 1 ? "Every acronym, no hesitation. The quiz committee is calling you." : v.b;
+    v.b = pct === 1 ? "Every full form, no hesitation. The quiz committee is calling you." : v.b;
     $("spVerdict").textContent = v.t;
     $("spBlurb").textContent = v.b;
     ringTo($("spRing"), pct);
