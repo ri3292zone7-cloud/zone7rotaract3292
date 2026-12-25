@@ -2823,214 +2823,6 @@
       <div class="leader-grid" id="leaderGrid"></div>
     </div>
 
-    <div class="zrr-timeline">
-      <span class="section-tag">A Line of Leadership</span>
-      <h2 style="margin-bottom:0;">Zone 7's ZRRs, year by year.</h2>
-      <div class="zrr-track" id="zrrTrack"></div>
-    </div>
-  </div>
-</section>
-
-<div class="zrr-modal-overlay" id="zrrModalOverlay">
-  <div class="zrr-modal">
-    <div class="zrr-modal-close" id="zrrModalClose">✕</div>
-    <div class="zrr-modal-avatar" id="zrrModalAvatar"></div>
-    <span class="zrr-modal-year" id="zrrModalYear"></span>
-    <h3 id="zrrModalName"></h3>
-    <p class="zrr-modal-role" id="zrrModalRole"></p>
-    <p class="zrr-modal-club" id="zrrModalClub"></p>
-    <p class="zrr-modal-body" id="zrrModalBody"></p>
-  </div>
-</div>
-
-<div class="zrr-modal-overlay" id="leaderModalOverlay">
-  <div class="zrr-modal">
-    <div class="zrr-modal-close" id="leaderModalClose">✕</div>
-    <div class="zrr-modal-avatar" id="leaderModalAvatar"></div>
-    <span class="zrr-modal-year" id="leaderModalRoleTag"></span>
-    <h3 id="leaderModalName"></h3>
-    <p class="zrr-modal-role" id="leaderModalRoleFull"></p>
-    <p class="zrr-modal-club" id="leaderModalClub"></p>
-    <p class="zrr-modal-body" id="leaderModalBody"></p>
-  </div>
-</div>
-
-<script>
-if(typeof zone7Esc !== "function"){
-  window.zone7Esc = function(str){
-    return String(str ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  };
-}
-if(typeof zone7MediaPath !== "function"){
-  window.zone7MediaPath = function(p){
-    if(!p) return "";
-    const s = String(p);
-    if(/^(https?:)?\/\//.test(s) || /^data:/.test(s)) return s;
-    const t = s.replace(/^\/+/, "");
-    if(t.startsWith("media/")) return "/" + t;
-    if(/^(images|logos|team|guides|magazine|libs|docs|vendor)\//.test(t)) return "/media/" + t;
-    return "/" + t;
-  };
-}
-let ZONE_LEADERSHIP = [];
-const leaderOverlay = document.getElementById("leaderModalOverlay");
-
-function renderLeaderGrid(leaders){
-  ZONE_LEADERSHIP = leaders;
-  document.getElementById("leaderGrid").innerHTML = leaders.map((p,i) => `
-    <button type="button" class="leader-item" data-i="${i}" title="${zone7Esc(p.name)}, ${zone7Esc(p.role_full || p.roleFull || '')}">
-      <div class="leader-avatar">${p.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(p.photo))}" alt="${zone7Esc(p.name)}">` : zone7Esc((p.name||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>
-      <span class="role">${zone7Esc(p.role)}</span>
-      <h4>${zone7Esc(p.name)}</h4>
-      <span class="role-full">${zone7Esc(p.role_full || p.roleFull || '')}</span>
-      ${p.club ? `<span class="leader-club">${zone7Esc(p.club)}</span>` : ''}
-    </button>
-  `).join("");
-  document.querySelectorAll(".leader-item").forEach(btn => {
-    btn.addEventListener("click", () => openLeaderModal(Number(btn.dataset.i)));
-  });
-}
-
-function openLeaderModal(i){
-  const p = ZONE_LEADERSHIP[i];
-  const avatarEl = document.getElementById("leaderModalAvatar");
-  avatarEl.innerHTML = p.photo
-    ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(p.photo))}" alt="${zone7Esc(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
-    : p.name.split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
-  document.getElementById("leaderModalRoleTag").textContent = p.role;
-  document.getElementById("leaderModalName").textContent = p.name;
-  document.getElementById("leaderModalRoleFull").textContent = p.role_full || p.roleFull || "";
-  document.getElementById("leaderModalClub").textContent = p.club || "";
-  document.getElementById("leaderModalBody").textContent = p.bio || "";
-  leaderOverlay.classList.add("open");
-}
-
-document.getElementById("leaderModalClose").addEventListener("click", () => leaderOverlay.classList.remove("open"));
-leaderOverlay.addEventListener("click", (e) => { if(e.target === leaderOverlay) leaderOverlay.classList.remove("open"); });
-document.addEventListener("keydown", (e) => { if(e.key === "Escape") leaderOverlay.classList.remove("open"); });
-
-(async () => {
-  const leaders = (typeof ZONE7_DB !== "undefined") ? await ZONE7_DB.getLeadership() : [];
-  renderLeaderGrid(leaders);
-})();
-</script>
-
-<script>
-let ZRR_HISTORY = [];
-
-(async () => {
-  const rows = (typeof ZONE7_DB !== "undefined") ? await ZONE7_DB.getZRRs() : [];
-  ZRR_HISTORY = rows.map(r => ({
-    name: r.name,
-    years: r.years,
-    current: !!r.is_current,
-    bio: r.bio || "",
-    photo: r.photo || "",
-    club: r.club || ""
-  }));
-
-  document.getElementById("zrrTrack").innerHTML = ZRR_HISTORY.map((z,i) => `
-    <button type="button" class="zrr-node${z.current ? ' current' : ''}" data-i="${i}" title="Rtr. ${zone7Esc(z.name)}, ${zone7Esc(z.years)}">
-      <div class="zrr-year">${zone7Esc(z.years)}</div>
-      <div class="zrr-avatar">${z.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(z.photo))}" alt="${zone7Esc(z.name)}">` : zone7Esc(z.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>
-      <div class="zrr-dot"></div>
-      <div class="zrr-name">Rtr. ${zone7Esc(z.name)}</div>
-      ${z.club ? `<div class="zrr-club">${zone7Esc(z.club)}</div>` : ''}
-      ${z.current ? '<span class="zrr-tag">Current ZRR</span>' : ''}
-    </button>
-  `).join("");
-
-  document.querySelectorAll(".zrr-node").forEach(btn => {
-    btn.addEventListener("click", () => openZrrModal(Number(btn.dataset.i)));
-  });
-})();
-
-const zrrOverlay = document.getElementById("zrrModalOverlay");
-function zrrInitials(name){
-  return name.split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
-}
-function openZrrModal(i){
-  const z = ZRR_HISTORY[i];
-  const avatarEl = document.getElementById("zrrModalAvatar");
-  avatarEl.innerHTML = z.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(z.photo))}" alt="${zone7Esc(z.name)}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` : zrrInitials(z.name);
-  document.getElementById("zrrModalYear").textContent = `RY 20${z.years.replace("-","–20")}`;
-  document.getElementById("zrrModalName").textContent = `Rtr. ${z.name}`;
-  document.getElementById("zrrModalRole").textContent = z.current ? "Current Zonal Rotaract Representative" : "Zonal Rotaract Representative";
-  document.getElementById("zrrModalClub").textContent = z.club || "";
-  document.getElementById("zrrModalBody").textContent = z.bio
-    ? z.bio
-    : (z.current
-      ? `Rtr. ${z.name} is currently serving as Zone 7's Rotaract Representative for RY 20${z.years.replace("-","–20")}, guiding the zone's clubs through the year's goals and events.`
-      : `Rtr. ${z.name} served as Zone 7's Rotaract Representative for RY 20${z.years.replace("-","–20")}, guiding the zone's clubs through that Rotary year.`);
-  zrrOverlay.classList.add("open");
-}
-document.querySelectorAll(".zrr-node").forEach(btn => {
-  btn.addEventListener("click", () => openZrrModal(Number(btn.dataset.i)));
-});
-document.getElementById("zrrModalClose").addEventListener("click", () => zrrOverlay.classList.remove("open"));
-zrrOverlay.addEventListener("click", (e) => { if(e.target === zrrOverlay) zrrOverlay.classList.remove("open"); });
-document.addEventListener("keydown", (e) => { if(e.key === "Escape") zrrOverlay.classList.remove("open"); });
-</script>
-
-<section class="section" id="clubs" style="padding-top:40px;">
-  <div class="wrap">
-    <span class="section-tag">Our Clubs</span>
-    <h2>The clubs that make up Zone 7.</h2>
-    <p class="sub">Nine Rotaract clubs across the Kathmandu Valley. Click a card to view the club's profile, or tap its Instagram handle to open Instagram directly. <a href="/tutorials" style="color:var(--magenta-deep); font-weight:700; text-decoration:underline;">Running a club? Explore the Learn hub →</a></p>
-
-    <div class="logo-carousel" id="logoCarousel">
-      <div class="logo-track" id="logoTrack"></div>
-    </div>
-    <script>
-      (function(){
-        let items = Object.entries(CLUB_DIRECTORY).map(([slug,c]) => ({slug, name:c.name.replace('Rotaract Club of ',''), logo:c.logo}));
-        for(let i=items.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [items[i],items[j]]=[items[j],items[i]]; }
-        const SQUARE_SHAPE = new Set(["newroadcity","tripureswor","kathmanduwest","sankhu"]);
-        const chip = it => `<a class="logo-chip" href="/${it.slug}" title="${it.name}"><img class="${SQUARE_SHAPE.has(it.slug)?'square':'round'}" src="${it.logo}" alt="${it.name}" loading="lazy"></a>`;
-        document.getElementById("logoTrack").innerHTML = items.map(chip).join("") + items.map(chip).join("");
-      })();
-    </script>
-
-    <div class="clubs-grid">
-      <div class="club-card" onclick="location.href='/balkumari'">
-        <div class="club-mark fit-circle"><img src="media/logos/balkumari.jpg" alt="BK logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Balkumari</h4><p>Chyasal Marg, Lalitpur · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/rac_balkumari/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rac_balkumari</a>
-      </div>
-      <div class="club-card" onclick="location.href='/baneshwor'">
-        <div class="club-mark fit-wide"><img src="media/logos/baneshwor.jpg" alt="BN logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Baneshwor</h4><p>Devkota Sadak, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/racbaneshwor/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racbaneshwor</a>
-      </div>
-      <div class="club-card" onclick="location.href='/kathmanduheight'">
-        <div class="club-mark fit-ring"><img src="media/logos/kathmanduheight.jpg" alt="KH logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Kathmandu Height</h4><p>Baneshwar, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/rackathmanduheight/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rackathmanduheight</a>
-      </div>
-      <div class="club-card" onclick="location.href='/kathmanduwest'">
-        <div class="club-mark fit-tall stage-dark"><img src="media/logos/kathmanduwest.jpg" alt="KW logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Kathmandu West</h4><p>Baghbazar, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/kathmanduwest/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @kathmanduwest</a>
-      </div>
-      <div class="club-card" onclick="location.href='/liberty'">
-        <div class="club-mark fit-cover"><img src="media/logos/liberty.jpg" alt="LC logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Liberty College</h4><p>Buddha Nagar, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/rotaractcluboflibertycollege/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rotaractcluboflibertycollege</a>
-      </div>
-      <div class="club-card" onclick="location.href='/newroadcity'">
-        <div class="club-mark fit-photo"><img src="media/logos/newroadcity.jpg" alt="NR logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of New Road City Kathmandu</h4><p>Makkhan Tol, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/racnewroadcity1/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racnewroadcity1</a>
-      </div>
-      <div class="club-card" onclick="location.href='/sankhu'">
-        <div class="club-mark fit-photo"><img src="media/logos/sankhu.jpg" alt="SK logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Sankhu</h4><p>Sankhu, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/racsankhu/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racsankhu</a>
-      </div>
-      <div class="club-card" onclick="location.href='/sukedhara'">
-        <div class="club-mark fit-circle"><img src="media/logos/sukedhara.jpg" alt="SD logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Sukedhara</h4><p>Baneshwar, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/rac_sukedhara/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rac_sukedhara</a>
-      </div>
-      <div class="club-card" onclick="location.href='/tripureswor'">
-        <div class="club-mark fit-tall"><img src="media/logos/tripureswor.jpg" alt="TP logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Tripureswor</h4><p>Baneshwar, Kathmandu · Zone 7</p>
-        <a class="club-ig" href="https://www.instagram.com/ractripureswor/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @ractripureswor</a>
-      </div>
-    </div>
-    <p class="clubs-note">Instagram handles were sourced from each club's public profile.</p>
-
   </div>
 </section>
 
@@ -3290,6 +3082,220 @@ document.addEventListener("keydown", (e) => { if(e.key === "Escape") zrrOverlay.
   }
   requestAnimationFrame(loop);
 })();
+</script>
+
+
+<div class="zrr-modal-overlay" id="zrrModalOverlay">
+  <div class="zrr-modal">
+    <div class="zrr-modal-close" id="zrrModalClose">✕</div>
+    <div class="zrr-modal-avatar" id="zrrModalAvatar"></div>
+    <span class="zrr-modal-year" id="zrrModalYear"></span>
+    <h3 id="zrrModalName"></h3>
+    <p class="zrr-modal-role" id="zrrModalRole"></p>
+    <p class="zrr-modal-club" id="zrrModalClub"></p>
+    <p class="zrr-modal-body" id="zrrModalBody"></p>
+  </div>
+</div>
+
+<div class="zrr-modal-overlay" id="leaderModalOverlay">
+  <div class="zrr-modal">
+    <div class="zrr-modal-close" id="leaderModalClose">✕</div>
+    <div class="zrr-modal-avatar" id="leaderModalAvatar"></div>
+    <span class="zrr-modal-year" id="leaderModalRoleTag"></span>
+    <h3 id="leaderModalName"></h3>
+    <p class="zrr-modal-role" id="leaderModalRoleFull"></p>
+    <p class="zrr-modal-club" id="leaderModalClub"></p>
+    <p class="zrr-modal-body" id="leaderModalBody"></p>
+  </div>
+</div>
+
+<script>
+if(typeof zone7Esc !== "function"){
+  window.zone7Esc = function(str){
+    return String(str ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  };
+}
+if(typeof zone7MediaPath !== "function"){
+  window.zone7MediaPath = function(p){
+    if(!p) return "";
+    const s = String(p);
+    if(/^(https?:)?\/\//.test(s) || /^data:/.test(s)) return s;
+    const t = s.replace(/^\/+/, "");
+    if(t.startsWith("media/")) return "/" + t;
+    if(/^(images|logos|team|guides|magazine|libs|docs|vendor)\//.test(t)) return "/media/" + t;
+    return "/" + t;
+  };
+}
+let ZONE_LEADERSHIP = [];
+const leaderOverlay = document.getElementById("leaderModalOverlay");
+
+function renderLeaderGrid(leaders){
+  ZONE_LEADERSHIP = leaders;
+  document.getElementById("leaderGrid").innerHTML = leaders.map((p,i) => `
+    <button type="button" class="leader-item" data-i="${i}" title="${zone7Esc(p.name)}, ${zone7Esc(p.role_full || p.roleFull || '')}">
+      <div class="leader-avatar">${p.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(p.photo))}" alt="${zone7Esc(p.name)}">` : zone7Esc((p.name||'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>
+      <span class="role">${zone7Esc(p.role)}</span>
+      <h4>${zone7Esc(p.name)}</h4>
+      <span class="role-full">${zone7Esc(p.role_full || p.roleFull || '')}</span>
+      ${p.club ? `<span class="leader-club">${zone7Esc(p.club)}</span>` : ''}
+    </button>
+  `).join("");
+  document.querySelectorAll(".leader-item").forEach(btn => {
+    btn.addEventListener("click", () => openLeaderModal(Number(btn.dataset.i)));
+  });
+}
+
+function openLeaderModal(i){
+  const p = ZONE_LEADERSHIP[i];
+  const avatarEl = document.getElementById("leaderModalAvatar");
+  avatarEl.innerHTML = p.photo
+    ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(p.photo))}" alt="${zone7Esc(p.name)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`
+    : p.name.split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+  document.getElementById("leaderModalRoleTag").textContent = p.role;
+  document.getElementById("leaderModalName").textContent = p.name;
+  document.getElementById("leaderModalRoleFull").textContent = p.role_full || p.roleFull || "";
+  document.getElementById("leaderModalClub").textContent = p.club || "";
+  document.getElementById("leaderModalBody").textContent = p.bio || "";
+  leaderOverlay.classList.add("open");
+}
+
+document.getElementById("leaderModalClose").addEventListener("click", () => leaderOverlay.classList.remove("open"));
+leaderOverlay.addEventListener("click", (e) => { if(e.target === leaderOverlay) leaderOverlay.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") leaderOverlay.classList.remove("open"); });
+
+(async () => {
+  const leaders = (typeof ZONE7_DB !== "undefined") ? await ZONE7_DB.getLeadership() : [];
+  renderLeaderGrid(leaders);
+})();
+</script>
+
+<section class="section" id="clubs" style="padding-top:40px;">
+  <div class="wrap">
+    <span class="section-tag">Our Clubs</span>
+    <h2>The clubs that make up Zone 7.</h2>
+    <p class="sub">Nine Rotaract clubs across the Kathmandu Valley. Click a card to view the club's profile, or tap its Instagram handle to open Instagram directly. <a href="/tutorials" style="color:var(--magenta-deep); font-weight:700; text-decoration:underline;">Running a club? Explore the Learn hub →</a></p>
+
+    <div class="logo-carousel" id="logoCarousel">
+      <div class="logo-track" id="logoTrack"></div>
+    </div>
+    <script>
+      (function(){
+        let items = Object.entries(CLUB_DIRECTORY).map(([slug,c]) => ({slug, name:c.name.replace('Rotaract Club of ',''), logo:c.logo}));
+        for(let i=items.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [items[i],items[j]]=[items[j],items[i]]; }
+        const SQUARE_SHAPE = new Set(["newroadcity","tripureswor","kathmanduwest","sankhu"]);
+        const chip = it => `<a class="logo-chip" href="/${it.slug}" title="${it.name}"><img class="${SQUARE_SHAPE.has(it.slug)?'square':'round'}" src="${it.logo}" alt="${it.name}" loading="lazy"></a>`;
+        document.getElementById("logoTrack").innerHTML = items.map(chip).join("") + items.map(chip).join("");
+      })();
+    </script>
+
+    <div class="clubs-grid">
+      <div class="club-card" onclick="location.href='/balkumari'">
+        <div class="club-mark fit-circle"><img src="media/logos/balkumari.jpg" alt="BK logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Balkumari</h4><p>Chyasal Marg, Lalitpur · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/rac_balkumari/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rac_balkumari</a>
+      </div>
+      <div class="club-card" onclick="location.href='/baneshwor'">
+        <div class="club-mark fit-wide"><img src="media/logos/baneshwor.jpg" alt="BN logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Baneshwor</h4><p>Devkota Sadak, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/racbaneshwor/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racbaneshwor</a>
+      </div>
+      <div class="club-card" onclick="location.href='/kathmanduheight'">
+        <div class="club-mark fit-ring"><img src="media/logos/kathmanduheight.jpg" alt="KH logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Kathmandu Height</h4><p>Baneshwar, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/rackathmanduheight/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rackathmanduheight</a>
+      </div>
+      <div class="club-card" onclick="location.href='/kathmanduwest'">
+        <div class="club-mark fit-tall stage-dark"><img src="media/logos/kathmanduwest.jpg" alt="KW logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Kathmandu West</h4><p>Baghbazar, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/kathmanduwest/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @kathmanduwest</a>
+      </div>
+      <div class="club-card" onclick="location.href='/liberty'">
+        <div class="club-mark fit-cover"><img src="media/logos/liberty.jpg" alt="LC logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Liberty College</h4><p>Buddha Nagar, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/rotaractcluboflibertycollege/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rotaractcluboflibertycollege</a>
+      </div>
+      <div class="club-card" onclick="location.href='/newroadcity'">
+        <div class="club-mark fit-photo"><img src="media/logos/newroadcity.jpg" alt="NR logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of New Road City Kathmandu</h4><p>Makkhan Tol, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/racnewroadcity1/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racnewroadcity1</a>
+      </div>
+      <div class="club-card" onclick="location.href='/sankhu'">
+        <div class="club-mark fit-photo"><img src="media/logos/sankhu.jpg" alt="SK logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Sankhu</h4><p>Sankhu, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/racsankhu/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @racsankhu</a>
+      </div>
+      <div class="club-card" onclick="location.href='/sukedhara'">
+        <div class="club-mark fit-circle"><img src="media/logos/sukedhara.jpg" alt="SD logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Sukedhara</h4><p>Baneshwar, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/rac_sukedhara/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @rac_sukedhara</a>
+      </div>
+      <div class="club-card" onclick="location.href='/tripureswor'">
+        <div class="club-mark fit-tall"><img src="media/logos/tripureswor.jpg" alt="TP logo" loading="lazy" width="500" height="500"></div><h4>Rotaract Club of Tripureswor</h4><p>Baneshwar, Kathmandu · Zone 7</p>
+        <a class="club-ig" href="https://www.instagram.com/ractripureswor/" target="_blank" rel="noopener" onclick="event.stopPropagation()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><rect x="2" y="2" width="20" height="20" rx="6" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.1" fill="currentColor"/></svg> @ractripureswor</a>
+      </div>
+    </div>
+    <p class="clubs-note">Instagram handles were sourced from each club's public profile.</p>
+
+  </div>
+</section>
+
+<section class="section" id="zrr-history" style="padding-top:10px; padding-bottom:10px;">
+  <div class="wrap">
+    <div class="zrr-timeline">
+      <span class="section-tag">A Line of Leadership</span>
+      <h2 style="margin-bottom:0;">Zone 7's ZRRs, year by year.</h2>
+      <div class="zrr-track" id="zrrTrack"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+let ZRR_HISTORY = [];
+
+(async () => {
+  const rows = (typeof ZONE7_DB !== "undefined") ? await ZONE7_DB.getZRRs() : [];
+  ZRR_HISTORY = rows.map(r => ({
+    name: r.name,
+    years: r.years,
+    current: !!r.is_current,
+    bio: r.bio || "",
+    photo: r.photo || "",
+    club: r.club || ""
+  }));
+
+  document.getElementById("zrrTrack").innerHTML = ZRR_HISTORY.map((z,i) => `
+    <button type="button" class="zrr-node${z.current ? ' current' : ''}" data-i="${i}" title="Rtr. ${zone7Esc(z.name)}, ${zone7Esc(z.years)}">
+      <div class="zrr-year">${zone7Esc(z.years)}</div>
+      <div class="zrr-avatar">${z.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(z.photo))}" alt="${zone7Esc(z.name)}">` : zone7Esc(z.name.split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase())}</div>
+      <div class="zrr-dot"></div>
+      <div class="zrr-name">Rtr. ${zone7Esc(z.name)}</div>
+      ${z.club ? `<div class="zrr-club">${zone7Esc(z.club)}</div>` : ''}
+      ${z.current ? '<span class="zrr-tag">Current ZRR</span>' : ''}
+    </button>
+  `).join("");
+
+  document.querySelectorAll(".zrr-node").forEach(btn => {
+    btn.addEventListener("click", () => openZrrModal(Number(btn.dataset.i)));
+  });
+})();
+
+const zrrOverlay = document.getElementById("zrrModalOverlay");
+function zrrInitials(name){
+  return name.split(" ").map(w => w[0]).join("").slice(0,2).toUpperCase();
+}
+function openZrrModal(i){
+  const z = ZRR_HISTORY[i];
+  const avatarEl = document.getElementById("zrrModalAvatar");
+  avatarEl.innerHTML = z.photo ? `<img loading="lazy" decoding="async" src="${zone7Esc(zone7MediaPath(z.photo))}" alt="${zone7Esc(z.name)}" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">` : zrrInitials(z.name);
+  document.getElementById("zrrModalYear").textContent = `RY 20${z.years.replace("-","–20")}`;
+  document.getElementById("zrrModalName").textContent = `Rtr. ${z.name}`;
+  document.getElementById("zrrModalRole").textContent = z.current ? "Current Zonal Rotaract Representative" : "Zonal Rotaract Representative";
+  document.getElementById("zrrModalClub").textContent = z.club || "";
+  document.getElementById("zrrModalBody").textContent = z.bio
+    ? z.bio
+    : (z.current
+      ? `Rtr. ${z.name} is currently serving as Zone 7's Rotaract Representative for RY 20${z.years.replace("-","–20")}, guiding the zone's clubs through the year's goals and events.`
+      : `Rtr. ${z.name} served as Zone 7's Rotaract Representative for RY 20${z.years.replace("-","–20")}, guiding the zone's clubs through that Rotary year.`);
+  zrrOverlay.classList.add("open");
+}
+document.querySelectorAll(".zrr-node").forEach(btn => {
+  btn.addEventListener("click", () => openZrrModal(Number(btn.dataset.i)));
+});
+document.getElementById("zrrModalClose").addEventListener("click", () => zrrOverlay.classList.remove("open"));
+zrrOverlay.addEventListener("click", (e) => { if(e.target === zrrOverlay) zrrOverlay.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if(e.key === "Escape") zrrOverlay.classList.remove("open"); });
 </script>
 
 <section class="section" id="recentwork" style="padding-top:0; padding-bottom:20px;">
