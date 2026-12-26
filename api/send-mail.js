@@ -9,6 +9,16 @@
 
 import nodemailer from "nodemailer";
 import { resolveRecipients } from "./_clubs.js";
+import {
+  MAX_TEXT_LENGTH,
+  clipLine,
+  clipText,
+  escapeHtml,
+  htmlToPlainText,
+  normalizeSignature,
+  sanitizeEmailHtml,
+  validateAttachments
+} from "./_mail-format.js";
 
 const TOPICS = {
   general: "General query",
@@ -18,20 +28,6 @@ const TOPICS = {
   sponsor: "Sponsorship",
   media: "Media enquiry"
 };
-
-function escapeHtml(value) {
-  return String(value).replace(/[&<>"']/g, (character) => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[character]);
-}
-
-function clip(value, max) {
-  return String(value == null ? "" : value).trim().slice(0, max);
-}
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -53,20 +49,38 @@ export default async function handler(req, res) {
     return;
   }
 
-  const name = clip(body.name, 120);
-  const email = clip(body.email, 160);
-  const org = clip(body.org, 160);
-  const message = clip(body.message, 4000);
+  const name = clipLine(body.name, 120);
+  const email = clipLine(body.email, 160);
+  const org = clipLine(body.org, 160);
   const topicKey = TOPICS[body.topic] ? body.topic : "general";
-  const audience = resolveRecipients(body.mode, clip(body.club, 40));
+  const audience = resolveRecipients(body.mode, clipLine(body.club, 40));
 
-  if (!audience || !name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+  const hasHtml = typeof body.messageHtml === "string" && body.messageHtml.trim().length > 0;
+  const safeHtml = hasHtml ? sanitizeEmailHtml(body.messageHtml) : "";
+  const plainMessage = hasHtml
+    ? clipText(htmlToPlainText(safeHtml), MAX_TEXT_LENGTH)
+    : clipText(body.message, MAX_TEXT_LENGTH);
+
+  if (!audience || !name || !email || !plainMessage || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
     res.status(400).json({ ok: false, reason: "bad payload" });
     return;
   }
 
+  const attResult = validateAttachments(body.attachments);
+  if (!attResult.ok) {
+    res.status(400).json({ ok: false, reason: attResult.reason });
+    return;
+  }
+
+  const sig = normalizeSignature(body.signature);
+  const bodyHtml = hasHtml
+    ? safeHtml
+    : escapeHtml(plainMessage).replace(/\n/g, "<br>");
+
   const topic = TOPICS[topicKey];
-  const subject = topic + " - " + audience.label;
+  const customSubject = clipLine(body.subject, 160);
+  const subject = customSubject || (topic + " - " + audience.label);
+
   const lines = [
     "Namaste " + audience.label + " team,",
     "",
@@ -77,20 +91,30 @@ export default async function handler(req, res) {
     org ? "Country / organisation: " + org : null,
     "Topic: " + topic,
     "",
-    message,
+    plainMessage,
+    sig ? "" : null,
+    sig ? "--" : null,
+    ...(sig ? sig.textLines : []),
+    attResult.attachments.length ? "" : null,
+    attResult.attachments.length ? "Attachments: " + attResult.attachments.map((a) => a.filename).join(", ") : null,
     "",
     "Reply directly to this mail and it reaches " + name + "."
   ].filter((line) => line !== null);
 
-  const html = `<div style="font-family:Arial, sans-serif; max-width:560px;">
-<h2 style="color:#E1196E; margin-bottom:4px;">${escapeHtml(topic)}</h2>
-<p style="color:#666; margin:0 0 16px;">Sent from the Zone 7 mail page to <b>${escapeHtml(audience.label)}</b>.</p>
+  const attSummaryHtml = attResult.attachments.length
+    ? `<p style="margin:12px 0 0; font-size:12px; color:#666;"><b>Attachments (${attResult.attachments.length}):</b> ${attResult.attachments.map((a) => escapeHtml(a.filename)).join(", ")}</p>`
+    : "";
+
+  const html = `<div style="font-family:Arial, sans-serif; max-width:580px; color:#1B1836;">
+<h2 style="color:#E1196E; margin:0 0 4px;">${escapeHtml(subject)}</h2>
+<p style="color:#666; margin:0 0 16px; font-size:13px;">${escapeHtml(topic)} · Sent from the Zone 7 mail page to <b>${escapeHtml(audience.label)}</b>.</p>
 <table style="font-size:14px; border-collapse:collapse; width:100%;">
-<tr><td style="padding:6px 12px 6px 0; color:#666;"><b>Name</b></td><td>${escapeHtml(name)}</td></tr>
-<tr><td style="padding:6px 12px 6px 0; color:#666;"><b>Email</b></td><td>${escapeHtml(email)}</td></tr>
-${org ? `<tr><td style="padding:6px 12px 6px 0; color:#666;"><b>Organisation</b></td><td>${escapeHtml(org)}</td></tr>` : ""}
+<tr><td style="padding:5px 12px 5px 0; color:#666; width:110px;"><b>Name</b></td><td>${escapeHtml(name)}</td></tr>
+<tr><td style="padding:5px 12px 5px 0; color:#666;"><b>Email</b></td><td>${escapeHtml(email)}</td></tr>
+${org ? `<tr><td style="padding:5px 12px 5px 0; color:#666;"><b>Organisation</b></td><td>${escapeHtml(org)}</td></tr>` : ""}
 </table>
-<div style="margin-top:14px; padding:12px 14px; background:#FBF4EA; border-radius:10px; font-size:14px; line-height:1.6; white-space:pre-wrap;">${escapeHtml(message)}</div>
+<div style="margin-top:14px; padding:14px 16px; background:#FBF4EA; border-radius:12px; font-size:14px; line-height:1.65; color:#1B1836;">${bodyHtml}${sig ? sig.html : ""}</div>
+${attSummaryHtml}
 <p style="color:#999; font-size:12px; margin-top:16px;">Reply to this mail to answer ${escapeHtml(name)} directly.</p>
 </div>`;
 
@@ -109,7 +133,8 @@ ${org ? `<tr><td style="padding:6px 12px 6px 0; color:#666;"><b>Organisation</b>
       replyTo: email,
       subject,
       text: lines.join("\n"),
-      html
+      html,
+      attachments: attResult.attachments.length ? attResult.attachments : undefined
     });
   } catch (err) {
     console.error("send-mail failed", err);
@@ -117,5 +142,10 @@ ${org ? `<tr><td style="padding:6px 12px 6px 0; color:#666;"><b>Organisation</b>
     return;
   }
 
-  res.json({ ok: true, to: audience.label, count: audience.to.length + audience.bcc.length });
+  res.json({
+    ok: true,
+    to: audience.label,
+    count: audience.to.length + audience.bcc.length,
+    attachments: attResult.attachments.length
+  });
 }

@@ -157,9 +157,128 @@ html.dark .club-menu{box-shadow:0 22px 44px rgba(0,0,0,0.5);}
 .mfield input:focus,.mfield select:focus,.mfield textarea:focus{outline:none;border-color:var(--m-accent);box-shadow:0 0 0 3px var(--m-tint);}
 html.dark .mfield input,html.dark .mfield select,html.dark .mfield textarea{background:var(--m-field);color:var(--m-ink);border-color:var(--m-line-strong);}
 html.dark .mfield select option{background:#1C1A33;color:#F1EDFB;}
-.mfield.invalid input,.mfield.invalid textarea{border-color:var(--m-err) !important;box-shadow:0 0 0 3px rgba(180,35,60,0.13) !important;}
+.mfield.invalid input,.mfield.invalid textarea,.mfield.invalid .composer{border-color:var(--m-err) !important;box-shadow:0 0 0 3px rgba(180,35,60,0.13) !important;}
 .field-err{display:none;margin-top:5px;font-size:0.75rem;font-weight:600;line-height:1.4;color:var(--m-err);}
 .mfield.invalid .field-err{display:block;}
+
+/* ---------- Gmail-style composer ---------- */
+.composer{position:relative;border:1.5px solid var(--m-line-strong);border-radius:14px;background:var(--m-field);overflow:hidden;transition:border-color .18s,box-shadow .18s;}
+.composer:focus-within{border-color:var(--m-accent);box-shadow:0 0 0 3px var(--m-tint);}
+.composer.drag-over{border-style:dashed;border-color:var(--m-accent);box-shadow:0 0 0 4px var(--m-tint);}
+.fmt-bar{display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:7px 9px;background:var(--m-band);border-bottom:1px solid var(--m-line);}
+.fmt-group{display:flex;align-items:center;gap:2px;}
+.fmt-sep{width:1px;height:18px;background:var(--m-line-strong);margin:0 4px;flex:none;}
+.fmt-btn{width:32px;height:32px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--m-soft);font-size:0.86rem;line-height:1;display:grid;place-items:center;transition:background .15s,color .15s,border-color .15s;}
+.fmt-btn:hover{background:var(--m-chip);color:var(--m-ink);border-color:var(--m-line);}
+.fmt-btn[aria-pressed="true"],.fmt-btn[aria-expanded="true"]{background:var(--m-tint);color:var(--m-accent);border-color:rgba(168,15,82,0.28);}
+html.dark .fmt-btn[aria-pressed="true"],html.dark .fmt-btn[aria-expanded="true"]{border-color:rgba(255,143,181,0.35);}
+.fmt-btn svg{width:15px;height:15px;}
+.word-count{margin-left:auto;font-size:0.71rem;font-weight:700;color:var(--m-mute);padding:0 5px;white-space:nowrap;}
+
+.link-pop{padding:10px 12px;background:var(--m-card);border-bottom:1px solid var(--m-line);animation:hlIn .16s ease;}
+.link-pop-grid{display:grid;grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr);gap:8px;}
+.mfield .link-pop input{min-height:38px;padding:7px 10px;font-size:0.85rem;border-radius:9px;}
+.link-pop-err{margin-top:6px;font-size:0.73rem;font-weight:600;color:var(--m-err);}
+.link-pop-actions{display:flex;align-items:center;gap:8px;margin-top:8px;}
+.lp-apply,.lp-btn{min-height:32px;padding:5px 12px;border-radius:100px;font-size:0.76rem;font-weight:800;}
+.lp-apply{border:none;background:var(--m-accent);color:#fff;}
+html.dark .lp-apply{color:#1B1230;}
+.lp-btn{border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-soft);}
+.lp-btn:hover{color:var(--m-ink);}
+
+.editor-wrap{position:relative;}
+.editor{min-height:176px;max-height:460px;overflow-y:auto;padding:13px 15px;font-family:'Inter',sans-serif;font-size:0.94rem;line-height:1.65;color:var(--m-ink);outline:none;overflow-wrap:anywhere;}
+.editor.is-empty::before{content:attr(data-placeholder);color:var(--m-mute);opacity:0.75;white-space:pre-line;pointer-events:none;display:block;}
+.editor p{margin:0 0 8px;}
+.editor p:last-child{margin-bottom:0;}
+.editor ul,.editor ol{margin:6px 0 8px;padding-left:22px;}
+.editor li{margin:2px 0;}
+.editor blockquote{margin:8px 0;padding:4px 0 4px 12px;border-left:3px solid var(--m-accent);color:var(--m-soft);}
+.editor a{color:var(--m-accent);text-decoration:underline;text-underline-offset:2px;}
+.editor:focus-visible{outline:none;}
+
+.drop-overlay{position:absolute;inset:8px;border-radius:10px;border:2px dashed var(--m-accent);background:color-mix(in srgb, var(--m-card) 92%, var(--m-accent) 8%);color:var(--m-accent);display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:0.84rem;font-weight:800;pointer-events:none;}
+.drop-overlay svg{width:26px;height:26px;}
+.composer.drag-over .drop-overlay{display:flex;}
+
+.att-tray{padding:10px 12px 9px;border-top:1px dashed var(--m-line);background:var(--m-card);}
+.att-list{list-style:none;display:flex;flex-wrap:wrap;gap:7px;}
+.att-chip{display:inline-flex;align-items:center;gap:7px;max-width:100%;padding:6px 7px 6px 9px;border-radius:10px;border:1px solid var(--m-line-strong);background:var(--m-chip);font-size:0.76rem;color:var(--m-ink);}
+.att-kind{flex:none;font-size:0.62rem;font-weight:800;letter-spacing:0.05em;text-transform:uppercase;padding:2px 5px;border-radius:5px;background:var(--m-tint);color:var(--m-accent);}
+.att-name{max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;}
+.att-size{color:var(--m-mute);font-size:0.7rem;white-space:nowrap;}
+.att-rm{flex:none;width:22px;height:22px;border-radius:50%;border:0;background:transparent;color:var(--m-mute);font-size:0.95rem;line-height:1;display:grid;place-items:center;}
+.att-rm:hover{background:var(--m-tint);color:var(--m-err);}
+.att-meta{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:0.7rem;font-weight:700;color:var(--m-mute);}
+.att-bar{flex:1;max-width:160px;height:4px;border-radius:99px;background:var(--m-line);overflow:hidden;}
+.att-bar i{display:block;height:100%;width:0;background:var(--m-accent);border-radius:99px;transition:width .2s;}
+.att-err{padding:7px 12px;border-top:1px solid rgba(180,35,60,0.2);background:var(--m-tint);font-size:0.75rem;font-weight:600;color:var(--m-err);}
+
+.sig-panel{padding:11px 12px;border-top:1px dashed var(--m-line);background:var(--m-card);}
+.sig-title{font-size:0.68rem;font-weight:800;letter-spacing:0.08em;text-transform:uppercase;color:var(--m-mute);margin-bottom:7px;}
+.sig-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.mfield .sig-grid input{min-height:38px;padding:7px 10px;font-size:0.83rem;border-radius:9px;}
+.sig-preview{margin-top:9px;padding:8px 10px;border-left:2px solid var(--m-accent);background:var(--m-band);border-radius:0 8px 8px 0;font-size:0.77rem;line-height:1.5;color:var(--m-soft);}
+.sig-preview b{color:var(--m-ink);display:block;}
+.sig-preview a{color:var(--m-accent);text-decoration:underline;text-underline-offset:2px;}
+
+.composer-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 10px;background:var(--m-band);border-top:1px solid var(--m-line);}
+.comp-actions,.comp-right{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.comp-btn{display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:5px 10px;border-radius:8px;border:1px solid transparent;background:transparent;color:var(--m-soft);font-size:0.75rem;font-weight:700;line-height:1;transition:background .15s,color .15s,border-color .15s;}
+.comp-btn svg{width:15px;height:15px;flex:none;}
+.comp-btn:hover{background:var(--m-chip);color:var(--m-ink);border-color:var(--m-line);}
+.comp-btn[aria-expanded="true"]{background:var(--m-tint);color:var(--m-accent);border-color:rgba(168,15,82,0.28);}
+.comp-btn.discard:hover,.comp-btn.discard.armed{background:var(--m-tint);color:var(--m-err);border-color:rgba(180,35,60,0.3);}
+.draft-status{font-size:0.71rem;font-weight:600;color:var(--m-mute);padding:0 4px;white-space:nowrap;}
+
+kbd{display:inline-block;padding:1px 5px;border-radius:5px;border:1px solid var(--m-line-strong);background:var(--m-chip);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:0.68rem;font-weight:700;color:var(--m-ink);}
+.btn-send:disabled{opacity:0.72;cursor:not-allowed;transform:none;filter:none;}
+.status-again{margin-left:8px;display:inline;padding:0;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px;}
+
+/* ---------- preview dialog ---------- */
+.mail-preview-dlg{position:fixed;inset:0;margin:auto;padding:0;border:1px solid var(--m-line-strong);border-radius:20px;width:min(640px,92vw);max-height:88vh;max-height:88dvh;background:var(--m-card);color:var(--m-ink);box-shadow:0 36px 90px rgba(10,8,25,0.45);overflow:hidden;}
+.mail-preview-dlg[open]{display:flex;flex-direction:column;}
+.mail-preview-dlg::backdrop{background:rgba(15,12,30,0.58);backdrop-filter:blur(3px);}
+.mp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:18px 20px 14px;border-bottom:1px solid var(--m-line);}
+.mp-head .kicker{margin-bottom:4px;}
+.mp-head h3{font-size:1.12rem;line-height:1.25;}
+.mp-close{width:34px;height:34px;border-radius:50%;border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);font-size:0.95rem;display:grid;place-items:center;}
+.mp-meta{padding:11px 20px;background:var(--m-band);border-bottom:1px solid var(--m-line);display:grid;gap:4px;font-size:0.8rem;}
+.mp-meta div{display:flex;gap:10px;min-width:0;}
+.mp-meta span{width:62px;flex:none;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--m-mute);padding-top:1px;}
+.mp-meta b{min-width:0;overflow-wrap:anywhere;color:var(--m-ink);}
+.mp-card{padding:18px 20px;overflow-y:auto;flex:1;}
+.mp-kicker{font-size:0.72rem;font-weight:800;color:var(--m-accent);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:10px;}
+.mp-body{font-size:0.92rem;line-height:1.65;color:var(--m-ink);overflow-wrap:anywhere;background:var(--m-band);padding:14px 16px;border-radius:12px;}
+.mp-body p{margin:0 0 8px;}
+.mp-body p:last-child{margin-bottom:0;}
+.mp-body ul,.mp-body ol{margin:6px 0 8px;padding-left:22px;}
+.mp-body blockquote{margin:8px 0;padding:4px 0 4px 12px;border-left:3px solid var(--m-accent);color:var(--m-soft);}
+.mp-body a{color:var(--m-accent);text-decoration:underline;}
+.mp-sig{margin-top:12px;padding-top:10px;border-top:1px solid var(--m-line);font-size:0.8rem;line-height:1.55;color:var(--m-soft);}
+.mp-sig b{color:var(--m-ink);display:block;}
+.mp-sig a{color:var(--m-accent);text-decoration:underline;}
+.mp-atts{margin-top:12px;display:flex;flex-wrap:wrap;gap:6px;}
+.mp-atts span{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;border:1px solid var(--m-line);background:var(--m-chip);font-size:0.74rem;font-weight:700;color:var(--m-soft);}
+.mp-foot{display:flex;justify-content:flex-end;gap:10px;padding:13px 20px;border-top:1px solid var(--m-line);background:var(--m-card);}
+.mp-ghost,.mp-send{min-height:40px;padding:8px 18px;border-radius:100px;font-size:0.84rem;font-weight:800;}
+.mp-ghost{border:1px solid var(--m-line-strong);background:var(--m-chip);color:var(--m-ink);}
+.mp-send{border:none;background:linear-gradient(100deg,#A80F52,#7C0A3B);color:#fff;}
+html.dark .mp-send{background:linear-gradient(100deg,#FFA0C1,#FF8FB5);color:#1B1230;}
+
+/* ---------- undo send toast ---------- */
+.undo-toast{position:fixed;left:20px;bottom:20px;z-index:950;display:flex;align-items:center;gap:12px;max-width:min(440px,calc(100vw - 32px));padding:12px 14px 15px;border-radius:14px;background:#1B1836;color:#F8F5FF;box-shadow:0 20px 44px rgba(10,8,25,0.42);overflow:hidden;}
+html.dark .undo-toast{background:#2A254B;border:1px solid rgba(255,255,255,0.14);}
+.undo-txt{font-size:0.84rem;font-weight:600;line-height:1.35;min-width:0;}
+.undo-btn,.undo-now{flex:none;border:0;background:none;font:inherit;font-size:0.82rem;font-weight:800;padding:4px 8px;border-radius:7px;}
+.undo-btn{color:#FF9EC2;}
+.undo-btn:hover{background:rgba(255,158,194,0.14);}
+.undo-now{color:rgba(248,245,255,0.82);}
+.undo-now:hover{background:rgba(255,255,255,0.1);}
+.undo-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,0.14);}
+.undo-bar i{display:block;height:100%;width:100%;background:#FF8FB5;transform-origin:left center;transform:scaleX(1);}
+.undo-toast.running .undo-bar i{animation:undoShrink 5s linear forwards;}
+@keyframes undoShrink{from{transform:scaleX(1);}to{transform:scaleX(0);}}
 .btn-send{display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:52px;padding:13px 22px;border-radius:100px;border:none;background:linear-gradient(100deg,#A80F52,#7C0A3B);color:#fff;font-weight:800;font-size:0.97rem;box-shadow:0 12px 26px rgba(168,15,82,0.22);transition:transform .18s,box-shadow .18s,filter .18s;}
 .btn-send:hover{transform:translateY(-1px);box-shadow:0 16px 30px rgba(168,15,82,0.28);filter:brightness(1.05);}
 .btn-send svg{width:17px;height:17px;flex:none;}
@@ -341,6 +460,10 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   .choice-in{padding:10px 34px 10px 10px;}
   .choice-logo{width:34px;height:34px;}
   .row2{grid-template-columns:minmax(0,1fr);}
+  .link-pop-grid{grid-template-columns:minmax(0,1fr);}
+  .sig-grid{grid-template-columns:minmax(0,1fr);}
+  .fmt-btn{width:34px;height:34px;}
+  .undo-toast{left:12px;right:12px;bottom:84px;max-width:none;}
   .club-highlight{grid-template-columns:minmax(0,1fr);gap:14px;}
   .hl-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
   .hl-brand h4{font-size:0.92rem;}
@@ -352,12 +475,12 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   .club-pick{gap:7px;padding:6px 7px;}
   .club-pick img{width:25px;height:25px;}
   .club-pick span{font-size:0.71rem;}
-  .mfield input,.mfield select,.mfield textarea{font-size:16px;}
+  .mfield input,.mfield select,.mfield textarea,.editor{font-size:16px;}
 }
 @media (prefers-reduced-motion:reduce){
   *{scroll-behavior:auto !important;}
-  .choice-in,.club-pick,.btn-send,.copy-btn{transition:none !important;}
-  .hl-face-sk{animation:none !important;}
+  .choice-in,.club-pick,.btn-send,.copy-btn,.composer,.fmt-btn,.comp-btn{transition:none !important;}
+  .hl-face-sk,.undo-toast.running .undo-bar i{animation:none !important;}
 }
 
 
@@ -386,9 +509,9 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 <script defer src="/z7-lazy.js"></script>
 ﻿<header class="mhero">
   <div class="wrap">
-    <div class="eyebrow"><i></i>Mail Zone 7 Â· District 3292</div>
+    <div class="eyebrow"><i></i>Mail Zone 7 · District 3292</div>
     <h1>Write to <span class="hl">Zone 7.</span></h1>
-    <p class="lead">One mail to the whole zone, to the zonal team alone, or to a single club. Pick below, write once, and your mail app opens ready to send.</p>
+    <p class="lead">One mail to the whole zone, to the zonal team alone, or to a single club. Format it, attach files, preview it, and send right from here.</p>
     <div class="hero-share">
       <button type="button" class="share-btn" id="copyLink" data-copied="Link copied">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>
@@ -402,7 +525,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
   <section class="card" id="compose" aria-labelledby="composeTitle">
     <div class="sec-head">
       <h2 id="composeTitle">Your message</h2>
-      <p>Pick who it is for, write once, and your mail app opens ready to send.</p>
+      <p>Pick who it is for, write like you do in Gmail, and hit send.</p>
     </div>
 
     <div class="to-block">
@@ -472,7 +595,7 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
       <div class="row2">
         <div class="mfield">
           <label for="fOrg">Country / organisation <span>optional</span></label>
-          <input type="text" id="fOrg" name="org" autocomplete="organization" placeholder="Club, university, countryâ€¦">
+          <input type="text" id="fOrg" name="org" autocomplete="organization" placeholder="Club, university, country…">
         </div>
         <div class="mfield">
           <label for="fTopic">Topic</label>
@@ -487,16 +610,117 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
         </div>
       </div>
 
+      <div class="mfield">
+        <label for="fSubject">Subject <span>auto-filled · edit freely</span></label>
+        <input type="text" id="fSubject" name="subject" maxlength="160" placeholder="Subject line">
+      </div>
+
       <div class="mfield" id="fMsgField">
-        <label for="fMsg">Message <span>required</span></label>
-        <textarea id="fMsg" name="message" placeholder="Namaste Zone 7,&#10;&#10;I am writing fromâ€¦"></textarea>
+        <label id="fMsgLabel" for="fEditor">Message <span>required</span></label>
+        <div class="composer" id="composer">
+          <div class="fmt-bar" role="toolbar" aria-label="Text formatting">
+            <div class="fmt-group">
+              <button type="button" class="fmt-btn" data-cmd="bold" aria-pressed="false" title="Bold (Ctrl+B)" aria-label="Bold"><b>B</b></button>
+              <button type="button" class="fmt-btn" data-cmd="italic" aria-pressed="false" title="Italic (Ctrl+I)" aria-label="Italic"><i>I</i></button>
+              <button type="button" class="fmt-btn" data-cmd="underline" aria-pressed="false" title="Underline (Ctrl+U)" aria-label="Underline"><u>U</u></button>
+              <button type="button" class="fmt-btn" data-cmd="strikeThrough" aria-pressed="false" title="Strikethrough" aria-label="Strikethrough"><s>S</s></button>
+            </div>
+            <span class="fmt-sep" aria-hidden="true"></span>
+            <div class="fmt-group">
+              <button type="button" class="fmt-btn" data-cmd="insertUnorderedList" aria-pressed="false" title="Bulleted list" aria-label="Bulleted list">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="4.5" cy="6" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor" stroke="none"/><path d="M9 6h11M9 12h11M9 18h11"/></svg>
+              </button>
+              <button type="button" class="fmt-btn" data-cmd="insertOrderedList" aria-pressed="false" title="Numbered list" aria-label="Numbered list">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 6h10M10 12h10M10 18h10"/><path d="M4 6h1v4M4 10h2M6 18H4c0-1 2-2 2-3s-1-1.5-2-1" stroke-width="1.8"/></svg>
+              </button>
+              <button type="button" class="fmt-btn" data-cmd="blockquote" aria-pressed="false" title="Quote" aria-label="Quote">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17c-1.7 0-3-1.3-3-3v-2c0-2.5 1.5-4.5 4-5"/><path d="M6 12h2v5H6"/><path d="M17 17c-1.7 0-3-1.3-3-3v-2c0-2.5 1.5-4.5 4-5"/><path d="M17 12h2v5h-2"/></svg>
+              </button>
+            </div>
+            <span class="fmt-sep" aria-hidden="true"></span>
+            <div class="fmt-group">
+              <button type="button" class="fmt-btn" id="linkBtn" aria-expanded="false" aria-controls="linkPop" title="Insert link (Ctrl+K)" aria-label="Insert link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3a5 5 0 0 0-7.1-7.1L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3a5 5 0 0 0 7.1 7.1l1.5-1.5"/></svg>
+              </button>
+              <button type="button" class="fmt-btn" data-cmd="removeFormat" title="Clear formatting" aria-label="Clear formatting">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7V4h16v3M9 20h6M13 4 9.5 17M4 20 20 4"/></svg>
+              </button>
+            </div>
+            <span class="word-count" id="wordCount" aria-live="polite">0 words</span>
+          </div>
+
+          <div class="link-pop" id="linkPop" hidden>
+            <div class="link-pop-grid">
+              <input type="text" id="linkText" placeholder="Link text" aria-label="Link text">
+              <input type="url" id="linkUrl" placeholder="https://example.com" aria-label="Link URL">
+            </div>
+            <p class="link-pop-err" id="linkErr" hidden></p>
+            <div class="link-pop-actions">
+              <button type="button" class="lp-apply" id="linkApply">Apply link</button>
+              <button type="button" class="lp-btn" id="linkRemove" hidden>Remove</button>
+              <button type="button" class="lp-btn" id="linkCancel">Cancel</button>
+            </div>
+          </div>
+
+          <div class="editor-wrap">
+            <div class="editor is-empty" id="fEditor" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby="fMsgLabel" aria-describedby="fMsgErr" data-placeholder="Namaste Zone 7,&#10;&#10;Write your message here…"></div>
+            <div class="drop-overlay" id="dropOverlay" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></svg>
+              <span>Drop files to attach (max 5 · 2.5 MB total)</span>
+            </div>
+          </div>
+
+          <div class="att-tray" id="attTray" hidden>
+            <ul class="att-list" id="attList"></ul>
+            <div class="att-meta">
+              <span id="attSummary"></span>
+              <span class="att-bar" aria-hidden="true"><i id="attBarFill"></i></span>
+            </div>
+          </div>
+          <p class="att-err" id="attErr" role="alert" hidden></p>
+
+          <div class="sig-panel" id="sigPanel" hidden>
+            <p class="sig-title">Optional signature</p>
+            <div class="sig-grid">
+              <input type="text" id="sigRole" maxlength="120" placeholder="Role / club (e.g. President, RAC Example)" aria-label="Signature role or club">
+              <input type="text" id="sigPhone" maxlength="40" placeholder="Phone (optional)" aria-label="Signature phone">
+              <input type="text" id="sigLink" maxlength="200" placeholder="Website or @instagram (optional)" aria-label="Signature website or social handle">
+            </div>
+            <div class="sig-preview" id="sigPreview" hidden></div>
+          </div>
+
+          <div class="composer-foot">
+            <div class="comp-actions">
+              <input type="file" id="fAttach" multiple accept=".pdf,.jpg,.jpeg,.png,.gif,.webp,.txt,.csv,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
+              <button type="button" class="comp-btn" id="attBtn" title="Attach files (PDF, images, docs · max 2.5 MB)" aria-label="Attach files">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></svg>
+                <span>Attach</span>
+              </button>
+              <button type="button" class="comp-btn" id="sigToggle" aria-expanded="false" aria-controls="sigPanel" title="Add or edit signature" aria-label="Toggle signature">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                <span>Signature</span>
+              </button>
+              <button type="button" class="comp-btn" id="previewBtn" title="Preview how Zone 7 sees this mail" aria-label="Preview email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                <span>Preview</span>
+              </button>
+            </div>
+            <div class="comp-right">
+              <span class="draft-status" id="draftStatus" aria-live="polite"></span>
+              <button type="button" class="comp-btn discard" id="discardBtn" title="Discard draft" aria-label="Discard draft">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="m19 6-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+                <span id="discardLabel">Discard</span>
+              </button>
+            </div>
+          </div>
+        </div>
         <p class="field-err" id="fMsgErr"></p>
       </div>
 
       <button type="submit" class="btn-send" id="sendBtn"><span id="sendLabel">Send mail to everyone</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
       </button>
-      <p class="form-note">Sent through Zone 7's mail server - replies come to your email. Prefer your own app? <button type="button" class="link-btn" id="mailtoBtn">Open it in your mail app</button>.</p>
+      <p class="form-note">Tip: press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to send · replies go straight to your email. Prefer your own app? <button type="button" class="link-btn" id="mailtoBtn">Open it in your mail app</button>.</p>
       <div class="hp-field" aria-hidden="true"><label for="fWebsite">Website</label><input type="text" id="fWebsite" name="website" tabindex="-1" autocomplete="off"></div>
       <noscript><p class="noscript-note">JavaScript is off, so this form cannot send. Write to ri3292zone7@gmail.com from your own inbox.</p></noscript>
       <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
@@ -541,6 +765,37 @@ html.dark footer p{color:rgba(233,231,247,0.64);}
 
 </main>
 
+<dialog class="mail-preview-dlg" id="mailPreview" aria-labelledby="mpTitle">
+  <div class="mp-head">
+    <div>
+      <span class="kicker">Inbox preview</span>
+      <h3 id="mpTitle">How your mail will look</h3>
+    </div>
+    <button type="button" class="mp-close" id="mpClose" aria-label="Close preview">✕</button>
+  </div>
+  <div class="mp-meta">
+    <div><span>To</span><b id="mpTo"></b></div>
+    <div><span>Reply-To</span><b id="mpFrom"></b></div>
+    <div><span>Subject</span><b id="mpSubject"></b></div>
+  </div>
+  <div class="mp-card">
+    <p class="mp-kicker" id="mpTopic"></p>
+    <div class="mp-body" id="mpBody"></div>
+    <div class="mp-sig" id="mpSig" hidden></div>
+    <div class="mp-atts" id="mpAtts" hidden></div>
+  </div>
+  <div class="mp-foot">
+    <button type="button" class="mp-ghost" id="mpEdit">Keep editing</button>
+    <button type="button" class="mp-send" id="mpSend">Send mail</button>
+  </div>
+</dialog>
+
+<div class="undo-toast" id="undoToast" role="status" aria-live="polite" hidden>
+  <span class="undo-txt" id="undoText">Sending…</span>
+  <button type="button" class="undo-btn" id="undoCancel">Undo</button>
+  <button type="button" class="undo-now" id="undoNow">Send now</button>
+  <span class="undo-bar" aria-hidden="true"><i id="undoBarFill"></i></span>
+</div>
 
 <footer>
   <div class="wrap">
@@ -777,6 +1032,7 @@ var CLUBS = [
     "short": "Sukedhara",
     "logo": "/media/logos/sukedhara.jpg",
     "email": "sukedhara@rotaract3292.org",
+    "alt": "s.sukedhara@rotaract3292.org",
     "identity": "The Compassion Club",
     "place": "Baneshwar, Kathmandu-31",
     "c1": "#e0475f",
@@ -842,6 +1098,24 @@ var CLUBS = [
     media: "Media enquiry"
   };
 
+  var DRAFT_KEY = "z7_mail_draft_v1";
+  var MAX_FILES = 5;
+  var MAX_BYTES = Math.floor(2.5 * 1024 * 1024);
+  var UNDO_MS = 5000;
+  var ALLOWED_EXTS = {
+    ".pdf": "PDF", ".jpg": "IMG", ".jpeg": "IMG", ".png": "IMG", ".gif": "IMG", ".webp": "IMG",
+    ".txt": "TXT", ".csv": "CSV", ".doc": "DOC", ".docx": "DOC",
+    ".xls": "XLS", ".xlsx": "XLS", ".ppt": "PPT", ".pptx": "PPT"
+  };
+  var ALLOWED_TAGS = {
+    B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, DEL: 1,
+    BLOCKQUOTE: 1, UL: 1, OL: 1, LI: 1, A: 1, BR: 1, P: 1, DIV: 1
+  };
+  var DROP_BLOCK_TAGS = {
+    SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1,
+    SVG: 1, MATH: 1, NOSCRIPT: 1, TEMPLATE: 1, HEAD: 1, TITLE: 1
+  };
+
   var byId = {};
   CLUBS.forEach(function (c) { byId[c.id] = c; });
 
@@ -849,15 +1123,60 @@ var CLUBS = [
   var selected = null;
   var timers = new WeakMap();
   var profileCache = {};
+  var subjectDirty = false;
+  var attachments = [];
+  var savedRange = null;
+  var dragDepth = 0;
+  var draftTimer = null;
+  var discardArmed = false;
+  var discardTimer = null;
+  var pendingSend = null;
+  var undoTimer = null;
+  var undoTick = null;
+  var isSending = false;
 
   var $ = function (id) { return document.getElementById(id); };
   var clubHighlight = $("clubHighlight");
-  var sendLabel = $("sendLabel");
   var sendLabel = $("sendLabel");
   var form = $("mailForm");
   var formStatus = $("formStatus");
   var sendBtn = $("sendBtn");
   var fTopic = $("fTopic");
+  var fSubject = $("fSubject");
+  var fEditor = $("fEditor");
+  var composer = $("composer");
+  var wordCount = $("wordCount");
+  var linkBtn = $("linkBtn");
+  var linkPop = $("linkPop");
+  var linkText = $("linkText");
+  var linkUrl = $("linkUrl");
+  var linkErr = $("linkErr");
+  var linkApply = $("linkApply");
+  var linkRemove = $("linkRemove");
+  var linkCancel = $("linkCancel");
+  var attBtn = $("attBtn");
+  var fAttach = $("fAttach");
+  var attTray = $("attTray");
+  var attList = $("attList");
+  var attSummary = $("attSummary");
+  var attBarFill = $("attBarFill");
+  var attErr = $("attErr");
+  var sigToggle = $("sigToggle");
+  var sigPanel = $("sigPanel");
+  var sigRole = $("sigRole");
+  var sigPhone = $("sigPhone");
+  var sigLink = $("sigLink");
+  var sigPreview = $("sigPreview");
+  var previewBtn = $("previewBtn");
+  var draftStatus = $("draftStatus");
+  var discardBtn = $("discardBtn");
+  var discardLabel = $("discardLabel");
+  var mailPreview = $("mailPreview");
+  var undoToast = $("undoToast");
+  var undoText = $("undoText");
+  var undoCancel = $("undoCancel");
+  var undoNow = $("undoNow");
+  var undoBarFill = $("undoBarFill");
   var clubSelectBtn = $("clubSelectBtn");
   var clubMenu = $("clubMenu");
   var clubSelectLogo = $("clubSelectLogo");
@@ -894,22 +1213,174 @@ var CLUBS = [
 
   function topicLabel() { return TOPICS[fTopic.value] || TOPICS.general; }
 
+  function defaultSubject() { return topicLabel() + " - " + recipientName(); }
+
+  function currentSubject() {
+    var v = fSubject ? fSubject.value.trim() : "";
+    return v || defaultSubject();
+  }
+
+  function syncSubject() {
+    if (!fSubject || subjectDirty) return;
+    fSubject.value = defaultSubject();
+  }
+
   function greeting() {
     if (mode === "zone") return "Namaste Zone 7 team,";
     if (mode === "all") return "Namaste Zone 7 team and all the clubs,";
     return club() ? "Namaste " + club().short + " team," : "Namaste,";
   }
 
+  function safeUrl(raw) {
+    if (!raw) return null;
+    var s = String(raw).trim();
+    if (!s) return null;
+    if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(s)) return s;
+    if (/^https?:\/\/[^/\s]/i.test(s)) return s;
+    if (!/^[a-z]+:/i.test(s) && /^[^\s.]+\.[^\s]+/.test(s)) return "https://" + s;
+    return null;
+  }
+
+  function strictSafeHref(raw) {
+    if (!raw) return null;
+    var s = String(raw).replace(/[\u0000-\u001f\u007f\s]+/g, "");
+    if (/^https?:\/\/[^/\s]/i.test(s)) return s;
+    if (/^mailto:[^\s@]+@[^\s@]+\.[^\s@]+$/i.test(s)) return s;
+    return null;
+  }
+
+  function sanitizeNode(node, outDoc) {
+    if (node.nodeType === 3) return outDoc.createTextNode(node.nodeValue || "");
+    if (node.nodeType !== 1) return outDoc.createDocumentFragment();
+    var tag = node.tagName.toUpperCase();
+    if (DROP_BLOCK_TAGS[tag]) return outDoc.createDocumentFragment();
+
+    var frag = outDoc.createDocumentFragment();
+    Array.prototype.forEach.call(node.childNodes, function (child) {
+      frag.appendChild(sanitizeNode(child, outDoc));
+    });
+
+    if (!ALLOWED_TAGS[tag]) return frag;
+    if (tag === "BR") return outDoc.createElement("br");
+    if (tag === "A") {
+      var href = strictSafeHref(node.getAttribute("href"));
+      if (!href) return frag;
+      var a = outDoc.createElement("a");
+      a.setAttribute("href", href);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+      a.appendChild(frag);
+      return a;
+    }
+    var el = outDoc.createElement(tag.toLowerCase());
+    el.appendChild(frag);
+    return el;
+  }
+
+  function sanitizeRichHtml(raw) {
+    if (!raw) return "";
+    var parser = new DOMParser();
+    var doc = parser.parseFromString("<body>" + String(raw) + "</body>", "text/html");
+    var outDoc = document.implementation.createHTMLDocument("");
+    var wrap = outDoc.createElement("div");
+    Array.prototype.forEach.call(doc.body.childNodes, function (child) {
+      wrap.appendChild(sanitizeNode(child, outDoc));
+    });
+    return wrap.innerHTML;
+  }
+
+  function editorHtml() {
+    if (!fEditor) return "";
+    return sanitizeRichHtml(fEditor.innerHTML);
+  }
+
+  function htmlToPlain(safeHtml) {
+    var box = document.createElement("div");
+    box.innerHTML = safeHtml || "";
+    var out = "";
+    function walk(node) {
+      if (node.nodeType === 3) { out += node.nodeValue || ""; return; }
+      if (node.nodeType !== 1) return;
+      var tag = node.tagName.toUpperCase();
+      if (tag === "BR") { out += "\n"; return; }
+      if (tag === "LI") {
+        out += (out && !out.endsWith("\n") ? "\n" : "") + "• ";
+        Array.prototype.forEach.call(node.childNodes, walk);
+        out += "\n";
+        return;
+      }
+      if (tag === "A") {
+        var before = out.length;
+        Array.prototype.forEach.call(node.childNodes, walk);
+        var label = out.slice(before).trim();
+        var href = strictSafeHref(node.getAttribute("href"));
+        if (href && label !== href && href !== "mailto:" + label) out += " (" + href + ")";
+        return;
+      }
+      var isBlock = (tag === "P" || tag === "DIV" || tag === "BLOCKQUOTE" || tag === "UL" || tag === "OL");
+      if (isBlock && out && !out.endsWith("\n")) out += "\n";
+      Array.prototype.forEach.call(node.childNodes, walk);
+      if (isBlock && out && !out.endsWith("\n")) out += "\n";
+    }
+    Array.prototype.forEach.call(box.childNodes, walk);
+    return out.replace(/\u00a0/g, " ").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+
+  function editorText() {
+    return htmlToPlain(editorHtml());
+  }
+
+  function isEditorEmpty() {
+    return !editorText();
+  }
+
+  function signatureData() {
+    var role = sigRole ? sigRole.value.trim() : "";
+    var phone = sigPhone ? sigPhone.value.trim() : "";
+    var link = sigLink ? sigLink.value.trim() : "";
+    if (!role && !phone && !link) return null;
+    return { role: role, phone: phone, link: link };
+  }
+
+  function signatureHtml(sig) {
+    if (!sig) return "";
+    var parts = [];
+    if (sig.role) parts.push("<div><b>" + esc(sig.role) + "</b></div>");
+    if (sig.phone) parts.push("<div>" + esc(sig.phone) + "</div>");
+    if (sig.link) {
+      var href = strictSafeHref(sig.link);
+      parts.push(href && /^https?:\/\//i.test(href)
+        ? '<div><a href="' + esc(href) + '" target="_blank" rel="noopener noreferrer">' + esc(sig.link) + "</a></div>"
+        : "<div>" + esc(sig.link) + "</div>");
+    }
+    return parts.join("");
+  }
+
+  function renderSigPreview() {
+    var sig = signatureData();
+    if (!sigPreview) return;
+    if (!sig) { sigPreview.hidden = true; sigPreview.innerHTML = ""; return; }
+    sigPreview.hidden = false;
+    sigPreview.innerHTML = signatureHtml(sig);
+  }
+
   function buildBody() {
     var name = $("fName").value.trim();
     var email = $("fEmail").value.trim();
     var org = $("fOrg").value.trim();
-    var msg = $("fMsg").value.trim();
+    var msg = editorText();
+    var sig = signatureData();
     var lines = [greeting(), ""];
     lines.push("My name is " + name + (org ? ", writing from " + org : "") + ".");
     lines.push("Topic: " + topicLabel());
     lines.push("");
     lines.push(msg);
+    if (sig) {
+      lines.push("", "--");
+      if (sig.role) lines.push(sig.role);
+      if (sig.phone) lines.push(sig.phone);
+      if (sig.link) lines.push(sig.link);
+    }
     lines.push("");
     lines.push("You can write back to me at " + email + ".");
     lines.push("");
@@ -920,7 +1391,7 @@ var CLUBS = [
 
   function buildMailto() {
     return "mailto:" + addresses().join(",") +
-      "?subject=" + encodeURIComponent(topicLabel() + " - " + recipientName()) +
+      "?subject=" + encodeURIComponent(currentSubject()) +
       "&body=" + encodeURIComponent(buildBody());
   }
 
@@ -928,6 +1399,386 @@ var CLUBS = [
     if (mode === "all") return "Send mail to everyone";
     if (mode === "zone") return "Send mail to Zone 7";
     return club() ? "Send mail to " + club().short : "Pick a club first";
+  }
+
+  function formatSize(bytes) {
+    if (bytes < 1024) return bytes + " B";
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + " KB";
+    return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+  }
+
+  function extOf(name) {
+    var s = String(name || "");
+    var dot = s.lastIndexOf(".");
+    return dot <= 0 ? "" : s.slice(dot).toLowerCase();
+  }
+
+  function totalAttBytes() {
+    return attachments.reduce(function (sum, a) { return sum + a.size; }, 0);
+  }
+
+  /* ---------- editor helpers ---------- */
+  function syncEditorUI() {
+    var text = editorText();
+    var empty = !text;
+    fEditor.classList.toggle("is-empty", empty);
+    var words = empty ? 0 : text.split(/\s+/).filter(Boolean).length;
+    wordCount.textContent = words === 1 ? "1 word" : words + " words";
+    if (!empty) {
+      var field = $("fMsgField");
+      if (field) field.classList.remove("invalid");
+    }
+  }
+
+  function closestInEditor(tagName) {
+    var sel = window.getSelection();
+    if (!sel || !sel.rangeCount) return null;
+    var node = sel.anchorNode;
+    if (!node) return null;
+    var el = node.nodeType === 1 ? node : node.parentElement;
+    if (!el || !fEditor.contains(el)) return null;
+    var found = el.closest ? el.closest(tagName) : null;
+    return found && fEditor.contains(found) ? found : null;
+  }
+
+  function updateFmtState() {
+    var sel = window.getSelection();
+    var inside = sel && sel.rangeCount && fEditor.contains(sel.anchorNode);
+    Array.prototype.forEach.call(composer.querySelectorAll(".fmt-btn[data-cmd]"), function (btn) {
+      var cmd = btn.getAttribute("data-cmd");
+      if (cmd === "removeFormat") return;
+      var active = false;
+      if (inside) {
+        if (cmd === "blockquote") active = !!closestInEditor("blockquote");
+        else { try { active = !!document.queryCommandState(cmd); } catch (e) { active = false; } }
+      }
+      btn.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function execCmd(cmd) {
+    fEditor.focus();
+    if (cmd === "blockquote") {
+      var tag = closestInEditor("blockquote") ? "P" : "BLOCKQUOTE";
+      document.execCommand("formatBlock", false, tag);
+    } else if (cmd === "removeFormat") {
+      document.execCommand("removeFormat", false, null);
+      if (closestInEditor("blockquote")) document.execCommand("formatBlock", false, "P");
+    } else {
+      document.execCommand(cmd, false, null);
+    }
+    syncEditorUI();
+    updateFmtState();
+    scheduleDraftSave();
+  }
+
+  function closeLinkPop(refocus) {
+    linkPop.hidden = true;
+    linkErr.hidden = true;
+    linkErr.textContent = "";
+    linkBtn.setAttribute("aria-expanded", "false");
+    if (refocus) fEditor.focus();
+  }
+
+  function openLinkPop() {
+    if (!linkPop.hidden) { closeLinkPop(true); return; }
+    var sel = window.getSelection();
+    var anchor = closestInEditor("a");
+    if (sel && sel.rangeCount && fEditor.contains(sel.anchorNode)) {
+      savedRange = sel.getRangeAt(0).cloneRange();
+    } else {
+      savedRange = null;
+    }
+    if (anchor) {
+      linkText.value = anchor.textContent || "";
+      linkUrl.value = anchor.getAttribute("href") || "";
+      linkRemove.hidden = false;
+    } else {
+      linkText.value = savedRange ? savedRange.toString() : "";
+      linkUrl.value = "";
+      linkRemove.hidden = true;
+    }
+    linkErr.hidden = true;
+    linkPop.hidden = false;
+    linkBtn.setAttribute("aria-expanded", "true");
+    if (linkText.value) linkUrl.focus(); else linkText.focus();
+  }
+
+  function applyLink() {
+    var rawUrl = linkUrl.value.trim();
+    var href = safeUrl(rawUrl);
+    if (!href) {
+      linkErr.textContent = "Enter a valid https://, http://, or mailto: link.";
+      linkErr.hidden = false;
+      linkUrl.focus();
+      return;
+    }
+    var label = linkText.value.trim() || href;
+    fEditor.focus();
+    var sel = window.getSelection();
+    if (savedRange) {
+      sel.removeAllRanges();
+      sel.addRange(savedRange);
+    }
+    var existing = closestInEditor("a");
+    if (existing) {
+      existing.setAttribute("href", href);
+      existing.setAttribute("target", "_blank");
+      existing.setAttribute("rel", "noopener noreferrer");
+      existing.textContent = label;
+    } else {
+      var a = document.createElement("a");
+      a.setAttribute("href", href);
+      a.setAttribute("target", "_blank");
+      a.setAttribute("rel", "noopener noreferrer");
+      a.textContent = label;
+      if (savedRange && fEditor.contains(savedRange.commonAncestorContainer)) {
+        savedRange.deleteContents();
+        savedRange.insertNode(a);
+        var space = document.createTextNode(" ");
+        a.parentNode.insertBefore(space, a.nextSibling);
+        var after = document.createRange();
+        after.setStartAfter(space);
+        after.collapse(true);
+        sel.removeAllRanges();
+        sel.addRange(after);
+      } else {
+        fEditor.appendChild(a);
+      }
+    }
+    savedRange = null;
+    closeLinkPop(true);
+    syncEditorUI();
+    scheduleDraftSave();
+  }
+
+  function removeCurrentLink() {
+    fEditor.focus();
+    var sel = window.getSelection();
+    if (savedRange) {
+      sel.removeAllRanges();
+      sel.addRange(savedRange);
+    }
+    var anchor = closestInEditor("a");
+    if (anchor) {
+      var txt = document.createTextNode(anchor.textContent || "");
+      anchor.parentNode.replaceChild(txt, anchor);
+    }
+    savedRange = null;
+    closeLinkPop(true);
+    syncEditorUI();
+    scheduleDraftSave();
+  }
+
+  /* ---------- attachments ---------- */
+  function showAttErr(msg) {
+    if (!msg) { attErr.hidden = true; attErr.textContent = ""; return; }
+    attErr.textContent = msg;
+    attErr.hidden = false;
+  }
+
+  function renderAttachments() {
+    if (!attachments.length) {
+      attTray.hidden = true;
+      attList.innerHTML = "";
+      attSummary.textContent = "";
+      attBarFill.style.width = "0%";
+      return;
+    }
+    attTray.hidden = false;
+    attList.innerHTML = attachments.map(function (a, i) {
+      var kind = ALLOWED_EXTS[extOf(a.name)] || "FILE";
+      return '<li class="att-chip">' +
+        '<span class="att-kind">' + esc(kind) + "</span>" +
+        '<span class="att-name" title="' + esc(a.name) + '">' + esc(a.name) + "</span>" +
+        '<span class="att-size">' + formatSize(a.size) + "</span>" +
+        '<button type="button" class="att-rm" data-att-rm="' + i + '" aria-label="Remove ' + esc(a.name) + '">×</button>' +
+        "</li>";
+    }).join("");
+    var total = totalAttBytes();
+    attSummary.textContent = formatSize(total) + " / 2.5 MB · " + attachments.length + " of " + MAX_FILES + " files";
+    attBarFill.style.width = Math.min(100, Math.round((total / MAX_BYTES) * 100)) + "%";
+  }
+
+  function readAsDataUrl(file) {
+    return new Promise(function (resolve, reject) {
+      var fr = new FileReader();
+      fr.onload = function () { resolve(String(fr.result || "")); };
+      fr.onerror = function () { reject(new Error("Could not read file")); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  function addFiles(fileList) {
+    var files = Array.prototype.slice.call(fileList || []);
+    if (!files.length) return;
+    var errors = [];
+    var chain = Promise.resolve();
+
+    files.forEach(function (file) {
+      chain = chain.then(function () {
+        var ext = extOf(file.name);
+        if (!ALLOWED_EXTS[ext]) {
+          errors.push(file.name + ": unsupported type.");
+          return;
+        }
+        if (attachments.length >= MAX_FILES) {
+          errors.push(file.name + ": max " + MAX_FILES + " files allowed.");
+          return;
+        }
+        var dup = attachments.some(function (a) { return a.name === file.name && a.size === file.size; });
+        if (dup) {
+          errors.push(file.name + " is already attached.");
+          return;
+        }
+        if (file.size === 0) {
+          errors.push(file.name + " is empty.");
+          return;
+        }
+        if (totalAttBytes() + file.size > MAX_BYTES) {
+          errors.push(file.name + ": exceeds 2.5 MB total limit.");
+          return;
+        }
+        return readAsDataUrl(file).then(function (data) {
+          attachments.push({ name: file.name, type: file.type || "", size: file.size, data: data });
+          renderAttachments();
+        }).catch(function () {
+          errors.push(file.name + ": could not read file.");
+        });
+      });
+    });
+
+    chain.then(function () {
+      showAttErr(errors.join(" "));
+    });
+  }
+
+  /* ---------- draft storage ---------- */
+  function setDraftNote(text) {
+    if (!draftStatus) return;
+    draftStatus.textContent = text || "";
+  }
+
+  function hasAnyContent() {
+    return !!(
+      $("fName").value.trim() ||
+      $("fEmail").value.trim() ||
+      $("fOrg").value.trim() ||
+      subjectDirty ||
+      !isEditorEmpty() ||
+      signatureData() ||
+      attachments.length
+    );
+  }
+
+  function saveDraftNow() {
+    try {
+      var sig = signatureData();
+      var meaningful = !(
+        !$("fName").value.trim() &&
+        !$("fEmail").value.trim() &&
+        !$("fOrg").value.trim() &&
+        !subjectDirty &&
+        isEditorEmpty() &&
+        !sig
+      );
+      if (!meaningful) {
+        localStorage.removeItem(DRAFT_KEY);
+        setDraftNote("");
+        return;
+      }
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        mode: mode,
+        club: selected,
+        name: $("fName").value,
+        email: $("fEmail").value,
+        org: $("fOrg").value,
+        topic: fTopic.value,
+        subject: fSubject.value,
+        subjectDirty: subjectDirty,
+        bodyHtml: editorHtml(),
+        sigOpen: !sigPanel.hidden,
+        sigRole: sigRole.value,
+        sigPhone: sigPhone.value,
+        sigLink: sigLink.value,
+        savedAt: Date.now()
+      }));
+      setDraftNote("Draft saved");
+    } catch (e) { /* storage disabled */ }
+  }
+
+  function scheduleDraftSave() {
+    clearTimeout(draftTimer);
+    draftTimer = setTimeout(saveDraftNow, 450);
+  }
+
+  function clearDraftStorage() {
+    clearTimeout(draftTimer);
+    try { localStorage.removeItem(DRAFT_KEY); } catch (e) { /* ignore */ }
+  }
+
+  function restoreDraft() {
+    var raw = null;
+    try { raw = localStorage.getItem(DRAFT_KEY); } catch (e) { return; }
+    if (!raw) return;
+    var d = null;
+    try { d = JSON.parse(raw); } catch (e) { return; }
+    if (!d || typeof d !== "object") return;
+    if (d.club && byId[d.club]) selected = d.club;
+    if (d.mode === "zone" || d.mode === "club" || d.mode === "all") setMode(d.mode);
+    if (typeof d.name === "string") $("fName").value = d.name;
+    if (typeof d.email === "string") $("fEmail").value = d.email;
+    if (typeof d.org === "string") $("fOrg").value = d.org;
+    if (typeof d.topic === "string" && TOPICS[d.topic]) fTopic.value = d.topic;
+    subjectDirty = !!d.subjectDirty;
+    if (subjectDirty && typeof d.subject === "string") fSubject.value = d.subject;
+    else syncSubject();
+    if (typeof d.bodyHtml === "string") fEditor.innerHTML = sanitizeRichHtml(d.bodyHtml);
+    if (typeof d.sigRole === "string") sigRole.value = d.sigRole;
+    if (typeof d.sigPhone === "string") sigPhone.value = d.sigPhone;
+    if (typeof d.sigLink === "string") sigLink.value = d.sigLink;
+    if (d.sigOpen || signatureData()) {
+      sigPanel.hidden = false;
+      sigToggle.setAttribute("aria-expanded", "true");
+    }
+    syncEditorUI();
+    renderSigPreview();
+    setDraftNote("Draft restored");
+  }
+
+  function resetDiscardArm() {
+    discardArmed = false;
+    clearTimeout(discardTimer);
+    discardBtn.classList.remove("armed");
+    discardLabel.textContent = "Discard";
+  }
+
+  function resetComposer(noteText) {
+    cancelPendingSend(false);
+    $("fName").value = "";
+    $("fEmail").value = "";
+    $("fOrg").value = "";
+    fTopic.value = "general";
+    subjectDirty = false;
+    syncSubject();
+    fEditor.innerHTML = "";
+    sigRole.value = "";
+    sigPhone.value = "";
+    sigLink.value = "";
+    sigPanel.hidden = true;
+    sigToggle.setAttribute("aria-expanded", "false");
+    attachments = [];
+    renderAttachments();
+    showAttErr("");
+    closeLinkPop(false);
+    renderSigPreview();
+    syncEditorUI();
+    Array.prototype.forEach.call(document.querySelectorAll(".mfield.invalid"), function (f) {
+      f.classList.remove("invalid");
+    });
+    clearDraftStorage();
+    resetDiscardArm();
+    setDraftNote(noteText || "");
   }
 
   /* ---------- copy ---------- */
@@ -1184,7 +2035,8 @@ var CLUBS = [
     clubSelectBtn.classList.toggle("is-on", next === "club");
     if (next !== "club") setMenu(false);
     syncSelect();
-    sendLabel.textContent = sendLabelText();
+    syncSubject();
+    if (!isSending && !pendingSend) sendLabel.textContent = sendLabelText();
     renderHighlight();
     renderMoments();
   }
@@ -1194,14 +2046,51 @@ var CLUBS = [
     selected = id;
     syncSelect();
     if (mode !== "club") setMode("club");
-    else { sendLabel.textContent = sendLabelText(); renderHighlight(); renderMoments(); }
+    else {
+      syncSubject();
+      if (!isSending && !pendingSend) sendLabel.textContent = sendLabelText();
+      renderHighlight();
+      renderMoments();
+    }
+    scheduleDraftSave();
   }
 
   function prefersReducedMotion() {
     return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
 
-  /* ---------- form ---------- */
+  /* ---------- preview ---------- */
+  function openPreview() {
+    $("mpTo").textContent = recipientName() + (mode === "club" && !selected ? " (pick a club before sending)" : "");
+    $("mpFrom").textContent = $("fEmail").value.trim() || "Add your email to receive replies";
+    $("mpSubject").textContent = currentSubject();
+    $("mpTopic").textContent = topicLabel();
+    var html = editorHtml();
+    $("mpBody").innerHTML = html || '<em style="opacity:.6">No message written yet.</em>';
+    var sig = signatureData();
+    var mpSig = $("mpSig");
+    if (sig) { mpSig.hidden = false; mpSig.innerHTML = signatureHtml(sig); }
+    else { mpSig.hidden = true; mpSig.innerHTML = ""; }
+    var mpAtts = $("mpAtts");
+    if (attachments.length) {
+      mpAtts.hidden = false;
+      mpAtts.innerHTML = attachments.map(function (a) {
+        return "<span>" + esc(a.name) + " · " + formatSize(a.size) + "</span>";
+      }).join("");
+    } else {
+      mpAtts.hidden = true;
+      mpAtts.innerHTML = "";
+    }
+    if (mailPreview.showModal) mailPreview.showModal();
+    else mailPreview.setAttribute("open", "");
+  }
+
+  function closePreview() {
+    if (mailPreview.close && mailPreview.open) mailPreview.close();
+    else mailPreview.removeAttribute("open");
+  }
+
+  /* ---------- form & undo send ---------- */
   function setError(fieldId, errId, message) {
     var field = $(fieldId);
     var err = $(errId);
@@ -1209,38 +2098,70 @@ var CLUBS = [
     if (err) err.textContent = message;
   }
 
-  function showStatus(kind, message) {
+  function showStatus(kind, message, allowReset) {
     formStatus.className = "form-status " + kind;
     formStatus.textContent = message;
+    if (allowReset) {
+      var again = document.createElement("button");
+      again.type = "button";
+      again.className = "status-again";
+      again.textContent = "Write another";
+      again.addEventListener("click", function () {
+        formStatus.className = "form-status";
+        resetComposer("");
+        $("fName").focus();
+      });
+      formStatus.appendChild(again);
+    }
   }
 
   function setSending(on) {
+    isSending = on;
     sendBtn.disabled = on;
     sendLabel.textContent = on ? "Sending…" : sendLabelText();
   }
 
-  function sendMail() {
-    var email = $("fEmail").value.trim();
-    var payload = {
-      mode: mode,
-      club: mode === "club" ? selected : null,
-      name: $("fName").value.trim(),
-      email: email,
-      org: $("fOrg").value.trim(),
-      topic: fTopic.value,
-      message: $("fMsg").value.trim(),
-      website: $("fWebsite") ? $("fWebsite").value : ""
-    };
+  function hideUndoToast() {
+    undoToast.hidden = true;
+    undoToast.classList.remove("running");
+  }
+
+  function cancelPendingSend(showNotice) {
+    if (!pendingSend && undoTimer === null) return;
+    clearTimeout(undoTimer);
+    clearInterval(undoTick);
+    undoTimer = null;
+    undoTick = null;
+    pendingSend = null;
+    hideUndoToast();
+    if (!isSending) {
+      sendBtn.disabled = false;
+      sendLabel.textContent = sendLabelText();
+    }
+    if (showNotice) showStatus("ok", "Sending cancelled — your message is still in the box.");
+  }
+
+  function dispatchSend(job) {
+    clearTimeout(undoTimer);
+    clearInterval(undoTick);
+    undoTimer = null;
+    undoTick = null;
+    pendingSend = null;
+    hideUndoToast();
     setSending(true);
     fetch("/api/send-mail", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload)
+      body: JSON.stringify(job.payload)
     }).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) { return !!(r.ok && j.ok); });
-    }).then(function (ok) {
-      if (ok) {
-        showStatus("ok", "Mail sent to " + recipientName() + ". Replies will come to " + email + ".");
+      return r.json().catch(function () { return {}; }).then(function (j) { return { ok: !!(r.ok && j.ok), reason: j.reason }; });
+    }).then(function (res) {
+      if (res.ok) {
+        clearDraftStorage();
+        setDraftNote("");
+        showStatus("ok", "Mail sent to " + job.label + ". Replies will come to " + job.email + ".", true);
+      } else if (res.reason === "attachments too large" || res.reason === "unsupported file type" || res.reason === "too many attachments") {
+        showStatus("error", "One of your attachments couldn't be sent (" + res.reason + "). Remove it and try again.");
       } else {
         showStatus("error", "Couldn't send from the site right now - use \"Open it in your mail app\" and it goes out from your inbox.");
       }
@@ -1251,9 +2172,40 @@ var CLUBS = [
     });
   }
 
+  function queueSend(job) {
+    cancelPendingSend(false);
+    pendingSend = job;
+    var left = Math.ceil(UNDO_MS / 1000);
+    undoText.textContent = "Sending to " + job.label + " in " + left + "s…";
+    sendBtn.disabled = true;
+    sendLabel.textContent = "Sending in " + left + "s…";
+    undoToast.hidden = false;
+    undoToast.classList.remove("running");
+    void undoBarFill.offsetWidth;
+    undoToast.classList.add("running");
+
+    undoTick = setInterval(function () {
+      left -= 1;
+      if (left > 0) {
+        undoText.textContent = "Sending to " + job.label + " in " + left + "s…";
+        sendLabel.textContent = "Sending in " + left + "s…";
+      }
+    }, 1000);
+    undoTimer = setTimeout(function () {
+      var current = pendingSend;
+      if (current) dispatchSend(current);
+    }, UNDO_MS);
+  }
+
   /* ---------- events ---------- */
   Array.prototype.forEach.call(document.querySelectorAll('input[name="to"]'), function (r) {
-    r.addEventListener("change", function () { if (r.checked) setMode(r.value); });
+    r.addEventListener("change", function () { if (r.checked) { setMode(r.value); scheduleDraftSave(); } });
+  });
+
+  fTopic.addEventListener("change", function () { syncSubject(); scheduleDraftSave(); });
+  fSubject.addEventListener("input", function () {
+    subjectDirty = fSubject.value.trim().length > 0;
+    scheduleDraftSave();
   });
 
   /* club dropdown */
@@ -1302,8 +2254,164 @@ var CLUBS = [
     }
   });
 
+  /* formatting toolbar */
+  Array.prototype.forEach.call(composer.querySelectorAll(".fmt-btn[data-cmd]"), function (btn) {
+    btn.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+    btn.addEventListener("click", function () { execCmd(btn.getAttribute("data-cmd")); });
+  });
+  linkBtn.addEventListener("mousedown", function (ev) { ev.preventDefault(); });
+  linkBtn.addEventListener("click", openLinkPop);
+  linkApply.addEventListener("click", applyLink);
+  linkRemove.addEventListener("click", removeCurrentLink);
+  linkCancel.addEventListener("click", function () { closeLinkPop(true); });
+  linkPop.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); applyLink(); }
+    else if (ev.key === "Escape") { ev.preventDefault(); closeLinkPop(true); }
+  });
+
+  /* rich editor events */
+  fEditor.addEventListener("input", function () { syncEditorUI(); scheduleDraftSave(); });
+  fEditor.addEventListener("keyup", updateFmtState);
+  fEditor.addEventListener("mouseup", updateFmtState);
+  document.addEventListener("selectionchange", function () {
+    if (document.activeElement === fEditor) updateFmtState();
+  });
+  fEditor.addEventListener("paste", function (ev) {
+    if (!ev.clipboardData) return;
+    ev.preventDefault();
+    var html = ev.clipboardData.getData("text/html");
+    if (html) {
+      var clean = sanitizeRichHtml(html);
+      document.execCommand("insertHTML", false, clean);
+    } else {
+      var txt = ev.clipboardData.getData("text/plain") || "";
+      document.execCommand("insertText", false, txt);
+    }
+    syncEditorUI();
+    scheduleDraftSave();
+  });
+  fEditor.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "k") {
+      ev.preventDefault();
+      openLinkPop();
+    } else if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+      ev.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+  fSubject.addEventListener("keydown", function (ev) {
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === "Enter") {
+      ev.preventDefault();
+      if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+    }
+  });
+
+  /* attachments + drag/drop */
+  attBtn.addEventListener("click", function () { fAttach.click(); });
+  fAttach.addEventListener("change", function () {
+    addFiles(fAttach.files);
+    fAttach.value = "";
+  });
+  attList.addEventListener("click", function (ev) {
+    var rm = ev.target.closest ? ev.target.closest("[data-att-rm]") : null;
+    if (!rm) return;
+    var idx = Number(rm.getAttribute("data-att-rm"));
+    if (idx >= 0 && idx < attachments.length) {
+      attachments.splice(idx, 1);
+      renderAttachments();
+      showAttErr("");
+    }
+  });
+
+  function hasDraggedFiles(ev) {
+    var dt = ev.dataTransfer;
+    if (!dt || !dt.types) return false;
+    return Array.prototype.indexOf.call(dt.types, "Files") !== -1;
+  }
+  composer.addEventListener("dragenter", function (ev) {
+    if (!hasDraggedFiles(ev)) return;
+    ev.preventDefault();
+    dragDepth += 1;
+    composer.classList.add("drag-over");
+  });
+  composer.addEventListener("dragover", function (ev) {
+    if (!hasDraggedFiles(ev)) return;
+    ev.preventDefault();
+  });
+  composer.addEventListener("dragleave", function (ev) {
+    if (!hasDraggedFiles(ev)) return;
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) composer.classList.remove("drag-over");
+  });
+  composer.addEventListener("drop", function (ev) {
+    if (!hasDraggedFiles(ev)) return;
+    ev.preventDefault();
+    dragDepth = 0;
+    composer.classList.remove("drag-over");
+    if (ev.dataTransfer && ev.dataTransfer.files) addFiles(ev.dataTransfer.files);
+  });
+
+  /* signature */
+  sigToggle.addEventListener("click", function () {
+    var open = sigPanel.hidden;
+    sigPanel.hidden = !open;
+    sigToggle.setAttribute("aria-expanded", String(open));
+    if (open) sigRole.focus();
+    scheduleDraftSave();
+  });
+  [sigRole, sigPhone, sigLink].forEach(function (el) {
+    el.addEventListener("input", function () { renderSigPreview(); scheduleDraftSave(); });
+  });
+
+  /* preview dialog */
+  previewBtn.addEventListener("click", openPreview);
+  $("mpClose").addEventListener("click", closePreview);
+  $("mpEdit").addEventListener("click", closePreview);
+  mailPreview.addEventListener("click", function (ev) {
+    if (ev.target === mailPreview) closePreview();
+  });
+  $("mpSend").addEventListener("click", function () {
+    closePreview();
+    if (form.requestSubmit) form.requestSubmit(); else form.dispatchEvent(new Event("submit", { cancelable: true }));
+  });
+
+  /* discard */
+  discardBtn.addEventListener("click", function () {
+    if (!hasAnyContent()) {
+      setDraftNote("Nothing to discard");
+      setTimeout(function () { if (draftStatus.textContent === "Nothing to discard") setDraftNote(""); }, 1800);
+      return;
+    }
+    if (!discardArmed) {
+      discardArmed = true;
+      discardBtn.classList.add("armed");
+      discardLabel.textContent = "Discard?";
+      clearTimeout(discardTimer);
+      discardTimer = setTimeout(resetDiscardArm, 3500);
+      return;
+    }
+    resetComposer("Draft discarded");
+  });
+
+  /* undo send toast */
+  undoCancel.addEventListener("click", function () { cancelPendingSend(true); });
+  undoNow.addEventListener("click", function () { if (pendingSend) dispatchSend(pendingSend); });
+
+  window.addEventListener("beforeunload", function (ev) {
+    if (pendingSend) {
+      ev.preventDefault();
+      ev.returnValue = "";
+    }
+  });
+
   document.addEventListener("click", function (ev) {
     if (!clubMenu.hidden && !ev.target.closest(".choice-wrap")) setMenu(false);
+    if (!linkPop.hidden && !ev.target.closest("#linkPop") && !ev.target.closest("#linkBtn")) closeLinkPop(false);
+    var writeBtn = ev.target.closest ? ev.target.closest("[data-write-club]") : null;
+    if (writeBtn) {
+      selectClub(writeBtn.getAttribute("data-write-club"));
+      $("fName").focus();
+    }
   });
 
   Array.prototype.forEach.call(document.querySelectorAll("[data-moments]"), function (btn) {
@@ -1354,6 +2462,9 @@ var CLUBS = [
 
   var mailtoBtn = $("mailtoBtn");
   if (mailtoBtn) mailtoBtn.addEventListener("click", function () {
+    if (attachments.length) {
+      showStatus("ok", "Opening your mail app — remember to attach your " + attachments.length + (attachments.length === 1 ? " file." : " files."));
+    }
     try { window.location.href = buildMailto(); } catch (e) { /* no mail handler */ }
   });
 
@@ -1361,15 +2472,15 @@ var CLUBS = [
     var copyBtn = ev.target.closest ? ev.target.closest("[data-copy]") : null;
     if (copyBtn) { handleCopy(copyBtn); return; }
 
-    var linkBtn = ev.target.closest ? ev.target.closest("#copyLink") : null;
-    if (linkBtn) {
+    var linkBtnTop = ev.target.closest ? ev.target.closest("#copyLink") : null;
+    if (linkBtnTop) {
       var url = location.origin + "/mail";
       var act = (typeof window.z7Share === "function") ? window.z7Share(url, document.title)
         : copyText(url).then(function () { return "copied"; }, function () { return "failed"; });
       act.then(function (r) {
         if (r === "cancelled") return;
-        if (r === "failed") { markCopyHint(linkBtn); return; }
-        flash(linkBtn);
+        if (r === "failed") { markCopyHint(linkBtnTop); return; }
+        flash(linkBtnTop);
       });
     }
   });
@@ -1381,15 +2492,17 @@ var CLUBS = [
     if (img.closest(".hl-person-photo")) img.remove();
   }, true);
 
-  ["fName", "fEmail", "fMsg"].forEach(function (id) {
+  ["fName", "fEmail", "fOrg"].forEach(function (id) {
     $(id).addEventListener("input", function () {
       var field = $(id + "Field");
       if (field) field.classList.remove("invalid");
+      scheduleDraftSave();
     });
   });
 
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
+    if (isSending || pendingSend) return;
     formStatus.className = "form-status";
     Array.prototype.forEach.call(document.querySelectorAll(".mfield.invalid"), function (f) {
       f.classList.remove("invalid");
@@ -1404,24 +2517,48 @@ var CLUBS = [
     var ok = true;
     var name = $("fName").value.trim();
     var email = $("fEmail").value.trim();
-    var msg = $("fMsg").value.trim();
+    var msg = editorText();
     if (!name) { setError("fNameField", "fNameErr", "Please add your name."); ok = false; }
     if (!email) { setError("fEmailField", "fEmailErr", "Please add your email."); ok = false; }
     else if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { setError("fEmailField", "fEmailErr", "Please enter a valid email address."); ok = false; }
     if (!msg) { setError("fMsgField", "fMsgErr", "Please write a short message."); ok = false; }
     if (!ok) {
       showStatus("error", "Please check the highlighted fields and try again.");
-      var firstBad = document.querySelector(".mfield.invalid input, .mfield.invalid textarea");
+      var firstBad = document.querySelector(".mfield.invalid input, .mfield.invalid .editor");
       if (firstBad) firstBad.focus();
       return;
     }
-    sendMail();
+    var job = {
+      label: recipientName(),
+      email: email,
+      payload: {
+        mode: mode,
+        club: mode === "club" ? selected : null,
+        name: name,
+        email: email,
+        org: $("fOrg").value.trim(),
+        topic: fTopic.value,
+        subject: currentSubject(),
+        message: msg,
+        messageHtml: editorHtml(),
+        signature: signatureData(),
+        attachments: attachments.map(function (a) { return { name: a.name, type: a.type, data: a.data }; }),
+        website: $("fWebsite") ? $("fWebsite").value : ""
+      }
+    };
+    queueSend(job);
   });
 
   /* Read-only hook for the browser verification scripts. */
   window.__mailDebug = {
     get mode() { return mode; },
     get club() { return selected; },
+    get subject() { return fSubject.value; },
+    get pendingSend() { return !!pendingSend; },
+    get draftKey() { return DRAFT_KEY; },
+    editorText: editorText,
+    editorHtml: editorHtml,
+    attachments: function () { return attachments.map(function (a) { return { name: a.name, size: a.size }; }); },
     addresses: addresses,
     mailto: buildMailto,
     setMode: setMode,
@@ -1429,6 +2566,8 @@ var CLUBS = [
   };
 
   setMode("all");
+  restoreDraft();
+  syncEditorUI();
 })();
 
 </script>
