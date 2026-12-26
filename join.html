@@ -137,7 +137,8 @@
     .d-gear{right:4%;}
   }
   @media (prefers-reduced-motion:reduce){
-    .blob, .deco, .hero-art-frame, .art-badge, .success-art{animation:none !important;}
+    .blob, .deco, .hero-art-frame, .art-badge, .success-art, .form-card::before, .form-step.active{animation:none !important;}
+    .step-progress-bar > i, .step-dot, .choice-in, .choice-chev, .chip span, .radio-item span, .why-card, .btn-next, .btn-submit, .btn-back{transition:none !important;}
   }
 
   /* WHY JOIN STRIP */
@@ -162,76 +163,80 @@
   /* FORM SECTION */
   .form-section{padding:70px 0 120px;}
   .form-card{
-    background:var(--paper); border:1px solid var(--line); border-radius:28px;
-    padding:56px; max-width:820px; margin:0 auto; position:relative; overflow:hidden;
+    background:var(--paper); border:1px solid var(--line); border-radius:22px;
+    padding:46px 48px 44px; max-width:800px; margin:0 auto; position:relative; overflow:hidden;
+    box-shadow:0 1px 2px rgba(27,24,54,0.04), 0 20px 44px -26px rgba(27,24,54,0.24);
   }
   .form-card::before{
-    content:""; position:absolute; top:0; left:0; right:0; height:6px;
+    content:""; position:absolute; top:0; left:0; right:0; height:5px;
     background:linear-gradient(90deg, var(--magenta) 0%, var(--magenta-deep) 45%, var(--gold) 100%);
     background-size:200% 100%; animation:gradShift 7s ease-in-out infinite;
   }
   @keyframes gradShift{0%,100%{background-position:0% 50%;} 50%{background-position:100% 50%;}}
-  .form-card h2{font-size:1.6rem; margin-bottom:10px;}
-  .form-card p.intro{color:rgba(27,24,54,0.65); font-size:0.98rem; margin-bottom:30px; line-height:1.6;}
+  .form-card h2{font-size:1.55rem; margin-bottom:8px; letter-spacing:-0.015em;}
+  .form-card p.intro{color:rgba(27,24,54,0.62); font-size:0.94rem; margin-bottom:26px; line-height:1.6; max-width:600px;}
 
-  .intent-toggle{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:30px;}
+  .intent-toggle{display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:28px;}
   @media (max-width:520px){ .intent-toggle{grid-template-columns:1fr;} }
   .intent-opt{cursor:pointer;}
   .intent-opt input{position:absolute; opacity:0; pointer-events:none;}
   .intent-card{
     display:flex; flex-direction:column; gap:4px; height:100%;
-    background:var(--cream); border:2px solid var(--line); border-radius:16px; padding:16px 18px;
+    background:var(--cream); border:1.5px solid var(--line); border-radius:15px; padding:15px 17px;
     transition:border-color .2s, background .2s, box-shadow .2s;
   }
-  .intent-card b{font-size:0.95rem;}
-  .intent-card small{font-size:0.78rem; color:rgba(27,24,54,0.55); font-weight:500; line-height:1.5;}
-  .intent-opt input:checked + .intent-card{border-color:var(--magenta); background:#FFF5F9; box-shadow:0 8px 20px rgba(225,26,110,0.12);}
+  .intent-card b{font-size:0.93rem;}
+  .intent-card small{font-size:0.77rem; color:rgba(27,24,54,0.55); font-weight:500; line-height:1.5;}
+  .intent-opt input:checked + .intent-card{border-color:var(--magenta); background:#FFF5F9; box-shadow:0 8px 20px -8px rgba(225,26,110,0.28);}
   .intent-opt input:focus-visible + .intent-card{outline:2px solid var(--magenta); outline-offset:2px;}
-  .path-note{color:rgba(27,24,54,0.65); font-size:0.88rem; margin-bottom:26px; line-height:1.6;}
+  .path-note{color:rgba(27,24,54,0.6); font-size:0.84rem; margin-bottom:24px; line-height:1.6;}
   .path-note .req{color:var(--magenta-deep); font-weight:700;}
   #visitPath .guest-perks{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px;}
   #visitPath .guest-perks span{font-size:0.72rem; font-weight:700; color:var(--magenta-deep); background:rgba(225,26,110,0.08); padding:5px 11px; border-radius:100px;}
   #visitPath .form-status{margin-top:12px; font-size:0.85rem; font-weight:600;}
   #visitPath .form-status.error{color:#C0392B;}
-  .step-progress{margin-bottom:34px;}
-  .step-progress-bar{height:6px; background:rgba(27,24,54,0.08); border-radius:100px; overflow:hidden; margin-bottom:14px;}
-  .step-progress-bar > i{display:block; height:100%; width:33.33%; background:linear-gradient(90deg, var(--magenta), var(--magenta-deep)); border-radius:100px; transition:width .35s ease;}
+
+  /* ---- 2-step progress ---- */
+  .step-progress{margin-bottom:30px;}
+  .step-progress-bar{height:5px; background:rgba(27,24,54,0.08); border-radius:100px; overflow:hidden; margin-bottom:13px;}
+  .step-progress-bar > i{display:block; height:100%; width:50%; background:linear-gradient(90deg, var(--magenta), var(--magenta-deep)); border-radius:100px; transition:width .35s ease;}
   .step-dots{display:flex; align-items:center; gap:10px;}
   .step-dot{
-    width:30px; height:30px; border-radius:50%; background:#fff; border:2px solid var(--line);
-    display:flex; align-items:center; justify-content:center; font-size:0.78rem; font-weight:800; color:rgba(27,24,54,0.45);
+    width:28px; height:28px; border-radius:50%; background:#fff; border:1.5px solid var(--line);
+    display:flex; align-items:center; justify-content:center; font-size:0.76rem; font-weight:800; color:rgba(27,24,54,0.45);
     transition:all .25s; flex-shrink:0;
   }
-  .step-dot.active{background:var(--magenta); border-color:var(--magenta); color:#fff;}
+  .step-dot.active{background:var(--magenta); border-color:var(--magenta); color:#fff; box-shadow:0 0 0 4px rgba(225,26,110,0.12);}
   .step-dot.done{background:var(--magenta-deep); border-color:var(--magenta-deep); color:#fff;}
   .step-line{flex:1; height:2px; background:rgba(27,24,54,0.12); border-radius:2px; min-width:20px;}
-  .step-labels{display:flex; justify-content:space-between; margin-top:8px; font-size:0.74rem; font-weight:700; color:rgba(27,24,54,0.55);}
+  .step-labels{display:flex; justify-content:space-between; margin-top:8px; font-size:0.74rem; font-weight:700; color:rgba(27,24,54,0.5);}
   .step-labels span.on{color:var(--magenta-deep);}
 
   .form-step{display:none;}
-  .form-step.active{display:block; animation:fadeIn .3s ease;}
-  @keyframes fadeIn{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;}}
+  .form-step.active{display:block; animation:fadeIn .28s ease;}
+  @keyframes fadeIn{from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:none;}}
 
-  .step-nav{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:28px; flex-wrap:wrap;}
+  .step-nav{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:26px; flex-wrap:wrap;}
   .btn-back{
-    padding:17px 28px; border-radius:100px; border:1.5px solid var(--line); background:#fff;
-    font-family:'Inter'; font-size:0.95rem; font-weight:700; color:var(--ink); cursor:pointer; transition:border-color .2s;
+    padding:15px 26px; border-radius:100px; border:1.5px solid var(--line); background:#fff;
+    font-family:'Inter'; font-size:0.93rem; font-weight:700; color:var(--ink); cursor:pointer; transition:border-color .2s, background .2s;
   }
   .btn-back:hover{border-color:var(--magenta);}
   .btn-next{
-    min-width:280px; padding:17px 36px; border-radius:100px; border:none; cursor:pointer;
-    background:var(--ink); color:#fff; font-weight:700; font-size:1rem;
-    font-family:'Inter'; transition:transform .2s, box-shadow .2s;
+    flex:1; max-width:420px; min-width:240px; padding:15px 32px; border-radius:100px; border:none; cursor:pointer;
+    background:var(--ink); color:#fff; font-weight:700; font-size:0.97rem;
+    font-family:'Inter'; transition:transform .2s, box-shadow .2s, background .2s;
   }
   .btn-next:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(27,24,54,0.22);}
+  .btn-next:focus-visible, .btn-back:focus-visible, .btn-submit:focus-visible{outline:2px solid var(--magenta); outline-offset:2px;}
 
   .field-err{color:var(--magenta-deep); font-size:0.76rem; font-weight:600; margin-top:6px;}
-  input.invalid, select.invalid, textarea.invalid{border-color:var(--magenta-deep) !important; background:#FFF5F8;}
+  input.invalid, select.invalid, textarea.invalid, .choice-btn.invalid .choice-in{border-color:var(--magenta-deep) !important; background:#FFF5F8;}
 
   .next-strip{
-    background:var(--cream); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:26px 0 18px;
+    background:var(--cream); border:1px solid var(--line); border-radius:16px; padding:20px 22px; margin:24px 0 16px;
   }
-  .next-strip h4{font-size:0.95rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
+  .next-strip h4{font-size:0.93rem; margin-bottom:12px; display:flex; align-items:center; gap:8px;}
   .next-strip h4::before{content:"\2192"; color:var(--magenta); font-weight:900;}
   .next-strip ol{list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px;}
   .next-strip li{display:flex; gap:12px; align-items:flex-start; font-size:0.85rem; line-height:1.5; color:rgba(27,24,54,0.75);}
@@ -240,41 +245,132 @@
   .social-proof{margin-top:16px; text-align:center; font-size:0.8rem; color:rgba(27,24,54,0.55); font-weight:600;}
   .social-proof b{color:var(--magenta-deep);}
 
-  .form-group{margin-bottom:26px;}
-  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
-  label{
-    display:block; font-weight:700; font-size:0.86rem; margin-bottom:8px; color:var(--ink);
-  }
+  .form-group{margin-bottom:22px;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
+  label{display:block; font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--ink);}
   label .req{color:var(--magenta-deep);}
-  label .hint{display:block; font-weight:500; font-size:0.78rem; color:rgba(27,24,54,0.5); margin-top:3px;}
+  label .hint{display:block; font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.52); margin-top:3px; line-height:1.45;}
   input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, textarea{
-    width:100%; padding:13px 16px; border-radius:12px; border:1.5px solid var(--line);
-    background:#fff; font-family:'Inter'; font-size:0.95rem; color:var(--ink);
-    transition:border-color .2s;
+    width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
+    background:#F7F7FA; font-family:'Inter'; font-size:0.93rem; color:var(--ink);
+    transition:border-color .18s, background .18s, box-shadow .18s;
   }
-  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--magenta);}
-  textarea{resize:vertical; min-height:110px; line-height:1.6;}
-  .field-note{font-size:0.78rem; color:rgba(27,24,54,0.5); margin-top:6px;}
+  input::placeholder, textarea::placeholder{color:rgba(27,24,54,0.38);}
+  input:hover, select:hover, textarea:hover{border-color:rgba(27,24,54,0.2);}
+  input:focus, select:focus, textarea:focus{outline:none; border-color:var(--magenta); background:#fff; box-shadow:0 0 0 3px rgba(225,26,110,0.1);}
+  select{appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231B1836' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 12px center; background-size:15px; padding-right:38px; cursor:pointer;}
+  textarea{resize:vertical; min-height:104px; line-height:1.6;}
+  .field-note{font-size:0.77rem; color:rgba(27,24,54,0.5); margin-top:6px;}
 
-  fieldset{border:none; padding:0; margin:0;}
-  legend{
-    display:block; font-weight:700; font-size:0.86rem; margin-bottom:10px; color:var(--ink); padding:0;
-  }
-  .check-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
-  .check-item{
-    display:flex; align-items:flex-start; gap:10px; background:var(--cream); border:1px solid var(--line);
-    border-radius:12px; padding:12px 14px; font-size:0.88rem;
-  }
-  .check-item input{width:auto; margin-top:3px;}
+  fieldset{border:none; padding:0; margin:0; min-width:0;}
+  legend{display:block; font-weight:700; font-size:0.85rem; margin-bottom:10px; color:var(--ink); padding:0;}
+  legend .hint-inline{font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.5); margin-left:4px;}
 
-  .radio-row{display:flex; gap:22px; flex-wrap:wrap;}
-  .radio-item{display:flex; align-items:center; gap:8px; font-size:0.9rem; font-weight:600;}
-  .radio-item input{width:auto;}
+  /* ---- service-interest chips ---- */
+  .chip-grid{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{position:relative; display:inline-flex; cursor:pointer; margin:0; font-weight:600;}
+  .chip input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;}
+  .chip span{
+    display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; font-weight:600;
+    padding:9px 14px 9px 11px; border-radius:100px; border:1px solid var(--line);
+    background:#F7F7FA; color:var(--ink);
+    transition:border-color .18s, background .18s, color .18s, box-shadow .18s;
+  }
+  .chip span::before{
+    content:""; width:14px; height:14px; border-radius:50%; flex:none;
+    border:1.5px solid rgba(27,24,54,0.25); background-color:#fff;
+    background-repeat:no-repeat; background-position:center; background-size:9px 9px;
+  }
+  .chip:hover span{border-color:rgba(27,24,54,0.22); background:#fff;}
+  .chip input:checked + span{
+    border-color:var(--magenta); background:#FFF1F7; color:var(--magenta-deep);
+    box-shadow:0 4px 12px -6px rgba(225,26,110,0.35);
+  }
+  .chip input:checked + span::before{
+    border-color:var(--magenta); background-color:var(--magenta);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  }
+  .chip input:focus-visible + span{outline:2px solid var(--magenta); outline-offset:2px;}
+
+  /* ---- yes / no pills ---- */
+  .radio-row{display:flex; gap:9px; flex-wrap:wrap;}
+  .radio-item{position:relative; display:inline-flex; align-items:center; cursor:pointer; margin:0; font-weight:600; font-size:0.85rem;}
+  .radio-item input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;}
+  .radio-item span{
+    display:inline-flex; align-items:center; justify-content:center; min-width:74px; padding:9px 18px;
+    border-radius:100px; border:1px solid var(--line); background:#F7F7FA; color:var(--ink);
+    transition:border-color .18s, background .18s, color .18s, box-shadow .18s;
+  }
+  .radio-item:hover span{border-color:rgba(27,24,54,0.22); background:#fff;}
+  .radio-item input:checked + span{
+    border-color:var(--magenta); background:#FFF1F7; color:var(--magenta-deep);
+    box-shadow:0 4px 12px -6px rgba(225,26,110,0.35);
+  }
+  .radio-item input:focus-visible + span{outline:2px solid var(--magenta); outline-offset:2px;}
+
+  /* ---- club picker (Mail Us pattern) ---- */
+  .choice-wrap{position:relative;}
+  .choice-btn{display:block; width:100%; min-width:0; background:none; border:0; padding:0; font:inherit; color:inherit; text-align:left; cursor:pointer;}
+  .choice-in{
+    display:flex; align-items:center; gap:11px; min-height:58px; padding:9px 13px 9px 11px;
+    border:1px solid var(--line); border-radius:13px; background:#F7F7FA;
+    transition:border-color .18s, background .18s, box-shadow .18s;
+  }
+  .choice-btn:hover .choice-in{border-color:rgba(27,24,54,0.22); background:#fff;}
+  .choice-btn[aria-expanded="true"] .choice-in, .choice-btn:focus-visible .choice-in{
+    border-color:var(--magenta); background:#fff; box-shadow:0 0 0 3px rgba(225,26,110,0.1);
+  }
+  .choice-btn:focus-visible{outline:none;}
+  .choice-btn:disabled{cursor:not-allowed;}
+  .choice-btn:disabled .choice-in{opacity:.55;}
+  .choice-btn.is-on .choice-in{border-color:rgba(225,26,110,0.5); background:#FFF5F9; box-shadow:0 0 0 1px rgba(225,26,110,0.35) inset;}
+  .choice-logo{flex:none; width:36px; height:36px; border-radius:10px; display:grid; place-items:center; overflow:hidden; background:#fff; border:1px solid var(--line); color:var(--magenta);}
+  .choice-logo img{width:100%; height:100%; object-fit:contain; padding:3px;}
+  .choice-logo svg{width:17px; height:17px;}
+  .choice-txt{min-width:0; flex:1;}
+  .choice-txt b{display:block; font-size:0.92rem; line-height:1.3; font-weight:700; color:var(--ink); letter-spacing:-0.005em;}
+  .choice-txt small{display:block; font-size:0.76rem; line-height:1.35; color:rgba(27,24,54,0.55); font-weight:500; margin-top:1px;}
+  .choice-chev{width:16px; height:16px; flex:none; color:rgba(27,24,54,0.45); transition:transform .18s;}
+  .choice-btn[aria-expanded="true"] .choice-chev{transform:rotate(180deg);}
+  .club-menu{
+    position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:40; margin:0; padding:6px; list-style:none;
+    border-radius:14px; border:1px solid rgba(27,24,54,0.12); background:#fff;
+    box-shadow:0 18px 40px -12px rgba(16,24,40,0.28);
+    max-height:320px; overflow-y:auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px;
+  }
+  .club-menu[hidden]{display:none;}
+  .club-opt{display:flex; align-items:center; gap:9px; min-width:0; padding:8px; border-radius:10px; cursor:pointer; outline:none;}
+  .club-opt img{width:27px; height:27px; border-radius:50%; object-fit:cover; flex:none; border:1.5px solid var(--line); background:#fff;}
+  .club-opt > span{flex:1; min-width:0;}
+  .club-opt b{display:block; font-size:0.82rem; line-height:1.25; color:var(--ink);}
+  .club-opt small{display:block; font-size:0.68rem; line-height:1.3; color:rgba(27,24,54,0.55);}
+  .club-opt:hover, .club-opt:focus{background:#F5F4FA;}
+  .club-opt:focus-visible{box-shadow:inset 0 0 0 1.5px var(--magenta);}
+  .club-opt[aria-selected="true"]{background:rgba(225,26,110,0.08);}
+  .club-opt[aria-selected="true"] b{color:var(--magenta-deep);}
+  .club-opt .tick{width:12px; height:12px; flex:none; color:var(--magenta); opacity:0;}
+  .club-opt[aria-selected="true"] .tick{opacity:1;}
+
+  .match-opt{display:flex; align-items:flex-start; gap:10px; margin-top:12px; cursor:pointer; font-weight:500; font-size:0.83rem;}
+  .match-opt input{width:16px; height:16px; margin-top:1px; flex:none; accent-color:var(--magenta);}
+  .match-opt b{display:block; font-weight:700; font-size:0.85rem; color:var(--ink);}
+  .match-opt small{display:block; font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.55); line-height:1.45; margin-top:1px;}
+
+  /* ---- optional extras ---- */
+  .more-fields{margin:0 0 22px; border:1px solid var(--line); border-radius:14px; background:#F9F8FC; overflow:hidden;}
+  .more-fields summary{list-style:none; cursor:pointer; padding:14px 16px; font-weight:700; font-size:0.85rem; display:flex; align-items:center; gap:8px; color:var(--ink);}
+  .more-fields summary::-webkit-details-marker{display:none;}
+  .more-fields summary small{font-weight:500; font-size:0.75rem; color:rgba(27,24,54,0.5);}
+  .more-fields summary::after{content:"+"; margin-left:auto; font-size:1.05rem; font-weight:700; color:var(--magenta-deep); line-height:1; transition:transform .18s;}
+  .more-fields[open] summary::after{content:"\2212";}
+  .more-fields summary:focus-visible{outline:2px solid var(--magenta); outline-offset:-2px; border-radius:14px;}
+  .more-fields .more-body{padding:2px 16px 4px; border-top:1px solid var(--line);}
+  .more-fields .form-group{margin:16px 0;}
 
   .btn-submit{
-    width:100%; padding:17px; border-radius:100px; border:none; cursor:pointer;
-    background:var(--ink); color:#fff; font-weight:700; font-size:1rem;
-    font-family:'Inter'; margin-top:10px; transition:transform .2s, box-shadow .2s;
+    width:100%; padding:16px; border-radius:100px; border:none; cursor:pointer;
+    background:var(--ink); color:#fff; font-weight:700; font-size:0.97rem;
+    font-family:'Inter'; margin-top:4px; transition:transform .2s, box-shadow .2s;
   }
   .btn-submit:hover{transform:translateY(-2px); box-shadow:0 12px 24px rgba(27,24,54,0.22);}
   .btn-submit:disabled{opacity:0.6; cursor:not-allowed; transform:none; box-shadow:none;}
@@ -298,17 +394,71 @@
     animation:bob 7s ease-in-out infinite;
   }
 
-  footer{background:var(--ink); color:#fff; padding:50px 0;}
-  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
-  footer p{color:rgba(255,255,255,0.55); font-size:0.85rem;}
-  footer a.back{color:#fff; font-weight:700; font-size:0.9rem;}
+  /* ---- dark theme ---- */
+  html.dark .form-card{background:#16142A; border-color:rgba(233,231,247,0.12); box-shadow:0 1px 2px rgba(0,0,0,0.3), 0 24px 50px -26px rgba(0,0,0,0.65);}
+  html.dark .form-card p.intro, html.dark .path-note, html.dark .why-card p, html.dark .next-strip li, html.dark .social-proof, html.dark .success-panel p{color:rgba(233,231,247,0.72);}
+  html.dark label .hint, html.dark legend .hint-inline, html.dark .choice-txt small, html.dark .club-opt small, html.dark .match-opt small, html.dark .more-fields summary small{color:rgba(233,231,247,0.56);}
+  html.dark .intent-card{background:#1C1A33; border-color:rgba(233,231,247,0.14);}
+  html.dark .intent-card small{color:rgba(233,231,247,0.6);}
+  html.dark .intent-opt input:checked + .intent-card{border-color:var(--magenta); background:rgba(225,26,110,0.14); box-shadow:none;}
+  html.dark .step-progress-bar{background:rgba(233,231,247,0.1);}
+  html.dark .step-dot{background:#1C1A33; border-color:rgba(233,231,247,0.18); color:rgba(233,231,247,0.6);}
+  html.dark .step-dot.active{background:var(--magenta); border-color:var(--magenta); color:#fff;}
+  html.dark .step-dot.done{background:#FF8FB5; border-color:#FF8FB5; color:#1B1230;}
+  html.dark .step-line{background:rgba(233,231,247,0.16);}
+  html.dark .btn-back{background:#1C1A33; border-color:rgba(233,231,247,0.16); color:#CBC9DE;}
+  html.dark .btn-back:hover{border-color:var(--magenta);}
+  html.dark .btn-next, html.dark .btn-submit{background:linear-gradient(100deg,#FFA0C1,#FF8FB5); color:#1B1230;}
+  html.dark .btn-submit:hover, html.dark .btn-next:hover{box-shadow:0 12px 24px rgba(0,0,0,0.4);}
+  html.dark .next-strip{background:#1A1730; border-color:rgba(233,231,247,0.12);}
+  html.dark .next-strip .n{background:#E06093; color:#fff;}
+  html.dark .more-fields{background:#1A1730; border-color:rgba(233,231,247,0.12);}
+  html.dark .more-fields .more-body{border-color:rgba(233,231,247,0.1);}
+  html.dark .chip span, html.dark .radio-item span{background:#1C1A33; border-color:rgba(233,231,247,0.16); color:rgba(233,231,247,0.86);}
+  html.dark .chip:hover span, html.dark .radio-item:hover span{background:#242043; border-color:rgba(233,231,247,0.28);}
+  html.dark .chip span::before{background:#151327; border-color:rgba(233,231,247,0.3);}
+  html.dark .chip input:checked + span, html.dark .radio-item input:checked + span{background:rgba(225,26,110,0.18); border-color:var(--magenta); color:#FFB3CF; box-shadow:none;}
+  html.dark .chip input:checked + span::before{background-color:var(--magenta); border-color:var(--magenta);}
+  html.dark .choice-in{background:#1C1A33; border-color:rgba(233,231,247,0.14);}
+  html.dark .choice-btn:hover .choice-in{background:#221F3E; border-color:rgba(233,231,247,0.26);}
+  html.dark .choice-btn.is-on .choice-in{background:rgba(225,26,110,0.12); border-color:rgba(224,96,147,0.6); box-shadow:none;}
+  html.dark .choice-logo{background:#fff; border-color:rgba(233,231,247,0.18);}
+  html.dark .choice-txt b{color:#F1EDFB;}
+  html.dark .choice-chev{color:rgba(233,231,247,0.5);}
+  html.dark .club-menu{background:#1A1730; border-color:rgba(233,231,247,0.16); box-shadow:0 22px 44px rgba(0,0,0,0.55);}
+  html.dark .club-opt b{color:#ECEAFA;}
+  html.dark .club-opt:hover, html.dark .club-opt:focus{background:#242043;}
+  html.dark .club-opt[aria-selected="true"]{background:rgba(225,26,110,0.16);}
+  html.dark .club-opt[aria-selected="true"] b{color:#FF8FB5;}
+  html.dark .club-opt .tick{color:#FF8FB5;}
+  html.dark .match-opt b{color:#ECEAFA;}
+  html.dark .form-status.success{background:rgba(111,227,160,0.12); color:#7BE3A6;}
+  html.dark .form-status.error{background:rgba(255,157,176,0.1); color:#FF9DB0;}
+  html.dark #visitPath .guest-perks span{background:rgba(225,26,110,0.16); color:#FFA5C4;}
+  html.dark .field-err{color:#FF9DB0;}
+  html.dark input.invalid, html.dark select.invalid, html.dark textarea.invalid{border-color:#FF9DB0 !important; background:rgba(255,157,176,0.08);}
+  html.dark input::placeholder, html.dark textarea::placeholder{color:rgba(233,231,247,0.36);}
+  html.dark select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23CBC9DE' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");}
+  html.dark.z7-famA input:focus, html.dark.z7-famA select:focus, html.dark.z7-famA textarea:focus{border-color:var(--magenta); background:#221F3E; box-shadow:0 0 0 3px rgba(224,96,147,0.16);}
+  html.dark .success-panel .mark{background:rgba(111,227,160,0.14); color:#7BE3A6;}
 
   @media (max-width:760px){
     .why-grid{grid-template-columns:1fr;}
-    .form-card{padding:34px 22px;}
-    .form-row{grid-template-columns:1fr;}
-    .check-grid{grid-template-columns:1fr;}
-    .btn-back, .btn-next{width:100%; min-width:0;}
+    .form-card{padding:32px 20px 28px; border-radius:20px;}
+    .form-row{grid-template-columns:1fr; gap:0;}
+    .btn-back, .btn-next{width:100%; min-width:0; max-width:none;}
+    .club-menu{max-height:280px;}
+    .club-opt{min-height:44px;}
+    .chip span, .radio-item span{min-height:44px; padding-top:10px; padding-bottom:10px;}
+  }
+  @media (max-width:560px){
+    .club-opt small{display:none;}
+    .club-opt{padding:7px; gap:7px;}
+    .club-opt b{font-size:0.74rem;}
+    .club-opt img{width:23px; height:23px;}
+    .club-menu{max-height:270px; padding:5px;}
+    .choice-in{min-height:56px; padding:8px 12px 8px 10px;}
+    .choice-logo{width:34px; height:34px;}
   }
   /* Mobile: put the join form on top, keep the why-cards below */
   @media (max-width:920px){
@@ -316,6 +466,10 @@
     #siteNav{order:-2;}
     section.form-section{order:-1;}
   }
+  footer{background:var(--ink); color:#fff; padding:50px 0;}
+  footer .wrap{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px;}
+  footer p{color:rgba(255,255,255,0.55); font-size:0.85rem;}
+  footer a.back{color:#fff; font-weight:700; font-size:0.9rem;}
 </style>
 <script type="application/ld+json">
 {
@@ -455,13 +609,10 @@
               <span class="step-dot active" data-step="1">1</span>
               <span class="step-line"></span>
               <span class="step-dot" data-step="2">2</span>
-              <span class="step-line"></span>
-              <span class="step-dot" data-step="3">3</span>
             </div>
             <div class="step-labels">
               <span data-label="1">About you</span>
-              <span data-label="2">Why Rotaract</span>
-              <span data-label="3">Club &amp; submit</span>
+              <span data-label="2">Club &amp; why</span>
             </div>
           </div>
 
@@ -510,68 +661,86 @@
           </div>
 
           <div class="form-group">
-            <label for="institution">College / Workplace</label>
+            <label for="institution">College / Workplace <span class="hint">Optional</span></label>
             <input type="text" id="institution" name="institution" placeholder="Name of your college or organization">
           </div>
           </div>
 
           <div class="form-step" data-step="2">
           <div class="form-group">
+            <label id="clubLabel" for="clubBtn">Zone 7 Club <span class="hint">Optional</span></label>
+            <div class="choice-wrap" id="joinClubPicker">
+              <button type="button" class="choice-btn" id="clubBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="clubLabel clubBtnName">
+                <span class="choice-in">
+                  <span class="choice-logo">
+                    <svg class="choice-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                    <img class="choice-img" alt="" width="28" height="28" hidden>
+                  </span>
+                  <span class="choice-txt"><b id="clubBtnName">Choose a club</b><small id="clubBtnMeta">Nine clubs in Zone 7</small></span>
+                  <svg class="choice-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </span>
+              </button>
+              <ul class="club-menu" id="clubMenu" role="listbox" aria-labelledby="clubLabel" hidden>
+                <li class="club-opt" role="option" data-club="balkumari" data-name="Rotaract Club of Balkumari" aria-selected="false" tabindex="-1"><img src="/media/logos/balkumari.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Balkumari</b><small>The Sustainability Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="baneshwor" data-name="Rotaract Club of Baneshwor" aria-selected="false" tabindex="-1"><img src="/media/logos/baneshwor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Baneshwor</b><small>The Steady-Impact Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="kathmanduheight" data-name="Rotaract Club of Kathmandu Height" aria-selected="false" tabindex="-1"><img src="/media/logos/kathmanduheight.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu Height</b><small>The Rising Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="kathmanduwest" data-name="Rotaract Club of Kathmandu West" aria-selected="false" tabindex="-1"><img src="/media/logos/kathmanduwest.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu West</b><small>The Legacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="liberty" data-name="Rotaract Club of Liberty College" aria-selected="false" tabindex="-1"><img src="/media/logos/liberty.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Liberty College</b><small>The Empowerment Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="newroadcity" data-name="Rotaract Club of New Road City Kathmandu" aria-selected="false" tabindex="-1"><img src="/media/logos/newroadcity.jpg" alt="" width="30" height="30" loading="lazy"><span><b>New Road City</b><small>The Heritage Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="sankhu" data-name="Rotaract Club of Sankhu" aria-selected="false" tabindex="-1"><img src="/media/logos/sankhu.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sankhu</b><small>The Literacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="sukedhara" data-name="Rotaract Club of Sukedhara" aria-selected="false" tabindex="-1"><img src="/media/logos/sukedhara.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sukedhara</b><small>The Compassion Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                <li class="club-opt" role="option" data-club="tripureswor" data-name="Rotaract Club of Tripureswor" aria-selected="false" tabindex="-1"><img src="/media/logos/tripureswor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Tripureswor</b><small>The Flagship Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+              </ul>
+              <input type="hidden" id="preferred_club" name="preferred_club" value="">
+            </div>
+            <label class="match-opt" for="zoneMatch">
+              <input type="checkbox" id="zoneMatch" name="zoneMatch">
+              <span><b>Let the Zone 7 team match me</b><small>Not sure which club? We'll place you with the club that fits you best.</small></span>
+            </label>
+          </div>
+
+          <div class="form-group">
             <fieldset>
               <legend>Which areas of service interest you? <span class="req">*</span></legend>
-              <div class="check-grid">
-                <label class="check-item"><input type="checkbox" name="interests[]" value="Community Service"> Community Service</label>
-                <label class="check-item"><input type="checkbox" name="interests[]" value="Leadership Development"> Leadership Development</label>
-                <label class="check-item"><input type="checkbox" name="interests[]" value="Professional Development"> Professional Development</label>
-                <label class="check-item"><input type="checkbox" name="interests[]" value="International Service"> International Service</label>
-                <label class="check-item"><input type="checkbox" name="interests[]" value="Club Service & Fellowship"> Club Service &amp; Fellowship</label>
-                <label class="check-item"><input type="checkbox" name="interests[]" value="Health & Blood Donation Drives"> Health &amp; Blood Donation Drives</label>
+              <div class="chip-grid">
+                <label class="chip"><input type="checkbox" name="interests[]" value="Community Service"><span>Community Service</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="Leadership Development"><span>Leadership Development</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="Professional Development"><span>Professional Development</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="International Service"><span>International Service</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="Club Service &amp; Fellowship"><span>Club Service &amp; Fellowship</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="Health &amp; Blood Donation Drives"><span>Health &amp; Blood Donation Drives</span></label>
               </div>
             </fieldset>
           </div>
 
           <div class="form-group">
-            <label for="reason">Why do you want to join Rotaract? <span class="req">*</span><span class="hint">Tell us what draws you to service, leadership, or the Rotaract community, and be as specific as you like</span></label>
+            <label for="reason">Why do you want to join Rotaract? <span class="req">*</span><span class="hint">Tell us what draws you to service, leadership, or the Rotaract community &mdash; as specific as you like</span></label>
             <textarea id="reason" name="reason" required placeholder="e.g. I want to give back to my community, build leadership skills, meet like-minded young people, and take on real responsibility outside the classroom..."></textarea>
           </div>
 
           <div class="form-group">
-            <label for="contribution">What skills or experience could you bring to a club?</label>
-            <textarea id="contribution" name="contribution" placeholder="e.g. event planning, design, fundraising, teaching, medical background, social media..."></textarea>
-          </div>
-
-          <div class="form-group">
             <fieldset>
-              <legend>Have you been part of Interact, Rotaract, or Rotary before?</legend>
+              <legend>Have you been part of Interact, Rotaract, or Rotary before? <span class="hint-inline">Optional</span></legend>
               <div class="radio-row">
-                <label class="radio-item"><input type="radio" name="prior_experience" value="Yes" required> Yes</label>
-                <label class="radio-item"><input type="radio" name="prior_experience" value="No" required> No</label>
+                <label class="radio-item"><input type="radio" name="prior_experience" value="Yes"><span>Yes</span></label>
+                <label class="radio-item"><input type="radio" name="prior_experience" value="No"><span>No</span></label>
               </div>
             </fieldset>
           </div>
 
-          <div class="form-group">
-            <label for="referral">How did you hear about Zone 7 Rotaract?</label>
-            <input type="text" id="referral" name="referral" placeholder="Friend, Instagram, a club event, etc.">
-          </div>
-          </div>
-
-          <div class="form-step" data-step="3">
-          <div class="form-group">
-            <label for="preferred_club">Preferred Zone 7 Club <span class="hint">Pick the club you'd like to join; not sure yet? Leave "Help me match" and the zone team will place you</span></label>
-            <select id="preferred_club" name="preferred_club">
-              <option value="" selected>Not sure yet — help me match</option>
-              <option>Rotaract Club of Balkumari</option>
-              <option>Rotaract Club of Baneshwor</option>
-              <option>Rotaract Club of Kathmandu Height</option>
-              <option>Rotaract Club of Kathmandu West</option>
-              <option>Rotaract Club of Liberty College</option>
-              <option>Rotaract Club of New Road City Kathmandu</option>
-              <option>Rotaract Club of Sankhu</option>
-              <option>Rotaract Club of Sukedhara</option>
-              <option>Rotaract Club of Tripureswor</option>
-            </select>
-          </div>
+          <details class="more-fields">
+            <summary>Add a little more <small>Optional &mdash; helps your club get to know you</small></summary>
+            <div class="more-body">
+              <div class="form-group">
+                <label for="contribution">What skills or experience could you bring to a club?</label>
+                <textarea id="contribution" name="contribution" placeholder="e.g. event planning, design, fundraising, teaching, medical background, social media..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="referral">How did you hear about Zone 7 Rotaract?</label>
+                <input type="text" id="referral" name="referral" placeholder="Friend, Instagram, a club event, etc.">
+              </div>
+            </div>
+          </details>
 
           <div class="next-strip">
             <h4>What happens after you apply?</h4>
@@ -584,7 +753,7 @@
 
           <p class="social-proof"><b>Join 5500+ Rotaractors</b> across 9 clubs in District 3292 &mdash; no fees, no prior experience needed.</p>
 
-          <div class="form-status" id="formStatus"></div>
+          <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
           </div>
 
           <div class="step-nav">
@@ -610,19 +779,31 @@
               </div>
             </div>
             <div class="form-group">
-              <label for="vclub">Preferred club</label>
-              <select id="vclub" name="vclub">
-                <option value="" selected>Any club is fine</option>
-                <option>Rotaract Club of Balkumari</option>
-                <option>Rotaract Club of Baneshwor</option>
-                <option>Rotaract Club of Kathmandu Height</option>
-                <option>Rotaract Club of Kathmandu West</option>
-                <option>Rotaract Club of Liberty College</option>
-                <option>Rotaract Club of New Road City Kathmandu</option>
-                <option>Rotaract Club of Sankhu</option>
-                <option>Rotaract Club of Sukedhara</option>
-                <option>Rotaract Club of Tripureswor</option>
-              </select>
+              <label for="vclubBtn" id="vclubLabel">Preferred club</label>
+              <div class="choice-wrap" id="vclubPicker">
+                <button type="button" class="choice-btn" id="vclubBtn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="vclubLabel vclubBtnName">
+                  <span class="choice-in">
+                    <span class="choice-logo">
+                      <svg class="choice-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                      <img class="choice-img" alt="" width="28" height="28" hidden>
+                    </span>
+                    <span class="choice-txt"><b id="vclubBtnName">Any club is fine</b><small id="vclubBtnMeta">Nine clubs in Zone 7 &mdash; we'll suggest one</small></span>
+                    <svg class="choice-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </button>
+                <ul class="club-menu" id="vclubMenu" role="listbox" aria-labelledby="vclubLabel" hidden>
+                  <li class="club-opt" role="option" data-club="balkumari" data-name="Rotaract Club of Balkumari" aria-selected="false" tabindex="-1"><img src="/media/logos/balkumari.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Balkumari</b><small>The Sustainability Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="baneshwor" data-name="Rotaract Club of Baneshwor" aria-selected="false" tabindex="-1"><img src="/media/logos/baneshwor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Baneshwor</b><small>The Steady-Impact Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="kathmanduheight" data-name="Rotaract Club of Kathmandu Height" aria-selected="false" tabindex="-1"><img src="/media/logos/kathmanduheight.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu Height</b><small>The Rising Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="kathmanduwest" data-name="Rotaract Club of Kathmandu West" aria-selected="false" tabindex="-1"><img src="/media/logos/kathmanduwest.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Kathmandu West</b><small>The Legacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="liberty" data-name="Rotaract Club of Liberty College" aria-selected="false" tabindex="-1"><img src="/media/logos/liberty.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Liberty College</b><small>The Empowerment Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="newroadcity" data-name="Rotaract Club of New Road City Kathmandu" aria-selected="false" tabindex="-1"><img src="/media/logos/newroadcity.jpg" alt="" width="30" height="30" loading="lazy"><span><b>New Road City</b><small>The Heritage Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="sankhu" data-name="Rotaract Club of Sankhu" aria-selected="false" tabindex="-1"><img src="/media/logos/sankhu.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sankhu</b><small>The Literacy Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="sukedhara" data-name="Rotaract Club of Sukedhara" aria-selected="false" tabindex="-1"><img src="/media/logos/sukedhara.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Sukedhara</b><small>The Compassion Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                  <li class="club-opt" role="option" data-club="tripureswor" data-name="Rotaract Club of Tripureswor" aria-selected="false" tabindex="-1"><img src="/media/logos/tripureswor.jpg" alt="" width="30" height="30" loading="lazy"><span><b>Tripureswor</b><small>The Flagship Club</small></span><svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></li>
+                </ul>
+                <input type="hidden" id="vclub" name="vclub" value="">
+              </div>
             </div>
             <div class="form-group">
               <label for="vmsg">Anything you&rsquo;d like to know? <span class="hint">optional</span></label>
@@ -807,6 +988,128 @@
   const joinPath = document.getElementById('joinPath');
   const visitPath = document.getElementById('visitPath');
 
+  /* ---------- club dropdown (same pattern as Mail Us) ---------- */
+  function initClubPicker(pickerId, opts) {
+    const wrap = document.getElementById(pickerId);
+    const btn = wrap.querySelector('.choice-btn');
+    const menu = wrap.querySelector('.club-menu');
+    const hidden = wrap.querySelector('input[type="hidden"]');
+    const pin = wrap.querySelector('.choice-pin');
+    const img = wrap.querySelector('.choice-img');
+    const nameEl = wrap.querySelector('.choice-txt b');
+    const metaEl = wrap.querySelector('.choice-txt small');
+    const optsEls = [...menu.querySelectorAll('.club-opt')];
+    let muted = false;
+
+    function selectedOpt() { return menu.querySelector('.club-opt[aria-selected="true"]'); }
+
+    function refresh() {
+      const sel = selectedOpt();
+      if (sel) {
+        const oimg = sel.querySelector('img');
+        hidden.value = sel.dataset.name || '';
+        img.src = oimg ? oimg.getAttribute('src') : '';
+        img.hidden = false;
+        img.style.display = '';
+        if (pin) { pin.setAttribute('hidden', ''); pin.style.display = 'none'; }
+        nameEl.textContent = sel.querySelector('b').textContent;
+        metaEl.textContent = sel.querySelector('small').textContent;
+        btn.classList.add('is-on');
+      } else {
+        hidden.value = '';
+        img.hidden = true;
+        img.style.display = 'none';
+        img.removeAttribute('src');
+        if (pin) { pin.removeAttribute('hidden'); pin.style.display = ''; }
+        nameEl.textContent = opts.placeholder;
+        metaEl.textContent = muted ? (opts.mutedMeta || opts.meta) : opts.meta;
+        btn.classList.remove('is-on');
+      }
+      btn.disabled = muted;
+    }
+
+    function setMenu(open) {
+      menu.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        const active = selectedOpt() || optsEls[0];
+        if (active) active.focus();
+      }
+    }
+
+    function select(opt) {
+      if (!opt) return;
+      optsEls.forEach((o) => o.setAttribute('aria-selected', String(o === opt)));
+      if (opts.onPick) opts.onPick();
+      refresh();
+    }
+
+    function setMuted(v) {
+      muted = !!v;
+      if (muted) {
+        setMenu(false);
+        optsEls.forEach((o) => o.setAttribute('aria-selected', 'false'));
+      }
+      refresh();
+    }
+
+    btn.addEventListener('click', function () { setMenu(menu.hidden); });
+    btn.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); setMenu(true); }
+      if (ev.key === 'Escape' && !menu.hidden) { ev.preventDefault(); setMenu(false); }
+    });
+    menu.addEventListener('click', function (ev) {
+      const opt = ev.target.closest ? ev.target.closest('.club-opt') : null;
+      if (!opt) return;
+      select(opt);
+      setMenu(false);
+      btn.focus();
+    });
+    menu.addEventListener('keydown', function (ev) {
+      const i = optsEls.indexOf(document.activeElement);
+      if (ev.key === 'ArrowDown' || ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowLeft') {
+        ev.preventDefault();
+        const d = (ev.key === 'ArrowDown' || ev.key === 'ArrowRight') ? 1 : -1;
+        optsEls[Math.min(optsEls.length - 1, Math.max(0, i + d))].focus();
+      } else if (ev.key === 'Home' || ev.key === 'End') {
+        ev.preventDefault();
+        optsEls[ev.key === 'Home' ? 0 : optsEls.length - 1].focus();
+      } else if (ev.key === 'Enter' || ev.key === ' ') {
+        ev.preventDefault();
+        if (i >= 0) select(optsEls[i]);
+        setMenu(false);
+        btn.focus();
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        setMenu(false);
+        btn.focus();
+      } else if (ev.key === 'Tab') {
+        setMenu(false);
+      }
+    });
+    document.addEventListener('click', function (ev) {
+      if (!menu.hidden && ev.target.closest && !ev.target.closest('#' + pickerId)) setMenu(false);
+    });
+
+    refresh();
+    return { refresh: refresh, setMuted: setMuted, setMenu: setMenu };
+  }
+
+  const matchBox = document.getElementById('zoneMatch');
+  const joinClubPicker = initClubPicker('joinClubPicker', {
+    placeholder: 'Choose a club',
+    meta: 'Nine clubs in Zone 7',
+    mutedMeta: "We'll match you with a best-fit club",
+    onPick: function () {
+      if (matchBox.checked) { matchBox.checked = false; joinClubPicker.setMuted(false); }
+    }
+  });
+  matchBox.addEventListener('change', function () { joinClubPicker.setMuted(matchBox.checked); });
+  const vclubPicker = initClubPicker('vclubPicker', {
+    placeholder: 'Any club is fine',
+    meta: "Nine clubs in Zone 7 \u2014 we'll suggest one"
+  });
+
   function getIntent() {
     const r = form.querySelector('input[name="intent"]:checked');
     return r ? r.value : 'join';
@@ -815,6 +1118,7 @@
     const visit = getIntent() === 'visit';
     joinPath.hidden = visit;
     visitPath.hidden = !visit;
+    if (visit) { joinClubPicker.setMenu(false); vclubPicker.setMenu(false); }
   }
   form.querySelectorAll('input[name="intent"]').forEach((r) => r.addEventListener('change', applyIntent));
   applyIntent();
@@ -890,11 +1194,6 @@
       }
       const reason = document.getElementById('reason');
       if (!reason.value.trim()) { setErr(reason, 'Please tell us why you want to join.'); ok = false; }
-      const legends = stepEl.querySelectorAll('legend');
-      if (!stepEl.querySelector('input[name="prior_experience"]:checked')) {
-        setErr(legends[1], 'Please select Yes or No.');
-        ok = false;
-      }
     }
 
     return ok;
@@ -943,7 +1242,13 @@
   });
 
   form.querySelectorAll('input, select, textarea').forEach((el) => {
-    el.addEventListener('input', function () { if (el.classList.contains('invalid')) clearErr(el); });
+    el.addEventListener('input', function () {
+      if (el.classList.contains('invalid')) clearErr(el);
+      if (el.name === 'interests[]') {
+        const legend = el.closest('.form-step') && el.closest('.form-step').querySelector('fieldset legend.invalid');
+        if (legend) clearErr(legend);
+      }
+    });
   });
 
   form.addEventListener('submit', async function (e) {
