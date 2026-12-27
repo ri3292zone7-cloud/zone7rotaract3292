@@ -212,14 +212,15 @@
   .form-step.active{display:block; animation:fadeIn .28s ease;}
   @keyframes fadeIn{from{opacity:0; transform:translateY(5px);} to{opacity:1; transform:none;}}
 
-  .step-nav{display:flex; gap:12px; align-items:center; justify-content:center; margin-top:26px; flex-wrap:wrap;}
+  .step-nav{display:flex; gap:12px; align-items:center; justify-content:space-between; margin-top:26px;}
+  .step-nav.single .btn-back{visibility:hidden;}
   .btn-back{
-    padding:15px 26px; border-radius:100px; border:1.5px solid var(--line); background:#fff;
+    flex:0 0 150px; padding:15px 24px; border-radius:100px; border:1.5px solid var(--line); background:#fff;
     font-family:'Inter'; font-size:0.93rem; font-weight:700; color:var(--ink); cursor:pointer; transition:border-color .2s, background .2s;
   }
   .btn-back:hover{border-color:var(--magenta);}
   .btn-next{
-    flex:1; max-width:420px; min-width:240px; padding:15px 32px; border-radius:100px; border:none; cursor:pointer;
+    flex:0 0 360px; max-width:none; padding:15px 32px; border-radius:100px; border:none; cursor:pointer;
     background:var(--ink); color:#fff; font-weight:700; font-size:0.97rem;
     font-family:'Inter'; transition:transform .2s, box-shadow .2s, background .2s;
   }
@@ -229,11 +230,12 @@
   .field-err{color:var(--magenta-deep); font-size:0.76rem; font-weight:600; margin-top:6px;}
   input.invalid, select.invalid, textarea.invalid, .choice-btn.invalid .choice-in{border-color:var(--magenta-deep) !important; background:#FFF5F8;}
 
-  .form-group{margin-bottom:18px;}
+  .form-group{margin-bottom:20px;}
   .form-row{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
   label{display:block; font-weight:700; font-size:0.85rem; margin-bottom:8px; color:var(--ink);}
   label .req{color:var(--magenta-deep);}
   label .hint{display:block; font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.52); margin-top:3px; line-height:1.45;}
+  label .hint-inline{font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.52); margin-left:5px;}
   input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="date"], select, textarea{
     width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--line);
     background:#F7F7FA; font-family:'Inter'; font-size:0.93rem; color:var(--ink);
@@ -247,16 +249,17 @@
   .field-note{font-size:0.77rem; color:rgba(27,24,54,0.5); margin-top:6px;}
 
   fieldset{border:none; padding:0; margin:0; min-width:0;}
-  legend{display:block; font-weight:700; font-size:0.85rem; margin-bottom:10px; color:var(--ink); padding:0;}
+  legend{display:block; font-weight:700; font-size:0.85rem; margin-bottom:12px; color:var(--ink); padding:0;}
   legend .hint-inline{font-weight:500; font-size:0.76rem; color:rgba(27,24,54,0.5); margin-left:4px;}
 
   /* ---- service-interest chips ---- */
-  .chip-grid{display:flex; flex-wrap:wrap; gap:8px;}
-  .chip{position:relative; display:inline-flex; cursor:pointer; margin:0; font-weight:600;}
+  .chip-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px;}
+  .chip{position:relative; display:flex; cursor:pointer; margin:0; font-weight:600; min-width:0;}
   .chip input{position:absolute; opacity:0; width:1px; height:1px; pointer-events:none;}
   .chip span{
-    display:inline-flex; align-items:center; gap:7px; font-size:0.82rem; font-weight:600;
-    padding:9px 14px 9px 11px; border-radius:100px; border:1px solid var(--line);
+    display:flex; align-items:center; justify-content:center; gap:7px; width:100%; min-height:42px;
+    font-size:0.82rem; font-weight:600; text-align:center;
+    padding:9px 10px; border-radius:100px; border:1px solid var(--line);
     background:#F7F7FA; color:var(--ink);
     transition:border-color .18s, background .18s, color .18s, box-shadow .18s;
   }
@@ -379,7 +382,7 @@
   /* ---- dark theme ---- */
   html.dark .form-card{background:#16142A; border-color:rgba(233,231,247,0.12); box-shadow:0 1px 2px rgba(0,0,0,0.3), 0 24px 50px -26px rgba(0,0,0,0.65);}
   html.dark .path-note, html.dark .success-panel p{color:rgba(233,231,247,0.72);}
-  html.dark label .hint, html.dark legend .hint-inline, html.dark .choice-txt small, html.dark .club-opt small{color:rgba(233,231,247,0.56);}
+  html.dark label .hint, html.dark label .hint-inline, html.dark legend .hint-inline, html.dark .choice-txt small, html.dark .club-opt small{color:rgba(233,231,247,0.56);}
   html.dark .intent-card{background:#1C1A33; border-color:rgba(233,231,247,0.14);}
   html.dark .intent-opt input:checked + .intent-card{border-color:var(--magenta); background:rgba(225,26,110,0.14); box-shadow:none;}
   html.dark .step-progress-bar{background:rgba(233,231,247,0.1);}
@@ -420,13 +423,19 @@
   html.dark.z7-famA input:focus, html.dark.z7-famA select:focus, html.dark.z7-famA textarea:focus{border-color:var(--magenta); background:#221F3E; box-shadow:0 0 0 3px rgba(224,96,147,0.16);}
   html.dark .success-panel .mark{background:rgba(111,227,160,0.14); color:#7BE3A6;}
 
+  @media (max-width:900px){
+    .chip-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+  }
   @media (max-width:760px){
     .why-grid{grid-template-columns:1fr;}
     .form-card{padding:32px 20px 28px; border-radius:20px;}
     .form-row{grid-template-columns:1fr; gap:0;}
-    .btn-back, .btn-next{width:100%; min-width:0; max-width:none;}
+    .step-nav{flex-direction:column; align-items:stretch; gap:10px;}
+    .step-nav.single .btn-back{display:none;}
+    .btn-back, .btn-next{flex:none; width:100%; min-width:0; max-width:none;}
     .club-menu{max-height:280px;}
     .club-opt{min-height:44px;}
+    .chip-grid{grid-template-columns:1fr;}
     .chip span, .radio-item span{min-height:44px; padding-top:10px; padding-bottom:10px;}
   }
   @media (max-width:560px){
@@ -609,7 +618,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label for="dob">Date of Birth <span class="req">*</span><span class="hint">Ages 18&ndash;30</span></label>
+              <label for="dob">Date of Birth <span class="req">*</span><span class="hint-inline">18&ndash;30</span></label>
               <input type="date" id="dob" name="dob" required>
             </div>
             <div class="form-group">
@@ -682,7 +691,7 @@
                 <label class="chip"><input type="checkbox" name="interests[]" value="Professional Development"><span>Professional Development</span></label>
                 <label class="chip"><input type="checkbox" name="interests[]" value="International Service"><span>International Service</span></label>
                 <label class="chip"><input type="checkbox" name="interests[]" value="Club Service &amp; Fellowship"><span>Club Service &amp; Fellowship</span></label>
-                <label class="chip"><input type="checkbox" name="interests[]" value="Health &amp; Blood Donation Drives"><span>Health &amp; Blood Donation Drives</span></label>
+                <label class="chip"><input type="checkbox" name="interests[]" value="Health &amp; Blood Donation Drives"><span>Health &amp; Blood Drives</span></label>
               </div>
             </fieldset>
           </div>
@@ -1080,7 +1089,7 @@
       d.classList.toggle('done', k < stepIndex);
     });
     labels.forEach((l) => l.classList.toggle('on', l.dataset.label === String(stepIndex + 1)));
-    backBtn.style.display = stepIndex === 0 ? 'none' : 'inline-flex';
+    backBtn.parentElement.classList.toggle('single', stepIndex === 0);
     nextBtn.textContent = stepIndex === steps.length - 1 ? 'Submit application' : 'Continue \u2192';
   }
 

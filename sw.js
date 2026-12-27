@@ -16,7 +16,7 @@
 
    Bump VERSION to invalidate every cache on the next visit.
 =================================================================== */
-const VERSION = "z7-v11";
+const VERSION = "z7-v12";
 const RUNTIME = VERSION + "-runtime";
 const OFFLINE_URL = "/offline.html";
 const PRECACHE = [
