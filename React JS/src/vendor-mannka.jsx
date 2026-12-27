@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import './index.css'
 import MannkaPage from './pages/MannkaPage.jsx'
 
@@ -11,5 +12,6 @@ import MannkaPage from './pages/MannkaPage.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <MannkaPage />
+    <SpeedInsights />
   </StrictMode>,
 )

@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import './index.css'
 import ShankharapurPage from './pages/ShankharapurPage.jsx'
 
@@ -11,5 +12,6 @@ import ShankharapurPage from './pages/ShankharapurPage.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <ShankharapurPage />
+    <SpeedInsights />
   </StrictMode>,
 )
