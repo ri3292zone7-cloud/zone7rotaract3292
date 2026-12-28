@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { SpeedInsights } from '@vercel/speed-insights/react'
 import './index.css'
 import StoreCartProvider from './context/StoreCartProvider.jsx'
 import VendorsLandingPage from './pages/VendorsLandingPage.jsx'
@@ -16,6 +17,7 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <StoreCartProvider>
       <VendorsLandingPage />
+      <SpeedInsights />
     </StoreCartProvider>
   </StrictMode>,
 )
