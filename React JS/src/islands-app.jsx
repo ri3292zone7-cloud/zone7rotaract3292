@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import StorePage from './pages/StorePage.jsx';
 import MerchPage from './pages/MerchPage.jsx';
 import StoreNav from './components/store/StoreNav.jsx';
@@ -48,6 +49,7 @@ export default function IslandsApp() {
       <CartProvider>
         <BrowserRouter>
           <Shell />
+          <SpeedInsights />
         </BrowserRouter>
       </CartProvider>
     </StoreCartProvider>

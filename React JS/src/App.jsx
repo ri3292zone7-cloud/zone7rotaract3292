@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import ScrollProgress from './components/layout/ScrollProgress';
 import HomePage from './pages/HomePage';
 import CartDrawer from './components/magazine/CartDrawer';
@@ -95,6 +96,7 @@ export default function App() {
         <Route path="*" element={<Suspense fallback={<PageLoader />}><NotFoundPage /></Suspense>} />
       </Routes>
       <CartDrawer />
+      <SpeedInsights />
     </>
   );
 }

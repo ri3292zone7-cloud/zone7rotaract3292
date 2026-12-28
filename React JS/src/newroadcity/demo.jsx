@@ -1,5 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { AtSign, ArrowDown, ArrowRight, ChevronDown, Circle, Mail, Quote, Square, Triangle } from 'lucide-react';
 import { CLUB, BOARD, PROJECTS, STATS, FACTS } from './data';
 import useLiveProfile from '../lib/useLiveProfile';
@@ -427,5 +428,6 @@ function App() {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <App />
+    <SpeedInsights />
   </StrictMode>
 );
