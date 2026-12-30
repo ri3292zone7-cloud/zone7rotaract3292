@@ -1,6 +1,6 @@
 {
  "last_seen_id": 62821,
- "last_run": "2026-12-29T21:49:12.740248+00:00",
+ "last_run": "2026-12-30T21:17:27.417497+00:00",
  "total_synced": 103,
  "media_log": [
   {
@@ -38,6 +38,10 @@
   {
    "date": "2026-12-29",
    "bytes": 245240
+  },
+  {
+   "date": "2026-12-30",
+   "bytes": 389649
   }
  ],
  "fingerprints": {
@@ -821,10 +825,13 @@
    ]
   },
   "62791": {
-   "h": "d0fb58c88743a3d3",
-   "c": "https://my.rotaract3292.org/storage/report_images/1798356929-0be00ce0-2f98-4fb3-9033-3e04c529ef52.jpg",
+   "h": "ea6cde49d8fb49bb",
+   "c": "https://my.rotaract3292.org/storage/report_images/1798642986-78238935-cf69-44a1-9231-00f3c81a9b98.png",
    "g": [
-    "https://my.rotaract3292.org/storage/report_images/1798356930-cbd3f696-00ba-4f60-9614-de449498de1e.jpg"
+    "https://my.rotaract3292.org/storage/report_images/1798642986-1ef52b1b-ebe9-4c6d-b57e-08279f2ca297.png",
+    "https://my.rotaract3292.org/storage/report_images/1798642986-e2896946-2d4f-497b-8912-ddea0cf3e04d.png",
+    "https://my.rotaract3292.org/storage/report_images/1798642986-8fcd6bfc-3aa8-414e-b0f1-ae0ca271a8ab.png",
+    "https://my.rotaract3292.org/storage/report_images/1798642986-3fca570a-a5b9-42ee-b559-1268b1dffa6c.png"
    ]
   },
   "62786": {
